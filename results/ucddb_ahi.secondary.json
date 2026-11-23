@@ -1,0 +1,720 @@
+{
+  "bootstrap": {
+    "draws": 1000,
+    "seed": 42,
+    "skipped_draws": 0,
+    "unit": "nuit",
+    "used_draws": 1000
+  },
+  "brier": "non applicable : IAH estimé par nuit, pas de probabilité ; le taux brut n'est pas une probabilité",
+  "code_sha256": {
+    "scripts/secondary_reading_ahi.py": "6e715da8189bc0174c4bf36fb51951f35cfe276ef44eadf47b5a92ca4c45f2ed",
+    "src/data/ahi_secondary.py": "fbab1613d4edda66eedf5e2f8805f27308baad84e912ee3ea18b3a1c10cd32fe"
+  },
+  "models": {
+    "osf": {
+      "at_15": {
+        "accuracy": 0.72,
+        "accuracy_ci95": [
+          0.5061231781937445,
+          0.8792833114959334
+        ],
+        "f1": 0.6666666666666666,
+        "f1_ci95": [
+          0.375,
+          0.8666666666666667
+        ],
+        "false_negative": 7,
+        "false_positive": 0,
+        "npv": 0.6111111111111112,
+        "npv_ci95": [
+          0.3574512058930627,
+          0.8270141452102482
+        ],
+        "ppv": 1.0,
+        "ppv_ci95": [
+          0.5903836027749967,
+          1.0
+        ],
+        "sensitivity": 0.5,
+        "sensitivity_ci95": [
+          0.23036054144806237,
+          0.7696394585519376
+        ],
+        "specificity": 1.0,
+        "specificity_ci95": [
+          0.7150858470818456,
+          1.0
+        ],
+        "true_negative": 11,
+        "true_positive": 7
+      },
+      "auc_rate": 0.8831168831168831,
+      "auc_rate_ci95": [
+        0.7142857142857143,
+        1.0
+      ],
+      "auprc_rate": 0.9302764904268664,
+      "auprc_rate_ci95": [
+        0.8169804001145913,
+        1.0
+      ],
+      "calibration": {
+        "by_reference_severity": [
+          {
+            "mean_estimated": -1.897994276555649,
+            "mean_reference": 3.4008097165991904,
+            "nights": 2,
+            "reference_range": [
+              0.0,
+              5.0
+            ]
+          },
+          {
+            "mean_estimated": 2.507495189407366,
+            "mean_reference": 10.813422007073891,
+            "nights": 9,
+            "reference_range": [
+              5.0,
+              15.0
+            ]
+          },
+          {
+            "mean_estimated": 11.055894915630653,
+            "mean_reference": 19.975455325587543,
+            "nights": 6,
+            "reference_range": [
+              15.0,
+              30.0
+            ]
+          },
+          {
+            "mean_estimated": 32.69237117310012,
+            "mean_reference": 48.74084739995749,
+            "nights": 8,
+            "reference_range": [
+              30.0,
+              null
+            ]
+          }
+        ],
+        "constant_estimate": false,
+        "line": {
+          "intercept": 12.449974371211107,
+          "slope": 0.8730887933211214
+        },
+        "not_computable": null,
+        "slope_ci95": [
+          0.6103022388015948,
+          0.999387001935914
+        ]
+      },
+      "other_targets": {
+        "ahi_30": {
+          "accuracy": 0.88,
+          "accuracy_ci95": [
+            0.6878096927137647,
+            0.9745346033522668
+          ],
+          "f1": 0.7692307692307693,
+          "false_negative": 3,
+          "false_positive": 0,
+          "npv": 0.85,
+          "npv_ci95": [
+            0.621073173454686,
+            0.9679290628145363
+          ],
+          "ppv": 1.0,
+          "ppv_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "sensitivity": 0.625,
+          "sensitivity_ci95": [
+            0.24486321636655167,
+            0.9147665858627465
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8049356770309068,
+            1.0
+          ],
+          "true_negative": 17,
+          "true_positive": 5
+        },
+        "ahi_5": {
+          "accuracy": 0.6,
+          "accuracy_ci95": [
+            0.3866534962568399,
+            0.788745193534858
+          ],
+          "f1": 0.7222222222222222,
+          "false_negative": 10,
+          "false_positive": 0,
+          "npv": 0.16666666666666666,
+          "npv_ci95": [
+            0.02086252546009238,
+            0.48413774868596704
+          ],
+          "ppv": 1.0,
+          "ppv_ci95": [
+            0.752947361999529,
+            1.0
+          ],
+          "sensitivity": 0.5652173913043478,
+          "sensitivity_ci95": [
+            0.34494660745237465,
+            0.7680858004617686
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.15811388300841903,
+            1.0
+          ],
+          "true_negative": 2,
+          "true_positive": 13
+        }
+      },
+      "tradeoff_target_15": [
+        {
+          "accuracy": 0.8,
+          "accuracy_ci95": [
+            0.5929625677213227,
+            0.931688535987516
+          ],
+          "estimated_cutoff": 5.0,
+          "f1": 0.8148148148148148,
+          "false_negative": 3,
+          "false_positive": 2,
+          "npv": 0.75,
+          "npv_ci95": [
+            0.4281415381218109,
+            0.9451393554720072
+          ],
+          "ppv": 0.8461538461538461,
+          "ppv_ci95": [
+            0.5455289443234423,
+            0.9807933280174715
+          ],
+          "sensitivity": 0.7857142857142857,
+          "sensitivity_ci95": [
+            0.4920243229515282,
+            0.9534207121101327
+          ],
+          "specificity": 0.8181818181818182,
+          "specificity_ci95": [
+            0.48224414763982737,
+            0.9771688017000404
+          ],
+          "true_negative": 9,
+          "true_positive": 11
+        },
+        {
+          "accuracy": 0.76,
+          "accuracy_ci95": [
+            0.5487119821833135,
+            0.9064355606682571
+          ],
+          "estimated_cutoff": 10.0,
+          "f1": 0.7272727272727273,
+          "false_negative": 6,
+          "false_positive": 0,
+          "npv": 0.6470588235294118,
+          "npv_ci95": [
+            0.3832836634434029,
+            0.857902516889779
+          ],
+          "ppv": 1.0,
+          "ppv_ci95": [
+            0.6305833524471808,
+            1.0
+          ],
+          "sensitivity": 0.5714285714285714,
+          "sensitivity_ci95": [
+            0.2886094000383075,
+            0.8233889100178821
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 8
+        },
+        {
+          "accuracy": 0.72,
+          "accuracy_ci95": [
+            0.5061231781937445,
+            0.8792833114959334
+          ],
+          "estimated_cutoff": 15.0,
+          "f1": 0.6666666666666666,
+          "false_negative": 7,
+          "false_positive": 0,
+          "npv": 0.6111111111111112,
+          "npv_ci95": [
+            0.3574512058930627,
+            0.8270141452102482
+          ],
+          "ppv": 1.0,
+          "ppv_ci95": [
+            0.5903836027749967,
+            1.0
+          ],
+          "sensitivity": 0.5,
+          "sensitivity_ci95": [
+            0.23036054144806237,
+            0.7696394585519376
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 7
+        },
+        {
+          "accuracy": 0.72,
+          "accuracy_ci95": [
+            0.5061231781937445,
+            0.8792833114959334
+          ],
+          "estimated_cutoff": 20.0,
+          "f1": 0.6666666666666666,
+          "false_negative": 7,
+          "false_positive": 0,
+          "npv": 0.6111111111111112,
+          "npv_ci95": [
+            0.3574512058930627,
+            0.8270141452102482
+          ],
+          "ppv": 1.0,
+          "ppv_ci95": [
+            0.5903836027749967,
+            1.0
+          ],
+          "sensitivity": 0.5,
+          "sensitivity_ci95": [
+            0.23036054144806237,
+            0.7696394585519376
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 7
+        },
+        {
+          "accuracy": 0.64,
+          "accuracy_ci95": [
+            0.4252063495538495,
+            0.8202831794163445
+          ],
+          "estimated_cutoff": 25.0,
+          "f1": 0.5263157894736842,
+          "false_negative": 9,
+          "false_positive": 0,
+          "npv": 0.55,
+          "npv_ci95": [
+            0.3152781330405486,
+            0.7694221032240758
+          ],
+          "ppv": 1.0,
+          "ppv_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "sensitivity": 0.35714285714285715,
+          "sensitivity_ci95": [
+            0.12759842985915962,
+            0.6486198893840083
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 5
+        },
+        {
+          "accuracy": 0.64,
+          "accuracy_ci95": [
+            0.4252063495538495,
+            0.8202831794163445
+          ],
+          "estimated_cutoff": 30.0,
+          "f1": 0.5263157894736842,
+          "false_negative": 9,
+          "false_positive": 0,
+          "npv": 0.55,
+          "npv_ci95": [
+            0.3152781330405486,
+            0.7694221032240758
+          ],
+          "ppv": 1.0,
+          "ppv_ci95": [
+            0.47817624989501856,
+            1.0
+          ],
+          "sensitivity": 0.35714285714285715,
+          "sensitivity_ci95": [
+            0.12759842985915962,
+            0.6486198893840083
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 5
+        }
+      ]
+    },
+    "sleepfm": {
+      "at_15": {
+        "accuracy": 0.44,
+        "accuracy_ci95": [
+          0.24402366514720808,
+          0.6507183660086642
+        ],
+        "f1": 0.0,
+        "f1_ci95": [
+          0.0,
+          0.0
+        ],
+        "false_negative": 14,
+        "false_positive": 0,
+        "npv": 0.44,
+        "npv_ci95": [
+          0.24402366514720808,
+          0.6507183660086642
+        ],
+        "ppv": null,
+        "ppv_ci95": null,
+        "sensitivity": 0.0,
+        "sensitivity_ci95": [
+          0.0,
+          0.23163576165011646
+        ],
+        "specificity": 1.0,
+        "specificity_ci95": [
+          0.7150858470818456,
+          1.0
+        ],
+        "true_negative": 11,
+        "true_positive": 0
+      },
+      "auc_rate": 0.5,
+      "auc_rate_ci95": [
+        0.5,
+        0.5
+      ],
+      "auprc_rate": 0.56,
+      "auprc_rate_ci95": [
+        0.36,
+        0.76
+      ],
+      "calibration": {
+        "by_reference_severity": [
+          {
+            "mean_estimated": 1.9918462942875743,
+            "mean_reference": 3.4008097165991904,
+            "nights": 2,
+            "reference_range": [
+              0.0,
+              5.0
+            ]
+          },
+          {
+            "mean_estimated": 1.9918462942875743,
+            "mean_reference": 10.813422007073891,
+            "nights": 9,
+            "reference_range": [
+              5.0,
+              15.0
+            ]
+          },
+          {
+            "mean_estimated": 1.9918462942875743,
+            "mean_reference": 19.975455325587543,
+            "nights": 6,
+            "reference_range": [
+              15.0,
+              30.0
+            ]
+          },
+          {
+            "mean_estimated": 1.9918462942875743,
+            "mean_reference": 48.74084739995749,
+            "nights": 8,
+            "reference_range": [
+              30.0,
+              null
+            ]
+          }
+        ],
+        "constant_estimate": true,
+        "line": null,
+        "not_computable": "IAH estimé constant",
+        "slope_ci95": null
+      },
+      "other_targets": {
+        "ahi_30": {
+          "accuracy": 0.68,
+          "accuracy_ci95": [
+            0.4649992825026276,
+            0.8505045773864304
+          ],
+          "f1": 0.0,
+          "false_negative": 8,
+          "false_positive": 0,
+          "npv": 0.68,
+          "npv_ci95": [
+            0.4649992825026276,
+            0.8505045773864304
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.36941664755281917
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.8049356770309068,
+            1.0
+          ],
+          "true_negative": 17,
+          "true_positive": 0
+        },
+        "ahi_5": {
+          "accuracy": 0.08,
+          "accuracy_ci95": [
+            0.009839590018797513,
+            0.2603058421052142
+          ],
+          "f1": 0.0,
+          "false_negative": 23,
+          "false_positive": 0,
+          "npv": 0.08,
+          "npv_ci95": [
+            0.009839590018797513,
+            0.2603058421052142
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.14818512891522437
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.15811388300841903,
+            1.0
+          ],
+          "true_negative": 2,
+          "true_positive": 0
+        }
+      },
+      "tradeoff_target_15": [
+        {
+          "accuracy": 0.44,
+          "accuracy_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "estimated_cutoff": 5.0,
+          "f1": 0.0,
+          "false_negative": 14,
+          "false_positive": 0,
+          "npv": 0.44,
+          "npv_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.23163576165011646
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 0
+        },
+        {
+          "accuracy": 0.44,
+          "accuracy_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "estimated_cutoff": 10.0,
+          "f1": 0.0,
+          "false_negative": 14,
+          "false_positive": 0,
+          "npv": 0.44,
+          "npv_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.23163576165011646
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 0
+        },
+        {
+          "accuracy": 0.44,
+          "accuracy_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "estimated_cutoff": 15.0,
+          "f1": 0.0,
+          "false_negative": 14,
+          "false_positive": 0,
+          "npv": 0.44,
+          "npv_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.23163576165011646
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 0
+        },
+        {
+          "accuracy": 0.44,
+          "accuracy_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "estimated_cutoff": 20.0,
+          "f1": 0.0,
+          "false_negative": 14,
+          "false_positive": 0,
+          "npv": 0.44,
+          "npv_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.23163576165011646
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 0
+        },
+        {
+          "accuracy": 0.44,
+          "accuracy_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "estimated_cutoff": 25.0,
+          "f1": 0.0,
+          "false_negative": 14,
+          "false_positive": 0,
+          "npv": 0.44,
+          "npv_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.23163576165011646
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 0
+        },
+        {
+          "accuracy": 0.44,
+          "accuracy_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "estimated_cutoff": 30.0,
+          "f1": 0.0,
+          "false_negative": 14,
+          "false_positive": 0,
+          "npv": 0.44,
+          "npv_ci95": [
+            0.24402366514720808,
+            0.6507183660086642
+          ],
+          "ppv": null,
+          "ppv_ci95": null,
+          "sensitivity": 0.0,
+          "sensitivity_ci95": [
+            0.0,
+            0.23163576165011646
+          ],
+          "specificity": 1.0,
+          "specificity_ci95": [
+            0.7150858470818456,
+            1.0
+          ],
+          "true_negative": 11,
+          "true_positive": 0
+        }
+      ]
+    }
+  },
+  "nights": 25,
+  "positive_15": 14,
+  "prevalence_15": 0.56,
+  "source": {
+    "nights_npz": "ucddb_ahi.nights.npz",
+    "partition": "toutes",
+    "sha256": "02a0a502446d57909b29614a379b9ed0329d4bbacf79d3dc8f7662f68a1eed70"
+  },
+  "status": "seconde lecture, hors plan (ajoutée le 20-11) : n'entre dans aucun verdict"
+}
