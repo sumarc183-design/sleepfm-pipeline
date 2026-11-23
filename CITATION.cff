@@ -4,8 +4,8 @@ title: "SleepFM Pipeline : évaluation de SleepFM et OSF (stades du sommeil, apn
 authors:
   - family-names: Su
     given-names: Marc
-version: 0.1.0
-date-released: 2026-11-03
+version: 0.2.0
+date-released: 2026-11-23
 repository-code: "https://github.com/sumarc183-design/sleepfm-pipeline"
 keywords:
   - sleep staging

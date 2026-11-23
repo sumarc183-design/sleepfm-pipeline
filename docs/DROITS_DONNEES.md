@@ -16,8 +16,42 @@ vérifier à nouveau avant toute publication ou tout usage commercial.
 - **Code adapté de SleepFM et d'OSF** : licence MIT, voir [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
   Licence des poids préentraînés (`best.pt`, `osf_backbone.pth`) **à confirmer** sur leurs pages de
   distribution.
-- Aucune donnée de patient n'est publiée dans ce dépôt : seulement des listes d'identifiants
-  publiques, des résultats agrégés et, pour PhysioNet 2018 et UCDDB (ODC-BY), des valeurs par nuit.
+- Aucune donnée NSRR ni PSG-Audio n'est publiée dans ce dépôt. Pour PhysioNet 2018 et UCDDB (ODC-BY),
+  le dépôt publie des **données dérivées détaillées** : voir l'inventaire ci-dessous.
+
+## Artefacts publics dérivés des données (inventaire du 23 novembre 2026)
+
+Tous viennent de PhysioNet 2018 ou d'UCDDB, deux jeux publics sous ODC-BY 1.0 qui permettent la
+redistribution de données dérivées à condition de citer la source. Les identifiants sont ceux,
+publics, des enregistrements PhysioNet (`tr03-0052`…) ; ils permettent de relier les fichiers entre
+eux et à la source, pas à une personne.
+
+| Famille | Fichiers | Contenu | Source |
+|---|---|---|---|
+| Listes figées | `configs/*_subjects.json` | identifiants d'enregistrements | PhysioNet 2018, UCDDB, PSG-Audio, NSRR (identifiants seuls) |
+| Prédictions par époque | `results/*.predictions.npz`, `*.groups.npz` | stade prédit et vérité terrain par époque de 30 s, par enregistrement | PhysioNet 2018 |
+| Valeurs par nuit | `results/respiratory_ahi_physionet2018.nights.npz`, `results/ucddb_ahi*.nights.npz` | IAH de référence et estimé, taux par nuit | PhysioNet 2018, UCDDB |
+| Événements et seuils | `results/respiratory_*.npz` (events, runs, intervals, ordering, bootstrap, validation) | fenêtres et événements respiratoires prédits ou annotés, par enregistrement | PhysioNet 2018 |
+| Démonstrations | `results/demo_night*.html`, `results/demo_errors_tr06-0193.html` | hypnogramme et prédictions d'une nuit nommée | PhysioNet 2018 |
+| Relecture des hypopnées | `results/hypopnea_review.html` et `results/hypopnea_review_sample.json` | 40 fenêtres de signal brut (5 voies chacune) avec les événements annotés ; le JSON relie chaque fenêtre à son enregistrement (33 identifiants) et à sa position | PhysioNet 2018 |
+| Résultats agrégés | `results/*.json` | métriques, intervalles, empreintes | tous |
+
+Politique : rien de NSRR ni de PSG-Audio au-delà des identifiants listés ; les sorties d'évaluation par
+nuit de ces cohortes vont dans `prive/` (l'évaluateur refuse un chemin suivi par Git) et le rapport
+Markdown (`scripts/report_ahi.py`) ne lit que des champs agrégés. Le registre de passage unique
+(`results/nsrr_runs/`) ne garde que le type d'une erreur, jamais son message.
+
+## Lieux de calcul des données NSRR
+
+| Cohorte | Étape | Lieu | Parties |
+|---|---|---|---|
+| MESA | téléchargement des EDF et extraction des embeddings | Kaggle (GPU) | 0 (et son rattrapage), 1, 2, 3 au 23-11 |
+| MESA | essai d'extraction sur processeur | ce PC | 5 nuits, 20-11 (`embeddings/nsrr_mesa_essai_cpu`) |
+| MESA, SHHS-1 | annotations XML, CSV officiel, évaluation | ce PC | — |
+
+Sur Kaggle, chaque EDF est supprimé après lecture et n'entre jamais dans la sortie ; seuls les
+embeddings sont exportés.
+**À confirmer dans le DUA avant toute nouvelle partie sur Kaggle** (audit indépendant du 23-11, constat 3).
 
 ## Jeux de données
 

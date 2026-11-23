@@ -5,6 +5,27 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (23 novembre 2026)
+- **Après l'extraction, une seule commande** (`scripts/after_extraction.py`) : couverture de la liste
+  figée (refus s'il manque une nuit), recalcul de `run_status.json`, précontrôle ; `--evaluate` lance
+  ensuite l'évaluation (une seule fois) et le rapport Markdown (`scripts/report_ahi.py`).
+
+### Corrigé (audit indépendant du 23-11)
+- **Voie OSF constante** (constat 1) : `night_to_osf` ne signale pas une voie constante non nulle
+  (le filtre de rééchantillonnage crée des bords). Exposition mesurée : aucune nuit sur 1 600 MESA,
+  122 PSG-Audio et 25 UCDDB. Le contrat des caches n'est pas modifié ; le précontrôle de
+  l'évaluation refuse désormais toute nuit exposée (`constant_channels`).
+- **Rapport Markdown partageable** (constats 2 et 5) : champs agrégés choisis un par un, aucun
+  identifiant, motif d'exclusion ni message d'erreur ; seconde lecture intégrée prioritaire, fichier
+  compagnon accepté seulement si l'empreinte de l'archive des nuits et l'effectif concordent ;
+  schéma déclaré, refus clair des autres rapports.
+- **Registre de passage unique** (constat 7) : en cas d'échec, seul le type d'erreur est consigné.
+- **Droits** (constats 3 et 4) : inventaire des artefacts publics dérivés et lieux de calcul NSRR
+  dans `docs/DROITS_DONNEES.md`.
+- **Versions** (constat 8) : `pyproject.toml` et `CITATION.cff` en 0.2.0, comme le tag.
+
+## [0.2.0] — 2026-11-23
+
 ### Ajouté (20 novembre 2026)
 - **Seconde lecture de l'IAH, hors plan** (`src/data/ahi_secondary.py`) : VPP, VPN, exactitude
   (IC de Clopper-Pearson), F1, AUC et AUPRC du taux (IC bootstrap par nuit), compromis à six seuils,
