@@ -142,6 +142,86 @@ Calibration sur les 40 nuits de validation, un seul passage sur les 100 nuits de
 
 Exploratoire ; confirmation prévue sur NSRR. Détail : [compte rendu](resultats/respiratoire_iah_2026-11-12.md).
 
+### Contrôle externe UCDDB (13 novembre 2026)
+
+25 nuits d'UCDDB (St Vincent's University Hospital, Dublin), aucune exclue, 14 à IAH ≥ 15 ; un seul
+passage, règle figée sur PhysioNet appliquée sans réajustement, analyse descriptive
+([plan](plans/Plan%20contr%C3%B4le%20externe%20IAH%20UCDDB%20PSG-Audio%2013-11.md), `e9624b5`,
+`results/ucddb_ahi.json`).
+
+| 25 nuits | SleepFM | OSF |
+|---|---|---|
+| Sensibilité IAH ≥ 15 | 0 % (0 sur 14) | **50 %** (7 sur 14) [23 ; 76] |
+| Spécificité | 100 % (11 sur 11) | **100 %** (11 sur 11) |
+| AUC de l'indice | 0,50 | **0,88** [0,71 ; 1,00] |
+| Erreur absolue moyenne sur l'IAH | 22,6 /h | 11,2 /h |
+| Biais (estimé − référence) | −22,6 /h | −10,7 /h |
+
+OSF classe bien les nuits mais sous-estime l'IAH. SleepFM ne produit aucune fenêtre positive : ses
+voies EEG non calibrées gardent une ligne de base loin de zéro. Un second passage exploratoire avec la
+règle v2, qui recentre les voies (`results/ucddb_ahi_v2.json`), ne change rien : OSF AUC 0,89, SleepFM
+toujours sans détection.
+
+### Robustesse de SleepFM aux canaux (16 novembre 2026)
+
+40 nuits de validation PhysioNet, dégradées pour imiter les cohortes externes ; plan fixé avant, avec
+une lecture fixée avant : rédhibitoire si AUC < 0,70 ou plus de la moitié des nuits à taux nul
+([plan](plans/Plan%20robustesse%20SleepFM%20canaux%20PhysioNet%2016-11.md),
+`results/robustness_sleepfm_channels.json`).
+
+| Condition | AUC du taux | Nuits à taux nul | Rédhibitoire |
+|---|---|---|---|
+| Intacte | 0,91 | 0 | non |
+| EEG réduit comme MESA | 0,95 | 1 | non |
+| Respiration à 8 Hz | 0,75 | 25 | oui |
+| Voies comme MESA | 0,62 | 33 | oui |
+| Voies comme UCDDB | 0,64 | 34 | oui |
+| Voies comme SHHS | 0,57 | 37 | oui |
+
+**La respiration enregistrée à basse fréquence rend SleepFM inutilisable pour l'apnée** ; la perte
+d'EEG pèse peu. Décision du tuteur (18 novembre) : sur NSRR et PSG-Audio, seul OSF est jugé ;
+SleepFM est publié « non jugé ».
+
+### Seconde lecture de l'IAH (20 novembre 2026, hors plan)
+
+Mesures **absentes des plans**, ajoutées après coup : elles n'entrent dans aucun verdict et ne
+réajustent ni seuil ni règle. Calculées sur les nuits archivées (`scripts/secondary_reading_ahi.py`,
+`src/data/ahi_secondary.py`) ; IC exacts (Clopper-Pearson) pour les proportions, bootstrap par nuit
+(1 000 tirages, graine 42) pour F1, AUPRC et pente. Brier : non applicable, les modèles donnent un IAH
+estimé et non une probabilité par nuit. Les futures évaluations NSRR et PSG-Audio contiendront la même
+section (`secondary_reading`).
+
+| IAH ≥ 15 | PhysioNet test, SleepFM | PhysioNet test, OSF | UCDDB, OSF |
+|---|---|---|---|
+| Nuits (positives) | 100 (54) | 100 (54) | 25 (14) |
+| VPP | 79 % [66 ; 89] | 82 % [68 ; 92] | 100 % [59 ; 100] |
+| VPN | 79 % [64 ; 90] | 69 % [55 ; 81] | 61 % [36 ; 83] |
+| F1 | 0,81 [0,72 ; 0,88] | 0,75 [0,64 ; 0,84] | 0,67 [0,38 ; 0,87] |
+| AUPRC du taux (hasard = prévalence) | 0,77 [0,64 ; 0,90] (0,54) | 0,83 [0,72 ; 0,93] (0,54) | 0,93 [0,82 ; 1,00] (0,56) |
+| Pente référence / estimé (1 = juste) | 0,62 [0,45 ; 0,87] | 0,64 [0,45 ; 0,82] | 0,87 [0,61 ; 1,00] |
+
+UCDDB, SleepFM : IAH estimé constant (aucune fenêtre positive), VPN 44 %, AUPRC égale à la
+prévalence ; aucune autre mesure n'a de sens.
+
+**Calibration de l'IAH.** Les IAH sévères sont sous-estimés par les deux modèles : sur PhysioNet, pour
+les 14 nuits à IAH ≥ 30 (moyenne 46,2 /h), l'estimation moyenne est de 36,8 /h (SleepFM) et 35,2 /h
+(OSF) ; sur UCDDB, 32,7 /h pour 48,7 /h (8 nuits). SleepFM surestime les nuits normales (7,4 /h pour
+1,9 /h, 17 nuits à IAH < 5), OSF non (2,0 /h).
+
+**Compromis selon le seuil appliqué à l'IAH estimé** (cible : IAH de référence ≥ 15 ; le plan fixe 15) :
+
+| Seuil | PhysioNet SleepFM sens. / spéc. / VPP | PhysioNet OSF sens. / spéc. / VPP | UCDDB OSF sens. / spéc. |
+|---|---|---|---|
+| 5 /h | 96 % / 30 % / 62 % | 93 % / 57 % / 71 % | 79 % / 82 % |
+| 10 /h | 93 % / 57 % / 71 % | 85 % / 74 % / 79 % | 57 % / 100 % |
+| **15 /h** | **83 % / 74 % / 79 %** | **69 % / 83 % / 82 %** | **50 % / 100 %** |
+| 20 /h | 54 % / 83 % / 78 % | 57 % / 85 % / 82 % | 50 % / 100 % |
+| 30 /h | 31 % / 87 % / 74 % | 24 % / 93 % / 81 % | 36 % / 100 % |
+
+Sur UCDDB, OSF sous-estime l'IAH : un seuil de 5 /h sur l'estimation retrouve 11 nuits positives sur
+14, au prix de 2 fausses alertes sur 11. Constat descriptif sur 25 nuits ; le seuil figé n'est pas
+modifié. Fichiers : `results/*.secondary.json`.
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

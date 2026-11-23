@@ -35,7 +35,12 @@ processus peut évoluer)
 
 ## État
 
-Demande MESA et SHHS déposée le 2026-11-04, réponse attendue.
+Demande MESA et SHHS déposée le 2026-11-04 (n° 30917), **accès ouvert, vérifié le 2026-11-20** :
+EDF et annotations MESA (2 056 nuits de la liste figée) et SHHS-1 (5 793) téléchargeables avec le
+jeton personnel (`~/.nsrr_token`, jamais affiché ni commité). Téléchargement et extraction :
+`scripts/run_nsrr_local.py` (local) ou `notebooks/sleepfm_nsrr_embeddings.ipynb` (Kaggle, par parties
+de 400 nuits ; les EDF sont supprimés après lecture et ne figurent pas dans la sortie). sleepdata.org
+n'envoie pas son certificat intermédiaire : il est joint dans `configs/certs/sectigo_dv_r36.pem`.
 
 ## Pourquoi ne pas attendre
 

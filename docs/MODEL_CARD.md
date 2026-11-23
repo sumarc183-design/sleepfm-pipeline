@@ -90,6 +90,25 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   (BiGRU de 0,666 à 0,684 sur 3 graines d'entraînement). Les résultats du
   2026-11-02/03 (κ 0,584 et 0,622) utilisaient une régression non pondérée.
 
+## Apnée du sommeil : IAH estimé par nuit
+
+- **Ce qui est estimé** : l'indice d'apnées-hypopnées (IAH) d'une nuit, à partir de fenêtres de 30 s
+  classées par une sonde logistique sur les embeddings figés de SleepFM ou d'OSF ; le taux de fenêtres
+  positives est converti en IAH par une droite ajustée sur 40 nuits de validation PhysioNet 2018. Seuils,
+  sondes et droite sont figés depuis le 12 novembre 2026 (`FROZEN_AHI_SHA256` dans `scripts/evaluate_nsrr_ahi.py`).
+- **Décision évaluée** : IAH ≥ 15 /h (apnée modérée à sévère). Critère externe du plan NSRR : bornes
+  basses des IC à 95 % de la sensibilité et de la spécificité ≥ 60 %, avec au moins 80 nuits par classe.
+- **Données** : PhysioNet 2018 (40 nuits de calibration, 100 de test) ; contrôles externes UCDDB (25 nuits,
+  fait), NSRR MESA et SHHS-1, PSG-Audio (en cours). Résultats : [RESULTATS.md](RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
+- **Limites connues** :
+  - SleepFM devient inutilisable quand la respiration est enregistrée à basse fréquence (8 à 32 Hz),
+    ce qui est le cas de NSRR, d'UCDDB et de PSG-Audio : sur ces cohortes, seul OSF est jugé.
+  - Les IAH sévères sont sous-estimés (PhysioNet : environ 36 /h estimés pour 46 /h de référence au-delà
+    de 30 /h) ; sur UCDDB, OSF sous-estime l'IAH d'environ 11 /h et manque la moitié des nuits positives.
+  - L'IAH de référence compte les événements de toute la nuit, y compris en éveil, rapportés au temps
+    de sommeil ; les hypopnées, point faible d'OSF, sont en cours de relecture par un médecin.
+  - Résultat exploratoire tant que la confirmation NSRR n'a pas été faite. Pas d'usage clinique.
+
 ## Considérations éthiques
 
 Données dé-identifiées en accès public. Pour MESA, SHHS et CHAT (NSRR),
