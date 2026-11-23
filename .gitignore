@@ -13,3 +13,12 @@ __pycache__/
 .DS_Store
 /embeddings/
 .claude/settings.local.json
+
+# Consignes locales des agents, audit et documents confidentiels (jamais versionnés)
+/AGENTS.md
+/docs/AUDIT*.md
+/prive/
+
+# Évaluations externes : exports par sujet (NSRR, PSG-Audio), jamais versionnés
+/results/nsrr_ahi*
+/results/psgaudio_ahi*

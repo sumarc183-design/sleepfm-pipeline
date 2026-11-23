@@ -385,7 +385,7 @@ def main():
     parser.add_argument(
         "--reference-csv",
         type=Path,
-        default=root.parent / "Faisabilite_apnee_donnees/iah_500_sujets_ouverts.csv",
+        default=root / "prive/Faisabilite_apnee_donnees/iah_500_sujets_ouverts.csv",  # hors Git (20-11)
         help="IAH de l'étude de faisabilité, contrôle de la référence",
     )
     parser.add_argument("--sleepfm-dir", type=Path, default=Path("embeddings/physionet2018_v2"))
