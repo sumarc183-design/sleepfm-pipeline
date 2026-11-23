@@ -162,6 +162,15 @@ python scripts/evaluate_nsrr_ahi.py --cohort mesa --embeddings embeddings/nsrr_m
 # Les sorties contiennent des valeurs par sujet : l'évaluateur refuse tout chemin suivi par Git.
 ```
 
+Une fois toutes les parties fusionnées, une seule commande enchaîne la couverture (refus s'il manque une
+nuit), le recalcul de `run_status.json` et le précontrôle ; `--evaluate` lance ensuite l'évaluation (une
+seule fois) et le rapport Markdown agrégé (`scripts/report_ahi.py`) :
+
+```bash
+python scripts/after_extraction.py --cohort mesa              # contrôles seuls
+python scripts/after_extraction.py --cohort mesa --evaluate   # évaluation et rapport, dans prive/resultats/
+```
+
 Le CSV officiel (IAH `ahi_a0h3` et `ahi_a0h4`, référence secondaire) se télécharge comme les EDF,
 MD5 vérifié ; contrôlé le 20-11 : les 2 056 nuits MESA et les 5 793 nuits SHHS-1 y ont une valeur.
 Le certificat intermédiaire de sleepdata.org est joint (`configs/certs/`), car le serveur ne l'envoie pas.
