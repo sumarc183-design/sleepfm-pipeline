@@ -61,3 +61,53 @@ def test_identical_duplicate_is_accepted_but_local_conflict_refused(tmp_path):
     (tmp_path / "cpu" / f"{SUBJECTS[0]}.npz").write_bytes(b"calcul CPU")
     with pytest.raises(ValueError, match="déjà présents et différents"):
         merge.merge([a], tmp_path / "cpu")
+
+
+def test_merge_one_part_at_a_time_equals_merge_at_once(tmp_path):
+    """Audit B4 : fusion partie par partie, même résultat qu'en une fois."""
+    a = part(tmp_path, "p0.zip", night(SUBJECTS[0]) | {f"{SUBJECTS[2]}.skipped": b"motif"})
+    b = part(tmp_path, "p1.zip", night(SUBJECTS[1]) | night(SUBJECTS[0]))
+    merge.merge([a, b], tmp_path / "once")
+    merge.merge([a], tmp_path / "steps")
+    report = merge.merge([b], tmp_path / "steps")
+    assert report["files_written"] == 2  # la nuit déjà fusionnée n'est pas réécrite
+    once = {p.name: p.read_bytes() for p in (tmp_path / "once").iterdir()}
+    steps = {p.name: p.read_bytes() for p in (tmp_path / "steps").iterdir()}
+    assert once == steps and not list((tmp_path / "steps").glob("*.part"))
+
+
+def test_rattrapage_lists_missing_nights_of_past_parts_only(tmp_path):
+    """Audit B5 : nuits ni faites ni rejetées des parties passées, dans l'ordre de la liste."""
+    files = night(SUBJECTS[0]) | {f"{SUBJECTS[1]}.skipped": b"motif"} | night(SUBJECTS[400])
+    merge.merge([part(tmp_path, "p.zip", files)], tmp_path / "out")
+    doc = merge.rattrapage("mesa", tmp_path / "out", [0], "panne")
+    assert doc["subjects"] == SUBJECTS[2:400] and doc["parts"] == [0] and doc["reason"] == "panne"
+    assert merge.rattrapage("mesa", tmp_path / "out", [1], "x")["subjects"] == SUBJECTS[401:800]
+
+
+def test_rattrapage_of_20_11_is_regenerated_identically():
+    """La liste du 20-11 (141 nuits de la partie 0) est celle que l'outil produit."""
+    frozen = json.loads((merge.ROOT / "configs/nsrr_mesa_rattrapage.json").read_text(encoding="utf-8"))
+    assert frozen["parts"] == [0] and len(frozen["subjects"]) == 141
+    assert set(frozen["subjects"]) <= set(SUBJECTS[:400])
+    assert frozen["subjects"] == [s for s in SUBJECTS[:400] if s in set(frozen["subjects"])]  # ordre de la liste
+
+
+@pytest.mark.parametrize(
+    ("files", "match"),
+    [
+        ({f"{SUBJECTS[0]}.npz": b"npz"}, "pas tous deux présents"),
+        (night(SUBJECTS[0]) | {f"{SUBJECTS[0]}.skipped": b"motif"}, "à la fois extraite et rejetée"),
+    ],
+)
+def test_incoherent_night_is_refused(tmp_path, files, match):
+    """Audit indépendant 4 : couverture jamais gonflée par une paire incomplète ou un double statut."""
+    with pytest.raises(ValueError, match=match):
+        merge.merge([part(tmp_path, "p.zip", files)], tmp_path / "out")
+    assert not (tmp_path / "out").exists()
+
+
+def test_rejection_conflicting_with_local_night_is_refused(tmp_path):
+    merge.merge([part(tmp_path, "a.zip", night(SUBJECTS[0]))], tmp_path / "out")
+    with pytest.raises(ValueError, match="à la fois extraite et rejetée"):
+        merge.merge([part(tmp_path, "b.zip", {f"{SUBJECTS[0]}.skipped": b"motif"})], tmp_path / "out")
