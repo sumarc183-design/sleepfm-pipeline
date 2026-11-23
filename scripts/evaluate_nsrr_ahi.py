@@ -221,6 +221,28 @@ def exclusion_evidence(cohort: str, folder: Path, rejected: dict) -> dict | None
     return {name: file_sha256(folder / name) for name in PSG_AUDIO_EVIDENCE}
 
 
+def constant_channels(records: dict) -> dict[str, list[str]]:
+    """{nuit: voies source d'échelle robuste nulle, ni complétées par des zéros ni signalées plates}.
+
+    Audit indépendant du 23-11 (constat 1) : `night_to_osf` teste l'écart-type après rééchantillonnage
+    par époque ; le remplissage par des zéros aux bords donne alors à une voie constante non nulle un
+    écart-type positif, et la voie devient un signal artificiel au lieu d'être neutralisée. La correction
+    touche le contrat des caches (nouvelle version, plan distinct) ; d'ici là, le précontrôle refuse toute
+    nuit exposée. Mesuré le 23-11 : aucune sur 1 600 nuits MESA, 122 PSG-Audio et 25 UCDDB.
+    """
+    found = {}
+    for subject, record in records.items():
+        filled = set(record.get("zero_filled") or [])
+        exposed = [
+            channel
+            for channel, qc in (record.get("channel_qc") or {}).items()
+            if not qc.get("robust_scale", 1) > 0 and channel not in filled
+        ]
+        if exposed:
+            found[subject] = sorted(exposed)
+    return found
+
+
 def annotation_files(cohort: str, folder: Path, pattern: str, subject: str) -> tuple[Path, ...]:
     if cohort == "ucddb":
         return folder / f"{subject}_stage.txt", folder / f"{subject}_respevt.txt"
@@ -501,6 +523,12 @@ def precheck(args) -> dict:
         problem = annotation_problems(args.cohort, paths, extraction["records"][subject])
         if problem:
             unreadable[subject] = problem
+    constant = constant_channels(extraction["records"])
+    if constant:
+        raise ValueError(
+            f"{len(constant)} nuit(s) avec une voie constante non signalée par OSF (audit du 23-11, constat 1) : "
+            "décision à prendre avant le passage unique"
+        )
     evidence = exclusion_evidence(args.cohort, args.annotations_dir, extraction["rejected"])
     official = None
     if args.official_csv is not None and args.cohort not in OFFICIAL_ID_COLUMN:
@@ -560,7 +588,9 @@ def run(args) -> dict:
     try:
         report = evaluate(args, checked)
     except BaseException as exc:
-        write_json_atomic(marker, state | {"state": "failed", "error": f"{type(exc).__name__}: {exc}"})
+        # Registre publiable (audit du 23-11, constat 7) : le type d'erreur seulement ; le message, qui
+        # peut nommer une nuit ou un chemin, reste dans la sortie de la commande.
+        write_json_atomic(marker, state | {"state": "failed", "error": type(exc).__name__})
         raise
     write_json_atomic(marker, state | {"state": "completed", "report_sha256": file_sha256(checked["outputs"]["json"])})
     return report

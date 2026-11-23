@@ -135,13 +135,16 @@ def test_run_end_to_end_and_single_pass(setup):
 @needs_results
 def test_failed_pass_cannot_be_rerun(setup, monkeypatch):
     def broken(*a, **k):
-        raise RuntimeError("panne pendant l'évaluation")
+        raise RuntimeError("panne pendant l'évaluation de mesa-sleep-9999")
 
     monkeypatch.setattr(ev, "evaluate", broken)
-    with pytest.raises(RuntimeError):
+    with pytest.raises(RuntimeError, match="mesa-sleep-9999"):
         ev.run(setup)
-    marker = json.loads(next(setup.marker_dir.iterdir()).read_text(encoding="utf-8"))
-    assert marker["state"] == "failed" and "panne" in marker["error"]
+    text = next(setup.marker_dir.iterdir()).read_text(encoding="utf-8")
+    marker = json.loads(text)
+    # Registre publiable (audit du 23-11, constat 7) : type d'erreur seul, jamais d'identifiant de nuit.
+    assert marker["state"] == "failed" and marker["error"] == "RuntimeError"
+    assert "mesa-sleep-9999" not in text
     monkeypatch.undo()
     monkeypatch.setattr(ev, "uncommitted", lambda paths: [])
     with pytest.raises(ValueError, match="déjà lancée"):
@@ -456,3 +459,28 @@ def test_psg_audio_exclusions_must_match_their_evidence(tmp_path):
     (tmp_path / "source_header_check.json").unlink()
     with pytest.raises(ValueError, match="absentes"):
         ev.exclusion_evidence("psgaudio", tmp_path, {})
+
+
+def test_constant_channel_not_flagged_by_osf_is_refused(setup, monkeypatch):
+    """Audit du 23-11, constat 1 : une voie d'échelle robuste nulle bloque le précontrôle."""
+    real = ev.check_embeddings
+
+    def exposed(*a, **k):
+        out = real(*a, **k)
+        first = out["done"][0]
+        out["records"][first] = out["records"][first] | {"channel_qc": {"ABD": {"flags": [], "robust_scale": 0.0}}}
+        return out
+
+    monkeypatch.setattr(ev, "check_embeddings", exposed)
+    with pytest.raises(ValueError, match="voie constante"):
+        ev.precheck(setup)
+    assert not setup.marker_dir.exists() or not any(setup.marker_dir.iterdir())
+
+
+def test_constant_channels_ignores_zero_filled_and_normal_channels():
+    records = {
+        "a": {"channel_qc": {"ABD": {"robust_scale": 0.0}, "ECG": {"robust_scale": 3.0}}},
+        "b": {"channel_qc": {"ABD": {"robust_scale": 0.0}}, "zero_filled": ["ABD"]},
+        "c": {"channel_qc": {"ECG": {"robust_scale": 2.0}}},
+    }
+    assert ev.constant_channels(records) == {"a": ["ABD"]}
