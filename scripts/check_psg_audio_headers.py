@@ -1,5 +1,10 @@
 """Qualifie les EDF PSG-Audio déjà assemblés (audit A1 du 19-11) d'après les en-têtes des tranches source.
 
+Chaque qualification porte le SHA-256 de l'EDF assemblé (celui du journal) : si l'EDF est
+remplacé, le patient est requalifié à la relance (audit indépendant du 20-11, constat 7). Les
+qualifications du 19-11, antérieures à ce champ, reçoivent le SHA du journal, marqué
+`edf_sha256_backfilled` : le téléchargement avait revérifié ces EDF (107 sur 107 conformes).
+
 Pour chaque patient terminé du journal : en-tête de chaque tranche relu sur ScienceDB (une requête
 de quelques Ko), voies gardées comparées à la première tranche (`check_compatible`), puis en-tête
 de la première tranche comparé à celui de l'EDF local pour les voies gardées. Résultat par patient
@@ -53,11 +58,18 @@ def main() -> None:
     log = json.loads((args.out / "download_log.json").read_text(encoding="utf-8"))
     report_path = args.out / "source_header_check.json"
     report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
-    todo = [p for p in sorted(log["done"]) if p not in report]
+    for patient, entry in report.items():
+        if "edf_sha256" not in entry and patient in log["done"]:
+            entry |= {"edf_sha256": log["done"][patient]["edf_sha256"], "edf_sha256_backfilled": True}
+    todo = [
+        p for p in sorted(log["done"]) if p not in report or report[p]["edf_sha256"] != log["done"][p]["edf_sha256"]
+    ]
     print(f"{len(report)} déjà contrôlés, {len(todo)} à contrôler", flush=True)
     for index, patient in enumerate(todo, 1):
         try:
-            report[patient] = check_patient(patient, args.out / f"{patient}.edf")
+            report[patient] = check_patient(patient, args.out / f"{patient}.edf") | {
+                "edf_sha256": log["done"][patient]["edf_sha256"]
+            }
         except Exception as exc:  # réseau : laissé à la relance
             print(f"[{index}/{len(todo)}] {patient} : non contrôlé ({exc})", flush=True)
             continue
@@ -65,6 +77,10 @@ def main() -> None:
         print(f"[{index}/{len(todo)}] {patient} : {len(report[patient]['segments'])} tranches, {state}", flush=True)
         tmp = report_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(report_path)
+    if report:  # garde aussi les SHA reportés quand aucun patient n'est à requalifier
+        tmp = report_path.with_suffix(".tmp")
+        tmp.write_bytes(json.dumps(report, indent=1, ensure_ascii=False).encode("utf-8"))
         tmp.replace(report_path)
     bad = sorted(p for p, r in report.items() if not r["compatible"])
     print(f"Fin : {len(report)} contrôlés sur {len(log['done'])}, {len(bad)} incompatible(s) {bad}", flush=True)
