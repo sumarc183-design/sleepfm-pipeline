@@ -6,18 +6,20 @@
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/sleepfm-pipeline/blob/main/notebooks/sleepfm_embeddings_physionet2018.ipynb)
 [![Ouvrir dans Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/notebooks/sleepfm_embeddings_physionet2018.ipynb)
 
-Reproduction et évaluation de [SleepFM](https://github.com/rthapa84/sleepfm-codebase),
-modèle fondamental multimodal du sommeil, sur données ouvertes : stadification
-en 5 classes (Wake, N1, N2, N3, REM) à partir des embeddings figés du
-checkpoint officiel, avant toute comparaison à
-[OSF](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM).
+Évaluation indépendante de [SleepFM](https://github.com/rthapa84/sleepfm-codebase) et
+d'[OSF](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM), deux modèles fondamentaux du sommeil, à
+partir de leurs embeddings figés : **stadification** en 5 classes (Wake, N1, N2, N3, REM) sur PhysioNet
+2018, puis **apnée du sommeil** (IAH ≥ 15 par nuit), avec une règle figée sur PhysioNet et confirmée sur
+des cohortes externes (UCDDB, NSRR MESA et SHHS-1, PSG-Audio).
 
 > **In short.** An independent evaluation of the public SleepFM checkpoint on open
 > PhysioNet 2018 data: 5-class sleep staging from frozen embeddings, with subject-level
 > splits and bootstrap confidence intervals. On 100 test nights, a bidirectional GRU reaches
 > κ 0.664 to 0.682 over three seeds, against 0.599 for the official logistic baseline. A single
 > pre-registered pass on 494 never-opened subjects confirmed the gain: κ 0.672 against 0.578
-> (difference +0.094, 95 % CI +0.086 to +0.103). This is
+> (difference +0.094, 95 % CI +0.086 to +0.103). For sleep apnea (AHI ≥ 15), SleepFM fails once
+> respiration is recorded at low sampling rates, as in most external cohorts, so only OSF is judged
+> externally; on UCDDB it ranks nights well (AUC 0.88) but underestimates the AHI. This is
 > neither a strict reproduction of the paper nor a clinical validation. Documentation is in French.
 
 ```mermaid
@@ -51,13 +53,23 @@ capteurs et nuits difficiles : **[résultats détaillés](docs/RESULTATS.md)**.
 - **Pas une reproduction stricte de l'article :** seul le nombre de nuits de test est identique ; sujets, découpage, sonde et poids exacts restent différents ou inconnus.
 - **Pas une validation clinique ni externe :** une seule cohorte (PhysioNet 2018). Sur les 100 nuits de test, 40 avaient déjà été examinées ; la confirmation sur 494 sujets réservés reste dans la même cohorte.
 
+## Apnée du sommeil en bref
+
+| Résultat | Où |
+|---|---|
+| IAH ≥ 15 sur 100 nuits de test PhysioNet (exploratoire) : SleepFM sensibilité 83 %, spécificité 74 % ; OSF 69 % et 83 % ; AUC 0,81 et 0,84 | [Résultats](docs/RESULTATS.md#iah--15-par-nuit-12-novembre-2026) |
+| **SleepFM inutilisable dès que la respiration est enregistrée à basse fréquence** (AUC 0,57 à 0,75, la plupart des nuits à zéro), ce qui est le cas des cohortes externes ; la perte d'EEG pèse peu | [Robustesse](docs/RESULTATS.md#robustesse-de-sleepfm-aux-canaux-16-novembre-2026) |
+| Contrôle externe UCDDB (25 nuits) : OSF classe bien les nuits (AUC 0,88) mais sous-estime l'IAH (sensibilité 50 %, spécificité 100 %) ; SleepFM ne détecte rien | [UCDDB](docs/RESULTATS.md#contrôle-externe-ucddb-13-novembre-2026) |
+| Décision du 18 novembre : sur NSRR et PSG-Audio, **OSF seul est jugé**, SleepFM publié « non jugé » ; au moins 80 nuits par classe, sinon « non concluant » | [Plan NSRR](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md) |
+| Seconde lecture hors plan : VPP, VPN, F1, AUPRC, compromis à plusieurs seuils, calibration de l'IAH | [Seconde lecture](docs/RESULTATS.md#seconde-lecture-de-liah-20-novembre-2026-hors-plan) |
+
 ## État du projet
 
 | Jalon | Échéance | État |
 |---|---|---|
 | J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
 | J60, comparaison | 31 décembre 2026 | En cours : prédiction brute disponible ; comparaison OSF exploratoire mesurée sur PhysioNet 2018 (OSF au-dessus, 4 canaux absents), à confirmer sur NSRR |
-| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; IAH ≥ 15 mesuré sur PhysioNet 2018 (exploratoire) ; confirmation NSRR préparée, **non exécutée** (accès en attente) |
+| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; IAH ≥ 15 mesuré sur PhysioNet 2018 (exploratoire) ; UCDDB fait ; extraction NSRR et téléchargement PSG-Audio **en cours**, évaluations pas encore lancées |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
@@ -66,14 +78,15 @@ Détail : [ROADMAP](docs/ROADMAP.md).
 (HTML à télécharger et ouvrir localement). Commandes dans le [guide](docs/GUIDE.md#baseline-respiratoire-et-démonstration-dune-nuit),
 résultats dans [RESULTATS.md](docs/RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
 
-**Confirmation NSRR de l'IAH (préparée, non exécutée)** : règle figée sur PhysioNet appliquée sans
-réajustement à MESA puis SHHS-1, en un seul passage ([plan validé](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md)).
+**Confirmation NSRR de l'IAH (extraction en cours)** : accès NSRR ouvert le 20 novembre ; règle figée
+sur PhysioNet appliquée sans réajustement à MESA puis SHHS-1, en un seul passage ([plan validé](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md)).
 1. Listes de nuits figées depuis l'index public NSRR : `configs/nsrr_mesa_subjects.json` (2 056 nuits),
    `configs/nsrr_shhs1_subjects.json` (5 793), via `scripts/freeze_nsrr_subjects.py`.
-2. Extraction sur Kaggle : `notebooks/sleepfm_nsrr_embeddings.ipynb` (EDF téléchargés par lots avec le
-   jeton NSRR, `scripts/embed_nsrr.py`, une fiche empreintée par nuit). Prérequis : accès NSRR et accord
-   d'utilisation compatible avec le calcul sur Kaggle.
-3. Évaluation sur le Mac : `scripts/evaluate_nsrr_ahi.py`. Précontrôle sans cible (code et plan commités,
+2. Extraction par parties de 400 nuits sur Kaggle (`notebooks/sleepfm_nsrr_embeddings.ipynb`) ou en local
+   (`scripts/run_nsrr_local.py`) : EDF téléchargés par lots avec le jeton NSRR, lus puis supprimés,
+   `scripts/embed_nsrr.py`, une fiche empreintée par nuit ; parties réunies par
+   `scripts/merge_embedding_parts.py`. Prérequis : accord d'utilisation NSRR compatible avec le lieu de calcul.
+3. Évaluation en local : `scripts/evaluate_nsrr_ahi.py`. Précontrôle sans cible (code et plan commités,
    liste approuvée, contrat d'extraction, caches, concepts XML, CSV officiel), puis marqueur de passage
    unique dans `results/nsrr_runs/`. Aucun résultat NSRR n'existe à ce jour.
 
@@ -104,12 +117,15 @@ d'attention : [docs/GUIDE.md](docs/GUIDE.md).
 
 | Base | Accès | Usage |
 |---|---|---|
-| PhysioNet Challenge 2018 | Public (994 sujets annotés) | Validation du pipeline (phase 1) |
-| MESA (NSRR) | Sur demande (DUA) | Évaluation sur une cohorte supplémentaire (phase 2) |
-| SHHS (NSRR) | Sur demande (DUA) | Évaluation à plus grande échelle (phase 2) |
-| CHAT (NSRR) | Sur demande (DUA) | Pédiatrie, piste de différenciation (phase 2) |
+| PhysioNet Challenge 2018 | Public (994 sujets annotés) | Stades et apnée : développement, test, confirmation sur 494 sujets réservés |
+| UCDDB (PhysioNet) | Public (25 nuits) | Apnée : contrôle externe descriptif |
+| PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, téléchargement en cours |
+| MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits) |
+| SHHS-1 (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (5 793 nuits) |
 
-Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md).
+Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md). Licences et citations à faire pour chaque jeu de
+données et chaque modèle : [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md). PhysioNet 2018 et UCDDB sont sous
+licence ODC-BY 1.0 : toute réutilisation doit citer leurs sources.
 
 ## Structure
 
@@ -134,7 +150,9 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 | [MODEL_CARD.md](docs/MODEL_CARD.md) | Usage prévu, données, métriques, limites |
 | [PROTOCOLE_CONFIRMATION.md](docs/PROTOCOLE_CONFIRMATION.md) | Protocole et résultat de la confirmation sur les 494 sujets réservés |
 | [ROADMAP.md](docs/ROADMAP.md) | Jalons J30 / J60 / J90 |
-| [DATA_ACCESS.md](docs/DATA_ACCESS.md) | Demande d'accès NSRR (MESA, SHHS, CHAT) |
+| [DATA_ACCESS.md](docs/DATA_ACCESS.md) | Accès NSRR (MESA, SHHS) |
+| [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des données et des modèles, citations |
+| [docs/plans/](docs/plans/README.md) | Plans d'expérience, fixés avant chaque calcul |
 | [OSF_COMPARISON.md](docs/OSF_COMPARISON.md) | Ce qu'il faut aligner avant de comparer SleepFM et OSF |
 | [CHANGELOG.md](CHANGELOG.md) | Historique des versions |
 

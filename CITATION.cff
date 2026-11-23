@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Si vous utilisez ce travail, merci de le citer ainsi que SleepFM."
-title: "SleepFM Pipeline : reproduction et évaluation de SleepFM sur PhysioNet 2018"
+title: "SleepFM Pipeline : évaluation de SleepFM et OSF (stades du sommeil, apnée)"
 authors:
   - family-names: Su
     given-names: Marc
@@ -12,9 +12,51 @@ keywords:
   - foundation model
   - polysomnography
   - SleepFM
+  - OSF
+  - sleep apnea
 references:
   - type: software
     title: "SleepFM"
     repository-code: "https://github.com/rthapa84/sleepfm-codebase"
     authors:
       - name: "Les auteurs de SleepFM"
+  - type: software
+    title: "OSF: Open Sleep Foundation Model"
+    repository-code: "https://github.com/yang-ai-lab/OSF-Open-Sleep-FM"
+    authors:
+      - name: "Les auteurs d'OSF"
+  - type: conference-paper
+    title: "You Snooze, You Win: the PhysioNet/Computing in Cardiology Challenge 2018"
+    authors:
+      - family-names: Ghassemi
+        given-names: "M. M."
+      - name: "et al."
+    collection-title: "Computing in Cardiology"
+    volume: 45
+    year: 2018
+    doi: "10.22489/CinC.2018.049"
+  - type: dataset
+    title: "St. Vincent's University Hospital / University College Dublin Sleep Apnea Database"
+    authors:
+      - name: "PhysioNet"
+    doi: "10.13026/C26C7D"
+    license: ODC-By-1.0
+  - type: article
+    title: "PSG-Audio, a scored polysomnography dataset with simultaneous audio recordings for sleep apnea studies"
+    authors:
+      - family-names: Korompili
+        given-names: "G."
+      - name: "et al."
+    journal: "Scientific Data"
+    volume: 8
+    year: 2021
+    doi: "10.1038/s41597-021-00977-w"
+  - type: article
+    title: "PhysioNet as a global platform for biomedical research"
+    authors:
+      - family-names: Pollard
+        given-names: "T."
+      - name: "et al."
+    journal: "Nature Health"
+    year: 2026
+    doi: "10.1038/s44360-026-00096-z"

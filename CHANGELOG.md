@@ -5,6 +5,25 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (20 novembre 2026)
+- **Seconde lecture de l'IAH, hors plan** (`src/data/ahi_secondary.py`) : VPP, VPN, exactitude
+  (IC de Clopper-Pearson), F1, AUC et AUPRC du taux (IC bootstrap par nuit), compromis à six seuils,
+  autres cibles de sévérité (IAH ≥ 5, ≥ 30), calibration de l'IAH (pente, moyennes par classe).
+  Brier non applicable (pas de probabilité par nuit). Ajoutée au rapport de `evaluate_nsrr_ahi.py`
+  (`secondary_reading`) sans effet sur le verdict ; calculée sur PhysioNet et UCDDB par
+  `scripts/secondary_reading_ahi.py` (`results/*.secondary.json`). Résumé dans `docs/RESULTATS.md`.
+
+### Corrigé (audit du 2026-11-20)
+- **Fusion des parties Kaggle en flux** (`scripts/merge_embedding_parts.py`, B4) : seules les empreintes
+  sont gardées en mémoire, copie par blocs ; fusion possible une partie à la fois. Option
+  `--rattrapage-parts` qui écrit la liste des nuits à rattraper (B5).
+- **Documentation publique à jour** (B2, B3, B6) : README (apnée, cohortes, état de NSRR, citations),
+  `docs/MODEL_CARD.md` (section IAH), `ROADMAP.md`, `GUIDE.md` (plus de renvoi au Mac), résultats
+  UCDDB et robustesse dans `RESULTATS.md`, `docs/DROITS_DONNEES.md` (licences et citations relevées le
+  20-11), `CITATION.cff` (références des jeux de données), `docs/plans/README.md` (liens des plans figés).
+- **Étude de faisabilité** rangée dans `prive/` (ignoré par Git) ; chemin par défaut de
+  `--reference-csv` mis à jour.
+
 ### Corrigé (audit du 2026-11-09)
 - **Modèles de la confirmation** : l'empreinte est vérifiée sur chaque fichier réellement chargé, et
   seules les deux sondes figées sont chargées. Un manifeste qui redirige une sonde vers un autre

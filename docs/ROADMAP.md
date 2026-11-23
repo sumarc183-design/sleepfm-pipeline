@@ -10,10 +10,10 @@
   - [x] AUPRC (0,770 contre 0,759) et comparaison stade par stade : le profil du F1 de la logistique non pondérée colle à celui de l'article (hypothèse à vérifier)
   - [x] Même effectif de test (100 nuits), listes de sujets enregistrées (2026-11-05). Baseline ROC-AUC 0,921, AUPRC 0,750, F1 0,686 contre 0,924 / 0,759 / 0,700 ; BiGRU 0,940 / 0,800 / 0,731. Restent différents ou inconnus : sujets, découpage, sonde et poids exacts de l'article
   - [x] Confirmation sur les 494 sujets jamais ouverts (2026-11-09) : protocole validé par le tuteur, passage unique, gain du BiGRU confirmé (écart de κ +0,094 [+0,086 ; +0,103]) ; [résultat](PROTOCOLE_CONFIRMATION.md#résultat-2026-11-09-passage-unique). Les 994 sujets annotés de PhysioNet 2018 sont désormais tous utilisés
-- [x] Demande d'accès NSRR (MESA, SHHS) déposée le 2026-11-04, réponse attendue (voir DATA_ACCESS.md) : évaluation supplémentaire, pas un préalable à la comparaison à l'article
+- [x] Demande d'accès NSRR (MESA, SHHS) déposée le 2026-11-04, accès ouvert le 2026-11-20 (voir DATA_ACCESS.md) : évaluation supplémentaire, pas un préalable à la comparaison à l'article
 
 ## J60 — Comparaison
-- [ ] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire, si l'accès NSRR est obtenu)
+- [ ] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire ; accès NSRR ouvert le 20 novembre)
 - [ ] Comparaison SleepFM vs OSF sur SleepBench (même protocole, mêmes données)
   - [x] Comparaison exploratoire sur PhysioNet 2018 (option A, critère fixé avant) : OSF au-dessus, BiGRU κ 0,717 contre 0,664, écart +0,052 [+0,032 ; +0,073], avec 4 canaux OSF absents (`results/osf_vs_sleepfm_physionet2018.json`). À confirmer sur MESA ou SHHS
   - [x] Compatibilité du backbone avec le code officiel : noms de poids, deux modes de découpage, vérification indépendante sur tenseurs synthétiques. Checkpoint préentraîné et comparaison sur patients non exécutés (`results/osf_backbone_compatibility.json`)
@@ -54,5 +54,8 @@
 - [x] Listes MESA (2 056 nuits) et SHHS-1 (5 793) figées depuis l'index public NSRR (13 novembre)
 - [x] Contrôles de l'audit du 13 novembre : liste et contrat vérifiés, caches empreintés, précontrôle et marqueur de passage unique, concepts XML inconnus bloquants, IAH officiel 3 % et 4 % complet
 - [ ] Confirmation NSRR : vérifier les premiers EDF et XML, extraire, évaluer une fois
+  - [x] Accès ouvert et vérifié (20 novembre) ; annotations MESA complètes, sans concept inconnu
+  - [x] MESA, partie 0 extraite (400 nuits sur 2 056, Kaggle, 20 novembre) ; embeddings Kaggle identiques au calcul local
+  - [ ] Parties MESA 1 à 5, puis SHHS-1 ; évaluation en un seul passage
 - [ ] Baseline mesurée sur cette tâche
 - [ ] Note de synthèse pour décision sur la phase 2

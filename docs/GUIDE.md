@@ -139,8 +139,8 @@ ce titre au notebook importé pour s'y retrouver.
 
 | Fichier | Titre | Rôle |
 |---|---|---|
-| `notebooks/sleepfm_embeddings_physionet2018.ipynb` | SleepFM — embeddings PhysioNet 2018 (GPU) | Calcule les embeddings SleepFM sur GPU (Kaggle ou Colab) ; sondes ensuite sur le Mac, ou ici avec `EMBED_ONLY = False` |
-| `notebooks/sleepfm_raw_grid_physionet2018.ipynb` | SleepFM — prédiction sur PSG brute, grille fixe (PhysioNet 2018, GPU) | Embeddings des 100 nuits de test sur la grille fixe de 30 s, pour évaluer la prédiction sur PSG brute ; évaluation ensuite sur le Mac |
+| `notebooks/sleepfm_embeddings_physionet2018.ipynb` | SleepFM — embeddings PhysioNet 2018 (GPU) | Calcule les embeddings SleepFM sur GPU (Kaggle ou Colab) ; sondes ensuite en local, ou ici avec `EMBED_ONLY = False` |
+| `notebooks/sleepfm_raw_grid_physionet2018.ipynb` | SleepFM — prédiction sur PSG brute, grille fixe (PhysioNet 2018, GPU) | Embeddings des 100 nuits de test sur la grille fixe de 30 s, pour évaluer la prédiction sur PSG brute ; évaluation ensuite en local |
 | `notebooks/sleepfm_osf_physionet2018.ipynb` | SleepFM — embeddings OSF PhysioNet 2018 (comparaison exploratoire, GPU) | Embeddings OSF figés des 500 sujets de développement, mêmes fenêtres que SleepFM (option A de `docs/OSF_COMPARISON.md`) |
 | `notebooks/sleepfm_nsrr_embeddings.ipynb` | SleepFM NSRR embeddings MESA (GPU) | Embeddings SleepFM et OSF de la liste figée NSRR, une partie de 400 nuits par session (`PART`), jeton dans le secret Kaggle `NSRR_TOKEN` ; sortie : un zip par partie |
 
@@ -155,9 +155,11 @@ cohorte n'est pas encore ouvert (page HTML au lieu du fichier).
 
 ```bash
 python scripts/run_nsrr_local.py --cohort mesa --annotations          # XML dans data/nsrr/mesa/annotations-events-nsrr
-python scripts/merge_embedding_parts.py --out embeddings/nsrr_mesa ~/Downloads/embeddings_nsrr_mesa_part*.zip
+python scripts/merge_embedding_parts.py --out embeddings/nsrr_mesa ~/Downloads/embeddings_nsrr_mesa_part1.zip   # une partie à la fois
 python scripts/embed_nsrr.py --cohort mesa --edf-dir data/nsrr/mesa/vide --subjects configs/nsrr_mesa_subjects.json     --out embeddings/nsrr_mesa --checkpoint third_party/sleepfm/sleepfm/checkpoint/best.pt     --osf-checkpoint third_party/osf/osf_backbone.pth --respiratory-rule physionet_median_v2   # recalcule run_status.json
-python scripts/evaluate_nsrr_ahi.py --cohort mesa --embeddings embeddings/nsrr_mesa     --annotations-dir data/nsrr/mesa/annotations-events-nsrr     --official-csv data/nsrr/mesa/datasets/mesa-sleep-dataset-0.8.0.csv --out results/nsrr_ahi_mesa   # une seule fois
+python scripts/evaluate_nsrr_ahi.py --cohort mesa --embeddings embeddings/nsrr_mesa     --annotations-dir data/nsrr/mesa/annotations-events-nsrr     --official-csv data/nsrr/mesa/datasets/mesa-sleep-dataset-0.8.0.csv --out prive/resultats/nsrr_ahi_mesa   # une seule fois
+# Avant : même commande avec --precheck-only (aucun registre, aucune prédiction, aucune écriture).
+# Les sorties contiennent des valeurs par sujet : l'évaluateur refuse tout chemin suivi par Git.
 ```
 
 Le CSV officiel (IAH `ahi_a0h3` et `ahi_a0h4`, référence secondaire) se télécharge comme les EDF,
@@ -191,7 +193,7 @@ l'article ; ~1 h 15 de GPU par tranche de 100 sujets à calculer) dans
 `embeddings/physionet2018_v2`
 (prétraitement version 2, découpage figé), en mode **embeddings seulement**
 (`EMBED_ONLY = True`, option `--embed-only`) : le GPU ne sert qu'à SleepFM,
-et les sondes, qui n'en ont pas besoin, tournent ensuite sur le Mac. Cela
+et les sondes, qui n'en ont pas besoin, tournent ensuite en local. Cela
 économise ~20 à 25 min de GPU par run. Le téléchargement des nuits PhysioNet
 compte aussi dans le quota, puisque la session tourne pendant ce temps : ne
 recalculer que les sujets manquants, en important les embeddings déjà faits. Kaggle n'a pas accès à Google
@@ -199,7 +201,7 @@ Drive : à la fin, les embeddings sont zippés dans `Output`
 (`embeddings_physionet2018_v2.zip`, ~5 Mo par sujet), avec le découpage
 étendu, avec les résultats et les
 prédictions. Les dézipper dans `embeddings/physionet2018_v2/` permet de
-relancer les sondes sur le Mac sans GPU. Pour ne pas recalculer sur Kaggle,
+relancer les sondes en local sans GPU. Pour ne pas recalculer sur Kaggle,
 publier ce dossier comme Dataset Kaggle **privé** et l'ajouter au notebook
 (`Add Input`) : il n'est copié que si son `manifest.json` correspond au
 prétraitement actuel.
@@ -287,7 +289,7 @@ calcule sur GPU les embeddings de la grille fixe pour les 100 nuits de test du
 découpage figé (`scripts/embed_raw_grid.py`). Le stade de l'expert de chaque
 fenêtre est lu à part (`src/data/raw_grid_labels.py`), seulement pour noter :
 une fenêtre n'est notée que si elle porte un seul stade défini ; les fenêtres à
-cheval sur deux stades ou non annotées sont comptées à part. Puis, sur le Mac :
+cheval sur deux stades ou non annotées sont comptées à part. Puis, en local :
 
 ```bash
 python scripts/evaluate_raw_grid.py --embeddings-dir embeddings/physionet2018_raw_grid \
@@ -306,7 +308,7 @@ de plusieurs secondes. Voir la section sur l'évaluation complémentaire ci-dess
 **Réutiliser les embeddings sur Kaggle** : publier le zip
 `embeddings_physionet2018_v2.zip` comme Dataset Kaggle privé, puis l'ajouter
 au notebook (`Add Input`) : seuls les sujets manquants sont recalculés. Pour
-relancer les sondes sur les mêmes sujets, Kaggle n'est plus utile : le Mac
+relancer les sondes sur les mêmes sujets, Kaggle n'est plus utile : le PC local
 suffit.
 
 **Prédictions sauvegardées** : avec `--results-json run.json`, le script écrit
@@ -670,8 +672,8 @@ python scripts/estimate_respiratory_ahi.py --out results/respiratory_ahi_physion
 Le script relit les caches d'embeddings des 140 nuits (validation et test), recalcule les
 probabilités avec les modèles figés et vérifie qu'elles sont identiques aux archives. Il
 calcule l'IAH de référence comme l'étude de faisabilité, contrôlé par
-`--reference-csv` (par défaut `../Faisabilite_apnee_donnees/iah_500_sujets_ouverts.csv`,
-hors dépôt). La calibration est ajustée sur la validation seule. Plan dans `docs/plans/`
+`--reference-csv` (par défaut `prive/Faisabilite_apnee_donnees/iah_500_sujets_ouverts.csv`,
+dossier `prive/` ignoré par Git ; avant le 20-11 : `../Faisabilite_apnee_donnees/`). La calibration est ajustée sur la validation seule. Plan dans `docs/plans/`
 (lu par défaut), [compte rendu](resultats/respiratoire_iah_2026-11-12.md) dans `docs/resultats/`.
 
 ### Examiner les événements sur la validation
