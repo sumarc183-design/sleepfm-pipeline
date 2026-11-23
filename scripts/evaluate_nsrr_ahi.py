@@ -42,7 +42,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.embed_nsrr import PREPARATION_CODE, expected_contract, subject_list  # noqa: E402
 from scripts.estimate_respiratory_ahi import MODELS, N_BOOT, SEED, bootstrap, evaluate_test  # noqa: E402
+from scripts.reject_psg_audio_nights import exclusions as psg_audio_exclusions  # noqa: E402
 from src.data.ahi import AHI_CUTOFF, MIN_SLEEP_H, bootstrap_draws, percentile_ci, positive_rate  # noqa: E402
+from src.data.ahi_secondary import secondary_reading  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.nsrr_annotations import parse_nsrr_xml, reference_ahi_nsrr  # noqa: E402
 from src.data.nsrr_cache import EPOCH_S, check_cache  # noqa: E402
@@ -64,6 +66,7 @@ CODE = tuple(
             "scripts/evaluate_nsrr_ahi.py",
             "scripts/estimate_respiratory_ahi.py",
             "src/data/ahi.py",
+            "src/data/ahi_secondary.py",  # seconde lecture hors plan (20-11)
             "src/data/nsrr_annotations.py",
             "src/data/ucddb_annotations.py",
             # Étape amont PSG-Audio (audit A1) : assemblage des EDF, contrôle des en-têtes, exclusions.
@@ -186,6 +189,38 @@ def uncommitted(paths) -> list[str]:
     return [entry[3:] for entry in out.stdout.split("\0") if entry.strip()]
 
 
+def ignored_by_git(path: Path) -> bool:
+    """Vrai si `path` est hors du dépôt ou ignoré par Git : les exports par sujet n'y sont jamais proposés."""
+    resolved = path.resolve()
+    if not resolved.is_relative_to(ROOT):
+        return True
+    result = subprocess.run(
+        ["git", "check-ignore", "-q", "--no-index", str(resolved.relative_to(ROOT))], cwd=ROOT, capture_output=True
+    )
+    return result.returncode == 0
+
+
+PSG_AUDIO_EVIDENCE = ("download_log.json", "source_header_check.json")
+
+
+def exclusion_evidence(cohort: str, folder: Path, rejected: dict) -> dict | None:
+    """PSG-Audio : empreintes des journaux qui motivent les exclusions, et exclusions bien appliquées.
+
+    Audit indépendant du 20-11 (constat 7) : chaque nuit que ces journaux excluent doit être rejetée
+    dans l'extraction ; les empreintes sont revérifiées à l'écriture du rapport.
+    """
+    if cohort != "psgaudio":
+        return None
+    missing = [name for name in PSG_AUDIO_EVIDENCE if not (folder / name).exists()]
+    if missing:
+        raise ValueError(f"Preuves d'exclusion PSG-Audio absentes : {missing}")
+    expected = psg_audio_exclusions(folder)
+    unapplied = sorted(set(expected) - set(rejected))
+    if unapplied:
+        raise ValueError(f"Exclusions PSG-Audio non appliquées : {unapplied[:5]} (reject_psg_audio_nights.py --apply)")
+    return {name: file_sha256(folder / name) for name in PSG_AUDIO_EVIDENCE}
+
+
 def annotation_files(cohort: str, folder: Path, pattern: str, subject: str) -> tuple[Path, ...]:
     if cohort == "ucddb":
         return folder / f"{subject}_stage.txt", folder / f"{subject}_respevt.txt"
@@ -260,7 +295,9 @@ def official_reference(path: Path, id_column: str, columns=OFFICIAL_COLUMNS) -> 
         raise ValueError(f"{path} : colonnes {id_column} et {list(columns)} attendues")
     out = {column: {} for column in columns}
     seen = set()
-    for row in rows:
+    for line, row in enumerate(rows, start=2):
+        if None in row or any(row[c] is None for c in (id_column, *columns)):
+            raise ValueError(f"{path} : ligne {line} de longueur inattendue")
         raw_id = row[id_column].strip()
         if not re.fullmatch(r"\d+", raw_id):
             raise ValueError(f"{path} : identifiant non entier {raw_id!r}")
@@ -436,6 +473,12 @@ def precheck(args) -> dict:
     outputs = {ext: Path(f"{args.out}.{ext}") for ext in ("json", "nights.npz", "code.zip")}
     if any(p.exists() for p in outputs.values()):
         raise ValueError("Sortie existante : la confirmation ne se lance qu'une fois")
+    trackable = [p for p in outputs.values() if not ignored_by_git(p)]
+    if trackable:
+        raise ValueError(
+            f"Sorties par sujet dans un chemin suivi par Git : {[str(p) for p in trackable]} "
+            "(utiliser prive/resultats/, ignoré)"
+        )
     if not args.plan.exists():
         raise ValueError(f"Plan absent : {args.plan}")
     # Un plan hors du dépôt n'est pas suivi par git : son empreinte est enregistrée.
@@ -458,6 +501,7 @@ def precheck(args) -> dict:
         problem = annotation_problems(args.cohort, paths, extraction["records"][subject])
         if problem:
             unreadable[subject] = problem
+    evidence = exclusion_evidence(args.cohort, args.annotations_dir, extraction["rejected"])
     official = None
     if args.official_csv is not None and args.cohort not in OFFICIAL_ID_COLUMN:
         raise ValueError(f"{args.cohort} : pas d'IAH officiel prévu")
@@ -480,6 +524,22 @@ def precheck(args) -> dict:
         "unreadable": unreadable,
         "official": official,
         "marker": marker,
+        "exclusion_evidence": evidence,
+    }
+
+
+def precheck_summary(checked: dict) -> dict:
+    """Résumé du précontrôle, sans aucun IAH ni score."""
+    extraction = checked["extraction"]
+    return {
+        "precheck": "réussi",
+        "nights_listed": len(extraction["subjects"]),
+        "nights_done": len(extraction["done"]),
+        "nights_rejected": len(extraction["rejected"]),
+        "annotations_unreadable": len(checked["unreadable"]),
+        "official_reference": checked["official"] is not None,
+        "marker": checked["marker"].name,
+        "outputs": [str(p) for p in checked["outputs"].values()],
     }
 
 
@@ -548,6 +608,7 @@ def evaluate(args, checked: dict) -> dict:
             "subjects": extraction["list_sha"],
             "caches": {s: extraction["records"][s]["npz_sha256"] for s in extraction["done"]},
             "annotations": checked["annotation_sha"],
+            "exclusion_evidence": checked["exclusion_evidence"],
         },
         "nights": {
             "listed": len(extraction["subjects"]),
@@ -575,6 +636,17 @@ def evaluate(args, checked: dict) -> dict:
     }
     for model in MODELS:
         night[f"estimated_ahi_{model}"] = estimates[model]
+    # Seconde lecture (20-11) : VPP, VPN, F1, AUPRC, compromis à plusieurs seuils, calibration ; hors plan.
+    # Isolée : une erreur ici est consignée sans empêcher l'écriture du résultat principal ; la seconde
+    # lecture se recalcule depuis l'archive des nuits (`scripts/secondary_reading_ahi.py`).
+    try:
+        report["secondary_reading"] = (
+            secondary_reading(night["reference_ahi"], estimates, {m: night[f"rate_{m}"] for m in MODELS})
+            if subjects
+            else None
+        )
+    except Exception as exc:  # noqa: BLE001
+        report["secondary_reading"] = {"error": f"{type(exc).__name__}: {exc}"}
     if checked["official"] is not None:
         report["official_reference"] = {
             "csv_sha256": file_sha256(args.official_csv),
@@ -584,6 +656,10 @@ def evaluate(args, checked: dict) -> dict:
             official = np.array([values.get(subject_number(s), np.nan) for s in subjects], dtype=float)
             night[f"official_{column}"] = official
             report["official_reference"][column] = against_official(night, official, frozen["calibration"])
+    if checked["exclusion_evidence"] is not None:
+        now = {name: file_sha256(args.annotations_dir / name) for name in checked["exclusion_evidence"]}
+        if now != checked["exclusion_evidence"]:
+            raise ValueError("Preuves d'exclusion PSG-Audio modifiées depuis le précontrôle")
     outputs["json"].parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(outputs["nights.npz"], **night)
     report["code_files"] = {p: file_sha256(ROOT / p) for p in CODE}
@@ -624,10 +700,18 @@ def main() -> None:
     )
     parser.add_argument("--plan", type=Path, default=PLAN)
     parser.add_argument("--official-csv", type=Path, default=None, help="CSV NSRR (ahi_a0h3 et ahi_a0h4 lus ensemble)")
+    parser.add_argument(
+        "--precheck-only",
+        action="store_true",
+        help="précontrôle seul : aucun registre, aucune prédiction, aucune écriture",
+    )
     args = parser.parse_args()
     args.expected_sha = FROZEN_AHI_SHA256
     args.approved_subjects = APPROVED_SUBJECTS[args.cohort]
     args.marker_dir = MARKER_DIR
+    if args.precheck_only:
+        print(json.dumps(precheck_summary(precheck(args)), ensure_ascii=False, indent=1))
+        return
     run(args)
 
 

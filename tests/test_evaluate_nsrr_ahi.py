@@ -112,6 +112,11 @@ def test_run_end_to_end_and_single_pass(setup):
     assert report["nights"]["evaluated"] == 11
     assert set(report["nights"]["excluded"]) == {"mesa-sleep-0001", "mesa-sleep-0012"}
     assert set(report["success_criterion"]["models"]) == {"sleepfm", "osf"}
+    secondary = report["secondary_reading"]  # seconde lecture hors plan (20-11), mêmes nuits
+    assert secondary["nights"] == 11 and set(secondary["models"]) == {"sleepfm", "osf"}
+    for model in ("sleepfm", "osf"):
+        at_15 = secondary["models"][model]["at_15"]
+        assert at_15["true_positive"] == report["results"][model]["confusion_15"]["true_positive"]
     official = report["official_reference"]
     assert official["id_column"] == "mesaid"
     assert official["ahi_a0h3"]["nights"] == 10 and official["ahi_a0h3"]["missing"] == ["mesa-sleep-0003"]
@@ -387,3 +392,67 @@ def test_single_iah_class_still_writes_the_report(setup, n_events, present, abse
 def test_class_threshold_is_80_nights(nights, expected):
     assert ev.class_verdict(0.65, nights) == expected
     assert ev.class_verdict(0.55, 80) == "échoué" and ev.class_verdict(None, 0).startswith("non concluant")
+
+
+# --- Audit indépendant du 20-11 ---
+
+
+@needs_results
+def test_outputs_in_a_path_tracked_by_git_are_refused(setup, monkeypatch):
+    """Constat 1 : les exports par sujet ne sont jamais écrits là où Git peut les suivre."""
+    setup.out = ev.ROOT / "results" / "essai_sortie_publique"
+    refused_before_targets(setup, monkeypatch, "suivi par Git")
+    assert ev.ignored_by_git(ev.ROOT / "prive" / "resultats" / "nsrr_ahi_mesa.json")
+    assert ev.ignored_by_git(ev.ROOT / "results" / "nsrr_ahi_mesa.json")  # filet du .gitignore
+
+
+@needs_results
+def test_precheck_only_writes_nothing(setup, monkeypatch, capsys):
+    """Constat 2 : précontrôle seul, sans registre, prédiction ni sortie."""
+
+    def forbidden(*a, **k):
+        raise AssertionError("prédiction pendant le précontrôle seul")
+
+    monkeypatch.setattr(ev, "night_row", forbidden)
+    summary = ev.precheck_summary(ev.precheck(setup))
+    assert summary["precheck"] == "réussi" and summary["nights_done"] == 12 and summary["nights_rejected"] == 1
+    assert not setup.marker_dir.exists() and not setup.out.parent.exists()
+
+
+@needs_results
+def test_secondary_failure_keeps_main_result(setup, monkeypatch):
+    """Constat 3 : une erreur de la seconde lecture n'empêche pas le résultat principal."""
+
+    def broken(*a, **k):
+        raise RuntimeError("panne simulée")
+
+    monkeypatch.setattr(ev, "secondary_reading", broken)
+    report = ev.run(setup)
+    assert report["secondary_reading"] == {"error": "RuntimeError: panne simulée"}
+    assert Path(f"{setup.out}.json").exists() and Path(f"{setup.out}.nights.npz").exists()
+    marker = next(setup.marker_dir.iterdir())
+    assert json.loads(marker.read_text(encoding="utf-8"))["state"] == "completed"
+
+
+def test_truncated_official_csv_line_is_a_schema_error(tmp_path):
+    """Constat 8 : ligne tronquée refusée avec son numéro, sans valeur patient."""
+    path = tmp_path / "official.csv"
+    path.write_text("mesaid,ahi_a0h3,ahi_a0h4\n1,2,3\n2,5\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="ligne 3 de longueur inattendue"):
+        ev.official_reference(path, "mesaid")
+
+
+def test_psg_audio_exclusions_must_match_their_evidence(tmp_path):
+    """Constat 7 : nuits exclues par les journaux bien rejetées ; empreintes des journaux consignées."""
+    (tmp_path / "download_log.json").write_text(
+        json.dumps({"done": {}, "failed": {"p1": "p1[007].edf : tranche non contiguë (x)", "p2": "HTTP 504"}})
+    )
+    (tmp_path / "source_header_check.json").write_text(json.dumps({"p3": {"compatible": False, "reason": "calibre"}}))
+    with pytest.raises(ValueError, match="non appliquées"):
+        ev.exclusion_evidence("psgaudio", tmp_path, {"p1": "motif"})  # p3 manque ; p2 (réseau) non exigé
+    evidence = ev.exclusion_evidence("psgaudio", tmp_path, {"p1": "motif", "p3": "motif"})
+    assert set(evidence) == {"download_log.json", "source_header_check.json"}
+    assert ev.exclusion_evidence("mesa", tmp_path, {}) is None
+    (tmp_path / "source_header_check.json").unlink()
+    with pytest.raises(ValueError, match="absentes"):
+        ev.exclusion_evidence("psgaudio", tmp_path, {})
