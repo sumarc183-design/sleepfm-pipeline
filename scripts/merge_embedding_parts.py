@@ -92,9 +92,17 @@ def check_pairs(names: set[str], present: set[str] = frozenset()) -> None:
             raise ValueError(f"{stem} : nuit à la fois extraite et rejetée")
 
 
+def part_order(cohort: str) -> list[str]:
+    """Nuits dans l'ordre des parties Kaggle : l'échantillon s'il existe (SHHS-1, plan du 24-11), sinon
+    la liste figée de la cohorte."""
+    sample = ROOT / f"configs/nsrr_{cohort}_sample1600.json"
+    path = sample if sample.exists() else ROOT / f"configs/nsrr_{cohort}_subjects.json"
+    return json.loads(path.read_text(encoding="utf-8"))["subjects"]
+
+
 def coverage(cohort: str, out: Path) -> tuple[list[str], list[str], list[str]]:
-    """Nuits faites (NPZ et fiche), rejetées et manquantes de la liste figée, dans son ordre."""
-    subjects = json.loads((ROOT / f"configs/nsrr_{cohort}_subjects.json").read_text(encoding="utf-8"))["subjects"]
+    """Nuits faites (NPZ et fiche), rejetées et manquantes, dans l'ordre des parties (`part_order`)."""
+    subjects = part_order(cohort)
     done = [s for s in subjects if (out / f"{s}.npz").exists() and (out / f"{s}.json").exists()]
     rejected = [s for s in subjects if (out / f"{s}.skipped").exists()]
     seen = set(done) | set(rejected)
@@ -139,8 +147,8 @@ def merge(zips: list[Path], out: Path) -> dict:
 
 
 def rattrapage(cohort: str, out: Path, parts: list[int], reason: str) -> dict:
-    """Nuits des parties `parts` ni faites ni rejetées, dans l'ordre de la liste figée."""
-    subjects = json.loads((ROOT / f"configs/nsrr_{cohort}_subjects.json").read_text(encoding="utf-8"))["subjects"]
+    """Nuits des parties `parts` ni faites ni rejetées, dans l'ordre des parties (`part_order`)."""
+    subjects = part_order(cohort)
     _, _, missing = coverage(cohort, out)
     scope = {s for p in parts for s in subjects[p * PART_SIZE : (p + 1) * PART_SIZE]}
     return {

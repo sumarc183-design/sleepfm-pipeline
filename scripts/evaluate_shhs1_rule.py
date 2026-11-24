@@ -63,6 +63,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "docs/plans/Plan recalibration IAH MESA confirmation SHHS-1 24-11.md"
 RULE_SHA256 = "baf28370c8c01744a82ce8202e06e761625d724360c965ab112eec1f9dc7207c"  # règle figée le 24-11
 SAMPLE = ROOT / "configs/nsrr_shhs1_sample1600.json"
+# Échantillon préenregistré (plan du 24-11) : empreinte et taille imposées (audit du 24-11).
+SAMPLE_SHA256 = "869822fd7566b04a67f910d9036eef5e78183c715e3fc6ec684c12dab2cc5aa4"
+SAMPLE_SIZE = 1600
 MODELS = ("sleepfm", "osf")  # contrat des caches NSRR : les deux modèles sont extraits, seul OSF est utilisé
 N_BOOT = 1000
 SEED = 42
@@ -94,12 +97,17 @@ def load_rule(path: Path, expected_sha: str = RULE_SHA256) -> dict:
     return {"model": bundle["model"], "threshold": float(rule["window_threshold"]), **rule["calibration"]}
 
 
-def sample_subjects(path: Path) -> tuple[list[str], str]:
+def sample_subjects(path: Path, expected_sha: str = SAMPLE_SHA256) -> tuple[list[str], str]:
+    """Échantillon préenregistré seulement : empreinte du fichier, taille, tirage dans la liste figée."""
+    if file_sha256(path) != expected_sha:
+        raise ValueError("Échantillon différent de l'échantillon préenregistré du 24 novembre")
     data = json.loads(path.read_text(encoding="utf-8"))
     full, full_sha = APPROVED_SUBJECTS["shhs1"]
     if data["source_sha256"] != full_sha or file_sha256(full) != full_sha:
         raise ValueError("Échantillon non tiré dans la liste SHHS-1 figée")
     subjects = data["subjects"]
+    if len(subjects) != SAMPLE_SIZE:
+        raise ValueError(f"Échantillon de {len(subjects)} nuits au lieu de {SAMPLE_SIZE}")
     if len(set(subjects)) != len(subjects) or not set(subjects) <= set(subject_list(full, "shhs1")[0]):
         raise ValueError("Échantillon invalide (doublons ou sujets hors liste)")
     return subjects, file_sha256(path)
@@ -134,6 +142,22 @@ def check_sample_embeddings(folder: Path, subjects: list[str], checkpoints: dict
         )
     records = {s: check_cache(folder, s, MODELS) for s in done}
     return {"done": done, "rejected": rejected, "records": records}
+
+
+def csv_columns(path: Path) -> list[str]:
+    """Noms de colonnes seulement (aucune valeur lue)."""
+    with path.open(newline="", encoding="utf-8") as handle:
+        return next(csv.reader(handle), [])
+
+
+def check_comparator_inputs(official_csv: Path, mesa_csv: Path) -> None:
+    """Avant le marqueur (audit du 24-11) : fichiers et colonnes des comparaisons de référence."""
+    for path, columns in ((official_csv, ("nsrrid", *SHHS_COVARIATES)), (mesa_csv, (*MESA_DEMOGRAPHY, PRIMARY))):
+        if not path.exists():
+            raise ValueError(f"Fichier des comparaisons absent : {path.name}")
+        absent = sorted(set(columns) - set(csv_columns(path)))
+        if absent:
+            raise ValueError(f"{path.name} : colonnes absentes {absent}")
 
 
 def shhs_covariates(path: Path) -> dict[int, dict[str, float]]:
@@ -265,6 +289,8 @@ def precheck(args) -> dict:
     if constant:
         raise ValueError(f"{len(constant)} nuit(s) avec une voie constante non signalée par OSF : décision à prendre")
     official = official_reference(args.official_csv, "nsrrid", OFFICIAL_COLUMNS)
+    check_comparator_inputs(args.official_csv, args.mesa_csv)
+    demography = mesa_demography_model(args.mesa_csv)  # MESA seule, déjà utilisée pour la règle
     marker = args.marker_dir / f"shhs1-regle_mesa-{sample_sha[:12]}-{args.expected_rule_sha[:12]}.json"
     if marker.exists():
         raise ValueError(f"Confirmation déjà lancée ({marker.name}) : un seul passage")
@@ -278,6 +304,7 @@ def precheck(args) -> dict:
         "annotation_sha": annotation_sha,
         "unreadable": unreadable,
         "official": official,
+        "demography": demography,
         "marker": marker,
     }
 
@@ -316,6 +343,41 @@ def night_values(args, checked: dict, subject: str) -> dict:
     }
 
 
+def reference_comparisons(args, checked: dict, subjects: list[str], truth, estimate, night: dict) -> dict:
+    """Démographie et ODI sur les nuits où la variable existe ; couverture consignée."""
+    table = shhs_covariates(args.official_csv)
+    blank = dict.fromkeys(SHHS_COVARIATES, np.nan)
+    covariates = {s: table.get(subject_number(s), blank) for s in subjects}
+    demography = checked["demography"]
+    features = np.array([shhs_demography(covariates[s]) for s in subjects], dtype=float).reshape(len(subjects), 3)
+    complete = np.isfinite(features).all(axis=1)
+    scores = {"demography": np.full(len(subjects), np.nan)}
+    if complete.any():
+        scores["demography"][complete] = demography["model"].predict_proba(
+            (features[complete] - demography["mean"]) / demography["std"]
+        )[:, 1]
+    scores["odi"] = np.array([shhs_odi(covariates[s]) for s in subjects], dtype=float)
+    references = {"demography_fit_nights_mesa": demography["nights"]}
+    for name in ("demography", "odi"):
+        ok = np.isfinite(scores[name])
+        references[name] = {"nights": int(ok.sum())}
+        if 0 < truth[ok].sum() < ok.sum():
+            differences = [
+                roc_auc_score(truth[ok][r], estimate[ok][r]) - roc_auc_score(truth[ok][r], scores[name][ok][r])
+                for r in bootstrap_draws(int(ok.sum()), N_BOOT, SEED)
+                if 0 < truth[ok][r].sum() < len(r)
+            ]
+            references[name] |= {
+                "auc": float(roc_auc_score(truth[ok], scores[name][ok])),
+                "auc_rule_same_nights": float(roc_auc_score(truth[ok], estimate[ok])),
+                "auc_difference_rule_minus_reference_ci95": percentile_ci(differences),
+            }
+        else:
+            references[name]["auc"] = None  # couverture insuffisante : non calculée
+        night[f"score_{name}"] = scores[name]
+    return references
+
+
 def evaluate(args, checked: dict) -> dict:
     rows, excluded = {}, dict(checked["extraction"]["rejected"]) | checked["unreadable"]
     for subject in checked["extraction"]["done"]:
@@ -342,34 +404,12 @@ def evaluate(args, checked: dict) -> dict:
         ok = np.isfinite(night[key])
         target = night[key][ok] >= AHI_CUTOFF
         secondary[column] = {"nights": int(ok.sum()), **proportions(target, estimate[ok] >= AHI_CUTOFF)}
-    # Comparaisons de référence (hors verdict) : ajustées sur MESA, appliquées telles quelles.
-    table = shhs_covariates(args.official_csv)
-    blank = dict.fromkeys(SHHS_COVARIATES, np.nan)
-    covariates = {s: table.get(subject_number(s), blank) for s in subjects}
-    demography = mesa_demography_model(args.mesa_csv)
-    features = np.array([shhs_demography(covariates[s]) for s in subjects], dtype=float)
-    complete = np.isfinite(features).all(axis=1)
-    scores = {"rule": estimate, "demography": np.full(len(subjects), np.nan)}
-    scores["demography"][complete] = demography["model"].predict_proba(
-        (features[complete] - demography["mean"]) / demography["std"]
-    )[:, 1]
-    scores["odi"] = np.array([shhs_odi(covariates[s]) for s in subjects])
-    references = {"demography_fit_nights_mesa": demography["nights"]}
-    for name in ("demography", "odi"):
-        ok = np.isfinite(scores[name])
-        if 0 < truth[ok].sum() < ok.sum():
-            differences = [
-                roc_auc_score(truth[ok][r], estimate[ok][r]) - roc_auc_score(truth[ok][r], scores[name][ok][r])
-                for r in bootstrap_draws(int(ok.sum()), N_BOOT, SEED)
-                if 0 < truth[ok][r].sum() < len(r)
-            ]
-            references[name] = {
-                "nights": int(ok.sum()),
-                "auc": float(roc_auc_score(truth[ok], scores[name][ok])),
-                "auc_rule_same_nights": float(roc_auc_score(truth[ok], estimate[ok])),
-                "auc_difference_rule_minus_reference_ci95": percentile_ci(differences),
-            }
-        night[f"score_{name}"] = scores[name]
+    # Comparaisons de référence (hors verdict) : ajustées sur MESA, appliquées telles quelles. Une
+    # erreur ici est consignée sans empêcher le verdict principal (audit du 24-11).
+    try:
+        references = reference_comparisons(args, checked, subjects, truth, estimate, night)
+    except Exception as exc:  # noqa: BLE001
+        references = {"error": f"{type(exc).__name__}: {exc}"}
     report = {
         "kind": "shhs1_mesa_rule_confirmation",
         "cohort": "shhs1",
@@ -454,13 +494,12 @@ def main() -> None:
     parser.add_argument("--xml-pattern", default="{subject}-nsrr.xml")
     parser.add_argument("--official-csv", type=Path, default=ROOT / "data/nsrr/shhs1/datasets/shhs1-dataset-0.21.0.csv")
     parser.add_argument("--mesa-csv", type=Path, default=ROOT / "data/nsrr/mesa/datasets/mesa-sleep-dataset-0.8.0.csv")
-    parser.add_argument("--sample", type=Path, default=SAMPLE)
     parser.add_argument("--rule", type=Path, default=ROOT / "prive/regle_mesa/regle_mesa.json")
-    parser.add_argument("--expected-rule-sha", default=RULE_SHA256)
-    parser.add_argument("--marker-dir", type=Path, default=MARKER_DIR)
     parser.add_argument("--out", type=Path, default=ROOT / "prive/resultats/shhs1_regle_mesa")
     parser.add_argument("--precheck-only", action="store_true")
     args = parser.parse_args()
+    # Échantillon, règle et registre des marqueurs imposés : non modifiables en ligne de commande.
+    args.sample, args.expected_rule_sha, args.marker_dir = SAMPLE, RULE_SHA256, MARKER_DIR
     if args.precheck_only:
         checked = precheck(args)
         summary = {

@@ -82,3 +82,68 @@ def test_sample_coverage_requires_every_night(tmp_path, monkeypatch):
         ev.check_sample_embeddings(tmp_path, ["shhs1-200001", "shhs1-200002"], {"sleepfm": "", "osf": ""})
     out = ev.check_sample_embeddings(tmp_path, ["shhs1-200001"], {"sleepfm": "", "osf": ""})
     assert out["rejected"] == {"shhs1-200001": "voie absente"} and out["done"] == []
+
+
+# Audit du 24 novembre : échantillon imposé, comparateurs vérifiés avant le marqueur.
+def _copy_sample(tmp_path, subjects):
+    data = json.loads(ev.SAMPLE.read_text(encoding="utf-8"))
+    path = tmp_path / "sample.json"
+    path.write_text(json.dumps(data | {"subjects": subjects}), encoding="utf-8")
+    return path, data["subjects"]
+
+
+def test_sample_rejects_subset_and_other_list(tmp_path):
+    _, original = _copy_sample(tmp_path, [])
+    subset, _ = _copy_sample(tmp_path, original[:1])
+    with pytest.raises(ValueError, match="préenregistré"):
+        ev.sample_subjects(subset)
+    with pytest.raises(ValueError, match="1600"):  # même si l'empreinte était acceptée
+        ev.sample_subjects(subset, file_sha256(subset))
+    full = ev.subject_list(ev.APPROVED_SUBJECTS["shhs1"][0], "shhs1")[0]
+    other = sorted(set(full) - set(original))[:1600]
+    same_size, _ = _copy_sample(tmp_path, other)
+    with pytest.raises(ValueError, match="préenregistré"):
+        ev.sample_subjects(same_size)
+
+
+def test_cli_cannot_override_sample_rule_or_marker(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(ev, "run", lambda args: seen.update(vars(args)))
+    monkeypatch.setattr("sys.argv", ["evaluate_shhs1_rule.py"])
+    ev.main()
+    assert (seen["sample"], seen["expected_rule_sha"], seen["marker_dir"]) == (ev.SAMPLE, ev.RULE_SHA256, ev.MARKER_DIR)
+    monkeypatch.setattr("sys.argv", ["evaluate_shhs1_rule.py", "--sample", "autre.json"])
+    with pytest.raises(SystemExit):
+        ev.main()
+
+
+def test_comparator_inputs_checked_by_column_names(tmp_path):
+    shhs, mesa = tmp_path / "shhs.csv", tmp_path / "mesa.csv"
+    shhs.write_text("nsrrid," + ",".join(ev.SHHS_COVARIATES) + "\n", encoding="utf-8")
+    mesa.write_text(",".join((*ev.MESA_DEMOGRAPHY, ev.PRIMARY)) + "\n", encoding="utf-8")
+    ev.check_comparator_inputs(shhs, mesa)
+    with pytest.raises(ValueError, match="absent"):
+        ev.check_comparator_inputs(shhs, tmp_path / "absent.csv")
+    shhs.write_text("nsrrid,age_s1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="colonnes absentes"):
+        ev.check_comparator_inputs(shhs, mesa)
+
+
+def test_reference_comparisons_without_any_covariate(tmp_path):
+    # Aucune ligne SHHS-1 : couverture nulle consignée, pas d'erreur, AUC non calculée.
+    shhs = tmp_path / "shhs.csv"
+    shhs.write_text("nsrrid," + ",".join(ev.SHHS_COVARIATES) + "\n", encoding="utf-8")
+    model = ev.LogisticRegression().fit(np.array([[0.0, 0, 0], [1, 1, 1]]), [0, 1])
+    checked = {"demography": {"model": model, "mean": np.zeros(3), "std": np.ones(3), "nights": 2}}
+    subjects = ["shhs1-200001", "shhs1-200002"]
+    night = {}
+    out = ev.reference_comparisons(
+        type("A", (), {"official_csv": shhs})(),
+        checked,
+        subjects,
+        np.array([True, False]),
+        np.array([20.0, 5.0]),
+        night,
+    )
+    assert out["demography"] == {"nights": 0, "auc": None} and out["odi"]["nights"] == 0
+    assert np.isnan(night["score_demography"]).all()

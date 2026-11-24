@@ -111,3 +111,19 @@ def test_rejection_conflicting_with_local_night_is_refused(tmp_path):
     merge.merge([part(tmp_path, "a.zip", night(SUBJECTS[0]))], tmp_path / "out")
     with pytest.raises(ValueError, match="à la fois extraite et rejetée"):
         merge.merge([part(tmp_path, "b.zip", {f"{SUBJECTS[0]}.skipped": b"motif"})], tmp_path / "out")
+
+
+def test_part_order_follows_shhs1_sample_and_mesa_list():
+    # SHHS-1 : parties découpées dans l'échantillon du 24-11 ; MESA : dans la liste figée (audit du 24-11).
+    sample = json.loads((merge.ROOT / "configs/nsrr_shhs1_sample1600.json").read_text(encoding="utf-8"))["subjects"]
+    mesa = json.loads((merge.ROOT / "configs/nsrr_mesa_subjects.json").read_text(encoding="utf-8"))["subjects"]
+    assert merge.part_order("shhs1") == sample
+    assert merge.part_order("mesa") == mesa
+
+
+def test_shhs1_rattrapage_limited_to_sample_part(tmp_path):
+    sample = merge.part_order("shhs1")
+    (tmp_path / f"{sample[0]}.npz").write_bytes(b"")
+    (tmp_path / f"{sample[0]}.json").write_text("{}", encoding="utf-8")
+    out = merge.rattrapage("shhs1", tmp_path, [0], "essai")
+    assert out["subjects"] == sample[1:400]
