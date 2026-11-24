@@ -222,6 +222,59 @@ Sur UCDDB, OSF sous-estime l'IAH : un seuil de 5 /h sur l'estimation retrouve 11
 14, au prix de 2 fausses alertes sur 11. Constat descriptif sur 25 nuits ; le seuil figé n'est pas
 modifié. Fichiers : `results/*.secondary.json`.
 
+### Confirmation NSRR MESA (24 novembre 2026) : échec au critère
+
+Passage unique le 24 novembre 2026, avec la règle figée sur PhysioNet appliquée sans réajustement
+([plan du 13 novembre](plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md) ; marqueur
+`results/nsrr_runs/mesa-aef9d758bca2-eda69eb95c16-physionet_median_v2.json`). 2 056 nuits listées :
+2 053 évaluées, 3 exclues, et 1 377 à IAH ≥ 15 selon la référence principale du plan. Les valeurs
+par nuit restent privées, conformément au DUA NSRR.
+
+| 2 053 nuits | OSF (jugé) | SleepFM (non jugé) |
+|---|---|---|
+| Sensibilité IAH ≥ 15 | **56 %** [54 ; 59] | 0 % |
+| Spécificité | 75 % [72 ; 79] | 100 % |
+| AUC de l'indice | 0,72 [0,70 ; 0,74] | 0,54 |
+| Erreur absolue moyenne sur l'IAH | 14,4 /h | 21,4 /h |
+| VPP / VPN (seconde lecture) | 82 % / 46 % | — |
+| Verdict | **échoué** (borne basse de la sensibilité < 60 %) | respiration à basse fréquence |
+
+**OSF classe les nuits mieux que le hasard, mais sous-estime l'IAH**, comme sur UCDDB : il manque
+44 % des nuits positives. La définition de la référence pèse lourd :
+
+- notre référence (tous les événements annotés, y compris en éveil) compte **1 377 nuits positives** ;
+- l'IAH officiel NSRR en compte 998 à 3 % de désaturation (`ahi_a0h3`) et 692 à 4 % (`ahi_a0h4`) ;
+- avec `ahi_a0h3` comme référence, OSF obtiendrait 70 % de sensibilité et 77 % de spécificité.
+
+Cette dernière mesure est une référence secondaire du plan : elle n'entre pas dans le verdict.
+
+Le verdict reste « échoué ». La suite fait l'objet d'un nouveau plan, validé le 24 novembre : une
+règle réapprise sur MESA sera confirmée en un seul passage sur 1 600 nuits SHHS-1 jamais vues
+([plan du 24 novembre](plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md)).
+
+### Règle réapprise sur MESA (24 novembre 2026)
+
+Le plan du 24 novembre a été appliqué avec `scripts/fit_mesa_ahi_rule.py`. La validation croisée porte
+sur 5 plis de nuits (graine 42), les 2 053 nuits du passage et la référence `ahi_a0h3` (998 nuits
+positives). Les prédictions sont toutes hors pli.
+
+| | Sensibilité | Spécificité | Moyenne | AUC |
+|---|---|---|---|---|
+| A : règle PhysioNet, droite réajustée | 79 % | 65 % | 0,721 | 0,81 |
+| **B : sonde OSF réapprise (retenue)** | **84 %** | **67 %** | **0,757** | **0,83** |
+| Démographie (âge, sexe, IMC) | — | — | — | 0,71 |
+| ODI 3 % seul (2 023 nuits) | — | — | — | 0,98 |
+
+B gagne 0,036 sur A, au-delà du seuil de 0,02 fixé par le plan. Il a été réajusté sur toutes les nuits,
+puis figé : seuil de fenêtre 0,645, `IAH = −3,36 + 0,80·x`. La règle reste privée, car elle est
+dérivée de NSRR. Sur les 5 plis, le seuil varie de 0,64 à 0,66 et la pente de 0,79 à 0,82.
+
+L'AUC de l'ODI est en partie circulaire, puisque `ahi_a0h3` compte les hypopnées à 3 % de désaturation.
+Elle montre tout de même que l'oxymétrie seule suffit presque pour cette cible, alors qu'OSF ne reçoit
+pas la SpO2.
+
+Ces chiffres valent sur MESA, la cohorte d'apprentissage. Seul le passage SHHS-1 jugera la règle.
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

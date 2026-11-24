@@ -1,0 +1,9 @@
+{
+  "cohort": "mesa",
+  "frozen_ahi_sha256": "eda69eb95c167a1df729b4c728e744ef0275a4ec725b7ace2727f40954bd2990",
+  "out": "prive\\resultats\\nsrr_ahi_mesa",
+  "plan_sha256": "f1c87b2a54f64e9c1e8c0a191dbb73ca0f896d02997d3467ca1daacf949ce5ca",
+  "report_sha256": "ac1a931c159b1165e70fb7ca73d3586c328a5f9fc684e97e32e5de9a9e6c9e21",
+  "state": "completed",
+  "subjects_sha256": "aef9d758bca2f478642031fbe0c9f2869facf88bedc873e00c00ddcc122a1fe7"
+}

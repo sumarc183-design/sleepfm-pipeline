@@ -99,7 +99,11 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
 - **Décision évaluée** : IAH ≥ 15 /h (apnée modérée à sévère). Critère externe du plan NSRR : bornes
   basses des IC à 95 % de la sensibilité et de la spécificité ≥ 60 %, avec au moins 80 nuits par classe.
 - **Données** : PhysioNet 2018 (40 nuits de calibration, 100 de test) ; contrôles externes UCDDB (25 nuits,
-  fait), NSRR MESA et SHHS-1, PSG-Audio (en cours). Résultats : [RESULTATS.md](RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
+  fait), NSRR MESA (fait), PSG-Audio (en cours). Résultats : [RESULTATS.md](RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
+- **Confirmation MESA (24 novembre 2026, passage unique) : échec au critère.** OSF : sensibilité 56 %
+  [54 ; 59], spécificité 75 % [72 ; 79] sur 2 053 nuits. La règle figée sur PhysioNet se transfère mal.
+- **Suite (plan du 24 novembre)** : règle réapprise sur MESA (sonde OSF réentraînée, référence `ahi_a0h3`),
+  à confirmer en un seul passage sur 1 600 nuits SHHS-1 jamais vues.
 - **Limites connues** :
   - SleepFM devient inutilisable quand la respiration est enregistrée à basse fréquence (8 à 32 Hz),
     ce qui est le cas de NSRR, d'UCDDB et de PSG-Audio : sur ces cohortes, seul OSF est jugé.
@@ -107,7 +111,9 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
     de 30 /h) ; sur UCDDB, OSF sous-estime l'IAH d'environ 11 /h et manque la moitié des nuits positives.
   - L'IAH de référence compte les événements de toute la nuit, y compris en éveil, rapportés au temps
     de sommeil ; les hypopnées, point faible d'OSF, sont en cours de relecture par un médecin.
-  - Résultat exploratoire tant que la confirmation NSRR n'a pas été faite. Pas d'usage clinique.
+  - Un simple index de désaturation (ODI 3 %) classe les nuits MESA bien mieux qu'OSF (AUC 0,98), en
+    partie parce que la référence `ahi_a0h3` repose sur ces désaturations ; OSF ne voit pas la SpO2.
+  - Aucune règle n'est confirmée à ce jour. Pas d'usage clinique.
 
 ## Ressources de calcul
 
