@@ -56,6 +56,11 @@
 - [ ] Confirmation NSRR : vérifier les premiers EDF et XML, extraire, évaluer une fois
   - [x] Accès ouvert et vérifié (20 novembre) ; annotations MESA complètes, sans concept inconnu
   - [x] MESA, partie 0 extraite (400 nuits sur 2 056, Kaggle, 20 novembre) ; embeddings Kaggle identiques au calcul local
-  - [ ] Parties MESA 1 à 5, puis SHHS-1 ; évaluation en un seul passage
+  - [x] MESA, parties 1 à 3 extraites et fusionnées (1 600 nuits sur 2 056, 23 novembre), aucune nuit manquante ni rejetée
+  - [x] Commande unique après l'extraction (`scripts/after_extraction.py`) : couverture, statut, précontrôle, puis évaluation et rapport agrégé sur demande (23 novembre)
+  - [x] MESA complète : parties 4 et 5 et rattrapage de la partie 4, 2 056 nuits sur 2 056, aucune rejetée ; précontrôle réussi (23 novembre)
+  - [ ] Évaluation MESA en un seul passage (après accord)
+  - [ ] SHHS-1 (15 parties, calendrier à arbitrer avec le quota Kaggle)
+- [ ] Contrôle externe PSG-Audio : 141 patients téléchargés sur 287 et 122 extraits (23 novembre, serveur ScienceDB lent)
 - [ ] Baseline mesurée sur cette tâche
 - [ ] Note de synthèse pour décision sur la phase 2
