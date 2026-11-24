@@ -10,6 +10,22 @@ selon [SemVer](https://semver.org/lang/fr/).
   figée (refus s'il manque une nuit), recalcul de `run_status.json`, précontrôle ; `--evaluate` lance
   ensuite l'évaluation (une seule fois) et le rapport Markdown (`scripts/report_ahi.py`).
 
+### Ajouté (23 novembre 2026, analyse du projet)
+- **Index des scripts** (`scripts/README.md`), classés par thème.
+- **Test de la seconde lecture** (`tests/test_secondary_reading_ahi.py`) : recalcule les trois
+  `results/*.secondary.json` publiés et vérifie qu'ils sont retrouvés à l'identique.
+- **Versions exactes de l'environnement local** (`requirements-lock-windows.txt`, Python 3.12.10).
+- **Ressources de calcul** dans `docs/MODEL_CARD.md` (temps par nuit, par partie Kaggle, stockage).
+- **GUIDE** : section « Cohortes externes » (NSRR, UCDDB, PSG-Audio).
+
+### Modifié (23 novembre 2026, analyse du projet)
+- **Licences vérifiées** (`docs/DROITS_DONNEES.md`) : dépôt PSG-Audio V3 sous CC BY 4.0, poids OSF sous
+  MIT ; `best.pt` de SleepFM sans licence propre, distribué dans un dépôt MIT.
+- `pyproject.toml` : description qui mentionne l'apnée et OSF ; cible ruff `py311`, comme
+  `requires-python`.
+- Mentions du Mac mises à jour (`requirements.txt`, GUIDE) : abandonné le 16 novembre 2026.
+- `docs/ROADMAP.md` : MESA complète (2 056 nuits, précontrôle réussi), commande unique, PSG-Audio.
+
 ### Corrigé (audit indépendant du 23-11)
 - **Voie OSF constante** (constat 1) : `night_to_osf` ne signale pas une voie constante non nulle
   (le filtre de rééchantillonnage crée des bords). Exposition mesurée : aucune nuit sur 1 600 MESA,

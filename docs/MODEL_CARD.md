@@ -109,6 +109,19 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
     de sommeil ; les hypopnées, point faible d'OSF, sont en cours de relecture par un médecin.
   - Résultat exploratoire tant que la confirmation NSRR n'a pas été faite. Pas d'usage clinique.
 
+## Ressources de calcul
+
+Les modèles fondamentaux ne sont pas réentraînés : le coût est celui de l'extraction des embeddings,
+les sondes s'entraînent en quelques minutes sur processeur.
+
+| Étape | Matériel | Mesure |
+|---|---|---|
+| Extraction SleepFM + OSF, une nuit MESA | processeur du PC (Windows 11, sans GPU) | environ 6 min par nuit, dont 2,5 min de calcul et le reste en téléchargement (mesuré le 20-11, `scripts/run_nsrr_local.py`) |
+| Extraction, une partie de 400 nuits MESA | GPU Kaggle, 4 téléchargements simultanés | environ 6 à 7 h par partie, d'après l'heure d'arrivée des zips (estimation, pas une mesure chronométrée) ; le téléchargement des EDF domine |
+| Stockage des embeddings | — | environ 11 Mo par nuit MESA (17,8 Go pour 1 600 nuits) |
+
+Mémoire vive et temps d'inférence par modèle non mesurés séparément.
+
 ## Considérations éthiques
 
 Données dé-identifiées en accès public. Pour MESA, SHHS et CHAT (NSRR),
