@@ -153,3 +153,54 @@ Relevé sur les pages publiques du dictionnaire NSRR, sans lire aucune valeur SH
 - **ODI SHHS-1** : le nombre de désaturations est rapporté au temps de sommeil, pour suivre la
   définition de `odi35`. Si le dictionnaire montre que `ndes3ph` ne compte pas seulement le sommeil,
   l'écart sera signalé, sans changer le calcul.
+
+## Lecture des EDF SHHS-1 (24 novembre 2026, avant toute nuit de l'échantillon extraite)
+
+Le premier essai Kaggle a été lancé par erreur avec le notebook d'avant l'échantillon, au commit
+`2dd31ee` : il a pris les 400 premières nuits de la liste complète. Il a refusé les 400 nuits, et
+aucun embedding n'a été produit. Le zip n'est pas fusionné.
+
+| Nuits | Cause du refus |
+|---|---|
+| 186 | deux voies de débit, `AIRFLOW` et `NEW AIR` (ou `new A/F`) |
+| 161 | SaO2 sans unité dans l'en-tête |
+| 52 | voie plate (échelle robuste nulle) |
+| 1 | aucune voie de débit |
+
+Les deux premières causes viennent du format des EDF SHHS-1 et non des nuits. Pour les comprendre,
+4 EDF ont été lus, sur les seuls signaux, sans annotation ni variable cible, puis supprimés.
+
+**Deux libellés de débit.** Sur les 3 EDF qui portent les deux, `AIRFLOW` est plate (échelle
+robuste 0, sans unité). Le signal est sur `NEW AIR` (en µV, échelle robuste de 19 à 39).
+
+**SaO2.** L'unité est vide, mais les valeurs sont bien en % (médiane de 93 à 97, maximum de 98 à 99).
+
+Correction de `src/data/nsrr_channels.py` :
+
+- **Débit, SHHS-1 seulement.** Si plusieurs libellés sont présents, l'ordre fixé est
+  `NEW AIR`, puis `new A/F`, puis `AIRFLOW`. Le libellé retenu doit être unique. Les autres
+  signaux et les autres cohortes gardent la règle stricte : un libellé trouvé deux fois arrête la
+  préparation.
+- **SaO2 sans unité.** Elle est acceptée comme des % seulement si le maximum est au plus 100 et la
+  médiane au moins 50. Sinon, la nuit est refusée comme avant.
+- **Nuits plates.** Les nuits dont la voie est plate restent refusées.
+
+Sur 2 nuits réelles (`200077` à deux débits, `200001` à SaO2 sans unité), la préparation
+passe sans alerte de contrôle. Le débit, ramené à l'échelle PhysioNet, a une échelle robuste de 13,3.
+
+**Contrat des caches.** `nsrr_channels.py` fait partie de `PREPARATION_CODE`, donc son empreinte
+change :
+
+| Version | Empreinte SHA-256 |
+|---|---|
+| Avant | `ea64781686309532522079b0030a7b9e7d4e206f4d5b13dfb7bf548a0ee6f81a` |
+| Après | `7fee3412fc44c6bc5de764255411e83aac56bea7deb7008844d1de236e083808` |
+
+L'ancienne empreinte est celle du manifeste MESA. Le passage MESA (24 novembre, 10 h 46) et la
+règle figée (11 h 33) restent vérifiables avec le code d'avant ce commit. Pour MESA, la correction ne
+change rien : un seul libellé de débit (`Flow`) et une SaO2 en %, ce que vérifie un test. Les
+embeddings SHHS-1 porteront la nouvelle empreinte, celle qu'attend l'évaluateur.
+
+**Effectif.** Environ 13 % de nuits plates sur ces 400 laisse prévoir environ 1 390 nuits
+évaluables sur 1 600. Le critère de 80 nuits par classe reste atteignable. Le verdict, la règle et
+le seuil ne changent pas.

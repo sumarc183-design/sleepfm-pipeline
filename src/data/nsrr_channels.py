@@ -75,6 +75,10 @@ PSG_AUDIO_LABELS = {
     "THERMISTOR": ("Flow Patient|Thermistor",),
     "SPO2": ("SpO2",),
 }
+# SHHS-1 (24 novembre 2026, premier essai Kaggle : 186 nuits sur 400 refusées pour deux libellés de
+# débit). Vérifié sur 3 EDF portant les deux : `AIRFLOW` est plate (échelle robuste nulle, sans unité),
+# `NEW AIR` porte le signal (µV). Ordre fixé sur les seuls signaux, sans annotation ni résultat.
+PREFERRED_LABELS = {("shhs1", "THERMISTOR"): ("NEW AIR", "new A/F", "AIRFLOW")}
 COHORT_LABELS = {"mesa": MESA_LABELS, "shhs1": SHHS1_LABELS, "ucddb": UCDDB_LABELS, "psgaudio": PSG_AUDIO_LABELS}
 
 # Entrée SleepFM -> signal NSRR. Absent = zéros. `AIRFLOW` : capteur PhysioNet non documenté.
@@ -123,9 +127,17 @@ def _norm(label: str) -> str:
 
 
 def find_signal(edf_labels: list[str], cohort: str, signal: str) -> int:
-    """Indice unique du signal dans l'EDF ; erreur s'il manque ou s'il est ambigu."""
+    """Indice unique du signal dans l'EDF ; erreur s'il manque ou s'il est ambigu.
+
+    Exception unique, `PREFERRED_LABELS` : plusieurs libellés présents sont départagés par un ordre
+    fixé d'avance ; le libellé retenu doit lui-même être unique.
+    """
     wanted = {_norm(label) for label in COHORT_LABELS[cohort][signal]}
     hits = [i for i, label in enumerate(edf_labels) if _norm(label) in wanted]
+    order = PREFERRED_LABELS.get((cohort, signal))
+    if order and len(hits) > 1:
+        best = next(label for label in map(_norm, order) if any(_norm(edf_labels[i]) == label for i in hits))
+        hits = [i for i in hits if _norm(edf_labels[i]) == best]
     if len(hits) != 1:
         raise ValueError(f"{cohort} : signal {signal} trouvé {len(hits)} fois ({sorted(wanted)})")
     return hits[0]
@@ -153,9 +165,12 @@ def to_physionet_scale(signal: np.ndarray, unit: str, target: str) -> np.ndarray
     """Remet un signal NSRR à l'échelle des valeurs brutes PhysioNet vues par SleepFM."""
     unit_key = _norm(unit)
     if target == "SaO2":
+        values = np.asarray(signal, dtype=np.float64)
+        if unit_key == "" and values.size and values.max() <= 100.0 and np.median(values) >= 50.0:
+            unit_key = "%"  # en-têtes SHHS-1 sans unité (24 novembre 2026) : valeurs en %, vérifiées
         if unit_key != "%":
             raise ValueError(f"SaO2 en % attendue, reçu {unit!r}")
-        return SAO2_GAIN * np.asarray(signal, dtype=np.float64) + SAO2_BASELINE
+        return SAO2_GAIN * values + SAO2_BASELINE
     if target in ("ABD", "CHEST", "AIRFLOW"):
         raise ValueError(f"{target} : échelle non comparable entre appareils, utiliser physionet_median_scale")
     if unit_key not in VOLTAGE_TO_UV:

@@ -5,6 +5,12 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (24 novembre 2026, lecture des EDF SHHS-1)
+- `src/data/nsrr_channels.py` : SHHS-1 à deux voies de débit, `NEW AIR` (ou `new A/F`) prise avant
+  `AIRFLOW`, plate sur ces EDF ; SaO2 sans unité acceptée si les valeurs sont en % (max ≤ 100,
+  médiane ≥ 50). **Le contrat des caches change** (empreinte de `nsrr_channels.py`, l'ancienne
+  `ea647817…` reste celle de MESA) ; MESA inchangée. Détail dans le plan du 24 novembre.
+
 ### Ajouté (23 novembre 2026)
 - **Après l'extraction, une seule commande** (`scripts/after_extraction.py`) : couverture de la liste
   figée (refus s'il manque une nuit), recalcul de `run_status.json`, précontrôle ; `--evaluate` lance

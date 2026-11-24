@@ -82,3 +82,38 @@ def test_centered_rule_removes_offset():
     scaled = physionet_median_centered_scale("C3-M2", signal, "NV")
     assert abs(np.median(scaled)) < 1e-6
     assert robust_scale(scaled) == pytest.approx(PHYSIONET_MEDIAN_SCALE["C3-M2"])
+
+
+# Correction SHHS-1 du 24 novembre 2026 : libellés réels des EDF (premier essai Kaggle).
+SHHS1_TWO_FLOWS = SHHS1[:8] + ["AIRFLOW", "THOR RES", "ABDO RES", "POSITION", "LIGHT", "NEW AIR", "OX stat"]
+
+
+def test_shhs1_prefers_new_air_over_flat_airflow():
+    assert find_signal(SHHS1_TWO_FLOWS, "shhs1", "THERMISTOR") == SHHS1_TWO_FLOWS.index("NEW AIR")
+    assert find_signal(["AIRFLOW", "new A/F"], "shhs1", "THERMISTOR") == 1
+    assert find_signal(["AIRFLOW"], "shhs1", "THERMISTOR") == 0
+    with pytest.raises(ValueError):  # le libellé retenu doit rester unique
+        find_signal(["NEW AIR", "AIRFLOW", "NEW AIR"], "shhs1", "THERMISTOR")
+
+
+def test_preference_limited_to_shhs1_flow():
+    with pytest.raises(ValueError):
+        find_signal(["EEG(sec)", "EEG2"], "shhs1", "EEG_C3_M2")
+    with pytest.raises(ValueError):
+        find_signal(["Flow", "Flow"], "mesa", "THERMISTOR")
+
+
+def test_sao2_without_unit_accepted_only_in_percent_range():
+    night = np.array([0.0015, 93.4, 97.0, 98.0])
+    expected = to_physionet_scale(night, "%", "SaO2")
+    np.testing.assert_array_equal(to_physionet_scale(night, "", "SaO2"), expected)
+    with pytest.raises(ValueError):  # fraction 0-1 : refusée
+        to_physionet_scale(np.array([0.95, 0.97]), "", "SaO2")
+    with pytest.raises(ValueError):  # au-delà de 100 : refusée
+        to_physionet_scale(np.array([95.0, 120.0]), "", "SaO2")
+
+
+def test_mesa_inputs_unchanged_by_shhs1_fix():
+    # MESA : un seul libellé de débit et SaO2 en % ; résultat identique à la règle d'avant.
+    assert channel_plan(MESA, "mesa", "sleepfm")["indices"]["AIRFLOW"] == MESA.index("Flow")
+    assert to_physionet_scale(np.array([100.0]), "%", "SaO2")[0] == pytest.approx(32767.0)
