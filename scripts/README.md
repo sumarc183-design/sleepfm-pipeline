@@ -1,0 +1,64 @@
+# Scripts
+
+Points d'entrée en ligne de commande, classés par thème. Chaque script décrit son usage dans sa
+docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est dans
+[docs/GUIDE.md](../docs/GUIDE.md) ; la baseline de stadification se lance depuis
+[run_baseline.py](../run_baseline.py) à la racine.
+
+## Données
+
+| Script | Rôle |
+|---|---|
+| `download_physionet2018.py` | Télécharge un sous-ensemble de PhysioNet/CinC 2018 (PSG et stades) |
+| `generate_synthetic_physionet2018.py` | Jeu synthétique au format PhysioNet 2018, pour les tests |
+| `download_psg_audio.py` | PSG-Audio (ScienceDB) sans le son : EDF allégée et annotations `.rml` |
+| `check_psg_audio_headers.py` | Qualifie les EDF PSG-Audio assemblées d'après les en-têtes source |
+| `reject_psg_audio_nights.py` | Exclusions PSG-Audio fixées au plan du 19-11 (`<sujet>.skipped`) |
+| `freeze_nsrr_subjects.py` | Listes figées des nuits NSRR (MESA, SHHS-1) |
+| `inspect_night_signals.py` | Contrôle visuel des signaux bruts de quelques nuits |
+
+## Embeddings
+
+| Script | Rôle |
+|---|---|
+| `embed_osf_physionet2018.py` | Embeddings OSF sur PhysioNet 2018, mêmes fenêtres que SleepFM |
+| `embed_raw_grid.py` | Embeddings SleepFM sur une grille fixe de 30 s (PSG brute) |
+| `embed_nsrr.py` | Embeddings SleepFM et OSF des cohortes externes (MESA, SHHS-1, UCDDB, PSG-Audio) |
+| `run_nsrr_local.py` | Variante locale (ce PC) du notebook Kaggle NSRR |
+| `merge_embedding_parts.py` | Fusion des parties Kaggle, contrôles et liste de rattrapage |
+| `compare_embedding_caches.py` | Compare deux dossiers d'embeddings sur leurs sujets communs |
+| `check_osf_checkpoint.py`, `check_osf_input.py` | Contrôles du checkpoint et des entrées OSF |
+
+## Stadification (PhysioNet 2018)
+
+| Script | Rôle |
+|---|---|
+| `confirm_frozen_models.py` | Confirmation sur les 494 sujets réservés (passage unique) |
+| `ablation_modalites.py`, `ablation_sequence.py` | Ablation des capteurs et du contexte temporel |
+| `compare_weighted_sequence.py`, `compare_test_nights.py` | Variantes de sonde, nuits de test difficiles |
+| `analyse_errors.py`, `eeg_spectra_by_group.py`, `embedding_block_variance.py` | Analyses d'erreurs et descriptives |
+| `compare_osf_sleepfm.py` | Comparaison exploratoire SleepFM / OSF |
+| `predict_night.py`, `predict_raw_night.py` | Prédiction d'une nuit (annotée ou brute) avec des sondes exportées |
+| `evaluate_raw_grid.py`, `evaluate_grid_transitions.py`, `analyse_stage_boundaries.py` | Évaluation sur PSG brute |
+| `consolidate_results.py` | Tableau consolidé des métriques déjà enregistrées |
+| `demo_night.py` | Page HTML d'une nuit de test |
+
+## Respiration et apnée
+
+| Script | Rôle |
+|---|---|
+| `respiratory_baseline.py`, `compare_respiratory_osf.py` | Sondes respiratoires SleepFM et OSF |
+| `evaluate_respiratory_thresholds.py`, `analyse_threshold_stability.py` | Seuils choisis sur validation, stabilité |
+| `evaluate_respiratory_events.py`, `analyse_respiratory_runs.py`, `analyse_respiratory_errors.py` | Événements, séquences, erreurs |
+| `respiratory_amplitude_physionet2018.py`, `robustness_sleepfm_channels.py` | Amplitude des voies, robustesse aux canaux |
+| `estimate_respiratory_ahi.py` | IAH ≥ 15 par nuit sur PhysioNet (règle figée) |
+| `secondary_reading_ahi.py` | Seconde lecture (hors plan) depuis les nuits archivées |
+| `select_hypopnea_review.py`, `build_hypopnea_review.py`, `analyze_hypopnea_review.py` | Relecture des hypopnées par le médecin |
+
+## Cohortes externes : évaluation
+
+| Script | Rôle |
+|---|---|
+| `evaluate_nsrr_ahi.py` | Confirmation de l'IAH ≥ 15 (MESA, SHHS-1, UCDDB, PSG-Audio), un seul passage |
+| `after_extraction.py` | Une commande : couverture, statut, précontrôle, puis évaluation et rapport sur demande |
+| `report_ahi.py` | Rapport Markdown agrégé d'une évaluation |

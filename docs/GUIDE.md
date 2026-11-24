@@ -14,7 +14,8 @@ bash scripts/setup_sleepfm.sh         # clone le code officiel SleepFM dans thir
 
 Python 3.11 ou plus : les modèles figés sont enregistrés avec scikit-learn 1.9.1, qui n'existe pas
 pour Python 3.10. `requirements.txt` borne chaque dépendance à la version majeure validée
-(Mac Intel, Colab et Windows 11) et scikit-learn à la série 1.9.
+(Windows 11, CI Linux et Windows, Colab et Kaggle ; Mac Intel jusqu'au 16 novembre 2026) et
+scikit-learn à la série 1.9. Versions exactes de l'environnement local : `requirements-lock-windows.txt`.
 
 Sous Windows (Git Bash), activer avec `source .venv/Scripts/activate` ;
 `pre-commit` n'est pas dans `requirements-dev.txt` (`pip install pre-commit`).
@@ -143,6 +144,17 @@ ce titre au notebook importé pour s'y retrouver.
 | `notebooks/sleepfm_raw_grid_physionet2018.ipynb` | SleepFM — prédiction sur PSG brute, grille fixe (PhysioNet 2018, GPU) | Embeddings des 100 nuits de test sur la grille fixe de 30 s, pour évaluer la prédiction sur PSG brute ; évaluation ensuite en local |
 | `notebooks/sleepfm_osf_physionet2018.ipynb` | SleepFM — embeddings OSF PhysioNet 2018 (comparaison exploratoire, GPU) | Embeddings OSF figés des 500 sujets de développement, mêmes fenêtres que SleepFM (option A de `docs/OSF_COMPARISON.md`) |
 | `notebooks/sleepfm_nsrr_embeddings.ipynb` | SleepFM NSRR embeddings MESA (GPU) | Embeddings SleepFM et OSF de la liste figée NSRR, une partie de 400 nuits par session (`PART`), jeton dans le secret Kaggle `NSRR_TOKEN` ; sortie : un zip par partie |
+
+### Cohortes externes : IAH ≥ 15 (NSRR, UCDDB, PSG-Audio)
+
+La règle d'IAH figée sur PhysioNet 2018 est appliquée telle quelle à quatre cohortes, avec la même
+chaîne : `scripts/embed_nsrr.py --cohort {mesa,shhs1,ucddb,psgaudio}` pour les embeddings, puis
+`scripts/evaluate_nsrr_ahi.py` en un seul passage. UCDDB (25 nuits) est fait
+([plan](plans/Plan%20contr%C3%B4le%20externe%20IAH%20UCDDB%20PSG-Audio%2013-11.md),
+[résultats](RESULTATS.md)) ; PSG-Audio se télécharge sans le son avec
+`scripts/download_psg_audio.py`, puis suit `scripts/after_extraction.py --cohort psgaudio`.
+Droits et lieux de calcul : [DROITS_DONNEES.md](DROITS_DONNEES.md). Index des scripts :
+[scripts/README.md](../scripts/README.md).
 
 **NSRR sans cloud** : `scripts/run_nsrr_local.py` reprend la logique du notebook NSRR sur la machine
 locale (lots de 10 nuits téléchargés depuis sleepdata.org, taille et MD5 vérifiés, embeddings puis EDF
@@ -408,7 +420,7 @@ Vérifie le format des époques extraites (845 époques de 30 s pour
 sonde avec des poids aléatoires : plomberie, pas performance. Sauté si
 `data/processed/train` est absent (CI).
 
-**Mac Intel avec Anaconda** : XGBoost plante ou se bloque une fois que PyTorch a
+**Mac Intel avec Anaconda** (plus utilisé depuis le 16 novembre 2026) : XGBoost plante ou se bloque une fois que PyTorch a
 calculé dans le même processus (deux runtimes OpenMP), même avec `n_jobs=1`.
 `run_baseline.py` le retire donc des sondes sur Mac, avec un avertissement, et
 ses tests y sont sautés. Lancer XGBoost sur Linux (Colab, Kaggle, CI).
