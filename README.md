@@ -78,8 +78,8 @@ Détail : [ROADMAP](docs/ROADMAP.md).
 (HTML à télécharger et ouvrir localement). Commandes dans le [guide](docs/GUIDE.md#baseline-respiratoire-et-démonstration-dune-nuit),
 résultats dans [RESULTATS.md](docs/RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
 
-**Confirmation NSRR de l'IAH (extraction en cours)** : accès NSRR ouvert le 20 novembre ; règle figée
-sur PhysioNet appliquée sans réajustement à MESA puis SHHS-1, en un seul passage ([plan validé](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md)).
+**Confirmation NSRR de l'IAH** : accès NSRR ouvert le 20 novembre ; règle figée
+sur PhysioNet appliquée sans réajustement à MESA, en un seul passage ([plan validé](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md)).
 1. Listes de nuits figées depuis l'index public NSRR : `configs/nsrr_mesa_subjects.json` (2 056 nuits),
    `configs/nsrr_shhs1_subjects.json` (5 793), via `scripts/freeze_nsrr_subjects.py`.
 2. Extraction par parties de 400 nuits sur Kaggle (`notebooks/sleepfm_nsrr_embeddings.ipynb`) ou en local
@@ -88,7 +88,13 @@ sur PhysioNet appliquée sans réajustement à MESA puis SHHS-1, en un seul pass
    `scripts/merge_embedding_parts.py`. Prérequis : accord d'utilisation NSRR compatible avec le lieu de calcul.
 3. Évaluation en local : `scripts/evaluate_nsrr_ahi.py`. Précontrôle sans cible (code et plan commités,
    liste approuvée, contrat d'extraction, caches, concepts XML, CSV officiel), puis marqueur de passage
-   unique dans `results/nsrr_runs/`. Aucun résultat NSRR n'existe à ce jour.
+   unique dans `results/nsrr_runs/`.
+4. **MESA (24 novembre)** : OSF échoue au critère (sensibilité 56 %, spécificité 75 %,
+   [résultats](docs/RESULTATS.md)). Nouveau plan validé par le tuteur
+   ([plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md)) :
+   règle réapprise sur MESA (`scripts/fit_mesa_ahi_rule.py`), confirmée en un seul passage sur un
+   échantillon SHHS-1 de 1 600 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`,
+   `scripts/evaluate_shhs1_rule.py`). Extraction SHHS-1 en cours.
 
 ## Démarrage rapide
 

@@ -59,8 +59,10 @@
   - [x] MESA, parties 1 à 3 extraites et fusionnées (1 600 nuits sur 2 056, 23 novembre), aucune nuit manquante ni rejetée
   - [x] Commande unique après l'extraction (`scripts/after_extraction.py`) : couverture, statut, précontrôle, puis évaluation et rapport agrégé sur demande (23 novembre)
   - [x] MESA complète : parties 4 et 5 et rattrapage de la partie 4, 2 056 nuits sur 2 056, aucune rejetée ; précontrôle réussi (23 novembre)
-  - [ ] Évaluation MESA en un seul passage (après accord)
-  - [ ] SHHS-1 (15 parties, calendrier à arbitrer avec le quota Kaggle)
-- [ ] Contrôle externe PSG-Audio : 141 patients téléchargés sur 287 et 122 extraits (23 novembre, serveur ScienceDB lent)
+  - [x] Évaluation MESA en un seul passage (24 novembre) : OSF échoue au critère (sensibilité 56 %, spécificité 75 %), verdict définitif
+  - [x] Plan du 24 novembre validé par le tuteur : règle réapprise sur MESA (candidat B, figée le 24 novembre), confirmation sur un échantillon SHHS-1 de 1 600 nuits
+  - [x] Lecture des EDF SHHS-1 corrigée (deux voies de débit, SaO2 sans unité ; 24 novembre)
+  - [ ] SHHS-1 : 4 parties de 400 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`), puis passage unique après accord
+- [ ] Contrôle externe PSG-Audio : 142 patients téléchargés sur 287, tous extraits (24 novembre, serveur ScienceDB en panne : erreurs 502/504)
 - [ ] Baseline mesurée sur cette tâche
 - [ ] Note de synthèse pour décision sur la phase 2
