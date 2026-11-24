@@ -113,3 +113,43 @@ Plan validé le 24 novembre 2026, avant tout calcul, avec les propositions reten
 - candidats A et B et règle de choix inchangés ;
 - confirmation sur un sous-échantillon SHHS-1 de 1 600 nuits, tiré au sort (graine 42) dans la liste
   figée du 13 novembre, sans lecture d'aucun label : `configs/nsrr_shhs1_sample1600.json`.
+
+## Précisions d'exécution (24 novembre 2026, avant tout calcul)
+
+Ces précisions ne changent aucune décision du plan.
+
+- **Nuits** : les 2 053 nuits évaluées lors du passage MESA du 24 novembre, lues dans l'archive des
+  nuits de ce passage (empreinte contrôlée par le rapport). Une nuit sans `ahi_a0h3` est écartée et
+  comptée.
+- **Plis** : 5 plis tirés sur les nuits (une nuit par participant), mélangés avec la graine 42 ; les
+  mêmes plis servent aux deux candidats et aux comparaisons de référence.
+- **Candidat B** :
+  - fenêtres étiquetées comme sur PhysioNet : positives si elles recouvrent au moins 10 s
+    d'événement, négatives si elles n'en recouvrent aucun, ignorées sinon ;
+  - pondération équilibrée des classes, calculée sur les fenêtres d'apprentissage ;
+  - seuil de fenêtre choisi au F1 maximal sur les probabilités des fenêtres d'apprentissage, comme
+    `select_threshold` sur PhysioNet ;
+  - `x` est calculé sur toutes les fenêtres de la nuit, comme pour la règle du 13 novembre.
+- **Critère du choix** : moyenne de la sensibilité et de la spécificité calculée une seule fois, sur
+  l'ensemble des prédictions hors pli.
+- **Comparaisons de référence** : la démographie est une régression logistique (variables réduites
+  sur l'apprentissage) ; l'ODI est utilisé tel quel comme score. AUC hors pli sur MESA.
+- **Sorties** : la règle figée (modèle, seuil, `a`, `b`) et les valeurs par nuit restent dans
+  `prive/regle_mesa/`, car elles sont dérivées de données NSRR. Seul le résumé agrégé est publié.
+
+## Correspondance des variables SHHS-1 (24 novembre 2026, dictionnaire NSRR seulement)
+
+Relevé sur les pages publiques du dictionnaire NSRR, sans lire aucune valeur SHHS-1.
+
+| Rôle | MESA | SHHS-1 | Transformation |
+|---|---|---|---|
+| Âge (années) | `sleepage5c` | `age_s1` (90 = 90 ans ou plus) | aucune |
+| Sexe | `gender1` (0 femme, 1 homme) | `gender` (1 homme, 2 femme) | SHHS-1 : homme = 1 si `gender` = 1, sinon 0 |
+| IMC (kg/m²) | `bmi5c` | `bmi_s1` | aucune |
+| ODI 3 % (par heure de sommeil) | `odi35` | `ndes3ph` (nombre total de désaturations ≥ 3 %) | `ndes3ph / (slpprdp / 60)`, `slpprdp` = temps total de sommeil en minutes |
+
+- **Démographie** : la régression logistique est ajustée une seule fois sur les 2 049 nuits MESA
+  complètes, avec les variables réduites sur MESA. Elle est ensuite appliquée telle quelle à SHHS-1.
+- **ODI SHHS-1** : le nombre de désaturations est rapporté au temps de sommeil, pour suivre la
+  définition de `odi35`. Si le dictionnaire montre que `ndes3ph` ne compte pas seulement le sommeil,
+  l'écart sera signalé, sans changer le calcul.
