@@ -1,4 +1,6 @@
-# Bornes = versions majeures validées (Mac Intel, Colab). Mettre à jour après test.
+# Bornes = versions majeures validées (Windows 11 et CI Linux/Windows ; Colab et Kaggle pour le GPU ;
+# Mac Intel jusqu'au 16-11, voir la ligne NumPy ci-dessous). Mettre à jour après test.
+# Versions exactes de l'environnement local : requirements-lock-windows.txt.
 torch>=2.2,<3
 numpy>=1.24,<3
 numpy<2; sys_platform == "darwin" and platform_machine == "x86_64"  # torch s'arrête à 2.2.x sur Mac Intel, compilé contre NumPy 1.x

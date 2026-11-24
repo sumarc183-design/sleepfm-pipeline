@@ -1,7 +1,7 @@
 [project]
 name = "sleepfm-pipeline"
 version = "0.2.0"
-description = "Reproduction et évaluation de SleepFM (modèle fondamental du sommeil) sur PhysioNet 2018 : embeddings figés, sondes et stadification 5 classes."
+description = "Reproduction et évaluation de SleepFM (modèle fondamental du sommeil) : embeddings figés et sondes, stadification 5 classes sur PhysioNet 2018, comparaison à OSF et estimation de l'IAH (apnée du sommeil) contrôlée sur des cohortes externes."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Marc Su" }]
@@ -9,7 +9,7 @@ license = { file = "LICENSE" }
 
 [tool.ruff]
 line-length = 120
-target-version = "py310"
+target-version = "py311"
 extend-exclude = ["third_party", "data", "notebooks"]
 
 [tool.ruff.lint]
