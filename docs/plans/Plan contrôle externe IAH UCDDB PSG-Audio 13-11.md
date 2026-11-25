@@ -122,3 +122,10 @@ Vérifié sur le dépôt (index public, en-tête d'une EDF, deux `.rml`, README 
 - **Téléchargement** : le serveur sert les plages multiples ; seules les voies non audio sont
   récupérées (environ 100 Mo par patient au lieu de 3 Go), tranches recollées après contrôle de
   continuité, MD5 du `.rml` vérifié (`scripts/download_psg_audio.py`).
+
+## Décision du tuteur (25 novembre 2026, date butoir PSG-Audio)
+
+Le téléchargement depuis ScienceDB s'arrête le 18 décembre 2026, pour évaluer avant J60. Le passage
+porte sur les patients obtenus à cette date, pris dans l'ordre aléatoire figé : s'arrêter n'introduit
+donc pas de biais de sélection. Si une classe compte moins de 80 nuits, le verdict est « non
+concluant », comme le prévoit la règle du 18 novembre.

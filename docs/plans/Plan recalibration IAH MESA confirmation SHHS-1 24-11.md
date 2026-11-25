@@ -204,3 +204,10 @@ embeddings SHHS-1 porteront la nouvelle empreinte, celle qu'attend l'évaluateur
 **Effectif.** Environ 13 % de nuits plates sur ces 400 laisse prévoir environ 1 390 nuits
 évaluables sur 1 600. Le critère de 80 nuits par classe reste atteignable. Le verdict, la règle et
 le seuil ne changent pas.
+
+## Décision du tuteur (25 novembre 2026, nuits refusées)
+
+Les nuits de l'échantillon refusées à l'extraction (voie de débit, thorax ou abdomen plats, voie de
+débit absente) restent des exclusions déclarées, comptées par motif. Elles ne sont jamais remplacées
+par d'autres nuits : un nouveau tirage, fait après avoir vu une partie des données, casserait
+l'échantillon préenregistré. Le refus porte sur les signaux seuls, sans lecture des labels.
