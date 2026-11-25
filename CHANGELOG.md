@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (25 novembre 2026, relecture des hypopnées)
+- `results/hypopnea_review_judgments.csv` et `results/hypopnea_review_answers.json` : réponses du médecin
+  relecteur aux questions 1 à 3 sur les 40 fenêtres, et leur synthèse par groupe. Note J90 complétée.
+
 ### Ajouté (25 novembre 2026, rapport SHHS-1)
 - `scripts/report_ahi.py` met en forme le rapport du passage SHHS-1 (`kind = shhs1_mesa_rule_confirmation`) :
   effectifs, règle figée, critère avec IC exact et bootstrap, verdict, autres références, comparaisons

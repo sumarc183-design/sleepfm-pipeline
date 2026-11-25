@@ -22,8 +22,8 @@ est-il le meilleur choix face à OSF, un modèle concurrent ?
 | PhysioNet 2018 (494 sujets jamais ouverts) | 494 | Confirmation de la stadification | Fait (9 nov.) |
 | UCDDB (Dublin) | 25 | Contrôle externe de l'IAH, descriptif | Fait (13 nov.) |
 | MESA (NSRR) | 2 056 | Confirmation de l'IAH, puis apprentissage de la règle réapprise ; stadification | IAH fait (24 nov.) ; stadification [à venir] |
-| SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | [à venir] |
-| PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | [à venir] |
+| SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | [à venir] ; nuits refusées déclarées, jamais remplacées |
+| PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | [à venir] ; patients obtenus au 18 décembre |
 
 Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés sont publics.
 
@@ -85,14 +85,26 @@ PSG-Audio, seul OSF est jugé.
   67 % de spécificité contre `ahi_a0h3`, AUC 0,83. L'oxymétrie seule (ODI) atteint 0,98, en partie
   par construction, alors qu'OSF ne reçoit pas la SpO2.
 
-**Hypopnées** [à venir] : relecture à l'aveugle de 40 fenêtres par un médecin, page prête depuis le
-17 novembre.
+**Hypopnées** : relecture à l'aveugle de 40 fenêtres PhysioNet par un médecin (25 novembre),
+descriptive.
+
+| Groupe | Fenêtres | Hypopnée nette (critères AASM) | Signal de mauvaise qualité |
+|---|---|---|---|
+| Hypopnées manquées par OSF | 20 | 3 | 9 |
+| Hypopnées détectées par OSF | 10 | 1 | 8 |
+| Fausses alertes d'OSF | 10 | 1 (événement vu) | 7 |
+
+- La plupart des réponses sont « incertain ». La relecture ne dit pas si les hypopnées manquées sont
+  de vraies hypopnées. Elle montre surtout que le signal respiratoire de ces fenêtres est souvent
+  difficile à lire, y compris pour un médecin.
+- Le tirage des fenêtres ne peut pas être vérifié par empreinte (page antérieure au 19 novembre).
 
 ## 5. Limites
 
 - Une seule graine pour les sondes respiratoires, mais ce sont des logistiques, dont l'apprentissage
   ne dépend pas de la graine. La sensibilité au choix des nuits de calibration est déjà décrite :
-  stabilité des seuils, 12 novembre.
+  stabilité des seuils, 12 novembre. Variabilité selon les nuits de validation : [à venir] (plan du
+  25 novembre).
 - Définitions des hypopnées différentes selon les cohortes (3 % ou 4 % de désaturation,
   micro-réveils).
 - OSF n'utilise pas la SpO2, qui porte une grande partie du signal de l'apnée.

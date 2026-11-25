@@ -1,0 +1,97 @@
+{
+  "clear_hypopnea_criteria_met": {
+    "A": {
+      "n": 3,
+      "part": 0.15,
+      "total": 20
+    },
+    "B": {
+      "n": 1,
+      "part": 0.1,
+      "total": 10
+    }
+  },
+  "counts": {
+    "A": {
+      "q1_evenement": {
+        "aucun": 5,
+        "hypopnée": 5,
+        "incertain": 10
+      },
+      "q2_criteres_aasm": {
+        "incertain": 12,
+        "non": 5,
+        "oui": 3
+      },
+      "q3_qualite": {
+        "artefact": 9,
+        "bonne": 11
+      }
+    },
+    "B": {
+      "q1_evenement": {
+        "hypopnée": 2,
+        "incertain": 8
+      },
+      "q2_criteres_aasm": {
+        "incertain": 8,
+        "non": 1,
+        "oui": 1
+      },
+      "q3_qualite": {
+        "artefact": 6,
+        "bonne": 2,
+        "capteur décroché": 2
+      }
+    },
+    "C": {
+      "q1_evenement": {
+        "aucun": 3,
+        "hypopnée": 1,
+        "incertain": 6
+      },
+      "q2_criteres_aasm": {
+        "incertain": 6,
+        "non": 3,
+        "oui": 1
+      },
+      "q3_qualite": {
+        "artefact": 5,
+        "bonne": 3,
+        "capteur décroché": 2
+      }
+    }
+  },
+  "event_seen_in_false_alarms": {
+    "n": 1,
+    "part": 0.1,
+    "total": 10
+  },
+  "kind": "hypopnea_review_answers",
+  "plan_sha256": "b49fd11db0753d9b71b49d456fff59f3667e2c0ef54c4cf57c9bf5ebca4ff2d2",
+  "poor_signal": {
+    "A": {
+      "n": 9,
+      "part": 0.45,
+      "total": 20
+    },
+    "B": {
+      "n": 8,
+      "part": 0.8,
+      "total": 10
+    },
+    "C": {
+      "n": 7,
+      "part": 0.7,
+      "total": 10
+    }
+  },
+  "reviewers": [
+    "médecin relecteur"
+  ],
+  "sample_check": "non vérifiable : CSV sans empreinte du tirage (page antérieure au 19-11)",
+  "source_sha256": {
+    "answers": "50aecd835f326295b70567d560dfe36b665d5993e34473bfe857500a9cee1f8c",
+    "sample": "d686cc6e87b9b6c8c00920d9e3ab2da1e48eaaf465fb00b251ac3cc7cff00d55"
+  }
+}

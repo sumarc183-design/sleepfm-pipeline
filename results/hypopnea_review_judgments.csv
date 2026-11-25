@@ -1,0 +1,41 @@
+fenetre,q1_evenement,q2_criteres_aasm,q3_qualite,commentaire,relecteur
+F01,incertain,incertain,artefact,,médecin relecteur
+F02,aucun,non,artefact,,médecin relecteur
+F03,incertain,incertain,artefact,,médecin relecteur
+F04,incertain,incertain,bonne,,médecin relecteur
+F05,incertain,incertain,artefact,,médecin relecteur
+F06,aucun,non,artefact,,médecin relecteur
+F07,hypopnée,non,bonne,,médecin relecteur
+F08,incertain,incertain,artefact,,médecin relecteur
+F09,hypopnée,oui,bonne,,médecin relecteur
+F10,hypopnée,oui,artefact,,médecin relecteur
+F11,hypopnée,incertain,bonne,,médecin relecteur
+F12,incertain,incertain,capteur décroché,,médecin relecteur
+F13,incertain,incertain,artefact,,médecin relecteur
+F14,aucun,non,bonne,,médecin relecteur
+F15,hypopnée,oui,bonne,,médecin relecteur
+F16,incertain,incertain,artefact,,médecin relecteur
+F17,aucun,non,bonne,,médecin relecteur
+F18,aucun,non,artefact,,médecin relecteur
+F19,incertain,incertain,artefact,,médecin relecteur
+F20,incertain,incertain,bonne,,médecin relecteur
+F21,incertain,incertain,artefact,,médecin relecteur
+F22,hypopnée,oui,bonne,,médecin relecteur
+F23,incertain,incertain,artefact,,médecin relecteur
+F24,incertain,incertain,capteur décroché,,médecin relecteur
+F25,incertain,incertain,artefact,,médecin relecteur
+F26,hypopnée,oui,bonne,,médecin relecteur
+F27,incertain,incertain,artefact,,médecin relecteur
+F28,aucun,non,bonne,,médecin relecteur
+F29,incertain,incertain,artefact,,médecin relecteur
+F30,incertain,incertain,artefact,,médecin relecteur
+F31,incertain,incertain,artefact,,médecin relecteur
+F32,incertain,incertain,bonne,,médecin relecteur
+F33,hypopnée,incertain,bonne,,médecin relecteur
+F34,incertain,incertain,bonne,,médecin relecteur
+F35,incertain,incertain,capteur décroché,,médecin relecteur
+F36,incertain,incertain,artefact,,médecin relecteur
+F37,incertain,incertain,bonne,,médecin relecteur
+F38,aucun,non,bonne,,médecin relecteur
+F39,incertain,incertain,capteur décroché,,médecin relecteur
+F40,aucun,non,artefact,,médecin relecteur
