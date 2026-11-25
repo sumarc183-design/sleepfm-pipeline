@@ -1,0 +1,109 @@
+# Note de synthèse SleepFM — J90 (30 janvier 2027)
+
+**Brouillon, squelette du 25 novembre 2026.** Les chiffres présents sont déjà publiés dans
+[RESULTATS.md](RESULTATS.md). Les passages marqués **[à venir]** attendent un calcul planifié. Un
+résultat n'entre dans cette note qu'une fois son passage fait, et un échec y figure comme les succès.
+
+## 1. Question
+
+Un modèle de fondation du sommeil, appliqué sans réentraînement à des polysomnographies d'autres
+centres, permet-il de stadifier le sommeil et de repérer l'apnée du sommeil (IAH ≥ 15) ? Et SleepFM
+est-il le meilleur choix face à OSF, un modèle concurrent ?
+
+- **J30, reproduction** : SleepFM sur PhysioNet 2018, comparé à l'article.
+- **J60, comparaison** : SleepFM contre OSF, sur PhysioNet 2018 puis sur MESA.
+- **J90, différenciation** : l'apnée, la tâche retenue avec le tuteur le 12 novembre.
+
+## 2. Données
+
+| Cohorte | Nuits | Rôle | Statut |
+|---|---|---|---|
+| PhysioNet 2018 (500 sujets) | 400 apprentissage, 100 test | Reproduction, sondes, règles figées | Fait |
+| PhysioNet 2018 (494 sujets jamais ouverts) | 494 | Confirmation de la stadification | Fait (9 nov.) |
+| UCDDB (Dublin) | 25 | Contrôle externe de l'IAH, descriptif | Fait (13 nov.) |
+| MESA (NSRR) | 2 056 | Confirmation de l'IAH, puis apprentissage de la règle réapprise ; stadification | IAH fait (24 nov.) ; stadification [à venir] |
+| SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | [à venir] |
+| PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | [à venir] |
+
+Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés sont publics.
+
+## 3. Méthode commune
+
+- Embeddings figés, sans réentraînement des modèles de fondation : sondes linéaires ou BiGRU par-dessus.
+- Plans écrits et validés **avant** chaque calcul, dans `docs/plans/`, avec leur empreinte.
+- Cohortes de confirmation évaluées **en un seul passage**, avec un marqueur qui interdit un
+  second passage. Aucun seuil n'est réajusté après avoir vu un résultat.
+- Critère pour l'IAH ≥ 15 : bornes basses des IC 95 % de la sensibilité et de la spécificité
+  au-dessus de 60 %. Il faut au moins 80 nuits par classe, sinon le verdict est « non concluant ».
+
+## 4. Résultats
+
+### 4.1 Reproduction (J30, atteint le 9 novembre)
+
+- PhysioNet 2018, 100 nuits de test : κ 0,599 [0,570 ; 0,627] avec la logistique pondérée
+  (baseline officielle), et 0,664 [0,634 ; 0,694] avec le BiGRU.
+- Même ordre de grandeur que l'article : ROC-AUC 0,921, AUPRC 0,750, F1 0,686, contre 0,924 / 0,759 /
+  0,700. Une reproduction stricte n'est pas démontrée (sujets, découpage et sonde de l'article
+  inconnus).
+- **Confirmation sur 494 sujets jamais ouverts** (passage unique) : κ 0,672 contre 0,578, gain du
+  BiGRU +0,094 [+0,086 ; +0,103].
+
+### 4.2 Comparaison SleepFM / OSF (J60)
+
+- **PhysioNet 2018** (critère fixé avant) : OSF au-dessus, κ 0,717 contre 0,664 avec le BiGRU, écart
+  +0,052 [+0,032 ; +0,073], alors que 4 des 12 canaux d'OSF y manquent.
+- **MESA** [à venir] : plan du 25 novembre validé par le tuteur (500 nuits de test, écart de κ avec
+  le BiGRU, transfert des sondes PhysioNet en secondaire). Si OSF est encore au-dessus, la règle du
+  12 novembre s'applique.
+
+### 4.3 Apnée du sommeil (J90)
+
+**Sur PhysioNet 2018 (exploratoire)**
+
+- Fenêtres respiratoires : AP 0,661 pour OSF contre 0,593 pour SleepFM, écart +0,068 [+0,023 ; +0,116].
+  Les hypopnées concentrent les fenêtres manquées.
+- IAH ≥ 15 par nuit (100 nuits de test) : SleepFM 83 % de sensibilité et 74 % de spécificité ; OSF
+  69 % et 83 %. AUC 0,81 contre 0,84, sans différence établie.
+
+**Robustesse** : la respiration enregistrée à basse fréquence (8 à 32 Hz) éteint SleepFM pour
+l'apnée, alors que la perte d'EEG pèse peu. Décision du tuteur (18 novembre) : sur NSRR et
+PSG-Audio, seul OSF est jugé.
+
+**Cohortes externes**
+
+| Cohorte | Nuits | OSF : sensibilité / spécificité | AUC | Verdict |
+|---|---|---|---|---|
+| UCDDB | 25 | 50 % / 100 % | 0,88 | Descriptif |
+| MESA, règle PhysioNet | 2 053 | 56 % [54 ; 59] / 75 % [72 ; 79] | 0,72 | **Échoué** |
+| SHHS-1, règle réapprise sur MESA | ≈ 1 380 évaluables | [à venir] | [à venir] | [à venir] |
+| PSG-Audio | [à venir] | [à venir] | [à venir] | [à venir] |
+
+- OSF classe les nuits mieux que le hasard, mais **sous-estime l'IAH** sur UCDDB comme sur MESA.
+- La définition de la référence pèse lourd : sur MESA, 1 377 nuits positives selon la référence du
+  plan, contre 998 avec l'IAH officiel à 3 % (`ahi_a0h3`).
+- **Règle réapprise sur MESA** (validation croisée, cohorte d'apprentissage) : 84 % de sensibilité et
+  67 % de spécificité contre `ahi_a0h3`, AUC 0,83. L'oxymétrie seule (ODI) atteint 0,98, en partie
+  par construction, alors qu'OSF ne reçoit pas la SpO2.
+
+**Hypopnées** [à venir] : relecture à l'aveugle de 40 fenêtres par un médecin, page prête depuis le
+17 novembre.
+
+## 5. Limites
+
+- Une seule graine pour les sondes respiratoires, mais ce sont des logistiques, dont l'apprentissage
+  ne dépend pas de la graine. La sensibilité au choix des nuits de calibration est déjà décrite :
+  stabilité des seuils, 12 novembre.
+- Définitions des hypopnées différentes selon les cohortes (3 % ou 4 % de désaturation,
+  micro-réveils).
+- OSF n'utilise pas la SpO2, qui porte une grande partie du signal de l'apnée.
+- Calcul sur Kaggle et sur CPU local : les embeddings Kaggle sont vérifiés identiques au calcul local
+  sur MESA.
+
+## 6. Conclusions provisoires (à réécrire après SHHS-1, PSG-Audio et la stadification sur MESA)
+
+- Stadification : SleepFM reproduit l'ordre de grandeur de l'article, mais OSF fait mieux sur
+  PhysioNet 2018. [À confirmer sur MESA.]
+- Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
+  ne passe pas le critère sur MESA avec la règle PhysioNet. [La règle réapprise est jugée sur SHHS-1.]
+- [Recommandation finale à écrire : quel modèle, pour quelle tâche, à quelles conditions
+  d'enregistrement.]
