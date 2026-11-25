@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (25 novembre 2026, stadification sur MESA)
+- `scripts/compare_staging_mesa.py` : comparaison SleepFM / OSF de la stadification sur MESA (plan du
+  25 novembre), mêmes sondes et réglages que sur PhysioNet 2018. Découpage préenregistré vérifié par
+  empreinte, marqueur de passage unique, refus sur du code non commité, prédictions par fenêtre dans
+  `prive/`. Analyses secondaires : 4 classes, F1 par stade, transfert des sondes PhysioNet, κ par
+  catégorie d'IAH.
+
 ### Modifié (24 novembre 2026, lecture des EDF SHHS-1)
 - `src/data/nsrr_channels.py` : SHHS-1 à deux voies de débit, `NEW AIR` (ou `new A/F`) prise avant
   `AIRFLOW`, plate sur ces EDF ; SaO2 sans unité acceptée si les valeurs sont en % (max ≤ 100,
