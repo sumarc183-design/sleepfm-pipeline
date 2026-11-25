@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (25 novembre 2026, rapport SHHS-1)
+- `scripts/report_ahi.py` met en forme le rapport du passage SHHS-1 (`kind = shhs1_mesa_rule_confirmation`) :
+  effectifs, règle figée, critère avec IC exact et bootstrap, verdict, autres références, comparaisons
+  et seconde lecture ; jamais de texte d'erreur, de motif d'exclusion ni d'identifiant de nuit.
+
 ### Ajouté (25 novembre 2026, stadification sur MESA)
 - `scripts/compare_staging_mesa.py` : comparaison SleepFM / OSF de la stadification sur MESA (plan du
   25 novembre), mêmes sondes et réglages que sur PhysioNet 2018. Découpage préenregistré vérifié par

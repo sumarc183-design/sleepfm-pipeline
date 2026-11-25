@@ -1,8 +1,9 @@
 """Rapport Markdown d'une évaluation de l'IAH, prêt à relire avant d'aller dans `docs/RESULTATS.md`.
 
 Schéma accepté : rapports `kind = "nsrr_ahi_confirmation"` écrits par `evaluate_nsrr_ahi.py` (MESA,
-SHHS-1, PSG-Audio, UCDDB). Les autres schémas (rapport exploratoire PhysioNet 2018, par exemple) sont
-refusés avec un message clair.
+SHHS-1, PSG-Audio, UCDDB) et `kind = "shhs1_mesa_rule_confirmation"` écrit par
+`evaluate_shhs1_rule.py` (confirmation de la règle réapprise sur MESA). Les autres schémas (rapport
+exploratoire PhysioNet 2018, par exemple) sont refusés avec un message clair.
 
 Partageable par construction (audit indépendant du 23-11, constats 2 et 5) :
 - seuls des champs agrégés choisis un par un sont lus : effectifs, métriques, intervalles, verdicts ;
@@ -25,6 +26,7 @@ from pathlib import Path
 
 NAMES = {"osf": "OSF", "sleepfm": "SleepFM"}
 ACCEPTED_KIND = "nsrr_ahi_confirmation"
+SHHS1_KIND = "shhs1_mesa_rule_confirmation"
 NOT_COMPUTED = "n.d."
 
 
@@ -151,8 +153,99 @@ def official_lines(report: dict) -> list[str]:
     return lines
 
 
+def shhs1_reference_lines(report: dict) -> list[str]:
+    """Références secondaires et comparaisons de référence ; jamais le texte d'une erreur."""
+    lines = ["| Référence | Nuits | Sensibilité | Spécificité |", "|---|---|---|---|"]
+    labels = {"ahi_a0h4": "IAH officiel à 4 % (`ahi_a0h4`)", "reference_13_novembre": "Référence du plan du 13-11"}
+    secondary = report.get("secondary_references") if isinstance(report.get("secondary_references"), dict) else {}
+    for key, label in labels.items():
+        block = secondary.get(key)
+        if isinstance(block, dict):
+            lines.append(
+                f"| {label} | {count(block.get('nights'))} | {pct(block.get('sensitivity'))} "
+                f"| {pct(block.get('specificity'))} |"
+            )
+    lines += ["", "## Comparaisons de référence (hors verdict)", ""]
+    references = report.get("reference_comparisons")
+    if not isinstance(references, dict) or "error" in references:
+        return [*lines, "Comparaisons en échec (détail dans le rapport JSON)."]
+    lines += [
+        "| Comparateur | Nuits | AUC du comparateur | AUC de la règle, mêmes nuits | Écart règle − comparateur |",
+        "|---|---|---|---|---|",
+    ]
+    for key, label in (("demography", "Démographie (âge, sexe, IMC), ajustée sur MESA"), ("odi", "ODI à 3 %")):
+        block = references.get(key)
+        if not isinstance(block, dict):
+            continue
+        if not isinstance(block.get("auc"), (int, float)):
+            lines.append(f"| {label} | {count(block.get('nights'))} | couverture insuffisante | — | — |")
+            continue
+        diff = block.get("auc_difference_rule_minus_reference_ci95")
+        lines.append(
+            f"| {label} | {count(block.get('nights'))} | {num(block.get('auc'))} "
+            f"| {num(block.get('auc_rule_same_nights'))} | {ci(diff, False).strip() or NOT_COMPUTED} |"
+        )
+    return lines
+
+
+def render_shhs1(report: dict) -> str:
+    """Rapport du passage unique SHHS-1 (règle réapprise sur MESA, plan du 24-11)."""
+    nights = report.get("nights") or {}
+    prim = report.get("primary") or {}
+    boot = prim.get("bootstrap_ci95") or {}
+    exact = report.get("clopper_pearson_ci95") or {}
+    criterion = report.get("success_criterion") or {}
+    by_class = criterion.get("by_class") or {}
+    rule = report.get("rule") or {}
+    evaluated, positives = nights.get("evaluated"), nights.get("positive_15")
+    negatives = evaluated - positives if isinstance(evaluated, int) and isinstance(positives, int) else None
+    reference = prim.get("reference") if prim.get("reference") in ("ahi_a0h3", "ahi_a0h4") else "référence"
+    verdict = criterion.get("verdict") if isinstance(criterion.get("verdict"), str) else NOT_COMPUTED
+    lower = criterion.get("lower_bound")
+    lines = [
+        "# Confirmation sur SHHS-1 de la règle d'IAH réapprise sur MESA",
+        "",
+        f"Passage unique, plan du 24 novembre 2026. Référence principale : IAH officiel `{reference}`, seuil 15.",
+        "",
+        f"- Échantillon : {count(nights.get('sample'))} nuits ; évaluées : {count(evaluated)} ; "
+        f"exclues : {count(nights.get('excluded'))}.",
+        f"- Nuits positives (IAH ≥ 15) : {count(positives)} ; négatives : {count(negatives)}.",
+        f"- Règle figée sur MESA : seuil de fenêtre {num(rule.get('threshold'), 4)}, "
+        f"IAH estimé = {num(rule.get('a'), 3)} + {num(rule.get('b'), 3)} × taux de fenêtres positives.",
+        "",
+        "## Critère du plan",
+        "",
+        f"Les deux bornes basses de l'IC 95 % doivent dépasser {pct(lower)}, avec au moins "
+        f"{count(criterion.get('min_nights_per_class'))} nuits par classe.",
+        "",
+        "| Mesure | Valeur | IC 95 % exact | IC 95 % bootstrap | Verdict |",
+        "|---|---|---|---|---|",
+        f"| Sensibilité | {pct(prim.get('sensitivity'))} | {ci(exact.get('sensitivity')).strip()} "
+        f"| {ci(boot.get('sensitivity')).strip()} | {by_class.get('sensitivity', NOT_COMPUTED)} |",
+        f"| Spécificité | {pct(prim.get('specificity'))} | {ci(exact.get('specificity')).strip()} "
+        f"| {ci(boot.get('specificity')).strip()} | {by_class.get('specificity', NOT_COMPUTED)} |",
+        f"| AUC de l'IAH estimé | {num(prim.get('auc'))} | — | {ci(boot.get('auc'), False).strip()} | — |",
+        "",
+        f"**Verdict** : {verdict}",
+        "",
+        "## Autres références (hors verdict)",
+        "",
+        *shhs1_reference_lines(report),
+        "",
+        "## Seconde lecture (hors plan, n'entre dans aucun verdict)",
+        "",
+        *secondary_table(
+            report.get("secondary_reading"), "intégrée au rapport" if "secondary_reading" in report else "absente"
+        ),
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def render(report_path: Path) -> str:
     report = json.loads(report_path.read_text(encoding="utf-8"))
+    if report.get("kind") == SHHS1_KIND:
+        return render_shhs1(report)
     if report.get("kind") != ACCEPTED_KIND:
         raise ValueError(f"{report_path.name} : schéma non pris en charge (attendu kind = {ACCEPTED_KIND})")
     nights = report["nights"]
