@@ -127,3 +127,10 @@ def test_shhs1_rattrapage_limited_to_sample_part(tmp_path):
     (tmp_path / f"{sample[0]}.json").write_text("{}", encoding="utf-8")
     out = merge.rattrapage("shhs1", tmp_path, [0], "essai")
     assert out["subjects"] == sample[1:400]
+
+
+def test_part_order_finds_psgaudio_frozen_list():
+    from scripts.merge_embedding_parts import part_order
+
+    assert len(part_order("psgaudio")) == 287
+    assert len(part_order("shhs1")) == 1600 and len(part_order("mesa")) == 2056

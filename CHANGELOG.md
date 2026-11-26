@@ -10,6 +10,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   l'ancien cache est refusé depuis le changement de contrat du 24-11).
 - `scripts/reject_psg_audio_nights.py` : exclusion « en-tête EDF illisible » (champ numérique en octets
   nuls), plan PSG-Audio complété le 26-11. Les autres échecs de lecture restent repris, pas exclus.
+- `scripts/merge_embedding_parts.py` : la couverture trouve aussi la liste figée PSG-Audio
+  (`configs/psgaudio_subjects.json`), qui n'a pas le préfixe `nsrr_`.
 
 ### Ajouté (25 novembre 2026, relecture des hypopnées)
 - `results/hypopnea_review_judgments.csv` et `results/hypopnea_review_answers.json` : réponses du médecin

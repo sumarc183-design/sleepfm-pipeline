@@ -94,9 +94,11 @@ def check_pairs(names: set[str], present: set[str] = frozenset()) -> None:
 
 def part_order(cohort: str) -> list[str]:
     """Nuits dans l'ordre des parties Kaggle : l'échantillon s'il existe (SHHS-1, plan du 24-11), sinon
-    la liste figée de la cohorte."""
-    sample = ROOT / f"configs/nsrr_{cohort}_sample1600.json"
-    path = sample if sample.exists() else ROOT / f"configs/nsrr_{cohort}_subjects.json"
+    la liste figée de la cohorte (`nsrr_<cohorte>` pour NSRR, `<cohorte>` pour PSG-Audio)."""
+    candidates = [f"nsrr_{cohort}_sample1600.json", f"nsrr_{cohort}_subjects.json", f"{cohort}_subjects.json"]
+    path = next((ROOT / "configs" / name for name in candidates if (ROOT / "configs" / name).exists()), None)
+    if path is None:
+        raise FileNotFoundError(f"Aucune liste figée pour la cohorte {cohort}")
     return json.loads(path.read_text(encoding="utf-8"))["subjects"]
 
 
