@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (26 novembre 2026, variabilité des nuits de validation)
+- `scripts/respiratory_partition_variability.py` : la graine 42 recalculée sur la machine sert de
+  référence (décision du tuteur) ; l'écart avec le résultat du 12-11 est rapporté au lieu d'arrêter.
+
 ### Résultats (26 novembre 2026, PSG-Audio)
 - Marqueur `results/nsrr_runs/psgaudio-…-physionet_median_v2.json` : passage unique sur 284 nuits,
   OSF non concluant faute de nuits négatives (10). Chiffres agrégés dans `docs/RESULTATS.md` et la

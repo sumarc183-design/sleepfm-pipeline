@@ -139,3 +139,7 @@ C'est un défaut du fichier source, pas du réseau : la nuit est exclue pour « 
 motif ajouté à `scripts/reject_psg_audio_nights.py`. La décision porte sur l'en-tête seul, sans
 lecture de signal, d'annotation ni de résultat. Elle est signalée au tuteur. Le passage porte donc sur
 284 patients, le téléchargement étant complet bien avant la date butoir du 18 décembre.
+
+## Décision du tuteur (26 novembre 2026)
+
+Exclusion du patient 00001339-100507 pour en-tête EDF illisible confirmée.

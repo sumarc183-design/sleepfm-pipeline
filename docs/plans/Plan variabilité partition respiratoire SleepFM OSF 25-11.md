@@ -50,3 +50,14 @@ pas une confirmation.
 
 Plan validé tel quel, après la stadification sur MESA. Script :
 `scripts/respiratory_partition_variability.py`, lancé une fois, sur du code commité.
+
+## Décision du tuteur (26 novembre 2026, reproduction de la graine 42)
+
+Premier lancement, le 26 au matin : arrêt au contrôle de départ, aucun résultat écrit. Recalculée sur
+le PC Windows (numpy 2.5), la graine 42 ne redonne pas exactement le résultat du 12 novembre, calculé
+sur le Mac (numpy 1.26) : seuil OSF 0,804 au lieu de 0,764, seuil SleepFM 0,691 au lieu de 0,693.
+Le tuteur accepte la modification proposée :
+- la référence devient la graine 42 recalculée sur le PC ; les 5 tirages y sont tous calculés ;
+- l'écart avec le résultat publié est rapporté tel quel, comme constat de reproductibilité entre
+  machines (`recomputed_minus_published_seed_42` dans la sortie) ;
+- le reste du plan (mesures, lecture fixée avant) ne change pas.

@@ -2,7 +2,8 @@
 
 Plan du 25 novembre 2026. Seul change le tirage des 40 nuits de validation parmi les 400 nuits
 d'apprentissage (graines 42, 1, 2, 3, 4). Test, labels, embeddings, sonde, règle de seuil et
-bootstrap sont ceux du 12 novembre. La graine 42 doit redonner le résultat publié, sinon arrêt.
+bootstrap sont ceux du 12 novembre. La graine 42 recalculée ici sert de référence (décision du
+tuteur, 26-11) ; son écart avec le résultat publié est rapporté.
 Analyse descriptive sur PhysioNet 2018 : aucune donnée NSRR, aucun des 494 sujets de confirmation.
 """
 
@@ -83,18 +84,27 @@ def fit_and_threshold(loader, parts: dict) -> tuple[LogisticRegression, float, b
     return model, threshold, converged
 
 
-def check_published(seed_result: dict, published: dict) -> None:
-    for name in ("sleepfm", "osf"):
-        if abs(seed_result["thresholds"][name] - published["thresholds"][name]) > TOLERANCE or any(
-            abs(seed_result["metrics"][name][k] - published["metrics"][name][k]) > TOLERANCE
-            for k in ("average_precision", "sensitivity", "precision")
-        ):
-            raise ValueError(f"Graine 42 : {name} ne redonne pas le résultat publié, analyse arrêtée")
-    if (
-        abs(seed_result["difference_osf_minus_sleepfm"] - published["primary"]["difference_osf_minus_sleepfm"])
-        > TOLERANCE
-    ):
-        raise ValueError("Graine 42 : écart publié non retrouvé, analyse arrêtée")
+def compare_published(seed_result: dict, published: dict) -> dict:
+    """Décision du tuteur (26-11) : la graine 42 recalculée sur cette machine sert de référence.
+
+    L'écart avec le résultat du 12-11 (autre machine, autre numpy) est rapporté, pas bloquant.
+    """
+    gaps = {
+        name: {
+            "threshold": seed_result["thresholds"][name] - published["thresholds"][name],
+            **{
+                k: seed_result["metrics"][name][k] - published["metrics"][name][k]
+                for k in ("average_precision", "sensitivity", "precision")
+            },
+        }
+        for name in ("sleepfm", "osf")
+    }
+    gaps["difference_osf_minus_sleepfm"] = (
+        seed_result["difference_osf_minus_sleepfm"] - published["primary"]["difference_osf_minus_sleepfm"]
+    )
+    values = [v for name in ("sleepfm", "osf") for v in gaps[name].values()] + [gaps["difference_osf_minus_sleepfm"]]
+    gaps["identical"] = all(abs(v) <= TOLERANCE for v in values)
+    return gaps
 
 
 def run(args) -> dict:
@@ -150,7 +160,7 @@ def run(args) -> dict:
             },
         }
         if seed == PUBLISHED_SEED:
-            check_published(result, published)
+            reproduction = compare_published(result, published)
         draws.append(result)
         print(f"Graine {seed} : écart {result['difference_osf_minus_sleepfm']:+.4f} {result['ci95']}", flush=True)
     cis = [d["ci95"] for d in draws]
@@ -160,6 +170,8 @@ def run(args) -> dict:
         "published_sha256": file_sha256(args.published),
         "split_sha256": file_sha256(args.split_file),
         "seeds": list(SEEDS),
+        "reference": "graine 42 recalculée sur cette machine (décision du tuteur, 26-11)",
+        "recomputed_minus_published_seed_42": reproduction,
         "test_epochs": int(len(y_test)),
         "test_subjects": len(test),
         "draws": draws,

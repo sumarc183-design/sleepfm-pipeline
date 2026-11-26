@@ -1,7 +1,5 @@
 """Variabilité selon les nuits de validation : fonctions pures, sans donnée PhysioNet."""
 
-import pytest
-
 from scripts import respiratory_partition_variability as rpv
 from scripts.respiratory_baseline import partition_subjects
 
@@ -47,10 +45,10 @@ def published() -> dict:
     }
 
 
-def test_check_published_accepts_identical_and_refuses_drift():
+def test_compare_published_reports_gaps_without_stopping():
     result = published()
     result["difference_osf_minus_sleepfm"] = 0.068
-    rpv.check_published(result, published())
-    result["thresholds"]["osf"] += 1e-6
-    with pytest.raises(ValueError, match="osf"):
-        rpv.check_published(result, published())
+    assert rpv.compare_published(result, published())["identical"] is True
+    result["thresholds"]["osf"] += 0.04
+    gaps = rpv.compare_published(result, published())
+    assert gaps["identical"] is False and abs(gaps["osf"]["threshold"] - 0.04) < 1e-12
