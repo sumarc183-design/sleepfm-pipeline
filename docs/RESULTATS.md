@@ -283,6 +283,34 @@ contre 0,664 pour SleepFM, écart +0,052 [+0,032 ; +0,073]**, et fait mieux sur 
 alors que 4 de ses 12 canaux manquent dans PhysioNet 2018. Résultat exploratoire, à confirmer
 sur MESA ou SHHS : [détail](OSF_COMPARISON.md#option-a--résultat-passage-unique-critère-fixé-avant).
 
+### Confirmation sur MESA (26 novembre 2026) : aucune différence démontrée
+
+Passage unique du [plan du 25 novembre](plans/Plan%20stadification%20SleepFM%20OSF%20MESA%2025-11.md)
+(code `d7e6792`, `results/staging_mesa.json`). Découpage tiré au sort avant tout calcul : 1 556 nuits
+d'apprentissage, 500 de test (629 439 fenêtres, 89 non stadifiées retirées). Mêmes sondes et réglages
+que sur PhysioNet 2018, apprises sur MESA ; IC par bootstrap apparié par nuit (1 000 tirages).
+
+| 500 nuits de test, κ 5 classes | SleepFM | OSF | OSF − SleepFM [IC 95 %] |
+|---|---|---|---|
+| **BiGRU (critère principal)** | **0,772** | **0,766** | **−0,005 [−0,014 ; +0,003]** |
+| Logistique | 0,638 | 0,657 | +0,019 [+0,010 ; +0,028] |
+| BiGRU appris sur PhysioNet, appliqué à MESA | 0,298 | 0,568 | — |
+| Logistique apprise sur PhysioNet, appliquée à MESA | 0,300 | 0,376 | +0,076 [+0,059 ; +0,090] |
+
+- **Critère principal : aucune différence démontrée.** L'avantage d'OSF vu sur PhysioNet 2018
+  (+0,052) ne se retrouve pas sur MESA, où ses 12 canaux sont présents. La règle du 12 novembre,
+  prévue si OSF restait au-dessus, ne s'applique pas.
+- Secondaires : avec le BiGRU, SleepFM a un F1 macro un peu plus haut (0,738 contre 0,710, écart
+  −0,028 [−0,037 ; −0,020]) et un κ 4 classes un peu plus haut (0,826 contre 0,816). Avec la
+  logistique, OSF est un peu au-dessus. Les écarts restent de l'ordre de 0,01 à 0,03.
+- F1 par stade, BiGRU (SleepFM / OSF) : éveil 0,94 / 0,94, N1 0,43 / 0,38, N2 0,83 / 0,83,
+  N3 0,63 / 0,53, REM 0,85 / 0,87.
+- **Les sondes ne se transfèrent pas d'un centre à l'autre** : apprises sur PhysioNet, elles perdent
+  beaucoup sur MESA, surtout SleepFM (κ 0,30). Il faut réapprendre la sonde sur chaque cohorte.
+- κ du BiGRU selon `ahi_a0h3` (SleepFM / OSF) : < 5, 0,785 / 0,800 (110 nuits) ; 5 à 15, 0,787 / 0,769
+  (149) ; 15 à 30, 0,773 / 0,765 (135) ; ≥ 30, 0,727 / 0,723 (106). La stadification se dégrade un
+  peu avec l'apnée, de la même façon pour les deux modèles.
+
 ## Analyses détaillées du run à 100 sujets
 
 Les analyses ci-dessous portent sur le run à 100 sujets du

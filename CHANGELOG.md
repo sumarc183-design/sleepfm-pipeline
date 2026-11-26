@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Résultats (26 novembre 2026, stadification sur MESA)
+- `results/staging_mesa.json` (agrégats seuls) et marqueur `results/nsrr_runs/staging_mesa_25-11.json` :
+  passage unique du plan du 25-11, aucune différence démontrée entre SleepFM et OSF avec le BiGRU.
+  `docs/RESULTATS.md` et la note J90 complétés.
+
 ### Modifié (26 novembre 2026, PSG-Audio)
 - `scripts/after_extraction.py` lit PSG-Audio dans `embeddings/psgaudio_v2` (réextraction du 25-11,
   l'ancien cache est refusé depuis le changement de contrat du 24-11).

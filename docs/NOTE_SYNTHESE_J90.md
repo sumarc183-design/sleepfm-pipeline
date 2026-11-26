@@ -21,7 +21,7 @@ est-il le meilleur choix face à OSF, un modèle concurrent ?
 | PhysioNet 2018 (500 sujets) | 400 apprentissage, 100 test | Reproduction, sondes, règles figées | Fait |
 | PhysioNet 2018 (494 sujets jamais ouverts) | 494 | Confirmation de la stadification | Fait (9 nov.) |
 | UCDDB (Dublin) | 25 | Contrôle externe de l'IAH, descriptif | Fait (13 nov.) |
-| MESA (NSRR) | 2 056 | Confirmation de l'IAH, puis apprentissage de la règle réapprise ; stadification | IAH fait (24 nov.) ; stadification [à venir] |
+| MESA (NSRR) | 2 056 | Confirmation de l'IAH, puis apprentissage de la règle réapprise ; stadification | IAH fait (24 nov.) ; stadification faite (26 nov.) |
 | SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | [à venir] ; nuits refusées déclarées, jamais remplacées |
 | PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | [à venir] ; patients obtenus au 18 décembre |
 
@@ -52,9 +52,10 @@ Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés son
 
 - **PhysioNet 2018** (critère fixé avant) : OSF au-dessus, κ 0,717 contre 0,664 avec le BiGRU, écart
   +0,052 [+0,032 ; +0,073], alors que 4 des 12 canaux d'OSF y manquent.
-- **MESA** [à venir] : plan du 25 novembre validé par le tuteur (500 nuits de test, écart de κ avec
-  le BiGRU, transfert des sondes PhysioNet en secondaire). Si OSF est encore au-dessus, la règle du
-  12 novembre s'applique.
+- **MESA** (passage unique, 500 nuits de test, sondes apprises sur MESA) : κ 0,772 pour SleepFM contre
+  0,766 pour OSF avec le BiGRU, écart −0,005 [−0,014 ; +0,003] : **aucune différence démontrée**.
+  L'avantage d'OSF sur PhysioNet ne se confirme pas. Les sondes apprises sur PhysioNet se transfèrent
+  mal à MESA (κ 0,30 pour SleepFM, 0,57 pour OSF avec le BiGRU) : il faut les réapprendre par centre.
 
 ### 4.3 Apnée du sommeil (J90)
 
@@ -111,10 +112,11 @@ descriptive.
 - Calcul sur Kaggle et sur CPU local : les embeddings Kaggle sont vérifiés identiques au calcul local
   sur MESA.
 
-## 6. Conclusions provisoires (à réécrire après SHHS-1, PSG-Audio et la stadification sur MESA)
+## 6. Conclusions provisoires (à réécrire après SHHS-1 et PSG-Audio)
 
-- Stadification : SleepFM reproduit l'ordre de grandeur de l'article, mais OSF fait mieux sur
-  PhysioNet 2018. [À confirmer sur MESA.]
+- Stadification : SleepFM reproduit l'ordre de grandeur de l'article. OSF fait mieux sur PhysioNet
+  2018, mais pas sur MESA, où les deux modèles sont à égalité (κ ≈ 0,77) une fois la sonde apprise
+  sur la cohorte.
 - Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
   ne passe pas le critère sur MESA avec la règle PhysioNet. [La règle réapprise est jugée sur SHHS-1.]
 - [Recommandation finale à écrire : quel modèle, pour quelle tâche, à quelles conditions

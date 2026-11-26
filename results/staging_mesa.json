@@ -1,0 +1,347 @@
+{
+  "caveat": "fenêtres non stadifiées retirées avant les sondes ; stades R&K, 3 et 4 regroupés en N3",
+  "difference_osf_minus_sleepfm": {
+    "logistic": {
+      "five_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            0.009886805049086395,
+            0.028068124385723786
+          ],
+          "diff": 0.019027282235749454
+        },
+        "macro_f1": {
+          "ci95": [
+            0.003933295711518895,
+            0.019717557176107875
+          ],
+          "diff": 0.012064555513815134
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      },
+      "four_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            0.009559620686001413,
+            0.02949941127027026
+          ],
+          "diff": 0.019623295034544297
+        },
+        "macro_f1": {
+          "ci95": [
+            -0.002453460366326332,
+            0.014982296813449245
+          ],
+          "diff": 0.006268385258122899
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      }
+    },
+    "logistic/physionet": {
+      "five_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            0.059324547691045365,
+            0.09046849757271655
+          ],
+          "diff": 0.07555806662749187
+        },
+        "macro_f1": {
+          "ci95": [
+            0.060384277651970734,
+            0.08701589310905221
+          ],
+          "diff": 0.07402596345105017
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      },
+      "four_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            -0.005439232551072854,
+            0.03257753919534118
+          ],
+          "diff": 0.014152676097792027
+        },
+        "macro_f1": {
+          "ci95": [
+            -0.010417189774666722,
+            0.020884722610264004
+          ],
+          "diff": 0.00514229029042379
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      }
+    },
+    "sequence": {
+      "five_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            -0.013652749960877059,
+            0.0026333016983439254
+          ],
+          "diff": -0.005480645453750821
+        },
+        "macro_f1": {
+          "ci95": [
+            -0.036852239030020065,
+            -0.019576765092765687
+          ],
+          "diff": -0.027900541177892202
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      },
+      "four_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            -0.01861146543166121,
+            -0.0015816695512017975
+          ],
+          "diff": -0.010317370214712351
+        },
+        "macro_f1": {
+          "ci95": [
+            -0.03449755209916885,
+            -0.015689603713522834
+          ],
+          "diff": -0.025003185316423093
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      }
+    },
+    "sequence/physionet": {
+      "five_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            0.24679655314961932,
+            0.2926951528569766
+          ],
+          "diff": 0.26936740033219975
+        },
+        "macro_f1": {
+          "ci95": [
+            0.18688815347563592,
+            0.22207624628114686
+          ],
+          "diff": 0.2044113209394255
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      },
+      "four_classes": {
+        "cohen_kappa": {
+          "ci95": [
+            0.2525988950748141,
+            0.3048402336507323
+          ],
+          "diff": 0.27864297898193147
+        },
+        "macro_f1": {
+          "ci95": [
+            0.21843050547342072,
+            0.25931011554788597
+          ],
+          "diff": 0.23808513682494103
+        },
+        "n_boot": 1000,
+        "n_subjects": 500
+      }
+    }
+  },
+  "environment": {
+    "code_commit": "d7e67926a3878bed17de17cec17a54e9cccf4eb0",
+    "code_modified": false,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "excluded": {
+    "nights_without_scored_window": 0,
+    "unscored_windows": 89
+  },
+  "kappa_by_ahi_a0h3_bigru": {
+    "15-30": {
+      "nights": 135,
+      "osf/sequence": 0.7650906224532535,
+      "sleepfm/sequence": 0.7732611559303424
+    },
+    "5-15": {
+      "nights": 149,
+      "osf/sequence": 0.7694026649771704,
+      "sleepfm/sequence": 0.7874172287207913
+    },
+    "<5": {
+      "nights": 110,
+      "osf/sequence": 0.7997038605788572,
+      "sleepfm/sequence": 0.7852244688846695
+    },
+    ">=30": {
+      "nights": 106,
+      "osf/sequence": 0.7234021576892149,
+      "sleepfm/sequence": 0.7273615541125806
+    },
+    "missing_ahi_nights": 0
+  },
+  "kind": "comparaison SleepFM / OSF, stadification, MESA (plan du 25-11, passage unique)",
+  "mesa_manifest": {
+    "cohort": "mesa",
+    "models": [
+      "osf",
+      "sleepfm"
+    ],
+    "osf_checkpoint_sha256": "c51190b1942556969af3c3d63c2e59430ddb1ea0377c50ea87df83712fc31857",
+    "preparation_code_sha256": {
+      "scripts/embed_nsrr.py": "49ff9beadff95324883320d62cfdcaf30317b17fae40a07d98bd2b592b873dbe",
+      "scripts/embed_osf_physionet2018.py": "2703551abbc604a306e7aecad7409b9038df66a877aeb678a8a359d57916c7c3",
+      "src/data/nsrr_cache.py": "58656acdbda98cb2c80baec17e70a08e619c3efead3b5efed09122697e00bf70",
+      "src/data/nsrr_channels.py": "ea64781686309532522079b0030a7b9e7d4e206f4d5b13dfb7bf548a0ee6f81a",
+      "src/data/nsrr_signals.py": "62910dd9d1e9c44a06c8910a08b12832603a072de98815eb0dbb7303d8550185",
+      "src/data/osf_input.py": "58215dfb8e0ef2d097db1ac1e8807d04aa9320827687c7aeefc07e50461de7e3",
+      "src/data/osf_physionet2018.py": "469c1fc7ac14de9733ca6d5b5399cae74ea4891292668982759720aec9f63960",
+      "src/data/psg_audio_annotations.py": "e2b9fa6c9238abb6d553ed7a1179734eb63d49c081fb64d1935f4a1bbc4512e1",
+      "src/data/ucddb_annotations.py": "2d243c525c6768fff2437f959bcb6375a45b09abf65a21ceaa7132039f35d99c",
+      "src/models/effnet.py": "f16685755beefdfb187f3a216261d1b709d180cfb3012857719d244de4554d3d",
+      "src/models/embeddings.py": "741df2e2dc9a2af8ba18a168997e075fc229f69427f1121a0be35687b58365b6",
+      "src/models/osf_vit1d.py": "bb4979919309b4fbe35b7a997229ad768bd4b9acf11b0cae2d2faee23bde3b10"
+    },
+    "preparation_version": 4,
+    "respiratory_rule": "physionet_median_v2",
+    "respiratory_scale": {
+      "ABD": 172.72289999999998,
+      "AIRFLOW": 13.343399999999999,
+      "C3-M2": 11.8608,
+      "C4-M1": 11.8608,
+      "CHEST": 83.0256,
+      "Chin1-Chin2": 2.9652,
+      "E1-M2": 11.8608,
+      "ECG": 80.0604
+    },
+    "sleepfm_checkpoint_sha256": "a2fe7e5abf70f8a448c5577a085e0b7096332dcb1ec7497916e425446ac24575",
+    "subjects_sha256": "aef9d758bca2f478642031fbe0c9f2869facf88bedc873e00c00ddcc122a1fe7"
+  },
+  "models": {
+    "osf/logistic": {
+      "cohen_kappa": 0.6573623178449796,
+      "cohen_kappa_4": 0.7244418529582537,
+      "f1_by_stage": {
+        "nonrem1": 0.4390383875144347,
+        "nonrem2": 0.6941725507689094,
+        "nonrem3": 0.5552870446775905,
+        "rem": 0.7465638287352913,
+        "wake": 0.9176176477396356
+      },
+      "macro_f1": 0.6705358918871722
+    },
+    "osf/logistic/physionet": {
+      "cohen_kappa": 0.3755358082078314,
+      "cohen_kappa_4": 0.3950235042361422,
+      "f1_by_stage": {
+        "nonrem1": 0.22371462371462372,
+        "nonrem2": 0.48702542806396576,
+        "nonrem3": 0.3741879203875026,
+        "rem": 0.42245352512748696,
+        "wake": 0.7015703089819721
+      },
+      "macro_f1": 0.44179036125511023
+    },
+    "osf/sequence": {
+      "cohen_kappa": 0.7661957776955122,
+      "cohen_kappa_4": 0.815596989904706,
+      "f1_by_stage": {
+        "nonrem1": 0.38122906946789936,
+        "nonrem2": 0.8325682780992578,
+        "nonrem3": 0.5298488076063802,
+        "rem": 0.8693064942697619,
+        "wake": 0.93828379831259
+      },
+      "macro_f1": 0.7102472895511779
+    },
+    "osf/sequence/physionet": {
+      "cohen_kappa": 0.5678300075495553,
+      "cohen_kappa_4": 0.6085686250094794,
+      "f1_by_stage": {
+        "nonrem1": 0.17718632799181724,
+        "nonrem2": 0.7003012685237843,
+        "nonrem3": 0.5118951905207523,
+        "rem": 0.635614171083782,
+        "wake": 0.8317576101190414
+      },
+      "macro_f1": 0.5713509136478354
+    },
+    "sleepfm/logistic": {
+      "cohen_kappa": 0.6383350356092301,
+      "cohen_kappa_4": 0.7048185579237094,
+      "f1_by_stage": {
+        "nonrem1": 0.39938133231584755,
+        "nonrem2": 0.6779157589381165,
+        "nonrem3": 0.6165936407123045,
+        "rem": 0.6897844048627273,
+        "wake": 0.9086815450377896
+      },
+      "macro_f1": 0.6584713363733571
+    },
+    "sleepfm/logistic/physionet": {
+      "cohen_kappa": 0.2999777415803395,
+      "cohen_kappa_4": 0.38087082813835016,
+      "f1_by_stage": {
+        "nonrem1": 0.2048567414421073,
+        "nonrem2": 0.026530621858556737,
+        "nonrem3": 0.42949096880131366,
+        "rem": 0.4089874232599036,
+        "wake": 0.7689562336584193
+      },
+      "macro_f1": 0.36776439780406006
+    },
+    "sleepfm/sequence": {
+      "cohen_kappa": 0.771676423149263,
+      "cohen_kappa_4": 0.8259143601194183,
+      "f1_by_stage": {
+        "nonrem1": 0.4293243890752276,
+        "nonrem2": 0.8299284938450399,
+        "nonrem3": 0.6336571607646506,
+        "rem": 0.8549091850250445,
+        "wake": 0.9429199249353877
+      },
+      "macro_f1": 0.7381478307290701
+    },
+    "sleepfm/sequence/physionet": {
+      "cohen_kappa": 0.2984626072173555,
+      "cohen_kappa_4": 0.3299256460275479,
+      "f1_by_stage": {
+        "nonrem1": 0.1581085072863332,
+        "nonrem2": 0.4076821321836265,
+        "nonrem3": 0.17800115429011157,
+        "rem": 0.3686022835090562,
+        "wake": 0.7223038862729222
+      },
+      "macro_f1": 0.3669395927084099
+    }
+  },
+  "nights": {
+    "test": 500,
+    "train": 1556
+  },
+  "plan_sha256": "b2d3ccc573f132e6b21559dea48bcb411fd4c13c57020ea5799214b5fb54e303",
+  "primary": {
+    "kappa_osf_minus_sleepfm_bigru_5_classes": {
+      "ci95": [
+        -0.013652749960877059,
+        0.0026333016983439254
+      ],
+      "diff": -0.005480645453750821
+    },
+    "reading": "aucune différence démontrée"
+  },
+  "split_sha256": "74c9df5a6f0d115e48ad97682072996a7ff40a10d860e1a1a49ac1d02a296c14",
+  "test_windows": 629439
+}
