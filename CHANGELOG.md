@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Résultats (26 novembre 2026, variabilité des nuits de validation)
+- `results/respiratory_partition_variability.json` : 5 tirages, écart d'AP OSF − SleepFM de +0,042 à
+  +0,070, IC excluant 0 sur 4 : « sensible à la partition ». `docs/RESULTATS.md` et note J90 complétés.
+
 ### Modifié (26 novembre 2026, variabilité des nuits de validation)
 - `scripts/respiratory_partition_variability.py` : la graine 42 recalculée sur la machine sert de
   référence (décision du tuteur) ; l'écart avec le résultat du 12-11 est rapporté au lieu d'arrêter.

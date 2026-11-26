@@ -61,7 +61,8 @@ Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés son
 
 **Sur PhysioNet 2018 (exploratoire)**
 
-- Fenêtres respiratoires : AP 0,661 pour OSF contre 0,593 pour SleepFM, écart +0,068 [+0,023 ; +0,116].
+- Fenêtres respiratoires : AP 0,661 pour OSF contre 0,593 pour SleepFM, écart +0,068 [+0,023 ; +0,116]
+  (sensible au tirage des nuits de validation : IC exclut 0 sur 4 tirages sur 5).
   Les hypopnées concentrent les fenêtres manquées.
 - IAH ≥ 15 par nuit (100 nuits de test) : SleepFM 83 % de sensibilité et 74 % de spécificité ; OSF
   69 % et 83 %. AUC 0,81 contre 0,84, sans différence établie.
@@ -104,8 +105,10 @@ descriptive.
 
 - Une seule graine pour les sondes respiratoires, mais ce sont des logistiques, dont l'apprentissage
   ne dépend pas de la graine. La sensibilité au choix des nuits de calibration est déjà décrite :
-  stabilité des seuils, 12 novembre. Variabilité selon les nuits de validation : [à venir] (plan du
-  25 novembre).
+  stabilité des seuils, 12 novembre. Selon les 40 nuits de validation tirées (5 tirages, 26 novembre),
+  l'écart d'AP reste en faveur d'OSF (+0,042 à +0,070), mais son IC n'exclut 0 que sur 4 tirages :
+  conclusion **sensible à la partition**. Le seuil d'OSF bouge aussi d'une machine à l'autre
+  (0,764 sur le Mac, 0,804 sur le PC), alors que l'AP ne bouge pas.
 - Définitions des hypopnées différentes selon les cohortes (3 % ou 4 % de désaturation,
   micro-réveils).
 - OSF n'utilise pas la SpO2, qui porte une grande partie du signal de l'apnée.

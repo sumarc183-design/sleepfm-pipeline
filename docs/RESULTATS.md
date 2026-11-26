@@ -128,6 +128,28 @@ Diagnostics sur les seules 40 nuits de validation (aucune nouvelle lecture du te
   va de 63,8 à 89,5 % ; le choix du seuil dépend nettement des nuits de calibration
   ([compte rendu](resultats/respiratoire_stabilite_seuils_2026-11-12.md)).
 
+### Fenêtres respiratoires : variabilité selon les nuits de validation (26 novembre 2026)
+
+[Plan du 25 novembre](plans/Plan%20variabilit%C3%A9%20partition%20respiratoire%20SleepFM%20OSF%2025-11.md),
+code `425b559`, `results/respiratory_partition_variability.json`. Seul change le tirage des 40 nuits de
+validation parmi les 400 d'apprentissage ; test, sondes, seuil au F1 maximal et bootstrap inchangés.
+
+| Graine | AP SleepFM | AP OSF | OSF − SleepFM [IC 95 %] | Seuil SleepFM / OSF |
+|---|---|---|---|---|
+| 42 | 0,593 | 0,661 | +0,068 [+0,023 ; +0,116] | 0,691 / 0,804 |
+| 1 | 0,590 | 0,655 | +0,065 [+0,020 ; +0,116] | 0,663 / 0,709 |
+| 2 | 0,591 | 0,661 | +0,070 [+0,026 ; +0,115] | 0,683 / 0,697 |
+| 3 | 0,597 | 0,639 | +0,042 [−0,020 ; +0,104] | 0,675 / 0,788 |
+| 4 | 0,586 | 0,656 | +0,070 [+0,012 ; +0,127] | 0,728 / 0,783 |
+
+- **Lecture fixée avant : sensible à la partition.** L'écart reste en faveur d'OSF sur les 5 tirages
+  (+0,042 à +0,070, médiane +0,068), mais son IC exclut 0 sur 4 tirages seulement.
+- Le seuil d'OSF varie beaucoup (0,70 à 0,80), celui de SleepFM moins (0,66 à 0,73).
+- **Reproductibilité entre machines** : la graine 42 recalculée sur le PC Windows (numpy 2.5) redonne
+  les AP du 12 novembre (Mac, numpy 1.26) à 0,001 près et le même écart (+0,068), mais le seuil d'OSF
+  passe de 0,764 à 0,804 (sensibilité −3,7 points, précision +3,2 points). Le seuil choisi sur
+  40 nuits est fragile ; l'AP, qui ne dépend d'aucun seuil, ne l'est pas.
+
 ### IAH ≥ 15 par nuit (12 novembre 2026)
 
 Calibration sur les 40 nuits de validation, un seul passage sur les 100 nuits de test
