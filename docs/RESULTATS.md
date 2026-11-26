@@ -162,6 +162,27 @@ voies EEG non calibrées gardent une ligne de base loin de zéro. Un second pass
 règle v2, qui recentre les voies (`results/ucddb_ahi_v2.json`), ne change rien : OSF AUC 0,89, SleepFM
 toujours sans détection.
 
+### Contrôle externe PSG-Audio (26 novembre 2026) : non concluant
+
+Passage unique, règle figée sur PhysioNet appliquée sans réajustement
+([plan](plans/Plan%20contr%C3%B4le%20externe%20IAH%20UCDDB%20PSG-Audio%2013-11.md)). 287 patients
+listés, 284 évalués, 3 exclus avant le passage pour défaut du fichier source (2 tranches non
+contiguës, 1 en-tête EDF illisible). Valeurs par nuit dans `prive/`, jamais publiées.
+
+| 284 nuits (274 à IAH ≥ 15, 10 en dessous) | SleepFM | OSF |
+|---|---|---|
+| Sensibilité IAH ≥ 15 | 1 % [0 ; 3] | **73 %** [68 ; 78] (201 sur 274) |
+| Spécificité | 100 % [69 ; 100] | 100 % [69 ; 100] (10 sur 10) |
+| AUC de l'indice | 0,60 | **0,93** [0,88 ; 0,97] |
+| Erreur absolue moyenne sur l'IAH | 55,4 /h | 24,0 /h |
+| Biais (estimé − référence) | — | −17,2 /h |
+| Verdict | non jugé (respiration à basse fréquence, décision du 18-11) | **non concluant** (10 nuits négatives, il en faut 80) |
+
+- La cohorte vient d'une consultation d'apnée : presque tous les patients sont positifs, la
+  spécificité ne peut donc pas être jugée. Côté positifs, la borne basse de la sensibilité d'OSF
+  (68 %) dépasse 60 %, contrairement à MESA (54 %).
+- OSF **sous-estime encore l'IAH** (−17 /h en moyenne), comme sur UCDDB et MESA.
+
 ### Robustesse de SleepFM aux canaux (16 novembre 2026)
 
 40 nuits de validation PhysioNet, dégradées pour imiter les cohortes externes ; plan fixé avant, avec

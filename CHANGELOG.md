@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Résultats (26 novembre 2026, PSG-Audio)
+- Marqueur `results/nsrr_runs/psgaudio-…-physionet_median_v2.json` : passage unique sur 284 nuits,
+  OSF non concluant faute de nuits négatives (10). Chiffres agrégés dans `docs/RESULTATS.md` et la
+  note J90 ; valeurs par nuit dans `prive/`.
+
 ### Résultats (26 novembre 2026, stadification sur MESA)
 - `results/staging_mesa.json` (agrégats seuls) et marqueur `results/nsrr_runs/staging_mesa_25-11.json` :
   passage unique du plan du 25-11, aucune différence démontrée entre SleepFM et OSF avec le BiGRU.

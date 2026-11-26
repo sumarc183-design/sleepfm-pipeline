@@ -1,0 +1,9 @@
+{
+  "cohort": "psgaudio",
+  "frozen_ahi_sha256": "eda69eb95c167a1df729b4c728e744ef0275a4ec725b7ace2727f40954bd2990",
+  "out": "prive\\resultats\\psgaudio_ahi",
+  "plan_sha256": "f1c87b2a54f64e9c1e8c0a191dbb73ca0f896d02997d3467ca1daacf949ce5ca",
+  "report_sha256": "a1cf43345071c129d242353e044b547858144ae73abb6e1336890f4af9397c10",
+  "state": "completed",
+  "subjects_sha256": "c81c004c96a6cba78460a75ca1fe876b93e72d2ae384446e17b5b7b335f94e10"
+}

@@ -23,7 +23,7 @@ est-il le meilleur choix face à OSF, un modèle concurrent ?
 | UCDDB (Dublin) | 25 | Contrôle externe de l'IAH, descriptif | Fait (13 nov.) |
 | MESA (NSRR) | 2 056 | Confirmation de l'IAH, puis apprentissage de la règle réapprise ; stadification | IAH fait (24 nov.) ; stadification faite (26 nov.) |
 | SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | [à venir] ; nuits refusées déclarées, jamais remplacées |
-| PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | [à venir] ; patients obtenus au 18 décembre |
+| PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | Fait (26 nov.), 284 évaluées, 3 exclues |
 
 Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés sont publics.
 
@@ -77,9 +77,9 @@ PSG-Audio, seul OSF est jugé.
 | UCDDB | 25 | 50 % / 100 % | 0,88 | Descriptif |
 | MESA, règle PhysioNet | 2 053 | 56 % [54 ; 59] / 75 % [72 ; 79] | 0,72 | **Échoué** |
 | SHHS-1, règle réapprise sur MESA | ≈ 1 380 évaluables | [à venir] | [à venir] | [à venir] |
-| PSG-Audio | [à venir] | [à venir] | [à venir] | [à venir] |
+| PSG-Audio | 284 (274 positives) | 73 % [68 ; 78] / 100 % [69 ; 100] sur 10 nuits | 0,93 | Non concluant (10 négatives) |
 
-- OSF classe les nuits mieux que le hasard, mais **sous-estime l'IAH** sur UCDDB comme sur MESA.
+- OSF classe les nuits mieux que le hasard, mais **sous-estime l'IAH** sur UCDDB, MESA et PSG-Audio.
 - La définition de la référence pèse lourd : sur MESA, 1 377 nuits positives selon la référence du
   plan, contre 998 avec l'IAH officiel à 3 % (`ahi_a0h3`).
 - **Règle réapprise sur MESA** (validation croisée, cohorte d'apprentissage) : 84 % de sensibilité et
@@ -112,7 +112,7 @@ descriptive.
 - Calcul sur Kaggle et sur CPU local : les embeddings Kaggle sont vérifiés identiques au calcul local
   sur MESA.
 
-## 6. Conclusions provisoires (à réécrire après SHHS-1 et PSG-Audio)
+## 6. Conclusions provisoires (à réécrire après SHHS-1)
 
 - Stadification : SleepFM reproduit l'ordre de grandeur de l'article. OSF fait mieux sur PhysioNet
   2018, mais pas sur MESA, où les deux modèles sont à égalité (κ ≈ 0,77) une fois la sonde apprise
