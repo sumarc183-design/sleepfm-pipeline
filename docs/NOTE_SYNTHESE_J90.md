@@ -122,5 +122,9 @@ descriptive.
   sur la cohorte.
 - Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
   ne passe pas le critère sur MESA avec la règle PhysioNet. [La règle réapprise est jugée sur SHHS-1.]
-- [Recommandation finale à écrire : quel modèle, pour quelle tâche, à quelles conditions
-  d'enregistrement.]
+- **Orientation de la recommandation** (accord du tuteur, 26 novembre) : OSF comme modèle unique. Il
+  égale SleepFM en stadification sur MESA et il est le seul exploitable pour l'apnée. Deux conditions :
+  - réapprendre la sonde sur chaque centre, avec un nombre minimal de nuits annotées [à venir :
+    courbe d'apprentissage sur MESA] ;
+  - ne pas utiliser l'IAH estimé comme diagnostic tant que SHHS-1 n'a pas confirmé la règle réapprise.
+- [Formulation finale après SHHS-1.]

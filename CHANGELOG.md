@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (26 novembre 2026, courbe d'apprentissage MESA)
+- Plan et `scripts/staging_learning_curve_mesa.py` : sonde BiGRU réapprise sur 50 à 800 nuits MESA,
+  mêmes 500 nuits de test, pour chiffrer le nombre de nuits annotées à demander à un centre. Durée
+  affichée après chaque tirage. Note J90 : recommandation orientée vers OSF (accord du tuteur).
+
 ### Résultats (26 novembre 2026, variabilité des nuits de validation)
 - `results/respiratory_partition_variability.json` : 5 tirages, écart d'AP OSF − SleepFM de +0,042 à
   +0,070, IC excluant 0 sur 4 : « sensible à la partition ». `docs/RESULTATS.md` et note J90 complétés.
