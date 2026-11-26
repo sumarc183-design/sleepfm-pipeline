@@ -129,3 +129,13 @@ Le téléchargement depuis ScienceDB s'arrête le 18 décembre 2026, pour évalu
 porte sur les patients obtenus à cette date, pris dans l'ordre aléatoire figé : s'arrêter n'introduit
 donc pas de biais de sélection. Si une classe compte moins de 80 nuits, le verdict est « non
 concluant », comme le prévoit la règle du 18 novembre.
+
+## Exclusion ajoutée (26 novembre 2026, avant tout résultat PSG-Audio)
+
+Téléchargement terminé le 26-11 : 284 patients sur 287. Deux échecs relèvent déjà de la règle du
+19-11 (tranches non contiguës). Le troisième, 00001339-100507, échoue à chaque tentative (3 sur 3)
+parce qu'un champ numérique de l'en-tête EDF (nombre d'enregistrements) est rempli d'octets nuls.
+C'est un défaut du fichier source, pas du réseau : la nuit est exclue pour « en-tête EDF illisible »,
+motif ajouté à `scripts/reject_psg_audio_nights.py`. La décision porte sur l'en-tête seul, sans
+lecture de signal, d'annotation ni de résultat. Elle est signalée au tuteur. Le passage porte donc sur
+284 patients, le téléchargement étant complet bien avant la date butoir du 18 décembre.

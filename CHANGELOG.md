@@ -5,6 +5,12 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (26 novembre 2026, PSG-Audio)
+- `scripts/after_extraction.py` lit PSG-Audio dans `embeddings/psgaudio_v2` (réextraction du 25-11,
+  l'ancien cache est refusé depuis le changement de contrat du 24-11).
+- `scripts/reject_psg_audio_nights.py` : exclusion « en-tête EDF illisible » (champ numérique en octets
+  nuls), plan PSG-Audio complété le 26-11. Les autres échecs de lecture restent repris, pas exclus.
+
 ### Ajouté (25 novembre 2026, relecture des hypopnées)
 - `results/hypopnea_review_judgments.csv` et `results/hypopnea_review_answers.json` : réponses du médecin
   relecteur aux questions 1 à 3 sur les 40 fenêtres, et leur synthèse par groupe. Note J90 complétée.

@@ -107,3 +107,7 @@ def test_report_prefers_embedded_secondary(tmp_path):
 
     text = report_ahi.render(copy_report(tmp_path, embed, secondary))
     assert "intégrée au rapport" in text and "| OSF | 50 %" in text
+
+
+def test_psgaudio_reads_the_v2_cache():
+    assert ae.COHORTS["psgaudio"]["embeddings"] == "embeddings/psgaudio_v2"

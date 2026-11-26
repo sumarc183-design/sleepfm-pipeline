@@ -24,3 +24,16 @@ def test_only_data_failures_become_rejections(tmp_path):
     assert not (out / "d.npz").exists() and not (out / "d.json").exists()
     assert (out / "a.skipped").read_text(encoding="utf-8").startswith("enregistrement exclu")
     assert not (out / "b.skipped").exists()
+
+
+def test_null_header_field_is_a_data_rejection(tmp_path):
+    """Plan du 26-11 : champ d'en-tête EDF en octets nuls = défaut du fichier, pas du réseau."""
+    download = tmp_path / "dl"
+    download.mkdir()
+    failed = {
+        "z": "invalid literal for int() with base 10: b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00'",
+        "y": "invalid literal for int() with base 10: b'abc'",  # autre cause : pas exclue
+    }
+    (download / "download_log.json").write_text(json.dumps({"done": {}, "failed": failed}))
+    found = reject.exclusions(download)
+    assert sorted(found) == ["z"] and "plan du 26-11" in found["z"]

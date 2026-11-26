@@ -27,6 +27,9 @@ DATA_FAILURES = (
     " : voie ",
     "aucune EDF",
 )
+# Plan du 26-11 : champ numérique de l'en-tête EDF rempli d'octets nuls (nombre d'enregistrements
+# illisible), constaté à chaque tentative ; défaut du fichier source, pas du réseau.
+HEADER_FAILURES = ("invalid literal for int() with base 10: b'\\x00",)
 
 
 def exclusions(download_dir: Path) -> dict[str, str]:
@@ -36,6 +39,9 @@ def exclusions(download_dir: Path) -> dict[str, str]:
         for subject, reason in log["failed"].items()
         if subject not in log["done"] and any(marker in reason for marker in DATA_FAILURES)
     }
+    for subject, reason in log["failed"].items():
+        if subject not in log["done"] and any(marker in reason for marker in HEADER_FAILURES):
+            out[subject] = "en-tête EDF illisible, octets nuls (plan du 26-11)"
     check = download_dir / "source_header_check.json"
     if check.exists():
         for subject, result in json.loads(check.read_text(encoding="utf-8")).items():

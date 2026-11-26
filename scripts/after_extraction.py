@@ -48,7 +48,8 @@ COHORTS = {
     # PSG-Audio : EDF et RML dans le même dossier ; les EDF y sont, donc pas de « dossier vide ».
     # Avant : `reject_psg_audio_nights.py --apply` (l'évaluateur refuse des exclusions non appliquées).
     "psgaudio": {
-        "embeddings": "embeddings/psgaudio",
+        # Réextraction du 25-11 (contrat des caches changé le 24-11) : l'ancien dossier est refusé.
+        "embeddings": "embeddings/psgaudio_v2",
         "subjects": "configs/psgaudio_subjects.json",
         "annotations": "data/raw/psg_audio",
         "official_csv": None,
