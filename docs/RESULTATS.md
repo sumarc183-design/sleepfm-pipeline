@@ -354,6 +354,32 @@ que sur PhysioNet 2018, apprises sur MESA ; IC par bootstrap apparié par nuit (
   (149) ; 15 à 30, 0,773 / 0,765 (135) ; ≥ 30, 0,727 / 0,723 (106). La stadification se dégrade un
   peu avec l'apnée, de la même façon pour les deux modèles.
 
+### Combien de nuits annotées pour réapprendre la sonde ? (27 novembre 2026, descriptif)
+
+Analyse du [plan du 26 novembre](plans/Plan%20courbe%20d'apprentissage%20sonde%20MESA%2026-11.md)
+(code `d794a4c`, `results/staging_learning_curve_mesa.json`). Sonde BiGRU réapprise sur 50 à 800 nuits
+MESA tirées au sort parmi les 1 556, mêmes 500 nuits de test et mêmes réglages que ci-dessus. Ces
+nuits de test avaient déjà été évaluées : c'est une description, pas une confirmation.
+
+| κ 5 classes (min – max des tirages) | OSF | SleepFM |
+|---|---|---|
+| 50 nuits (3 tirages) | 0,643 – 0,713 | 0,589 – 0,659 |
+| 100 nuits (3 tirages) | 0,685 – 0,725 | 0,701 – 0,708 |
+| 200 nuits (3 tirages) | 0,733 – 0,743 | 0,696 – 0,737 |
+| 400 nuits (3 tirages) | 0,742 – 0,754 | 0,750 – 0,752 |
+| 800 nuits (1 tirage) | 0,767 | 0,765 |
+| Référence, 1 556 nuits | 0,766 | 0,772 |
+| Cible (référence − 0,02) | 0,746 | 0,752 |
+
+- **Taille suffisante, lecture fixée avant : 800 nuits pour les deux modèles.** À 400 nuits, le moins
+  bon tirage manque la cible de peu (OSF 0,742 pour 0,746 ; SleepFM 0,750 pour 0,752) ; la médiane est
+  à 0,014 (OSF) et 0,020 (SleepFM) sous la référence.
+- À 800 nuits, un seul tirage : la condition « tous les tirages » ne porte que sur lui. C'est un ordre
+  de grandeur pour un centre comme MESA, pas une garantie.
+- À 50 et 200 nuits, OSF est un peu au-dessus ; à 100, 400 et 800 nuits, les deux modèles sont proches.
+- Durée : 13 h 30 sur le PC (OSF environ 3 h, SleepFM environ 10 h 30), plus que les 4 à 6 h estimées
+  dans le plan ; l'apprentissage de SleepFM s'allonge nettement avec la taille.
+
 ## Analyses détaillées du run à 100 sujets
 
 Les analyses ci-dessous portent sur le run à 100 sujets du

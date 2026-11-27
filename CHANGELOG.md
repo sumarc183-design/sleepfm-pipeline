@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Résultats (27 novembre 2026, courbe d'apprentissage MESA)
+- `results/staging_learning_curve_mesa.json` : taille suffisante 800 nuits pour OSF et SleepFM (à
+  400 nuits, le moins bon tirage manque la cible de 0,002 à 0,004). `docs/RESULTATS.md` et
+  recommandation de la note J90 complétés.
+
 ### Ajouté (26 novembre 2026, courbe d'apprentissage MESA)
 - Plan et `scripts/staging_learning_curve_mesa.py` : sonde BiGRU réapprise sur 50 à 800 nuits MESA,
   mêmes 500 nuits de test, pour chiffrer le nombre de nuits annotées à demander à un centre. Durée

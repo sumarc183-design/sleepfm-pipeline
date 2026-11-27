@@ -124,7 +124,8 @@ descriptive.
   ne passe pas le critère sur MESA avec la règle PhysioNet. [La règle réapprise est jugée sur SHHS-1.]
 - **Orientation de la recommandation** (accord du tuteur, 26 novembre) : OSF comme modèle unique. Il
   égale SleepFM en stadification sur MESA et il est le seul exploitable pour l'apnée. Deux conditions :
-  - réapprendre la sonde sur chaque centre, avec un nombre minimal de nuits annotées [à venir :
-    courbe d'apprentissage sur MESA] ;
+  - réapprendre la sonde sur chaque centre, avec de l'ordre de **800 nuits annotées** : sur MESA,
+    c'est la plus petite taille testée qui retrouve le κ obtenu avec 1 556 nuits à 0,02 près ; avec
+    400 nuits, on en est à 0,01–0,02 (courbe d'apprentissage du 27 novembre, descriptive, un seul centre) ;
   - ne pas utiliser l'IAH estimé comme diagnostic tant que SHHS-1 n'a pas confirmé la règle réapprise.
 - [Formulation finale après SHHS-1.]

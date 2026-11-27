@@ -1,0 +1,312 @@
+{
+  "curves": {
+    "osf": {
+      "by_size": {
+        "100": {
+          "draws": 3,
+          "gap_to_reference_median": -0.04661696690827022,
+          "kappa": {
+            "max": 0.7251142024538035,
+            "median": 0.719578810787242,
+            "min": 0.6849044142704961
+          }
+        },
+        "200": {
+          "draws": 3,
+          "gap_to_reference_median": -0.028135044299916867,
+          "kappa": {
+            "max": 0.7429628609897642,
+            "median": 0.7380607333955953,
+            "min": 0.7328161294038222
+          }
+        },
+        "400": {
+          "draws": 3,
+          "gap_to_reference_median": -0.013886700994944934,
+          "kappa": {
+            "max": 0.7536480742557148,
+            "median": 0.7523090767005672,
+            "min": 0.7419826334753487
+          }
+        },
+        "50": {
+          "draws": 3,
+          "gap_to_reference_median": -0.0597534467895291,
+          "kappa": {
+            "max": 0.7131418024749103,
+            "median": 0.7064423309059831,
+            "min": 0.6428850800995303
+          }
+        },
+        "800": {
+          "draws": 1,
+          "gap_to_reference_median": 0.0008437887379323383,
+          "kappa": {
+            "max": 0.7670395664334445,
+            "median": 0.7670395664334445,
+            "min": 0.7670395664334445
+          }
+        }
+      },
+      "reference_kappa_1556": 0.7661957776955122,
+      "sufficient_size": 800
+    },
+    "sleepfm": {
+      "by_size": {
+        "100": {
+          "draws": 3,
+          "gap_to_reference_median": -0.06587715716390274,
+          "kappa": {
+            "max": 0.7082176752767313,
+            "median": 0.7057992659853602,
+            "min": 0.7013888642339572
+          }
+        },
+        "200": {
+          "draws": 3,
+          "gap_to_reference_median": -0.04485864511042981,
+          "kappa": {
+            "max": 0.7371093463090511,
+            "median": 0.7268177780388332,
+            "min": 0.6959120137164756
+          }
+        },
+        "400": {
+          "draws": 3,
+          "gap_to_reference_median": -0.02017932863278049,
+          "kappa": {
+            "max": 0.752475016906937,
+            "median": 0.7514970945164825,
+            "min": 0.7501330553409551
+          }
+        },
+        "50": {
+          "draws": 3,
+          "gap_to_reference_median": -0.11755211497085549,
+          "kappa": {
+            "max": 0.658726195709158,
+            "median": 0.6541243081784075,
+            "min": 0.5893012880834649
+          }
+        },
+        "800": {
+          "draws": 1,
+          "gap_to_reference_median": -0.006340764856398007,
+          "kappa": {
+            "max": 0.765335658292865,
+            "median": 0.765335658292865,
+            "min": 0.765335658292865
+          }
+        }
+      },
+      "reference_kappa_1556": 0.771676423149263,
+      "sufficient_size": 800
+    }
+  },
+  "environment": {
+    "code_commit": "d794a4cab0700ac80bd19b69d409bd121d136042",
+    "code_modified": false,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "kind": "staging_learning_curve_mesa",
+  "margin": 0.02,
+  "plan_sha256": "9309c7992fb54dabc3bfa3583d0eadfa93cbcd7c6595e009a181f86ab2011e0c",
+  "probe": "sequence (BiGRU), graine 42",
+  "reading": "taille suffisante = plus petite taille dont tous les tirages atteignent κ de référence − 0,02",
+  "reference_sha256": "ba6bfe713f382a0dfffb80ec115be07f2cd06bdf52bfdb377367175dda882ea6",
+  "runs": {
+    "osf": [
+      {
+        "cohen_kappa": 0.6428850800995303,
+        "macro_f1": 0.5239014130568602,
+        "seconds": 770.6,
+        "seed": 1,
+        "size": 50
+      },
+      {
+        "cohen_kappa": 0.7131418024749103,
+        "macro_f1": 0.6787145162882195,
+        "seconds": 734.0,
+        "seed": 2,
+        "size": 50
+      },
+      {
+        "cohen_kappa": 0.7064423309059831,
+        "macro_f1": 0.6526475895636924,
+        "seconds": 173.1,
+        "seed": 3,
+        "size": 50
+      },
+      {
+        "cohen_kappa": 0.719578810787242,
+        "macro_f1": 0.687341803214608,
+        "seconds": 608.5,
+        "seed": 1,
+        "size": 100
+      },
+      {
+        "cohen_kappa": 0.6849044142704961,
+        "macro_f1": 0.6699624268787583,
+        "seconds": 491.8,
+        "seed": 2,
+        "size": 100
+      },
+      {
+        "cohen_kappa": 0.7251142024538035,
+        "macro_f1": 0.6973996767983699,
+        "seconds": 465.4,
+        "seed": 3,
+        "size": 100
+      },
+      {
+        "cohen_kappa": 0.7429628609897642,
+        "macro_f1": 0.7142680353235346,
+        "seconds": 649.3,
+        "seed": 1,
+        "size": 200
+      },
+      {
+        "cohen_kappa": 0.7380607333955953,
+        "macro_f1": 0.706457827200661,
+        "seconds": 678.7,
+        "seed": 2,
+        "size": 200
+      },
+      {
+        "cohen_kappa": 0.7328161294038222,
+        "macro_f1": 0.7073600993696431,
+        "seconds": 501.1,
+        "seed": 3,
+        "size": 200
+      },
+      {
+        "cohen_kappa": 0.7536480742557148,
+        "macro_f1": 0.707461227665539,
+        "seconds": 974.0,
+        "seed": 1,
+        "size": 400
+      },
+      {
+        "cohen_kappa": 0.7523090767005672,
+        "macro_f1": 0.7266484513483193,
+        "seconds": 988.0,
+        "seed": 2,
+        "size": 400
+      },
+      {
+        "cohen_kappa": 0.7419826334753487,
+        "macro_f1": 0.7093951510906293,
+        "seconds": 972.9,
+        "seed": 3,
+        "size": 400
+      },
+      {
+        "cohen_kappa": 0.7670395664334445,
+        "macro_f1": 0.7314395677605969,
+        "seconds": 2139.3,
+        "seed": 1,
+        "size": 800
+      }
+    ],
+    "sleepfm": [
+      {
+        "cohen_kappa": 0.5893012880834649,
+        "macro_f1": 0.5513374720235988,
+        "seconds": 203.6,
+        "seed": 1,
+        "size": 50
+      },
+      {
+        "cohen_kappa": 0.6541243081784075,
+        "macro_f1": 0.5922298183261658,
+        "seconds": 721.7,
+        "seed": 2,
+        "size": 50
+      },
+      {
+        "cohen_kappa": 0.658726195709158,
+        "macro_f1": 0.6231722700708404,
+        "seconds": 1103.8,
+        "seed": 3,
+        "size": 50
+      },
+      {
+        "cohen_kappa": 0.7082176752767313,
+        "macro_f1": 0.6795517495152678,
+        "seconds": 1285.7,
+        "seed": 1,
+        "size": 100
+      },
+      {
+        "cohen_kappa": 0.7013888642339572,
+        "macro_f1": 0.6699926851108474,
+        "seconds": 1334.4,
+        "seed": 2,
+        "size": 100
+      },
+      {
+        "cohen_kappa": 0.7057992659853602,
+        "macro_f1": 0.6877277915796175,
+        "seconds": 1310.1,
+        "seed": 3,
+        "size": 100
+      },
+      {
+        "cohen_kappa": 0.6959120137164756,
+        "macro_f1": 0.6708025488208049,
+        "seconds": 2577.5,
+        "seed": 1,
+        "size": 200
+      },
+      {
+        "cohen_kappa": 0.7371093463090511,
+        "macro_f1": 0.7087965318575826,
+        "seconds": 3159.8,
+        "seed": 2,
+        "size": 200
+      },
+      {
+        "cohen_kappa": 0.7268177780388332,
+        "macro_f1": 0.7009353315634034,
+        "seconds": 2555.4,
+        "seed": 3,
+        "size": 200
+      },
+      {
+        "cohen_kappa": 0.7514970945164825,
+        "macro_f1": 0.7116037535980364,
+        "seconds": 4928.7,
+        "seed": 1,
+        "size": 400
+      },
+      {
+        "cohen_kappa": 0.752475016906937,
+        "macro_f1": 0.7185476206833254,
+        "seconds": 4982.1,
+        "seed": 2,
+        "size": 400
+      },
+      {
+        "cohen_kappa": 0.7501330553409551,
+        "macro_f1": 0.7044910051062734,
+        "seconds": 4955.7,
+        "seed": 3,
+        "size": 400
+      },
+      {
+        "cohen_kappa": 0.765335658292865,
+        "macro_f1": 0.7317149701351975,
+        "seconds": 9224.6,
+        "seed": 1,
+        "size": 800
+      }
+    ]
+  },
+  "test_nights": 500
+}
