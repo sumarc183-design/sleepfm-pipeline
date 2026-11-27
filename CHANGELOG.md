@@ -12,6 +12,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 - README, feuille de route, carte du modèle : PSG-Audio terminé (non concluant), stadification MESA
   et courbe d'apprentissage. Note J90 : « aucune différence démontrée » au lieu d'« égalité » ; les
   800 nuits présentées comme repère descriptif MESA.
+- `scripts/compare_staging_mesa.py` : le précontrôle relit chaque entrée avant le marqueur (manifeste
+  par empreinte, NPZ avec fiche et empreinte, XML, IAH officiel des nuits de test, nuits PhysioNet) ;
+  marqueur créé en mode exclusif. Passage du 26-11 inchangé.
+- `scripts/setup_sleepfm.sh` et notebooks : révisions de SleepFM (`a886960`) et d'OSF (`d7e4edb`)
+  épinglées, poids vérifiés par empreinte.
 
 ### Résultats (27 novembre 2026, courbe d'apprentissage MESA)
 - `results/staging_learning_curve_mesa.json` : taille suffisante 800 nuits pour OSF et SleepFM (à
