@@ -68,8 +68,8 @@ capteurs et nuits difficiles : **[résultats détaillés](docs/RESULTATS.md)**.
 | Jalon | Échéance | État |
 |---|---|---|
 | J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
-| J60, comparaison | 31 décembre 2026 | En cours : prédiction brute disponible ; comparaison OSF exploratoire mesurée sur PhysioNet 2018 (OSF au-dessus, 4 canaux absents), à confirmer sur NSRR |
-| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; IAH ≥ 15 mesuré sur PhysioNet 2018 (exploratoire) ; UCDDB fait ; extraction NSRR et téléchargement PSG-Audio **en cours**, évaluations pas encore lancées |
+| J60, comparaison | 31 décembre 2026 | Fait : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) ; sur MESA, sondes apprises sur la cohorte, aucune différence démontrée (κ 0,772 SleepFM, 0,766 OSF) ; environ 800 nuits annotées pour réapprendre la sonde (repère descriptif MESA) |
+| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec, règle réapprise à confirmer sur SHHS-1 (extraction 800/1 600) ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
@@ -95,12 +95,20 @@ sur PhysioNet appliquée sans réajustement à MESA, en un seul passage ([plan v
    règle réapprise sur MESA (`scripts/fit_mesa_ahi_rule.py`), confirmée en un seul passage sur un
    échantillon SHHS-1 de 1 600 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`,
    `scripts/evaluate_shhs1_rule.py`). Extraction SHHS-1 en cours.
+5. **PSG-Audio (26 novembre)** : 284 nuits évaluées, 3 exclues ; OSF **non concluant**, faute de nuits
+   négatives (10 pour 80 requises) ; sensibilité 73 %, AUC 0,93 ([résultats](docs/RESULTATS.md)).
 
 ## Démarrage rapide
 
+**Dépôt privé depuis le 26 novembre 2026** : les boutons Colab et Kaggle ne s'ouvrent qu'avec un compte
+GitHub autorisé ; sinon, importer le fichier du notebook. Chaque notebook clone le dépôt avec un jeton
+GitHub en lecture seule (*fine-grained*, permission *Contents : Read-only* sur ce dépôt), rangé dans les
+secrets Kaggle ou Colab sous le nom `GITHUB_TOKEN`, jamais affiché. Sans ce secret, ou si le clonage
+échoue, la cellule d'installation s'arrête.
+
 **Sans installation** : bouton *Open in Colab* ci-dessus, `GPU T4`, `Tout exécuter`. Quota Colab épuisé : bouton *Open in Kaggle*, même notebook ([détails](docs/GUIDE.md#kaggle-autre-gpu-gratuit)).
 
-**En local** :
+**En local** : cloner avec un compte GitHub autorisé (`gh auth login` ou jeton), puis :
 
 ```bash
 python -m venv .venv
@@ -125,8 +133,8 @@ d'attention : [docs/GUIDE.md](docs/GUIDE.md).
 |---|---|---|
 | PhysioNet Challenge 2018 | Public (994 sujets annotés) | Stades et apnée : développement, test, confirmation sur 494 sujets réservés |
 | UCDDB (PhysioNet) | Public (25 nuits) | Apnée : contrôle externe descriptif |
-| PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, téléchargement en cours |
-| MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits) |
+| PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, non concluant (284 nuits, 10 négatives) |
+| MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits) ; stadification SleepFM contre OSF (500 nuits de test) |
 | SHHS-1 (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (5 793 nuits) |
 
 Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md). Licences et citations à faire pour chaque jeu de

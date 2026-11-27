@@ -5,6 +5,14 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (27 novembre 2026, audit indépendant du 27-11)
+- Notebooks : le dépôt étant privé, le clonage passe par le secret `GITHUB_TOKEN` (jeton en lecture
+  seule, en en-tête HTTP, jamais affiché ni écrit dans `.git/config`) ; tout échec Git arrête la
+  cellule ; la révision du code SleepFM tiers est affichée. README et GUIDE : procédure.
+- README, feuille de route, carte du modèle : PSG-Audio terminé (non concluant), stadification MESA
+  et courbe d'apprentissage. Note J90 : « aucune différence démontrée » au lieu d'« égalité » ; les
+  800 nuits présentées comme repère descriptif MESA.
+
 ### Résultats (27 novembre 2026, courbe d'apprentissage MESA)
 - `results/staging_learning_curve_mesa.json` : taille suffisante 800 nuits pour OSF et SleepFM (à
   400 nuits, le moins bon tirage manque la cible de 0,002 à 0,004). `docs/RESULTATS.md` et

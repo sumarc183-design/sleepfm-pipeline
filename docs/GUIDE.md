@@ -209,6 +209,13 @@ récent) et `Settings > Internet > On`. Pour un long run (200 sujets,
 navigateur fermé (jusqu'à 12 h) et les sorties restent dans l'onglet `Output`
 de la version. `Run All` en session interactive s'arrête si la session expire.
 
+**Dépôt privé (depuis le 26 novembre 2026)** : chaque notebook clone le dépôt avec le secret
+`GITHUB_TOKEN` (Kaggle : `Add-ons > Secrets` ; Colab : icône clé). Le créer sur GitHub :
+`Settings > Developer settings > Personal access tokens > Fine-grained tokens`, accès au seul dépôt
+`sleepfm-pipeline`, permission `Contents : Read-only`, expiration courte. Le jeton passe en en-tête
+HTTP : il n'est ni affiché ni écrit dans `.git/config`. Sans secret ou si un appel Git échoue, la
+cellule s'arrête. La révision du code SleepFM tiers utilisée est affichée dans les sorties.
+
 Le notebook calcule par défaut 500 sujets (100 nuits de test, comme
 l'article ; ~1 h 15 de GPU par tranche de 100 sujets à calculer) dans
 `embeddings/physionet2018_v2`
