@@ -38,6 +38,7 @@ from compare_osf_sleepfm import N_BOOT, PROBES, SEED, TO_FOUR, aligned, load_osf
 from run_baseline import load_cached_embeddings  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.nsrr_annotations import epoch_stages, parse_nsrr_xml  # noqa: E402
+from src.data.nsrr_cache import check_cache  # noqa: E402
 from src.models.linear_probe import paired_bootstrap_diff, predict_labels, train_probe  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
 
@@ -46,6 +47,8 @@ SPLIT = ROOT / "configs/mesa_staging_split.json"
 SPLIT_SHA256 = "74c9df5a6f0d115e48ad97682072996a7ff40a10d860e1a1a49ac1d02a296c14"
 TEST_SIZE, TRAIN_SIZE = 500, 1556
 MARKER = ROOT / "results/nsrr_runs/staging_mesa_25-11.json"
+# Manifeste relu par le passage IAH MESA du 24-11 (prive/resultats/nsrr_ahi_mesa.json), audit du 27-11.
+MANIFEST_SHA256 = "90dadc047016327beeff9c7639789fb361fad4d2e83d1b1af2535d1689d5fd4c"
 OUT = ROOT / "results/staging_mesa.json"
 PRIVATE = ROOT / "prive/resultats/staging_mesa_predictions.npz"
 STAGE_INDEX = {"W": 0, "N1": 1, "N2": 2, "N3": 3, "R": 4}
@@ -179,12 +182,38 @@ def precheck(args) -> dict:
     ]
     if missing:
         raise SystemExit(f"{len(missing)} nuit(s) sans embeddings ou sans XML, ex. {missing[:3]}")
+    # Audit du 27-11 : la présence ne suffit pas, chaque entrée est relue avant le marqueur.
+    manifest = args.embeddings / "manifest.json"
+    if not manifest.exists() or file_sha256(manifest) != MANIFEST_SHA256:
+        raise SystemExit("Manifeste des embeddings absent ou différent de celui du passage IAH MESA")
+    unreadable = []
+    for i, subject in enumerate(subjects, 1):
+        try:
+            check_cache(args.embeddings, subject, tuple(MODELS))  # fiche, empreinte et matrices
+            parse_nsrr_xml(args.annotations_dir / args.xml_pattern.format(subject=subject))
+        except Exception:  # NPZ, fiche ou XML illisible : le motif détaillé se retrouve en relisant la nuit
+            unreadable.append(subject)
+        if i % 250 == 0:
+            print(f"Précontrôle : {i}/{len(subjects)} nuits relues", flush=True)
+    if unreadable:
+        raise SystemExit(f"{len(unreadable)} nuit(s) illisibles (NPZ, fiche ou XML), ex. {unreadable[:3]}")
     with args.official_csv.open(newline="", encoding="utf-8") as handle:
         if AHI_COLUMN not in (csv.DictReader(handle).fieldnames or []):
             raise SystemExit(f"Colonne {AHI_COLUMN} absente du CSV officiel")
+    try:
+        test_ahi = official_ahi(args.official_csv, np.asarray(split["test"]))
+    except (KeyError, ValueError) as exc:
+        raise SystemExit(f"CSV officiel illisible : {type(exc).__name__}") from exc
+    if not np.isfinite(test_ahi).any():
+        raise SystemExit(f"Aucune valeur {AHI_COLUMN} pour les nuits de test")
+    try:
+        physionet = json.loads(args.physionet_split.read_text(encoding="utf-8"))["train"]
+    except (OSError, ValueError, KeyError) as exc:
+        raise SystemExit(f"Découpage PhysioNet illisible : {args.physionet_split}") from exc
     for directory in (args.physionet_sleepfm_dir, args.physionet_osf_dir):
-        if not directory.is_dir():
-            raise SystemExit(f"{directory} absent")
+        absent = [s for s in physionet if not (directory / f"{s}.npz").exists()]
+        if not directory.is_dir() or absent:
+            raise SystemExit(f"{directory} : {len(absent)} nuit(s) d'apprentissage PhysioNet absentes")
     if MARKER.exists():
         raise SystemExit(f"Passage déjà fait ou commencé : {MARKER}")
     environment = run_environment(ROOT)
@@ -218,7 +247,10 @@ def main() -> None:
         "split_sha256": SPLIT_SHA256,
         "code_commit": checked["environment"]["code_commit"],
     }
-    write_json_atomic(MARKER, marker)
+    # Création exclusive : deux lancements simultanés ne peuvent pas tous deux franchir le marqueur.
+    MARKER.parent.mkdir(parents=True, exist_ok=True)
+    with MARKER.open("x", encoding="utf-8", newline="\n") as handle:
+        json.dump(marker, handle)
     try:
         run(args, split, marker, checked["environment"])
     except BaseException as error:

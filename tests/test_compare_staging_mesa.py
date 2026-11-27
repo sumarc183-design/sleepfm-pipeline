@@ -172,3 +172,74 @@ def test_run_end_to_end_on_synthetic_data(tmp_path, monkeypatch):
     assert json.loads((tmp_path / "marker.json").read_text(encoding="utf-8"))["state"] == "completed"
     with np.load(tmp_path / "prive" / "pred.npz") as data:
         assert len(data["y"]) == 18 and "osf__sequence__physionet" in data.files
+
+
+def precheck_setup(tmp_path, monkeypatch):
+    """Entrées synthétiques valides pour le précontrôle (audit du 27-11)."""
+    rng = np.random.default_rng(2)
+    emb, xml_dir, pn_s, pn_o = (tmp_path / d for d in ("emb", "xml", "pn_s", "pn_o"))
+    for d in (emb, xml_dir, pn_s, pn_o):
+        d.mkdir()
+    subjects = [f"mesa-sleep-{i:04d}" for i in range(1, 5)]
+    for subject in subjects:
+        make_night(emb, subject, 7, rng)
+        npz = emb / f"{subject}.npz"
+        record = {"subject": subject, "npz_sha256": file_sha256(npz), "n_epochs": 7}
+        (emb / f"{subject}.json").write_text(json.dumps(record), encoding="utf-8")
+        (xml_dir / f"{subject}-nsrr.xml").write_bytes(XML)
+    (emb / "manifest.json").write_text('{"cohort": "mesa"}', encoding="utf-8")
+    csv_path = tmp_path / "mesa.csv"
+    csv_path.write_text("mesaid,ahi_a0h3\n3,4.0\n4,20.0\n", encoding="utf-8")
+    pn_split = tmp_path / "pn_split.json"
+    pn_split.write_text('{"train": ["tr03-0005"]}', encoding="utf-8")
+    for d in (pn_s, pn_o):
+        (d / "tr03-0005.npz").write_bytes(b"")
+    split = {"train": subjects[:2], "test": subjects[2:]}
+    monkeypatch.setattr(cs, "load_split", lambda: split)
+    monkeypatch.setattr(cs, "PLAN", csv_path)
+    monkeypatch.setattr(cs, "MARKER", tmp_path / "marker.json")
+    monkeypatch.setattr(cs, "MANIFEST_SHA256", file_sha256(emb / "manifest.json"))
+    monkeypatch.setattr(cs, "run_environment", lambda root: {"code_modified": False, "code_commit": "c"})
+
+    class Args:
+        embeddings, annotations_dir, xml_pattern = emb, xml_dir, "{subject}-nsrr.xml"
+        official_csv, physionet_split = csv_path, pn_split
+        physionet_sleepfm_dir, physionet_osf_dir = pn_s, pn_o
+
+    return Args, subjects
+
+
+def test_precheck_accepts_valid_inputs(tmp_path, monkeypatch):
+    args, _ = precheck_setup(tmp_path, monkeypatch)
+    assert cs.precheck(args)["environment"]["code_modified"] is False
+
+
+@pytest.mark.parametrize("defect", ["npz", "xml", "manifest", "csv", "physionet"])
+def test_precheck_rereads_every_input_before_the_marker(tmp_path, monkeypatch, defect):
+    args, subjects = precheck_setup(tmp_path, monkeypatch)
+    if defect == "npz":
+        (args.embeddings / f"{subjects[0]}.npz").write_bytes(b"pas un npz")
+    elif defect == "xml":
+        (args.annotations_dir / f"{subjects[1]}-nsrr.xml").write_bytes(b"<PSGAnnotation>")
+    elif defect == "manifest":
+        (args.embeddings / "manifest.json").unlink()
+    elif defect == "csv":
+        args.official_csv.write_text("mesaid,ahi_a0h3\n", encoding="utf-8")
+    else:
+        (args.physionet_osf_dir / "tr03-0005.npz").unlink()
+    with pytest.raises(SystemExit):
+        cs.precheck(args)
+    assert not cs.MARKER.exists()
+
+
+def test_marker_is_created_exclusively(tmp_path, monkeypatch):
+    args, _ = precheck_setup(tmp_path, monkeypatch)
+    calls = []
+    monkeypatch.setattr(cs, "precheck", lambda a: {"split": {}, "environment": {"code_commit": "c"}})
+    monkeypatch.setattr(cs, "run", lambda *a: calls.append(1))
+    monkeypatch.setattr(sys, "argv", ["compare_staging_mesa.py"])
+    cs.main()
+    assert calls == [1] and json.loads(cs.MARKER.read_text(encoding="utf-8"))["state"] == "started"
+    with pytest.raises(FileExistsError):
+        cs.main()
+    assert calls == [1]
