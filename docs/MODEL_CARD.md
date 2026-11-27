@@ -99,7 +99,7 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
 - **Décision évaluée** : IAH ≥ 15 /h (apnée modérée à sévère). Critère externe du plan NSRR : bornes
   basses des IC à 95 % de la sensibilité et de la spécificité ≥ 60 %, avec au moins 80 nuits par classe.
 - **Données** : PhysioNet 2018 (40 nuits de calibration, 100 de test) ; contrôles externes UCDDB (25 nuits,
-  fait), NSRR MESA (fait), PSG-Audio (en cours). Résultats : [RESULTATS.md](RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
+  fait), NSRR MESA (fait), PSG-Audio (fait : non concluant, 284 nuits dont 10 négatives). Résultats : [RESULTATS.md](RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
 - **Confirmation MESA (24 novembre 2026, passage unique) : échec au critère.** OSF : sensibilité 56 %
   [54 ; 59], spécificité 75 % [72 ; 79] sur 2 053 nuits. La règle figée sur PhysioNet se transfère mal.
 - **Suite (plan du 24 novembre)** : règle réapprise sur MESA (sonde OSF réentraînée, référence `ahi_a0h3`),
@@ -110,7 +110,8 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   - Les IAH sévères sont sous-estimés (PhysioNet : environ 36 /h estimés pour 46 /h de référence au-delà
     de 30 /h) ; sur UCDDB, OSF sous-estime l'IAH d'environ 11 /h et manque la moitié des nuits positives.
   - L'IAH de référence compte les événements de toute la nuit, y compris en éveil, rapportés au temps
-    de sommeil ; les hypopnées, point faible d'OSF, sont en cours de relecture par un médecin.
+    de sommeil ; les hypopnées, point faible d'OSF, ont été relues à l'aveugle par un médecin sur 40 fenêtres
+    PhysioNet (25 novembre, descriptif, réponses surtout « incertain »).
   - Un simple index de désaturation (ODI 3 %) classe les nuits MESA bien mieux qu'OSF (AUC 0,98), en
     partie parce que la référence `ahi_a0h3` repose sur ces désaturations ; OSF ne voit pas la SpO2.
   - Aucune règle n'est confirmée à ce jour. Pas d'usage clinique.

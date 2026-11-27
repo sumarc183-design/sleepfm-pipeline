@@ -118,14 +118,16 @@ descriptive.
 ## 6. Conclusions provisoires (à réécrire après SHHS-1)
 
 - Stadification : SleepFM reproduit l'ordre de grandeur de l'article. OSF fait mieux sur PhysioNet
-  2018, mais pas sur MESA, où les deux modèles sont à égalité (κ ≈ 0,77) une fois la sonde apprise
-  sur la cohorte.
+  2018, mais pas sur MESA : une fois la sonde apprise sur la cohorte, aucune différence n'est
+  démontrée (κ 0,772 pour SleepFM, 0,766 pour OSF, écart −0,005 [−0,014 ; +0,003]).
 - Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
   ne passe pas le critère sur MESA avec la règle PhysioNet. [La règle réapprise est jugée sur SHHS-1.]
 - **Orientation de la recommandation** (accord du tuteur, 26 novembre) : OSF comme modèle unique. Il
-  égale SleepFM en stadification sur MESA et il est le seul exploitable pour l'apnée. Deux conditions :
-  - réapprendre la sonde sur chaque centre, avec de l'ordre de **800 nuits annotées** : sur MESA,
-    c'est la plus petite taille testée qui retrouve le κ obtenu avec 1 556 nuits à 0,02 près ; avec
-    400 nuits, on en est à 0,01–0,02 (courbe d'apprentissage du 27 novembre, descriptive, un seul centre) ;
+  ne fait pas moins bien que SleepFM en stadification sur MESA (aucune différence démontrée) et il est
+  le seul exploitable pour l'apnée. Deux conditions :
+  - réapprendre la sonde sur chaque centre, avec de l'ordre de **800 nuits annotées**. C'est un repère
+    descriptif mesuré sur MESA : la plus petite taille testée qui retrouve le κ obtenu avec 1 556 nuits
+    à 0,02 près, sur un seul tirage ; avec 400 nuits, on en est à 0,01–0,02 (courbe d'apprentissage du
+    27 novembre). Un autre centre (autres capteurs, autre population) peut demander plus ou moins ;
   - ne pas utiliser l'IAH estimé comme diagnostic tant que SHHS-1 n'a pas confirmé la règle réapprise.
 - [Formulation finale après SHHS-1.]

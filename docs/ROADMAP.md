@@ -62,7 +62,8 @@
   - [x] Évaluation MESA en un seul passage (24 novembre) : OSF échoue au critère (sensibilité 56 %, spécificité 75 %), verdict définitif
   - [x] Plan du 24 novembre validé par le tuteur : règle réapprise sur MESA (candidat B, figée le 24 novembre), confirmation sur un échantillon SHHS-1 de 1 600 nuits
   - [x] Lecture des EDF SHHS-1 corrigée (deux voies de débit, SaO2 sans unité ; 24 novembre)
-  - [ ] SHHS-1 : 4 parties de 400 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`), puis passage unique après accord
-- [ ] Contrôle externe PSG-Audio : 142 patients téléchargés sur 287, tous extraits (24 novembre, serveur ScienceDB en panne : erreurs 502/504)
+  - [ ] SHHS-1 : 4 parties de 400 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`), puis passage unique après accord ; parties 0 et 1 fusionnées (800/1 600 ; 691 extraites, 109 refusées)
+- [x] Contrôle externe PSG-Audio (26 novembre) : 284 nuits évaluées en un seul passage, 3 exclues pour défaut du fichier source ; OSF **non concluant** (10 nuits négatives pour 80 requises)
+- [x] Stadification SleepFM contre OSF sur MESA (26 novembre) : aucune différence démontrée avec les sondes apprises sur la cohorte ; courbe d'apprentissage (27 novembre) : repère descriptif de 800 nuits annotées
 - [ ] Baseline mesurée sur cette tâche
 - [ ] Note de synthèse pour décision sur la phase 2
