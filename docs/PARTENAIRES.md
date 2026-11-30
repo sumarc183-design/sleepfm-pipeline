@@ -1,5 +1,7 @@
 # Fiche partenaire
 
+*English version: [PARTNERS.md](PARTNERS.md).*
+
 Ce document s'adresse à un futur collaborateur : un service de sommeil, un laboratoire ou un fabricant
 d'objets connectés. Il dit ce que le projet apporte, ce qu'il ne prétend pas, et ce qu'un partenariat
 demanderait. Les chiffres viennent de [RESULTATS.md](RESULTATS.md) et de la

@@ -20,7 +20,8 @@ des cohortes externes (UCDDB, NSRR MESA et SHHS-1, PSG-Audio).
 > (difference +0.094, 95 % CI +0.086 to +0.103). For sleep apnea (AHI ≥ 15), SleepFM fails once
 > respiration is recorded at low sampling rates, as in most external cohorts, so only OSF is judged
 > externally; on UCDDB it ranks nights well (AUC 0.88) but underestimates the AHI. This is
-> neither a strict reproduction of the paper nor a clinical validation. Documentation is in French.
+> neither a strict reproduction of the paper nor a clinical validation. Documentation is in French; a
+> partner sheet in English is in [docs/PARTNERS.md](docs/PARTNERS.md).
 
 ```mermaid
 flowchart LR
@@ -168,7 +169,7 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 | [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des données et des modèles, citations |
 | [docs/plans/](docs/plans/README.md) | Plans d'expérience, fixés avant chaque calcul |
 | [OSF_COMPARISON.md](docs/OSF_COMPARISON.md) | Ce qu'il faut aligner avant de comparer SleepFM et OSF |
-| [PARTENAIRES.md](docs/PARTENAIRES.md) | Fiche pour de futurs collaborateurs : apport, limites, FAQ |
+| [PARTENAIRES.md](docs/PARTENAIRES.md) | Fiche pour de futurs collaborateurs : apport, limites, FAQ ; version anglaise [PARTNERS.md](docs/PARTNERS.md) |
 | [ADAPTATION_CENTRE.md](docs/ADAPTATION_CENTRE.md) | Ce qu'un centre doit fournir, et le temps et le calcul nécessaires pour adapter le pipeline |
 | [CONTEXTE.md](docs/CONTEXTE.md) | Besoin, acteurs existants, cadre réglementaire et données |
 | [GLOSSAIRE.md](docs/GLOSSAIRE.md) | Termes du sommeil, des modèles et de la méthode, pour non-spécialistes |

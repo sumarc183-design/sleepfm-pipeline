@@ -12,6 +12,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   un nouveau centre, à partir de nos mesures (aucun calcul nouveau).
 - `docs/CONTEXTE.md` : besoin, acteurs existants et cadre réglementaire (dispositif médical, CNIL,
   HDS), avec sources lues le 30 novembre 2026.
+- `docs/PARTNERS.md` : version anglaise de la fiche partenaire, reliée depuis le README.
+
+### Modifié (30 novembre 2026)
+- `LICENSE` : le dépôt est indiqué comme privé et consultable sur invitation, et non plus public.
+  Conditions de la licence inchangées.
 
 ## [0.3.0] — 2026-11-30
 
