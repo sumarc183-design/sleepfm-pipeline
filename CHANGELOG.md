@@ -17,6 +17,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Modifié (30 novembre 2026)
 - `LICENSE` : le dépôt est indiqué comme privé et consultable sur invitation, et non plus public.
   Conditions de la licence inchangées.
+- README : présentation, schéma et résumé anglais à jour (MESA, apnée, courbe d'apprentissage) ;
+  lignes MESA, règle réapprise et PSG-Audio dans « Apnée du sommeil en bref » ; avancement SHHS-1.
 
 ## [0.3.0] — 2026-11-30
 

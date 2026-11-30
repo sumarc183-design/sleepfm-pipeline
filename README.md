@@ -9,8 +9,9 @@
 Évaluation indépendante de [SleepFM](https://github.com/rthapa84/sleepfm-codebase) et
 d'[OSF](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM), deux modèles fondamentaux du sommeil, à
 partir de leurs embeddings figés : **stadification** en 5 classes (Wake, N1, N2, N3, REM) sur PhysioNet
-2018, puis **apnée du sommeil** (IAH ≥ 15 par nuit), avec une règle figée sur PhysioNet et confirmée sur
-des cohortes externes (UCDDB, NSRR MESA et SHHS-1, PSG-Audio).
+2018 puis MESA, et **apnée du sommeil** (IAH ≥ 15 par nuit) sur des cohortes externes (UCDDB, NSRR MESA
+et SHHS-1, PSG-Audio). Chaque confirmation suit un plan figé avant le calcul et se fait en un seul
+passage ; les échecs sont publiés comme les succès.
 
 > **In short.** An independent evaluation of the public SleepFM checkpoint on open
 > PhysioNet 2018 data: 5-class sleep staging from frozen embeddings, with subject-level
@@ -20,16 +21,22 @@ des cohortes externes (UCDDB, NSRR MESA et SHHS-1, PSG-Audio).
 > (difference +0.094, 95 % CI +0.086 to +0.103). For sleep apnea (AHI ≥ 15), SleepFM fails once
 > respiration is recorded at low sampling rates, as in most external cohorts, so only OSF is judged
 > externally; on UCDDB it ranks nights well (AUC 0.88) but underestimates the AHI. This is
-> neither a strict reproduction of the paper nor a clinical validation. Documentation is in French; a
-> partner sheet in English is in [docs/PARTNERS.md](docs/PARTNERS.md).
+> neither a strict reproduction of the paper nor a clinical validation. On MESA (500 test nights, probes
+> re-learned on the cohort), SleepFM and OSF show no demonstrated difference (κ 0.772 and 0.766), and
+> about 800 scored nights suffice to re-learn the staging probe. Probes do not transfer across sites:
+> the apnea rule learned on PhysioNet fails on MESA, and a rule re-learned on MESA is being confirmed
+> on 1,600 SHHS-1 nights. Documentation is in French; a partner sheet in English is in
+> [docs/PARTNERS.md](docs/PARTNERS.md).
 
 ```mermaid
 flowchart LR
-    A[PSG PhysioNet 2018<br/>13 canaux] --> B[Époques de 30 s<br/>256 Hz]
-    B --> C[SleepFM figé<br/>3 encodeurs EffNet]
-    C --> D[Embeddings<br/>respiratoire + stades + ECG]
-    D --> E[Sondes<br/>logistique officielle · non pondérée · MLP/XGBoost · BiGRU]
-    E --> F[Accuracy · κ · F1 · ROC-AUC<br/>gap train − test]
+    A[PSG EDF<br/>PhysioNet 2018 · MESA · SHHS-1<br/>UCDDB · PSG-Audio] --> B[Époques de 30 s]
+    B --> C[Modèles figés<br/>SleepFM · OSF]
+    C --> D[Embeddings]
+    D --> E[Sondes<br/>logistique · BiGRU]
+    E --> F[Stades : κ · F1<br/>Apnée : sensibilité · spécificité · AUC]
+    P[Plan figé<br/>avant calcul] -.-> G[Passage unique<br/>cohortes de confirmation]
+    F --> G
 ```
 
 ## Résultats en bref
@@ -52,7 +59,13 @@ capteurs et nuits difficiles : **[résultats détaillés](docs/RESULTATS.md)**.
 
 **Limites à garder en tête**
 - **Pas une reproduction stricte de l'article :** seul le nombre de nuits de test est identique ; sujets, découpage, sonde et poids exacts restent différents ou inconnus.
-- **Pas une validation clinique ni externe :** une seule cohorte (PhysioNet 2018). Sur les 100 nuits de test, 40 avaient déjà été examinées ; la confirmation sur 494 sujets réservés reste dans la même cohorte.
+- **Pas une validation clinique :** sur les 100 nuits de test PhysioNet, 40 avaient déjà été examinées ; la confirmation sur 494 sujets réservés reste dans la même cohorte.
+
+**Sur MESA** (500 nuits de test, passage unique, sondes apprises sur la cohorte) : κ 0,772 pour SleepFM et
+0,766 pour OSF avec le BiGRU, **aucune différence démontrée** (écart −0,005 [−0,014 ; +0,003]). Les
+sondes apprises sur PhysioNet se transfèrent mal (κ 0,30 et 0,57) : il faut les réapprendre par centre,
+avec de l'ordre de **800 nuits annotées** d'après la courbe d'apprentissage (repère descriptif, un seul
+centre). Voir [résultats](docs/RESULTATS.md) et [adapter le pipeline à un centre](docs/ADAPTATION_CENTRE.md).
 
 ## Apnée du sommeil en bref
 
@@ -63,6 +76,9 @@ capteurs et nuits difficiles : **[résultats détaillés](docs/RESULTATS.md)**.
 | Contrôle externe UCDDB (25 nuits) : OSF classe bien les nuits (AUC 0,88) mais sous-estime l'IAH (sensibilité 50 %, spécificité 100 %) ; SleepFM ne détecte rien | [UCDDB](docs/RESULTATS.md#contrôle-externe-ucddb-13-novembre-2026) |
 | Décision du 18 novembre : sur NSRR et PSG-Audio, **OSF seul est jugé**, SleepFM publié « non jugé » ; au moins 80 nuits par classe, sinon « non concluant » | [Plan NSRR](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md) |
 | Seconde lecture hors plan : VPP, VPN, F1, AUPRC, compromis à plusieurs seuils, calibration de l'IAH | [Seconde lecture](docs/RESULTATS.md#seconde-lecture-de-liah-20-novembre-2026-hors-plan) |
+| **MESA, 2 053 nuits (passage unique) : la règle PhysioNet échoue** (sensibilité 56 %, spécificité 75 %, AUC 0,72) | [Résultats](docs/RESULTATS.md) |
+| Règle réapprise sur MESA : sensibilité 84 %, spécificité 67 %, AUC 0,83 en validation croisée interne ; confirmation en un seul passage sur 1 600 nuits SHHS-1, en cours | [Plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md) |
+| PSG-Audio, 284 nuits (passage unique) : **non concluant**, 10 nuits négatives seulement (sensibilité 73 %, AUC 0,93) | [Résultats](docs/RESULTATS.md) |
 
 ## État du projet
 
@@ -70,7 +86,7 @@ capteurs et nuits difficiles : **[résultats détaillés](docs/RESULTATS.md)**.
 |---|---|---|
 | J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
 | J60, comparaison | 31 décembre 2026 | Fait : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) ; sur MESA, sondes apprises sur la cohorte, aucune différence démontrée (κ 0,772 SleepFM, 0,766 OSF) ; environ 800 nuits annotées pour réapprendre la sonde (repère descriptif MESA) |
-| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec, règle réapprise à confirmer sur SHHS-1 (extraction 800/1 600) ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
+| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec, règle réapprise à confirmer sur SHHS-1 (extraction : 1 200 nuits sur 1 600 traitées, dont 188 refusées pour qualité du signal ; dernière partie en cours) ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
@@ -136,7 +152,7 @@ d'attention : [docs/GUIDE.md](docs/GUIDE.md).
 | UCDDB (PhysioNet) | Public (25 nuits) | Apnée : contrôle externe descriptif |
 | PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, non concluant (284 nuits, 10 négatives) |
 | MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits) ; stadification SleepFM contre OSF (500 nuits de test) |
-| SHHS-1 (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (5 793 nuits) |
+| SHHS-1 (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation de la règle réapprise sur MESA, échantillon de 1 600 nuits tirées sur 5 793 |
 
 Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md). Licences et citations à faire pour chaque jeu de
 données et chaque modèle : [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md). PhysioNet 2018 et UCDDB sont sous
