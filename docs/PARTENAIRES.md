@@ -86,3 +86,4 @@ bilan J90 du 30 janvier 2027. Le verdict sera publié quel qu'il soit.
 - [Résultats détaillés](RESULTATS.md) · [Note de synthèse J90](NOTE_SYNTHESE_J90.md)
 - [Carte du modèle](MODEL_CARD.md) · [Feuille de route](ROADMAP.md)
 - [Droits et inventaire des données](DROITS_DONNEES.md)
+- [Glossaire](GLOSSAIRE.md) : les termes techniques expliqués

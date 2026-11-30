@@ -168,6 +168,8 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 | [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des données et des modèles, citations |
 | [docs/plans/](docs/plans/README.md) | Plans d'expérience, fixés avant chaque calcul |
 | [OSF_COMPARISON.md](docs/OSF_COMPARISON.md) | Ce qu'il faut aligner avant de comparer SleepFM et OSF |
+| [PARTENAIRES.md](docs/PARTENAIRES.md) | Fiche pour de futurs collaborateurs : apport, limites, FAQ |
+| [GLOSSAIRE.md](docs/GLOSSAIRE.md) | Termes du sommeil, des modèles et de la méthode, pour non-spécialistes |
 | [CHANGELOG.md](CHANGELOG.md) | Historique des versions |
 
 ## Licence et attributions

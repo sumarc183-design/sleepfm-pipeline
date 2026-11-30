@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (30 novembre 2026)
+- `docs/GLOSSAIRE.md` : termes du sommeil, des modèles, des mesures et de la méthode, pour
+  non-spécialistes. Liens depuis le README et la fiche partenaire.
+
 ## [0.3.0] — 2026-11-30
 
 Version du jalon J30 (reproduction, atteint le 9 novembre). Elle regroupe aussi la comparaison
