@@ -169,6 +169,8 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 | [docs/plans/](docs/plans/README.md) | Plans d'expérience, fixés avant chaque calcul |
 | [OSF_COMPARISON.md](docs/OSF_COMPARISON.md) | Ce qu'il faut aligner avant de comparer SleepFM et OSF |
 | [PARTENAIRES.md](docs/PARTENAIRES.md) | Fiche pour de futurs collaborateurs : apport, limites, FAQ |
+| [ADAPTATION_CENTRE.md](docs/ADAPTATION_CENTRE.md) | Ce qu'un centre doit fournir, et le temps et le calcul nécessaires pour adapter le pipeline |
+| [CONTEXTE.md](docs/CONTEXTE.md) | Besoin, acteurs existants, cadre réglementaire et données |
 | [GLOSSAIRE.md](docs/GLOSSAIRE.md) | Termes du sommeil, des modèles et de la méthode, pour non-spécialistes |
 | [CHANGELOG.md](CHANGELOG.md) | Historique des versions |
 

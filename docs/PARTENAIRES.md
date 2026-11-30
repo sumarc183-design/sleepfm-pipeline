@@ -55,7 +55,8 @@ enregistrements, ni combien de nuits annotées il lui faudrait pour les adapter.
 | Le cadre réglementaire de vos données (accord, consentement, hébergement) | Définir où tourne le calcul |
 
 Les données n'ont pas besoin de quitter votre infrastructure : le pipeline peut tourner chez vous, et
-seuls des résultats agrégés sont échangés. C'est déjà la règle appliquée aux données NSRR.
+seuls des résultats agrégés sont échangés. C'est déjà la règle appliquée aux données NSRR. Le détail
+des quantités, du temps et du calcul est dans [ADAPTATION_CENTRE.md](ADAPTATION_CENTRE.md).
 
 ## Questions fréquentes
 
@@ -86,4 +87,6 @@ bilan J90 du 30 janvier 2027. Le verdict sera publié quel qu'il soit.
 - [Résultats détaillés](RESULTATS.md) · [Note de synthèse J90](NOTE_SYNTHESE_J90.md)
 - [Carte du modèle](MODEL_CARD.md) · [Feuille de route](ROADMAP.md)
 - [Droits et inventaire des données](DROITS_DONNEES.md)
+- [Adapter le pipeline à votre centre](ADAPTATION_CENTRE.md) : données à fournir, temps et calcul
+- [Contexte](CONTEXTE.md) : besoin, acteurs existants, cadre réglementaire
 - [Glossaire](GLOSSAIRE.md) : les termes techniques expliqués

@@ -8,6 +8,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté (30 novembre 2026)
 - `docs/GLOSSAIRE.md` : termes du sommeil, des modèles, des mesures et de la méthode, pour
   non-spécialistes. Liens depuis le README et la fiche partenaire.
+- `docs/ADAPTATION_CENTRE.md` : données à fournir, étapes, temps et calcul pour adapter le pipeline à
+  un nouveau centre, à partir de nos mesures (aucun calcul nouveau).
+- `docs/CONTEXTE.md` : besoin, acteurs existants et cadre réglementaire (dispositif médical, CNIL,
+  HDS), avec sources lues le 30 novembre 2026.
 
 ## [0.3.0] — 2026-11-30
 
