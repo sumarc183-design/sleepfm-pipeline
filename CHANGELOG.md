@@ -5,6 +5,16 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.3.0] — 2026-11-30
+
+Version du jalon J30 (reproduction, atteint le 9 novembre). Elle regroupe aussi la comparaison
+SleepFM / OSF sur MESA, la chaîne apnée et les contrôles externes faits depuis la 0.2.0. SHHS-1 reste
+à faire.
+
+### Ajouté (30 novembre 2026)
+- `docs/PARTENAIRES.md` : fiche pour de futurs collaborateurs (positionnement, résultats traduits,
+  ce que le projet ne prétend pas, ce qu'un partenariat demanderait, FAQ). Aucun chiffre nouveau.
+
 ### Modifié (27 novembre 2026, audit indépendant du 27-11)
 - Notebooks : le dépôt étant privé, le clonage passe par le secret `GITHUB_TOKEN` (jeton en lecture
   seule, en en-tête HTTP, jamais affiché ni écrit dans `.git/config`) ; tout échec Git arrête la
