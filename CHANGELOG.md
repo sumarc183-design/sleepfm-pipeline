@@ -19,6 +19,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   Conditions de la licence inchangées.
 - README : présentation, schéma et résumé anglais à jour (MESA, apnée, courbe d'apprentissage) ;
   lignes MESA, règle réapprise et PSG-Audio dans « Apnée du sommeil en bref » ; avancement SHHS-1.
+- Audit du 30-11 : `scripts/setup_sleepfm.sh` télécharge les poids OSF dans un fichier temporaire,
+  vérifié avant renommage ; feuille de route à jour pour SHHS-1 (1 200/1 600) ; résumé anglais du
+  README nuancé (800 nuits = repère descriptif MESA, transfert mesuré de PhysioNet vers MESA seulement).
 
 ## [0.3.0] — 2026-11-30
 

@@ -37,8 +37,12 @@ checkout sleepfm https://github.com/rthapa84/sleepfm-codebase.git "$SLEEPFM_REVI
 checkout osf https://github.com/yang-ai-lab/OSF-Open-Sleep-FM.git "$OSF_CODE_REVISION"
 
 if [ ! -f osf/osf_backbone.pth ]; then
-  curl -fsSL -o osf/osf_backbone.pth \
+  # Téléchargement dans un fichier temporaire, vérifié avant d'être renommé : une coupure ne laisse
+  # jamais un fichier partiel à l'emplacement final (audit du 30 novembre 2026).
+  curl -fsSL -o osf/osf_backbone.pth.part \
     "https://huggingface.co/yang-ai-lab/OSF-Base/resolve/${OSF_WEIGHTS_REVISION}/osf_backbone.pth"
+  verify osf/osf_backbone.pth.part "$OSF_SHA256"
+  mv osf/osf_backbone.pth.part osf/osf_backbone.pth
 fi
 
 verify sleepfm/sleepfm/checkpoint/best.pt "$SLEEPFM_SHA256"

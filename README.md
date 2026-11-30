@@ -22,10 +22,12 @@ passage ; les échecs sont publiés comme les succès.
 > respiration is recorded at low sampling rates, as in most external cohorts, so only OSF is judged
 > externally; on UCDDB it ranks nights well (AUC 0.88) but underestimates the AHI. This is
 > neither a strict reproduction of the paper nor a clinical validation. On MESA (500 test nights, probes
-> re-learned on the cohort), SleepFM and OSF show no demonstrated difference (κ 0.772 and 0.766), and
-> about 800 scored nights suffice to re-learn the staging probe. Probes do not transfer across sites:
-> the apnea rule learned on PhysioNet fails on MESA, and a rule re-learned on MESA is being confirmed
-> on 1,600 SHHS-1 nights. Documentation is in French; a partner sheet in English is in
+> re-learned on the cohort), SleepFM and OSF show no demonstrated difference (κ 0.772 and 0.766). On
+> MESA, about 800 scored nights were enough to re-learn the staging probe: a descriptive benchmark
+> from one cohort and a single draw at that size, not a general rule. Probes learned on PhysioNet
+> transferred poorly to MESA, the only pair of cohorts compared for staging; likewise, the apnea rule
+> learned on PhysioNet fails on MESA, and a rule re-learned on MESA is being confirmed on 1,600 SHHS-1
+> nights. Documentation is in French; a partner sheet in English is in
 > [docs/PARTNERS.md](docs/PARTNERS.md).
 
 ```mermaid
