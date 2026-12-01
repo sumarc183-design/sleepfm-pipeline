@@ -357,7 +357,7 @@ Avec la référence `ahi_a0h4` (281 nuits positives), la sensibilité est de 30 
   du sexe et de l'IMC seuls. Elle reste très en dessous de l'oxymétrie, en partie par circularité (voir
   plus haut).
 
-Le verdict reste « échoué ». Un nouveau plan, à soumettre au tuteur le 2 décembre 2026, recale le seuil et
+Le verdict reste « échoué ». Un nouveau plan, validé par le tuteur le 1er décembre 2026, recale le seuil et
 ajoute l'ODI sur ces 1 349 nuits. Il juge ensuite sur 800 nuits SHHS-1 jamais vues
 (`configs/nsrr_shhs1_eval800.json`), en comparant les embeddings avec l'ODI contre l'ODI seul.
 

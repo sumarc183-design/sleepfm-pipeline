@@ -89,7 +89,7 @@ centre). Voir [résultats](docs/RESULTATS.md) et [adapter le pipeline à un cent
 |---|---|---|
 | J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
 | J60, comparaison | 31 décembre 2026 | Fait : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) ; sur MESA, sondes apprises sur la cohorte, aucune différence démontrée (κ 0,772 SleepFM, 0,766 OSF) ; environ 800 nuits annotées pour réapprendre la sonde (repère descriptif MESA) |
-| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec ; SHHS-1 : règle réapprise sur MESA en échec (1 349 nuits évaluées) ; seuil recalé et ODI à soumettre au tuteur, à juger sur 800 nuits SHHS-1 jamais vues ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
+| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec ; SHHS-1 : règle réapprise sur MESA en échec (1 349 nuits évaluées) ; seuil recalé et ODI (plan validé le 1er décembre), à juger sur 800 nuits SHHS-1 jamais vues ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
@@ -116,7 +116,7 @@ sur PhysioNet appliquée sans réajustement à MESA, en un seul passage ([plan v
    échantillon SHHS-1 de 1 600 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`,
    `scripts/evaluate_shhs1_rule.py`).
    **SHHS-1 (1er décembre)** : la règle réapprise échoue au critère (sensibilité 22 %, spécificité
-   96 % sur 1 349 nuits). Suite à soumettre au tuteur : seuil recalé et ODI, jugés sur 800 nuits
+   96 % sur 1 349 nuits). Suite validée par le tuteur le 1er décembre : seuil recalé et ODI, jugés sur 800 nuits
    SHHS-1 jamais vues (`configs/nsrr_shhs1_eval800.json`).
 5. **PSG-Audio (26 novembre)** : 284 nuits évaluées, 3 exclues ; OSF **non concluant**, faute de nuits
    négatives (10 pour 80 requises) ; sensibilité 73 %, AUC 0,93 ([résultats](docs/RESULTATS.md)).

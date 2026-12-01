@@ -135,6 +135,6 @@ descriptive.
     27 novembre). Un autre centre (autres capteurs, autre population) peut demander plus ou moins ;
   - ne pas utiliser l'IAH estimé par OSF comme diagnostic : aucune règle n'a été confirmée hors de sa
     cohorte d'apprentissage.
-- **Suite à soumettre au tuteur** (2 décembre) : seuil recalé sur SHHS-1 et ODI ajouté, jugés sur 800 nuits
+- **Suite validée par le tuteur** (1er décembre) : seuil recalé sur SHHS-1 et ODI ajouté, jugés sur 800 nuits
   SHHS-1 jamais vues. La question est de savoir si les embeddings apportent quelque chose de plus que
   l'oxymétrie seule. La formulation finale de la note en dépend.
