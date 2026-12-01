@@ -77,7 +77,8 @@ CALIBRATION_SAMPLE = ROOT / "configs/nsrr_shhs1_sample1600.json"
 CALIBRATION_MARKER = ROOT / "results/nsrr_runs/shhs1-regle_mesa-869822fd7566-baf28370c8c0.json"
 CALIBRATION_REPORT = ROOT / "prive/resultats/shhs1_regle_mesa.json"
 RULE_PATH = ROOT / "prive/regle_shhs1_recalibree/regle.json"
-RECALIBRATED_RULE_SHA256: str | None = None  # inscrite après `--fit`, avant le passage unique
+# Règle figée par `--fit` le 1er décembre 2026, avant toute lecture des 800 nuits.
+RECALIBRATED_RULE_SHA256: str | None = "92c7851abec8d4d001d14c12ea30776d7b90047f791d7d1bdd11f615fe01133e"
 N_BOOT = 1000
 SEED = 42
 N_FOLDS = 5
