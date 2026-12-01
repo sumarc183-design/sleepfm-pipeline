@@ -22,7 +22,7 @@ est-il le meilleur choix face à OSF, un modèle concurrent ?
 | PhysioNet 2018 (494 sujets jamais ouverts) | 494 | Confirmation de la stadification | Fait (9 nov.) |
 | UCDDB (Dublin) | 25 | Contrôle externe de l'IAH, descriptif | Fait (13 nov.) |
 | MESA (NSRR) | 2 056 | Confirmation de l'IAH, puis apprentissage de la règle réapprise ; stadification | IAH fait (24 nov.) ; stadification faite (26 nov.) |
-| SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | [à venir] ; nuits refusées déclarées, jamais remplacées |
+| SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | Fait (1er déc.), 1 349 évaluées ; 251 exclues (250 refusées pour qualité du signal), jamais remplacées |
 | PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | Fait (26 nov.), 284 évaluées, 3 exclues |
 
 Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés sont publics.
@@ -77,7 +77,7 @@ PSG-Audio, seul OSF est jugé.
 |---|---|---|---|---|
 | UCDDB | 25 | 50 % / 100 % | 0,88 | Descriptif |
 | MESA, règle PhysioNet | 2 053 | 56 % [54 ; 59] / 75 % [72 ; 79] | 0,72 | **Échoué** |
-| SHHS-1, règle réapprise sur MESA | ≈ 1 380 évaluables | [à venir] | [à venir] | [à venir] |
+| SHHS-1, règle réapprise sur MESA | 1 349 (465 positives) | 22 % [17 ; 25] / 96 % [94 ; 97] | 0,75 | **Échoué** |
 | PSG-Audio | 284 (274 positives) | 73 % [68 ; 78] / 100 % [69 ; 100] sur 10 nuits | 0,93 | Non concluant (10 négatives) |
 
 - OSF classe les nuits mieux que le hasard, mais **sous-estime l'IAH** sur UCDDB, MESA et PSG-Audio.
@@ -86,6 +86,9 @@ PSG-Audio, seul OSF est jugé.
 - **Règle réapprise sur MESA** (validation croisée, cohorte d'apprentissage) : 84 % de sensibilité et
   67 % de spécificité contre `ahi_a0h3`, AUC 0,83. L'oxymétrie seule (ODI) atteint 0,98, en partie
   par construction, alors qu'OSF ne reçoit pas la SpO2.
+- **Sur SHHS-1**, la règle réapprise échoue : son seuil, calé sur MESA, laisse passer près de 4 nuits
+  positives sur 5. Son AUC (0,75) égale celle de l'âge, du sexe et de l'IMC seuls (0,75, écart
+  [−0,04 ; +0,03]), loin de l'ODI (0,98).
 
 **Hypopnées** : relecture à l'aveugle de 40 fenêtres PhysioNet par un médecin (25 novembre),
 descriptive.
@@ -115,13 +118,14 @@ descriptive.
 - Calcul sur Kaggle et sur CPU local : les embeddings Kaggle sont vérifiés identiques au calcul local
   sur MESA.
 
-## 6. Conclusions provisoires (à réécrire après SHHS-1)
+## 6. Conclusions provisoires
 
 - Stadification : SleepFM reproduit l'ordre de grandeur de l'article. OSF fait mieux sur PhysioNet
   2018, mais pas sur MESA : une fois la sonde apprise sur la cohorte, aucune différence n'est
   démontrée (κ 0,772 pour SleepFM, 0,766 pour OSF, écart −0,005 [−0,014 ; +0,003]).
 - Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
-  ne passe pas le critère sur MESA avec la règle PhysioNet. [La règle réapprise est jugée sur SHHS-1.]
+  ne passe pas le critère sur MESA avec la règle PhysioNet, ni sur SHHS-1 avec la règle réapprise sur
+  MESA (1er décembre). Ses embeddings ne classent pas mieux les nuits que la démographie seule.
 - **Orientation de la recommandation** (accord du tuteur, 26 novembre) : OSF comme modèle unique. Il
   ne fait pas moins bien que SleepFM en stadification sur MESA (aucune différence démontrée) et il est
   le seul exploitable pour l'apnée. Deux conditions :
@@ -129,5 +133,8 @@ descriptive.
     descriptif mesuré sur MESA : la plus petite taille testée qui retrouve le κ obtenu avec 1 556 nuits
     à 0,02 près, sur un seul tirage ; avec 400 nuits, on en est à 0,01–0,02 (courbe d'apprentissage du
     27 novembre). Un autre centre (autres capteurs, autre population) peut demander plus ou moins ;
-  - ne pas utiliser l'IAH estimé comme diagnostic tant que SHHS-1 n'a pas confirmé la règle réapprise.
-- [Formulation finale après SHHS-1.]
+  - ne pas utiliser l'IAH estimé par OSF comme diagnostic : aucune règle n'a été confirmée hors de sa
+    cohorte d'apprentissage.
+- **Suite à soumettre au tuteur** (2 décembre) : seuil recalé sur SHHS-1 et ODI ajouté, jugés sur 800 nuits
+  SHHS-1 jamais vues. La question est de savoir si les embeddings apportent quelque chose de plus que
+  l'oxymétrie seule. La formulation finale de la note en dépend.

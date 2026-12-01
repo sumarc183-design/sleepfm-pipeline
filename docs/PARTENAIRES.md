@@ -28,7 +28,7 @@ enregistrements, ni combien de nuits annotées il lui faudrait pour les adapter.
 | Sur MESA, environ **800 nuits annotées** suffisent pour retrouver, à 0,02 près, la stadification obtenue avec 1 556 nuits. Avec 400 nuits, l'écart est de 0,01 à 0,02. | Ordre de grandeur du coût d'entrée. C'est un repère descriptif mesuré sur un seul centre : le vôtre peut demander plus ou moins. |
 | Une fois adaptés, SleepFM et OSF ne montrent pas de différence démontrée en stadification (κ 0,772 et 0,766). | Le choix de l'encodeur peut se faire sur d'autres critères : licence, canaux disponibles, coût de calcul. |
 | SleepFM échoue pour l'apnée quand la respiration est enregistrée à basse fréquence (8 à 32 Hz). | Les capteurs comptent autant que le modèle. C'est un point clé pour un objet connecté. |
-| Pour l'apnée (IAH ≥ 15), la règle apprise sur PhysioNet **échoue** sur MESA (sensibilité 56 %, spécificité 75 %). Réapprise sur MESA, elle atteint une AUC de 0,83 en validation interne. | La détection de l'apnée doit aussi être réapprise par centre. Sa confirmation externe sur SHHS-1 est en cours. |
+| Pour l'apnée (IAH ≥ 15), la règle apprise sur PhysioNet **échoue** sur MESA (sensibilité 56 %, spécificité 75 %). Réapprise sur MESA, elle atteint une AUC de 0,83 en validation interne. | Sur SHHS-1 (1er décembre, 1 349 nuits), la règle réapprise sur MESA **échoue** aussi (sensibilité 22 %, spécificité 96 %). L'IAH estimé n'est pas utilisable comme diagnostic. |
 
 ## Ce que nous apportons
 
@@ -36,7 +36,7 @@ enregistrements, ni combien de nuits annotées il lui faudrait pour les adapter.
   aucun seuil réajusté après avoir vu un résultat. Les échecs sont publiés au même titre que les succès.
 - **Un pipeline** : extraction des embeddings à partir de fichiers EDF, sondes, métriques avec
   intervalles de confiance, contrôles de qualité. Il tourne sur un GPU Kaggle ou sur un PC sans GPU.
-- **Des résultats sur cinq cohortes** : PhysioNet 2018, UCDDB, MESA, PSG-Audio, SHHS-1 en cours.
+- **Des résultats sur cinq cohortes** : PhysioNet 2018, UCDDB, MESA, PSG-Audio, SHHS-1.
 
 ## Ce que nous ne prétendons pas
 
@@ -81,8 +81,10 @@ réservés » (voir [LICENSE](../LICENSE)). Le cadre d'une collaboration reste �
 de la NSRR, avec un accord d'utilisation. PhysioNet, UCDDB et PSG-Audio sont accessibles publiquement
 sous leurs propres conditions.
 
-**Quand aurez-vous la conclusion sur l'apnée ?** Après le passage unique sur SHHS-1, prévu avant le
-bilan J90 du 30 janvier 2027. Le verdict sera publié quel qu'il soit.
+**Quand aurez-vous la conclusion sur l'apnée ?** La confirmation sur SHHS-1 est terminée : elle a
+échoué le 1er décembre 2026. Une nouvelle étude, distincte, recale le seuil dans SHHS-1 et mesure ce que
+les embeddings apportent au-delà de l'oxymétrie. Elle sera jugée sur 800 nuits jamais vues, avant le
+bilan J90 du 30 janvier 2027. Son verdict sera publié quel qu'il soit.
 
 ## Pour aller plus loin
 

@@ -103,7 +103,10 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
 - **Confirmation MESA (24 novembre 2026, passage unique) : échec au critère.** OSF : sensibilité 56 %
   [54 ; 59], spécificité 75 % [72 ; 79] sur 2 053 nuits. La règle figée sur PhysioNet se transfère mal.
 - **Suite (plan du 24 novembre)** : règle réapprise sur MESA (sonde OSF réentraînée, référence `ahi_a0h3`),
-  à confirmer en un seul passage sur 1 600 nuits SHHS-1 jamais vues.
+  confirmée en un seul passage sur SHHS-1.
+- **Confirmation SHHS-1 (1er décembre 2026, passage unique) : échec au critère.** Sensibilité 22 %
+  [17 ; 25], spécificité 96 % [94 ; 97] sur 1 349 nuits ; AUC 0,75, au niveau de l'âge, du sexe et de
+  l'IMC seuls. Une étude distincte (seuil recalé et ODI, 800 nuits jamais vues) est à soumettre au tuteur.
 - **Limites connues** :
   - SleepFM devient inutilisable quand la respiration est enregistrée à basse fréquence (8 à 32 Hz),
     ce qui est le cas de NSRR, d'UCDDB et de PSG-Audio : sur ces cohortes, seul OSF est jugé.

@@ -14,7 +14,7 @@ Le livrable partenaire tient en trois pièces.
 2. Un rapport agrégé comparant la méthode à la référence et, si disponible, au logiciel en place. Prévoir un relevé comparatif du temps de travail sur des cas appariés avec et sans assistance, hors soin.
 3. Une décision sur la suite de la collaboration, avec limites, coût observé et conditions de transfert. Le protocole définit aussi la restitution des résultats négatifs.
 
-La stadification est le premier périmètre. L’apnée reste une piste de recherche séparée dans l’attente du résultat SHHS-1. Le repère de 800 nuits provient d’une seule cohorte et d’un seul tirage à cette taille. Tout usage commercial exige d’examiner les droits du code, des poids et des données ainsi que la destination du produit.
+La stadification est le premier périmètre. L’apnée reste une piste de recherche séparée : la règle réapprise sur MESA a échoué sur SHHS-1 le 1er décembre 2026. Le repère de 800 nuits provient d’une seule cohorte et d’un seul tirage à cette taille. Tout usage commercial exige d’examiner les droits du code, des poids et des données ainsi que la destination du produit.
 
 ## Partenaires et marché français
 

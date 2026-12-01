@@ -14,6 +14,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   permutation de l'échantillon de 1 600), pour un seuil recalé et l'ODI, plan à soumettre au tuteur le 2 décembre.
 - `notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb` : paramètre `SAMPLE` (`sample1600` ou `eval800`).
 
+### Modifié (1er décembre 2026)
+- Note de synthèse J90, README, fiches partenaire française et anglaise, carte du modèle et plan
+  produit : échec de la règle réapprise sur SHHS-1 ; l'étude du seuil recalé et de l'ODI est présentée
+  à part, à soumettre au tuteur le 2 décembre.
+
 ### Ajouté (30 novembre 2026)
 - `docs/GLOSSAIRE.md` : termes du sommeil, des modèles, des mesures et de la méthode, pour
   non-spécialistes. Liens depuis le README et la fiche partenaire.

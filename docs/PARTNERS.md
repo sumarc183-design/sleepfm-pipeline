@@ -28,7 +28,7 @@ scored nights it would need to adapt them.
 | On MESA, about **800 scored nights** recover, within 0.02, the staging performance obtained with 1,556 nights. With 400 nights, the gap is 0.01 to 0.02. | A rough entry cost. It is a descriptive benchmark from a single cohort: your site may need more or fewer. |
 | Once adapted, SleepFM and OSF show no demonstrated difference in sleep staging (κ 0.772 and 0.766). | The encoder can be chosen on other grounds: licence, available channels, compute cost. |
 | SleepFM fails for apnea when breathing is recorded at low sampling rates (8 to 32 Hz). | Sensors matter as much as the model. This is key for a wearable. |
-| For apnea (AHI ≥ 15), the rule learned on PhysioNet **fails** on MESA (sensitivity 56 %, specificity 75 %). Re-learned on MESA, it reaches an AUC of 0.83 in internal cross-validation. | Apnea detection must also be re-learned per site. External confirmation on SHHS-1 is under way. |
+| For apnea (AHI ≥ 15), the rule learned on PhysioNet **fails** on MESA (sensitivity 56 %, specificity 75 %). Re-learned on MESA, it reaches an AUC of 0.83 in internal cross-validation. | On SHHS-1 (1 December, 1,349 nights), the rule re-learned on MESA **fails** too (sensitivity 22 %, specificity 96 %). The estimated AHI cannot be used for diagnosis. |
 
 ## What we offer
 
@@ -36,7 +36,7 @@ scored nights it would need to adapt them.
   pass, no threshold readjusted after seeing a result. Failures are reported alongside successes.
 - **A pipeline**: embedding extraction from EDF files, probes, metrics with confidence intervals, quality
   checks. It runs on a free Kaggle GPU or on a CPU-only PC.
-- **Results on five cohorts**: PhysioNet 2018, UCDDB, MESA, PSG-Audio, with SHHS-1 under way.
+- **Results on five cohorts**: PhysioNet 2018, UCDDB, MESA, PSG-Audio, SHHS-1.
 
 ## What we do not claim
 
@@ -82,8 +82,10 @@ Third-party code (SleepFM, OSF) is under the MIT licence, see [DROITS_DONNEES.md
 **Can I get the data?** No. The NSRR cohorts (MESA, SHHS) are obtained directly from the NSRR under a
 data use agreement. PhysioNet, UCDDB and PSG-Audio are publicly available under their own terms.
 
-**When will the apnea conclusion be available?** After the single-pass evaluation on SHHS-1, planned
-before the J90 review on 30 January 2027. The verdict will be published whatever it is.
+**When will the apnea conclusion be available?** The SHHS-1 confirmation is complete: it failed on
+1 December 2026. A new, separate study recalibrates the threshold within SHHS-1 and measures what the
+embeddings add beyond oximetry. It will be judged on 800 unseen nights before the J90 review on
+30 January 2027. Its verdict will be published whatever it is.
 
 ## Further reading (in French)
 

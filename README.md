@@ -26,8 +26,8 @@ passage ; les échecs sont publiés comme les succès.
 > MESA, about 800 scored nights were enough to re-learn the staging probe: a descriptive benchmark
 > from one cohort and a single draw at that size, not a general rule. Probes learned on PhysioNet
 > transferred poorly to MESA, the only pair of cohorts compared for staging; likewise, the apnea rule
-> learned on PhysioNet fails on MESA, and a rule re-learned on MESA is being confirmed on 1,600 SHHS-1
-> nights. Documentation is in French; a partner sheet in English is in
+> learned on PhysioNet fails on MESA, and a rule re-learned on MESA fails on SHHS-1 (1,349 nights:
+> sensitivity 22%, specificity 96%; AUC 0.75, no better than age, sex and BMI). Documentation is in French; a partner sheet in English is in
 > [docs/PARTNERS.md](docs/PARTNERS.md).
 
 ```mermaid
@@ -79,7 +79,8 @@ centre). Voir [résultats](docs/RESULTATS.md) et [adapter le pipeline à un cent
 | Décision du 18 novembre : sur NSRR et PSG-Audio, **OSF seul est jugé**, SleepFM publié « non jugé » ; au moins 80 nuits par classe, sinon « non concluant » | [Plan NSRR](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md) |
 | Seconde lecture hors plan : VPP, VPN, F1, AUPRC, compromis à plusieurs seuils, calibration de l'IAH | [Seconde lecture](docs/RESULTATS.md#seconde-lecture-de-liah-20-novembre-2026-hors-plan) |
 | **MESA, 2 053 nuits (passage unique) : la règle PhysioNet échoue** (sensibilité 56 %, spécificité 75 %, AUC 0,72) | [Résultats](docs/RESULTATS.md) |
-| Règle réapprise sur MESA : sensibilité 84 %, spécificité 67 %, AUC 0,83 en validation croisée interne ; confirmation en un seul passage sur 1 600 nuits SHHS-1, en cours | [Plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md) |
+| Règle réapprise sur MESA : sensibilité 84 %, spécificité 67 %, AUC 0,83 en validation croisée interne | [Plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md) |
+| **SHHS-1, 1 349 nuits (passage unique) : la règle réapprise échoue** (sensibilité 22 %, spécificité 96 %, AUC 0,75, comme la démographie seule) | [Résultats](docs/RESULTATS.md#confirmation-sur-shhs-1-1er-décembre-2026--échec-au-critère) |
 | PSG-Audio, 284 nuits (passage unique) : **non concluant**, 10 nuits négatives seulement (sensibilité 73 %, AUC 0,93) | [Résultats](docs/RESULTATS.md) |
 
 ## État du projet
@@ -88,7 +89,7 @@ centre). Voir [résultats](docs/RESULTATS.md) et [adapter le pipeline à un cent
 |---|---|---|
 | J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
 | J60, comparaison | 31 décembre 2026 | Fait : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) ; sur MESA, sondes apprises sur la cohorte, aucune différence démontrée (κ 0,772 SleepFM, 0,766 OSF) ; environ 800 nuits annotées pour réapprendre la sonde (repère descriptif MESA) |
-| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec, règle réapprise à confirmer sur SHHS-1 (extraction : 1 200 nuits sur 1 600 traitées, dont 188 refusées pour qualité du signal ; dernière partie en cours) ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
+| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec ; SHHS-1 : règle réapprise sur MESA en échec (1 349 nuits évaluées) ; seuil recalé et ODI à soumettre au tuteur, à juger sur 800 nuits SHHS-1 jamais vues ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
@@ -113,7 +114,10 @@ sur PhysioNet appliquée sans réajustement à MESA, en un seul passage ([plan v
    ([plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md)) :
    règle réapprise sur MESA (`scripts/fit_mesa_ahi_rule.py`), confirmée en un seul passage sur un
    échantillon SHHS-1 de 1 600 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`,
-   `scripts/evaluate_shhs1_rule.py`). Extraction SHHS-1 en cours.
+   `scripts/evaluate_shhs1_rule.py`).
+   **SHHS-1 (1er décembre)** : la règle réapprise échoue au critère (sensibilité 22 %, spécificité
+   96 % sur 1 349 nuits). Suite à soumettre au tuteur : seuil recalé et ODI, jugés sur 800 nuits
+   SHHS-1 jamais vues (`configs/nsrr_shhs1_eval800.json`).
 5. **PSG-Audio (26 novembre)** : 284 nuits évaluées, 3 exclues ; OSF **non concluant**, faute de nuits
    négatives (10 pour 80 requises) ; sensibilité 73 %, AUC 0,93 ([résultats](docs/RESULTATS.md)).
 
