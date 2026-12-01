@@ -318,6 +318,49 @@ pas la SpO2.
 
 Ces chiffres valent sur MESA, la cohorte d'apprentissage. Seul le passage SHHS-1 jugera la règle.
 
+### Confirmation sur SHHS-1 (1er décembre 2026) : échec au critère
+
+Passage unique le 1er décembre 2026, avec la règle réapprise sur MESA appliquée sans réajustement
+([plan du 24 novembre](plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md) ;
+marqueur `results/nsrr_runs/shhs1-regle_mesa-869822fd7566-baf28370c8c0.json`).
+
+- **Nuits** : 1 600 tirées au sort, 1 349 évaluées. 251 sont exclues : 250 refusées à l'extraction
+  pour la qualité du signal (voies AIRFLOW, ABD ou CHEST plates), et une avec moins d'une heure de
+  sommeil.
+- **Positives** : 465 nuits (34 %) à IAH ≥ 15 selon `ahi_a0h3`.
+
+Les valeurs par nuit restent privées, conformément au DUA NSRR.
+
+| 1 349 nuits | Règle MESA (OSF) | IC 95 % (bootstrap) |
+|---|---|---|
+| Sensibilité IAH ≥ 15 | **22 %** (100 / 465) | [17 ; 25] |
+| Spécificité | 96 % (845 / 884) | [94 ; 97] |
+| AUC de l'indice | 0,75 | [0,72 ; 0,77] |
+| Verdict | **échoué** (borne basse de la sensibilité < 60 %) | |
+
+Les intervalles de Clopper-Pearson donnent la même conclusion : sensibilité [18 ; 26], spécificité
+[94 ; 97].
+
+**Comparaisons de référence** (sur les mêmes nuits, hors verdict) :
+
+| | AUC | Écart de la règle (IC 95 %) |
+|---|---|---|
+| Démographie ajustée sur MESA (1 341 nuits) | 0,75 | [−0,04 ; +0,03] |
+| ODI 3 % de SHHS-1 | 0,98 | [−0,26 ; −0,20] |
+
+Avec la référence `ahi_a0h4` (281 nuits positives), la sensibilité est de 30 % et la spécificité de 95 %.
+
+**Lecture** :
+- **Le seuil ne se transfère pas.** Calé sur MESA, il sous-estime l'IAH sur SHHS-1 et laisse passer
+  près de 4 nuits positives sur 5.
+- **Le classement des nuits reste faible**, quel que soit le seuil. L'AUC ne dépasse pas celle de l'âge,
+  du sexe et de l'IMC seuls. Elle reste très en dessous de l'oxymétrie, en partie par circularité (voir
+  plus haut).
+
+Le verdict reste « échoué ». Un nouveau plan, à soumettre au tuteur le 2 décembre 2026, recale le seuil et
+ajoute l'ODI sur ces 1 349 nuits. Il juge ensuite sur 800 nuits SHHS-1 jamais vues
+(`configs/nsrr_shhs1_eval800.json`), en comparant les embeddings avec l'ODI contre l'ODI seul.
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

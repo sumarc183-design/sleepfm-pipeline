@@ -5,6 +5,15 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (1er décembre 2026)
+- Passage unique SHHS-1 de la règle réapprise sur MESA : **échec au critère** sur 1 349 nuits
+  évaluées (sensibilité 22 % [17 ; 25], spécificité 96 % [94 ; 97], AUC 0,75, au niveau de la
+  démographie seule). Marqueur `results/nsrr_runs/shhs1-regle_mesa-869822fd7566-baf28370c8c0.json`,
+  section SHHS-1 de `docs/RESULTATS.md`.
+- `configs/nsrr_shhs1_eval800.json` : 800 nuits SHHS-1 d'évaluation (positions 1 601 à 2 400 de la
+  permutation de l'échantillon de 1 600), pour un seuil recalé et l'ODI, plan à soumettre au tuteur le 2 décembre.
+- `notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb` : paramètre `SAMPLE` (`sample1600` ou `eval800`).
+
 ### Ajouté (30 novembre 2026)
 - `docs/GLOSSAIRE.md` : termes du sommeil, des modèles, des mesures et de la méthode, pour
   non-spécialistes. Liens depuis le README et la fiche partenaire.
