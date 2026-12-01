@@ -16,6 +16,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `scripts/evaluate_shhs1_recalibrated.py` et ses tests : calibration figée (`--fit`) des candidats C
   (seuil recalé), A (ODI seul) et B (embeddings et ODI) sur les 1 349 nuits, puis passage unique sur les
   800 nuits. Plan `docs/plans/Plan seuil recalibré et ODI IAH SHHS-1 01-12.md`, validé le 1er décembre.
+- `scripts/export_strict_json.py` : copies JSON strictes (`results/strict/`) des trois archives qui
+  contiennent une valeur non finie (`respiratory_amplitude_physionet2018.json`, `ucddb_ahi.json`,
+  `ucddb_ahi_v2.json`) ; `null` à la place, chemin et empreinte de l'original consignés, originaux inchangés.
 
 ### Modifié (1er décembre 2026)
 - Note de synthèse J90, README, fiches partenaire française et anglaise, carte du modèle et plan
