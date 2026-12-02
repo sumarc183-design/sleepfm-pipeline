@@ -17,6 +17,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   shhs1_recalibrated_confirmation`) : trois verdicts avec IC, B contre A, AUC en seconde lecture ; tests.
 
 ### Modifié (2 décembre 2026)
+- Note de synthèse J90 (conclusions : l'oxymétrie est la piste pour l'apnée, J90 centré sur la
+  stadification, décisions du tuteur du 2 décembre), README, feuille de route et carte du modèle : résultat
+  des 800 nuits SHHS-1.
 - `notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb` : paramètre `SKIP` pour reprendre une partie arrêtée
   en cours de route, au lieu d'une ligne ajoutée à la main.
 - GUIDE : notebook SHHS-1, échantillons de 1 600 et 800 nuits, reprise d'une partie ; feuille de route

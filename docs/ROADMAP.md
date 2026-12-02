@@ -64,7 +64,7 @@
   - [x] Lecture des EDF SHHS-1 corrigée (deux voies de débit, SaO2 sans unité ; 24 novembre)
   - [x] SHHS-1 : 4 parties de 400 nuits fusionnées (1 600/1 600 ; 1 350 extraites, 250 refusées pour qualité du signal), précontrôle réussi (30 novembre)
   - [x] Passage unique SHHS-1 (1er décembre) : la règle réapprise **échoue** au critère (sensibilité 22 %, spécificité 96 % sur 1 349 nuits ; AUC 0,75, au niveau de la démographie), verdict définitif
-  - [ ] Seuil recalé et ODI sur les 1 349 nuits, jugés sur 800 nuits SHHS-1 jamais vues (`configs/nsrr_shhs1_eval800.json`) : plan validé par le tuteur le 1er décembre, règle figée (`db996a7`) ; extraction : 720 nuits sur 800 couvertes le 2 décembre (partie 1 complète, partie 0 à reprendre après 120 nuits)
+  - [x] Seuil recalé et ODI (2 décembre, 679 nuits SHHS-1 jamais vues sur 800) : seuil recalé réussi (72 %, 68 %) ; embeddings et ODI réussi (93 %, 92 %), sans gain démontré sur l'ODI seul (+0,004 [−0,007 ; +0,014]) ; décision du tuteur : l'oxymétrie est la piste, J90 centré sur la stadification
 - [x] Contrôle externe PSG-Audio (26 novembre) : 284 nuits évaluées en un seul passage, 3 exclues pour défaut du fichier source ; OSF **non concluant** (10 nuits négatives pour 80 requises)
 - [x] Stadification SleepFM contre OSF sur MESA (26 novembre) : aucune différence démontrée avec les sondes apprises sur la cohorte ; courbe d'apprentissage (27 novembre) : repère descriptif de 800 nuits annotées
 - [ ] Baseline mesurée sur cette tâche

@@ -106,7 +106,10 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   confirmée en un seul passage sur SHHS-1.
 - **Confirmation SHHS-1 (1er décembre 2026, passage unique) : échec au critère.** Sensibilité 22 %
   [17 ; 25], spécificité 96 % [94 ; 97] sur 1 349 nuits ; AUC 0,75, au niveau de l'âge, du sexe et de
-  l'IMC seuls. Une étude distincte (seuil recalé et ODI, 800 nuits jamais vues) a été validée par le tuteur le 1er décembre.
+  l'IMC seuls.
+- **Seuil recalé et ODI (2 décembre 2026, 679 nuits SHHS-1 jamais vues)** : recalé dans SHHS-1, le seuil
+  passe le critère (72 % / 68 %) ; avec l'ODI, 93 % / 92 %, mais l'ODI seul fait aussi bien (94 % / 90 %) :
+  aucun gain démontré des embeddings sur l'oxymétrie.
 - **Limites connues** :
   - SleepFM devient inutilisable quand la respiration est enregistrée à basse fréquence (8 à 32 Hz),
     ce qui est le cas de NSRR, d'UCDDB et de PSG-Audio : sur ces cohortes, seul OSF est jugé.
@@ -117,7 +120,8 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
     PhysioNet (25 novembre, descriptif, réponses surtout « incertain »).
   - Un simple index de désaturation (ODI 3 %) classe les nuits MESA bien mieux qu'OSF (AUC 0,98), en
     partie parce que la référence `ahi_a0h3` repose sur ces désaturations ; OSF ne voit pas la SpO2.
-  - Aucune règle n'est confirmée à ce jour. Pas d'usage clinique.
+  - Aucune règle n'est confirmée d'une cohorte à l'autre ; le seuil recalé ne vaut que dans SHHS-1. Pas
+    d'usage clinique.
 
 ## Ressources de calcul
 

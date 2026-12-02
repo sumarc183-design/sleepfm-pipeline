@@ -78,6 +78,8 @@ PSG-Audio, seul OSF est jugé.
 | UCDDB | 25 | 50 % / 100 % | 0,88 | Descriptif |
 | MESA, règle PhysioNet | 2 053 | 56 % [54 ; 59] / 75 % [72 ; 79] | 0,72 | **Échoué** |
 | SHHS-1, règle réapprise sur MESA | 1 349 (465 positives) | 22 % [17 ; 25] / 96 % [94 ; 97] | 0,75 | **Échoué** |
+| SHHS-1, seuil recalé dans SHHS-1 (800 nuits jamais vues) | 679 (248 positives) | 72 % [66 ; 77] / 68 % [64 ; 72] | 0,75 | Réussi (validation interne à SHHS-1) |
+| SHHS-1, embeddings et ODI (mêmes nuits) | 679 | 93 % [90 ; 96] / 92 % [89 ; 94] | 0,98 | Réussi, sans gain sur l'ODI seul |
 | PSG-Audio | 284 (274 positives) | 73 % [68 ; 78] / 100 % [69 ; 100] sur 10 nuits | 0,93 | Non concluant (10 négatives) |
 
 - OSF classe les nuits mieux que le hasard, mais **sous-estime l'IAH** sur UCDDB, MESA et PSG-Audio.
@@ -89,6 +91,10 @@ PSG-Audio, seul OSF est jugé.
 - **Sur SHHS-1**, la règle réapprise échoue : son seuil, calé sur MESA, laisse passer près de 4 nuits
   positives sur 5. Son AUC (0,75) égale celle de l'âge, du sexe et de l'IMC seuls (0,75, écart
   [−0,04 ; +0,03]), loin de l'ODI (0,98).
+- **Seuil recalé et ODI** (2 décembre, 800 nuits SHHS-1 jamais vues) : recalé dans SHHS-1, le seuil
+  passe le critère ; l'échec venait surtout du seuil. Avec l'ODI, la règle atteint 93 % et 92 %, mais
+  l'ODI seul fait aussi bien (94 % et 90 %) : écart de la moyenne +0,004 [−0,007 ; +0,014], **aucun
+  gain démontré des embeddings sur l'oxymétrie**.
 
 **Hypopnées** : relecture à l'aveugle de 40 fenêtres PhysioNet par un médecin (25 novembre),
 descriptive.
@@ -118,14 +124,16 @@ descriptive.
 - Calcul sur Kaggle et sur CPU local : les embeddings Kaggle sont vérifiés identiques au calcul local
   sur MESA.
 
-## 6. Conclusions provisoires
+## 6. Conclusions
 
 - Stadification : SleepFM reproduit l'ordre de grandeur de l'article. OSF fait mieux sur PhysioNet
   2018, mais pas sur MESA : une fois la sonde apprise sur la cohorte, aucune différence n'est
   démontrée (κ 0,772 pour SleepFM, 0,766 pour OSF, écart −0,005 [−0,014 ; +0,003]).
 - Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
   ne passe pas le critère sur MESA avec la règle PhysioNet, ni sur SHHS-1 avec la règle réapprise sur
-  MESA (1er décembre). Ses embeddings ne classent pas mieux les nuits que la démographie seule.
+  MESA (1er décembre). Ses embeddings ne classent pas mieux les nuits que la démographie seule. Un seuil
+  recalé dans la cohorte passe le critère (validation interne à SHHS-1, 2 décembre), mais pas de transfert
+  démontré d'un centre à l'autre.
 - **Orientation de la recommandation** (accord du tuteur, 26 novembre) : OSF comme modèle unique. Il
   ne fait pas moins bien que SleepFM en stadification sur MESA (aucune différence démontrée) et il est
   le seul exploitable pour l'apnée. Deux conditions :
@@ -135,6 +143,10 @@ descriptive.
     27 novembre). Un autre centre (autres capteurs, autre population) peut demander plus ou moins ;
   - ne pas utiliser l'IAH estimé par OSF comme diagnostic : aucune règle n'a été confirmée hors de sa
     cohorte d'apprentissage.
-- **Suite validée par le tuteur** (1er décembre) : seuil recalé sur SHHS-1 et ODI ajouté, jugés sur 800 nuits
-  SHHS-1 jamais vues. La question est de savoir si les embeddings apportent quelque chose de plus que
-  l'oxymétrie seule. La formulation finale de la note en dépend.
+- **Apnée : l'oxymétrie est la piste** (décision du tuteur, 2 décembre). Sur 800 nuits SHHS-1 jamais
+  vues, l'apport des embeddings au-delà de l'ODI n'est pas démontré. La suite passe par l'étude de
+  faisabilité objet connecté (SpO2 d'une montre), avant tout nouveau modèle. Le résultat de l'ODI est
+  optimiste pour un produit : il est coté par un technicien et entre en partie dans la définition de
+  l'IAH de référence.
+- **J90 se concentre sur la stadification** (décision du tuteur, 2 décembre) : aucune nouvelle règle
+  d'apnée n'est cherchée sur les embeddings.
