@@ -17,6 +17,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   shhs1_recalibrated_confirmation`) : trois verdicts avec IC, B contre A, AUC en seconde lecture ; tests.
 
 ### Modifié (2 décembre 2026)
+- `docs/PARTNERS.md` : section « Ways to work together » (vérification des exports, étude de
+  stadification, apnée et oxymétrie) et résultat des 800 nuits SHHS-1.
 - Note de synthèse J90 (conclusions : l'oxymétrie est la piste pour l'apnée, J90 centré sur la
   stadification, décisions du tuteur du 2 décembre), README, feuille de route et carte du modèle : résultat
   des 800 nuits SHHS-1.

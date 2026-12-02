@@ -7,7 +7,7 @@ what the project offers, what it does not claim, and what a partnership would in
 from [RESULTATS.md](RESULTATS.md) and the [J90 summary note](NOTE_SYNTHESE_J90.md), which give them with
 their confidence intervals.
 
-Status as of 30 November 2026. Research project, non-commercial.
+Status as of 2 December 2026. Research project, non-commercial.
 
 ## In one sentence
 
@@ -29,6 +29,7 @@ scored nights it would need to adapt them.
 | Once adapted, SleepFM and OSF show no demonstrated difference in sleep staging (κ 0.772 and 0.766). | The encoder can be chosen on other grounds: licence, available channels, compute cost. |
 | SleepFM fails for apnea when breathing is recorded at low sampling rates (8 to 32 Hz). | Sensors matter as much as the model. This is key for a wearable. |
 | For apnea (AHI ≥ 15), the rule learned on PhysioNet **fails** on MESA (sensitivity 56 %, specificity 75 %). Re-learned on MESA, it reaches an AUC of 0.83 in internal cross-validation. | On SHHS-1 (1 December, 1,349 nights), the rule re-learned on MESA **fails** too (sensitivity 22 %, specificity 96 %). The estimated AHI cannot be used for diagnosis. |
+| Recalibrated within SHHS-1 and tested on 800 unseen nights (2 December), the threshold passes (sensitivity 72 %, specificity 68 %). Adding oximetry (ODI) gives 93 % and 92 %, but the ODI alone does as well (94 % and 90 %). | For apnea, **oximetry does the work**: the embeddings add nothing demonstrable. A recalibrated threshold holds within one cohort, not across sites. |
 
 ## What we offer
 
@@ -62,6 +63,21 @@ are detailed (in French) in [ADAPTATION_CENTRE.md](ADAPTATION_CENTRE.md): roughl
 per night on a CPU-only PC, 36 minutes to train the OSF staging probe on 800 nights, and about 9 GB of
 storage.
 
+## Ways to work together
+
+Each option starts small and is defined in writing before any computation: an analysis plan frozen in
+advance, one evaluation pass, and only aggregate results shared.
+
+| Option | What it is | What you provide | What you get |
+|---|---|---|---|
+| 1. Export check | Run the pipeline on 10 to 20 of your recordings, to confirm that your EDF exports, channels and annotations are readable | 10 to 20 de-identified recordings, on your infrastructure | A short report: which channels are used, which recordings fail and why |
+| 2. Sleep staging study | Adapt the staging probe to your site and measure agreement with your scorers (retrospective) | Several hundred scored nights, a contact person, your data framework | Agreement (κ) with confidence intervals at your site, and the number of nights it took |
+| 3. Apnea and oximetry | Measure how far oximetry, from your sensors, goes for AHI ≥ 15, before any model | Recordings with SpO2 and scored respiratory events | Sensitivity and specificity of a frozen rule on your data, with a pre-registered criterion |
+
+What stays the same in every option: your data stays at your site; we publish failures as well as
+successes; no result is a diagnosis; the framework for reuse of the code and of the results (licence,
+authorship, publication) is agreed in writing before the study starts.
+
 ## Frequently asked questions
 
 **Why not a single ready-to-use model?** Because our measurements show it does not transfer from one site
@@ -72,8 +88,9 @@ for apnea on recordings with low-rate breathing channels. This recommendation wa
 supervisor on 26 November 2026.
 
 **What about a wearable or a phone?** That is the intended next step. A feasibility study (which sensors,
-what signal quality) comes before any model. Our results already show that the breathing sampling rate
-and the presence of SpO2 weigh heavily.
+what signal quality) comes before any model. Our results show that SpO2 carries most of the apnea signal
+and that the breathing sampling rate matters. Note that our oximetry results use an ODI scored by a
+technician, which is more reliable than a wrist-worn sensor: they are an upper bound for a product.
 
 **Can I reuse the code?** Not without written permission for now: the repository is private and "all
 rights reserved" (see [LICENSE](../LICENSE)). The framework for a collaboration is still to be defined.
@@ -82,10 +99,11 @@ Third-party code (SleepFM, OSF) is under the MIT licence, see [DROITS_DONNEES.md
 **Can I get the data?** No. The NSRR cohorts (MESA, SHHS) are obtained directly from the NSRR under a
 data use agreement. PhysioNet, UCDDB and PSG-Audio are publicly available under their own terms.
 
-**When will the apnea conclusion be available?** The SHHS-1 confirmation is complete: it failed on
-1 December 2026. A new, separate study recalibrates the threshold within SHHS-1 and measures what the
-embeddings add beyond oximetry. It will be judged on 800 unseen nights before the J90 review on
-30 January 2027. Its verdict will be published whatever it is.
+**What is the apnea conclusion?** Available since 2 December 2026. Rules learned at one site failed
+at the next (PhysioNet to MESA, MESA to SHHS-1). Recalibrated within SHHS-1, the threshold passes on 800
+unseen nights, and oximetry alone reaches 94 % sensitivity and 90 % specificity, with no demonstrated
+gain from the embeddings. Apnea work now goes through oximetry and the wearable feasibility study; the
+J90 review (30 January 2027) focuses on sleep staging.
 
 ## Further reading (in French)
 
