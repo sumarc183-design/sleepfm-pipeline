@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (2 décembre 2026)
+- `tests/test_evaluate_shhs1_recalibrated_run.py` : passage unique des 800 nuits de bout en bout sur
+  données synthétiques (rapport, marqueur, refus d'une seconde exécution, cas sans ODI, plan modifié,
+  panne après le marqueur).
+
 ### Modifié (2 décembre 2026)
 - `notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb` : paramètre `SKIP` pour reprendre une partie arrêtée
   en cours de route, au lieu d'une ligne ajoutée à la main.
