@@ -5,6 +5,12 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (2 décembre 2026)
+- `notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb` : paramètre `SKIP` pour reprendre une partie arrêtée
+  en cours de route, au lieu d'une ligne ajoutée à la main.
+- GUIDE : notebook SHHS-1, échantillons de 1 600 et 800 nuits, reprise d'une partie ; feuille de route
+  (800 nuits : 720 couvertes).
+
 ### Ajouté (1er décembre 2026)
 - Passage unique SHHS-1 de la règle réapprise sur MESA : **échec au critère** sur 1 349 nuits
   évaluées (sensibilité 22 % [17 ; 25], spécificité 96 % [94 ; 97], AUC 0,75, au niveau de la

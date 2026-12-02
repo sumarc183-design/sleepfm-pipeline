@@ -144,6 +144,7 @@ ce titre au notebook importé pour s'y retrouver.
 | `notebooks/sleepfm_raw_grid_physionet2018.ipynb` | SleepFM — prédiction sur PSG brute, grille fixe (PhysioNet 2018, GPU) | Embeddings des 100 nuits de test sur la grille fixe de 30 s, pour évaluer la prédiction sur PSG brute ; évaluation ensuite en local |
 | `notebooks/sleepfm_osf_physionet2018.ipynb` | SleepFM — embeddings OSF PhysioNet 2018 (comparaison exploratoire, GPU) | Embeddings OSF figés des 500 sujets de développement, mêmes fenêtres que SleepFM (option A de `docs/OSF_COMPARISON.md`) |
 | `notebooks/sleepfm_nsrr_embeddings.ipynb` | SleepFM NSRR embeddings MESA (GPU) | Embeddings SleepFM et OSF de la liste figée NSRR, une partie de 400 nuits par session (`PART`), jeton dans le secret Kaggle `NSRR_TOKEN` ; sortie : un zip par partie |
+| `notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb` | SleepFM — SHHS-1 <échantillon> partie <N> | Même chaîne pour SHHS-1, sur un échantillon figé (`SAMPLE` : `sample1600` ou `eval800`) ; `SKIP` reprend une partie arrêtée en cours de route ; toujours avec `GPU T4 x2` (sans GPU, une session de 11 h ne fait qu'environ 120 nuits) |
 
 ### Cohortes externes : IAH ≥ 15 (NSRR, UCDDB, PSG-Audio)
 
@@ -186,6 +187,16 @@ python scripts/after_extraction.py --cohort mesa --evaluate   # évaluation et r
 Le CSV officiel (IAH `ahi_a0h3` et `ahi_a0h4`, référence secondaire) se télécharge comme les EDF,
 MD5 vérifié ; contrôlé le 20-11 : les 2 056 nuits MESA et les 5 793 nuits SHHS-1 y ont une valeur.
 Le certificat intermédiaire de sleepdata.org est joint (`configs/certs/`), car le serveur ne l'envoie pas.
+
+**SHHS-1** : deux échantillons figés tirés de la même permutation (graine 42) de la liste des
+5 793 nuits. Les 1 600 premières nuits (`configs/nsrr_shhs1_sample1600.json`, 4 parties) servent au
+passage du 1er décembre (`scripts/evaluate_shhs1_rule.py`) puis de calibration. Les 800 suivantes
+(`configs/nsrr_shhs1_eval800.json`, 2 parties) ne servent qu'au passage unique de
+`scripts/evaluate_shhs1_recalibrated.py` (`--fit` une seule fois sur la calibration, puis
+`--precheck-only`, puis le passage). Les zips de toutes les parties se fusionnent dans
+`embeddings/nsrr_shhs1`, avec une ligne par zip (date, nom, SHA-256) dans
+`embeddings/nsrr_shhs1_parts.log`. Partie arrêtée au budget : relancer la même partie avec `SKIP` égal
+au nombre de nuits déjà fusionnées au début de la partie.
 
 ### Google Colab (GPU gratuit)
 
