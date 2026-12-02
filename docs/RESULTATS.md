@@ -361,6 +361,43 @@ Le verdict reste « échoué ». Un nouveau plan, validé par le tuteur le 1er d
 ajoute l'ODI sur ces 1 349 nuits. Il juge ensuite sur 800 nuits SHHS-1 jamais vues
 (`configs/nsrr_shhs1_eval800.json`), en comparant les embeddings avec l'ODI contre l'ODI seul.
 
+### Seuil recalé et ODI sur 800 nuits SHHS-1 jamais vues (2 décembre 2026)
+
+Passage unique le 2 décembre 2026, avec trois règles ajustées une seule fois sur les 1 349 nuits
+précédentes, puis figées par empreinte avant toute lecture des nouvelles nuits
+([plan du 1er décembre](plans/Plan%20seuil%20recalibr%C3%A9%20et%20ODI%20IAH%20SHHS-1%2001-12.md) ;
+marqueur `results/nsrr_runs/shhs1-recalibree-b2338711ff60-92c7851abec8.json`).
+
+- **Nuits** : 800 tirées au sort, disjointes des 1 600 précédentes ; 679 évaluées, toutes avec un ODI.
+  121 sont refusées à l'extraction pour la qualité du signal.
+- **Positives** : 248 nuits (37 %) à IAH ≥ 15 selon `ahi_a0h3`.
+- **Seuils figés** : C, IAH estimé par la règle MESA ≥ 2,60 (au lieu de 15) ; A, ODI ≥ 11,5 ; B,
+  probabilité ≥ 0,358 (régression sur l'IAH estimé et l'ODI).
+
+| 679 nuits | Sensibilité [IC 95 %] | Spécificité [IC 95 %] | Verdict |
+|---|---|---|---|
+| C : seuil recalé | 72 % [66 ; 77] | 68 % [64 ; 72] | **réussi** |
+| B : embeddings et ODI | 93 % [90 ; 96] | 92 % [89 ; 94] | **réussi** |
+| A : ODI seul (référence) | 94 % [91 ; 97] | 90 % [87 ; 93] | — |
+
+IC par bootstrap des nuits ; les intervalles de Clopper-Pearson donnent la même conclusion.
+
+**B contre A** : moyenne de la sensibilité et de la spécificité 0,924 pour B, 0,920 pour A, écart
++0,004 [−0,007 ; +0,014]. **Aucun gain démontré des embeddings sur l'oxymétrie.**
+
+Seconde lecture, hors plan : AUC 0,75 pour l'IAH estimé (C), 0,97 pour l'ODI (A), 0,98 pour B.
+
+**Lecture** :
+- **L'échec du 1er décembre venait surtout du seuil.** Recalé dans SHHS-1, il passe le critère sur des
+  nuits neuves. C'est une validation interne à SHHS-1 après adaptation, pas un transfert vers un autre
+  centre. Le classement des nuits par les embeddings reste faible (AUC 0,75, comme la démographie).
+- **L'oxymétrie fait le travail.** B réussit largement, mais l'ODI seul fait aussi bien. Une partie de
+  cette performance est mécanique : la référence `ahi_a0h3` compte les hypopnées avec 3 % de
+  désaturation, et l'ODI est coté par un technicien, plus fiable que celui d'une montre.
+
+Décisions du tuteur du 2 décembre 2026 : l'oxymétrie est présentée comme la piste pour l'apnée, avec
+l'apport des embeddings non démontré, et la suite passe par l'étude de faisabilité objet connecté.
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

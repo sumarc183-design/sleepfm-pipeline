@@ -6,6 +6,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Ajouté (2 décembre 2026)
+- Passage unique sur 800 nuits SHHS-1 jamais vues (679 évaluées) : seuil recalé **réussi** (sensibilité
+  72 %, spécificité 68 %) ; embeddings et ODI **réussi** (93 %, 92 %), sans gain démontré sur l'ODI seul
+  (+0,004 [−0,007 ; +0,014]). Marqueur `results/nsrr_runs/shhs1-recalibree-b2338711ff60-92c7851abec8.json`,
+  section de `docs/RESULTATS.md`.
 - `tests/test_evaluate_shhs1_recalibrated_run.py` : passage unique des 800 nuits de bout en bout sur
   données synthétiques (rapport, marqueur, refus d'une seconde exécution, cas sans ODI, plan modifié,
   panne après le marqueur).
