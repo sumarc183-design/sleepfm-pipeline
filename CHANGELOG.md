@@ -9,6 +9,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `tests/test_evaluate_shhs1_recalibrated_run.py` : passage unique des 800 nuits de bout en bout sur
   données synthétiques (rapport, marqueur, refus d'une seconde exécution, cas sans ODI, plan modifié,
   panne après le marqueur).
+- `scripts/report_ahi.py` : rapport Markdown agrégé du passage des 800 nuits (`kind =
+  shhs1_recalibrated_confirmation`) : trois verdicts avec IC, B contre A, AUC en seconde lecture ; tests.
 
 ### Modifié (2 décembre 2026)
 - `notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb` : paramètre `SKIP` pour reprendre une partie arrêtée

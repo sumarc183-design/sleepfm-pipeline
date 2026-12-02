@@ -2,7 +2,9 @@
 
 Schéma accepté : rapports `kind = "nsrr_ahi_confirmation"` écrits par `evaluate_nsrr_ahi.py` (MESA,
 SHHS-1, PSG-Audio, UCDDB) et `kind = "shhs1_mesa_rule_confirmation"` écrit par
-`evaluate_shhs1_rule.py` (confirmation de la règle réapprise sur MESA). Les autres schémas (rapport
+`evaluate_shhs1_rule.py` (confirmation de la règle réapprise sur MESA), puis
+`kind = "shhs1_recalibrated_confirmation"` écrit par `evaluate_shhs1_recalibrated.py` (seuil recalé et
+ODI sur 800 nuits, plan du 1er décembre). Les autres schémas (rapport
 exploratoire PhysioNet 2018, par exemple) sont refusés avec un message clair.
 
 Partageable par construction (audit indépendant du 23-11, constats 2 et 5) :
@@ -27,6 +29,7 @@ from pathlib import Path
 NAMES = {"osf": "OSF", "sleepfm": "SleepFM"}
 ACCEPTED_KIND = "nsrr_ahi_confirmation"
 SHHS1_KIND = "shhs1_mesa_rule_confirmation"
+RECALIBRATED_KIND = "shhs1_recalibrated_confirmation"
 NOT_COMPUTED = "n.d."
 
 
@@ -242,10 +245,80 @@ def render_shhs1(report: dict) -> str:
     return "\n".join(lines)
 
 
+def candidate_row(label: str, block: dict) -> str:
+    """Une ligne du tableau des verdicts : effectifs, sensibilité et spécificité avec IC, verdict."""
+    block = block if isinstance(block, dict) else {}
+    boot = block.get("bootstrap_ci95") or {}
+    exact = block.get("clopper_pearson_ci95") or {}
+    criterion = block.get("success_criterion") or {}
+    verdict = criterion.get("verdict") if isinstance(criterion.get("verdict"), str) else NOT_COMPUTED
+    exact_sens = ci(exact.get("sensitivity")).strip() or NOT_COMPUTED
+    exact_spec = ci(exact.get("specificity")).strip() or NOT_COMPUTED
+    return (
+        f"| {label} | {count(block.get('nights'))} ({count(block.get('positive_15'))} positives) "
+        f"| {pct(block.get('sensitivity'))}{ci(boot.get('sensitivity'))} "
+        f"| {pct(block.get('specificity'))}{ci(boot.get('specificity'))} "
+        f"| {exact_sens} / {exact_spec} | {verdict} |"
+    )
+
+
+def render_recalibrated(report: dict) -> str:
+    """Rapport du passage unique sur 800 nuits SHHS-1 (seuil recalé et ODI, plan du 1er décembre)."""
+    nights = report.get("nights") or {}
+    thresholds = report.get("thresholds") or {}
+    gain = report.get("B_versus_A") or {}
+    second = report.get("secondary_reading") or {}
+    lower = (report.get("C_recalibrated_threshold") or {}).get("success_criterion", {}).get("lower_bound")
+    if gain.get("computable"):
+        added = "démontré" if gain.get("embeddings_add_value") is True else "aucun gain démontré"
+        gain_lines = [
+            f"- Moyenne sensibilité-spécificité : B {num(gain.get('balanced_b'), 3)}, "
+            f"A {num(gain.get('balanced_a'), 3)} ; écart B − A {num(gain.get('difference_b_minus_a'), 3)}"
+            f"{ci(gain.get('difference_ci95'), False)} sur {count(gain.get('nights'))} nuits.",
+            f"- **Apport des embeddings** : {added}.",
+        ]
+    else:
+        gain_lines = ["- **Apport des embeddings** : non calculable (sous-ensemble à une seule classe)."]
+    lines = [
+        "# Seuil recalé et ODI, confirmés sur 800 nuits SHHS-1 jamais vues",
+        "",
+        "Passage unique, plan du 1er décembre 2026. Référence : IAH officiel `ahi_a0h3`, seuil 15.",
+        "",
+        f"- Échantillon : {count(nights.get('sample'))} nuits ; évaluées : {count(nights.get('evaluated'))} "
+        f"(dont {count(nights.get('with_odi'))} avec ODI) ; exclues : {count(nights.get('excluded'))}.",
+        f"- Nuits positives (IAH ≥ 15) : {count(nights.get('positive_15'))}.",
+        f"- Seuils figés sur la calibration : C, IAH estimé ≥ {num(thresholds.get('C'), 2)} ; "
+        f"A, ODI ≥ {num(thresholds.get('A'), 2)} ; B, probabilité ≥ {num(thresholds.get('B'), 3)}.",
+        "",
+        "## Verdicts",
+        "",
+        f"Bornes basses de l'IC 95 % (bootstrap) de la sensibilité et de la spécificité au-dessus de {pct(lower)}.",
+        "",
+        "| Candidat | Nuits | Sensibilité [IC bootstrap] | Spécificité [IC bootstrap] | IC exacts | Verdict |",
+        "|---|---|---|---|---|---|",
+        candidate_row("C : seuil recalé", report.get("C_recalibrated_threshold")),
+        candidate_row("B : embeddings et ODI", report.get("B_embeddings_and_odi")),
+        candidate_row("A : ODI seul (référence, sans verdict propre)", report.get("A_odi_alone")),
+        "",
+        "## B contre A",
+        "",
+        *gain_lines,
+        "",
+        "## Seconde lecture (hors plan, n'entre dans aucun verdict)",
+        "",
+        f"- AUC : IAH estimé (C) {num(second.get('auc_C_estimated_ahi'))}, ODI (A) {num(second.get('auc_A_odi'))}, "
+        f"probabilité de B {num(second.get('auc_B_probability'))}.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def render(report_path: Path) -> str:
     report = json.loads(report_path.read_text(encoding="utf-8"))
     if report.get("kind") == SHHS1_KIND:
         return render_shhs1(report)
+    if report.get("kind") == RECALIBRATED_KIND:
+        return render_recalibrated(report)
     if report.get("kind") != ACCEPTED_KIND:
         raise ValueError(f"{report_path.name} : schéma non pris en charge (attendu kind = {ACCEPTED_KIND})")
     nights = report["nights"]
