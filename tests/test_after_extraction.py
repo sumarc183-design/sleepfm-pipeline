@@ -52,7 +52,7 @@ def test_report_renders_ucddb_with_verified_sidecar():
     text = report_ahi.render(ROOT / "results/ucddb_ahi_v2.json")
     assert "descriptif, sans verdict" in text
     assert "empreinte de l'archive des nuits vérifiée" in text
-    assert "| OSF | 100 % [59-100] | 61 % [36-83]" in text  # VPP, VPN de la seconde lecture
+    assert "| OSF | 100 % [59 ; 100] | 61 % [36 ; 83]" in text  # VPP, VPN de la seconde lecture
 
 
 def test_report_refuses_other_schemas():
