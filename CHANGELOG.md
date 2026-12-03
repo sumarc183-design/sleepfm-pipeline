@@ -26,6 +26,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   sans nouveau calcul ; feuille de route : MESA et tableau consolidé cochés.
 - `docs/RESULTATS.md` : vue d'ensemble par cohorte (stadification et apnée, statut de chaque chiffre),
   sans nouveau calcul ; feuille de route : MESA et tableau consolidé cochés.
+- `docs/PARTNERS.md` : résultats par cohorte (stadification et apnée, avec leur statut) et lien vers la
+  carte du modèle en anglais.
 
 ### Ajouté (2 décembre 2026)
 - Passage unique sur 800 nuits SHHS-1 jamais vues (679 évaluées) : seuil recalé **réussi** (sensibilité

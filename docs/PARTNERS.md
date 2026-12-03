@@ -7,7 +7,7 @@ what the project offers, what it does not claim, and what a partnership would in
 from [RESULTATS.md](RESULTATS.md) and the [J90 summary note](NOTE_SYNTHESE_J90.md), which give them with
 their confidence intervals.
 
-Status as of 2 December 2026. Research project, non-commercial.
+Status as of 3 December 2026. Research project, non-commercial.
 
 ## In one sentence
 
@@ -30,6 +30,30 @@ scored nights it would need to adapt them.
 | SleepFM fails for apnea when breathing is recorded at low sampling rates (8 to 32 Hz). | Sensors matter as much as the model. This is key for a wearable. |
 | For apnea (AHI ≥ 15), the rule learned on PhysioNet **fails** on MESA (sensitivity 56 %, specificity 75 %). Re-learned on MESA, it reaches an AUC of 0.83 in internal cross-validation. | On SHHS-1 (1 December, 1,349 nights), the rule re-learned on MESA **fails** too (sensitivity 22 %, specificity 96 %). The estimated AHI cannot be used for diagnosis. |
 | Recalibrated within SHHS-1 and tested on 800 unseen nights (2 December), the threshold passes (sensitivity 72 %, specificity 68 %). Adding oximetry (ODI) gives 93 % and 92 %, but the ODI alone does as well (94 % and 90 %). | For apnea, **oximetry does the work**: the embeddings add nothing demonstrable. A recalibrated threshold holds within one cohort, not across sites. |
+
+### Results by cohort
+
+Figures already published in [RESULTATS.md](RESULTATS.md#vue-densemble-par-cohorte-3-décembre-2026), with
+their status: confirmation (single pass, criterion fixed beforehand), exploratory or descriptive.
+
+**Sleep staging** (5-class κ, BiGRU probe trained on the same cohort)
+
+| Cohort | Test nights | SleepFM | OSF | Status |
+|---|---|---|---|---|
+| PhysioNet 2018 | 100 | 0.664 | 0.717 | exploratory: OSF ahead, +0.052 [+0.032 ; +0.073] |
+| MESA | 500 | 0.772 | 0.766 | confirmation: no demonstrated difference |
+| SHHS-1 | 679 | — | — | single pass of 3 December 2026, in progress |
+
+**Apnea** (AHI ≥ 15 per night, OSF; sensitivity / specificity)
+
+| Cohort | Nights | Rule | Sensitivity | Specificity | Status |
+|---|---|---|---|---|---|
+| UCDDB | 25 | PhysioNet rule | 50 % | 100 % | descriptive |
+| PSG-Audio | 284 | PhysioNet rule | 73 % | 100 % | inconclusive (10 negative nights) |
+| MESA | 2,053 | PhysioNet rule | 56 % | 75 % | failed |
+| SHHS-1 | 1,349 | rule re-learned on MESA | 22 % | 96 % | failed |
+| SHHS-1 | 679 | recalibrated threshold | 72 % | 68 % | passed |
+| SHHS-1 | 679 | embeddings + oximetry | 93 % | 92 % | passed, no gain over oximetry alone (94 % / 90 %) |
 
 ## What we offer
 
@@ -105,9 +129,9 @@ unseen nights, and oximetry alone reaches 94 % sensitivity and 90 % specificity,
 gain from the embeddings. Apnea work now goes through oximetry and the wearable feasibility study; the
 J90 review (30 January 2027) focuses on sleep staging.
 
-## Further reading (in French)
+## Further reading (in French unless noted)
 
 - [Detailed results](RESULTATS.md) · [J90 summary note](NOTE_SYNTHESE_J90.md)
-- [Model card](MODEL_CARD.md) · [Roadmap](ROADMAP.md)
+- [Model card](MODEL_CARD.md) (English: [MODEL_CARD.en.md](MODEL_CARD.en.md)) · [Roadmap](ROADMAP.md)
 - [Adapting the pipeline to your site](ADAPTATION_CENTRE.md) · [Context: need, existing players, regulation](CONTEXTE.md)
 - [Glossary](GLOSSAIRE.md) · [Data rights and inventory](DROITS_DONNEES.md)
