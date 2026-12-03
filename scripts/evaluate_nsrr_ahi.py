@@ -36,7 +36,6 @@ from pathlib import Path
 
 import joblib
 import numpy as np
-from scipy.stats import beta
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -44,7 +43,7 @@ from scripts.embed_nsrr import PREPARATION_CODE, expected_contract, subject_list
 from scripts.estimate_respiratory_ahi import MODELS, N_BOOT, SEED, bootstrap, evaluate_test  # noqa: E402
 from scripts.reject_psg_audio_nights import exclusions as psg_audio_exclusions  # noqa: E402
 from src.data.ahi import AHI_CUTOFF, MIN_SLEEP_H, bootstrap_draws, percentile_ci, positive_rate  # noqa: E402
-from src.data.ahi_secondary import secondary_reading  # noqa: E402
+from src.data.ahi_secondary import clopper_pearson, secondary_reading  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.nsrr_annotations import parse_nsrr_xml, reference_ahi_nsrr  # noqa: E402
 from src.data.nsrr_cache import EPOCH_S, check_cache  # noqa: E402
@@ -364,16 +363,6 @@ def night_row(npz_path: Path, parsed_or_error, frozen: dict, n_epochs: int) -> d
             rate, probability_sum, _ = positive_rate(probability, frozen["thresholds"][model])
             row[f"rate_{model}"], row[f"probability_sum_{model}"] = rate, probability_sum
     return row
-
-
-def clopper_pearson(hits: int, total: int, level: float = 0.95) -> list[float] | None:
-    """IC exact d'une proportion (complément du bootstrap, décision du 18 novembre)."""
-    if total == 0:
-        return None
-    alpha = 1 - level
-    low = 0.0 if hits == 0 else float(beta.ppf(alpha / 2, hits, total - hits + 1))
-    high = 1.0 if hits == total else float(beta.ppf(1 - alpha / 2, hits + 1, total - hits))
-    return [low, high]
 
 
 def exact_intervals(results: dict) -> dict:

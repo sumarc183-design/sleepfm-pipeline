@@ -34,6 +34,7 @@ BRIER = "non applicable : IAH estimé par nuit, pas de probabilité ; le taux br
 
 
 def clopper_pearson(hits: int, total: int, level: float = 0.95) -> list[float] | None:
+    """IC exact d'une proportion (complément du bootstrap, décision du 18 novembre)."""
     from scipy.stats import beta
 
     if total == 0:
