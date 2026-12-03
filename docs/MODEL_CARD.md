@@ -1,6 +1,7 @@
 # Carte du modèle — SleepFM Pipeline
 
-Format inspiré des *Model Cards* (Mitchell et al., 2019).
+Format inspiré des *Model Cards* (Mitchell et al., 2019). English version:
+[MODEL_CARD.en.md](MODEL_CARD.en.md).
 
 ## Description
 
