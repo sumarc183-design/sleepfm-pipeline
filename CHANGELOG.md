@@ -8,6 +8,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté (3 décembre 2026)
 - Plan de stadification SleepFM contre OSF sur SHHS-1 (1 350 nuits d'apprentissage, 679 de test,
   listes déjà figées), validé par le tuteur le 3 décembre : `docs/plans/Plan stadification SleepFM OSF SHHS-1 03-12.md`.
+- `scripts/compare_staging_shhs1.py` : passage unique du plan SHHS-1 (précontrôle complet, marqueur,
+  transfert MESA avec contrôle de reproduction) ; `tests/test_compare_staging_shhs1.py` (16 tests synthétiques).
 
 ### Modifié (3 décembre 2026)
 - `docs/PARTENAIRES.md` : section « Comment travailler ensemble » (vérification des exports, étude de
