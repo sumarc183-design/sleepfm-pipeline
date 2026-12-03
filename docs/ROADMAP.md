@@ -13,13 +13,13 @@
 - [x] Demande d'accès NSRR (MESA, SHHS) déposée le 2026-11-04, accès ouvert le 2026-11-20 (voir DATA_ACCESS.md) : évaluation supplémentaire, pas un préalable à la comparaison à l'article
 
 ## J60 — Comparaison
-- [ ] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire ; accès NSRR ouvert le 20 novembre)
+- [x] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire ; accès NSRR ouvert le 20 novembre) : 2 056 nuits extraites ; stadification en passage unique le 26 novembre (BiGRU κ 0,772 pour SleepFM, 0,766 pour OSF, aucune différence démontrée) ; [résultat](RESULTATS.md#confirmation-sur-mesa-26-novembre-2026--aucune-différence-démontrée)
 - [ ] Comparaison SleepFM vs OSF sur SleepBench (même protocole, mêmes données)
   - [x] Comparaison exploratoire sur PhysioNet 2018 (option A, critère fixé avant) : OSF au-dessus, BiGRU κ 0,717 contre 0,664, écart +0,052 [+0,032 ; +0,073], avec 4 canaux OSF absents (`results/osf_vs_sleepfm_physionet2018.json`). À confirmer sur MESA ou SHHS
   - [x] Compatibilité du backbone avec le code officiel : noms de poids, deux modes de découpage, vérification indépendante sur tenseurs synthétiques. Checkpoint préentraîné et comparaison sur patients non exécutés (`results/osf_backbone_compatibility.json`)
   - [x] Checkpoint préentraîné OSF chargé en mode strict (0 clé manquante ou inattendue), passage avant synthétique fini (`results/osf_checkpoint_check.json`), sorties identiques au code officiel avec ces poids (`results/osf_real_weights_equivalence.json`). Mapping des canaux PhysioNet 2018 et protocole de comparaison restent à faire
   - [x] Contrôle du format des entrées OSF : canaux, ordre explicite, 64 Hz, fenêtres de 30 s et valeurs finies ; tests synthétiques (`scripts/check_osf_input.py`). Unités, références d'électrodes et mapping de cohorte restent à valider
-- [ ] Tableau de résultats consolidé pour la comparaison multi-cohortes
+- [x] Tableau de résultats consolidé pour la comparaison multi-cohortes (3 décembre 2026) : stadification et apnée par cohorte, avec le statut de chaque chiffre ; [vue d'ensemble](RESULTATS.md#vue-densemble-par-cohorte-3-décembre-2026)
   - [x] Consolidation des résultats PhysioNet 2018 déjà enregistrés (100, 200, 500 sujets et confirmation) en CSV et Markdown, avec sources et empreintes ; aucune nouvelle évaluation (`scripts/consolidate_results.py`)
 - [x] Prédiction sur une polysomnographie brute non annotée au format PhysioNet 2018 : fenêtres fixes de 30 s indépendantes des annotations, contrat du signal vérifié, traitement après enregistrement (`scripts/predict_raw_night.py`). Première évaluation uniforme le 10 novembre (`scripts/evaluate_raw_grid.py`), complétée le 12 novembre par majorité stricte (`scripts/evaluate_grid_transitions.py`) : cas à un seul échantillon minoritaire séparés, indéfini exclu, anciens scores retrouvés. Résultats et limites dans [RESULTATS.md](RESULTATS.md#prédiction-sur-psg-brute-grille-fixe).
 

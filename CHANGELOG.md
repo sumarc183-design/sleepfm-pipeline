@@ -18,6 +18,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   négative reste lisible ; test ajouté.
 - `scripts/report_ahi.py` : intervalles affichés « [a ; b] » au lieu de « [a-b] », pour qu'une borne
   négative reste lisible ; test ajouté.
+- `docs/RESULTATS.md` : vue d'ensemble par cohorte (stadification et apnée, statut de chaque chiffre),
+  sans nouveau calcul ; feuille de route : MESA et tableau consolidé cochés.
+- `docs/RESULTATS.md` : vue d'ensemble par cohorte (stadification et apnée, statut de chaque chiffre),
+  sans nouveau calcul ; feuille de route : MESA et tableau consolidé cochés.
 
 ### Ajouté (2 décembre 2026)
 - Passage unique sur 800 nuits SHHS-1 jamais vues (679 évaluées) : seuil recalé **réussi** (sensibilité

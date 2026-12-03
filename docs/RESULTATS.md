@@ -7,6 +7,43 @@ et [CSV](../results/consolidated_physionet2018.csv), régénérés par
 `scripts/consolidate_results.py` sans entraîner ni réévaluer de modèle. Les tests
 et prétraitements diffèrent entre runs ; ce tableau ne constitue pas un classement.
 
+## Vue d'ensemble par cohorte (3 décembre 2026)
+
+Récapitulatif des chiffres déjà publiés plus bas, sans nouveau calcul. Les protocoles diffèrent d'une
+ligne à l'autre (effectifs, références, statut) : ce tableau situe les résultats, il ne les classe pas.
+Le statut dit si le chiffre vient d'un passage unique au critère fixé avant (confirmation), d'une
+analyse exploratoire ou d'une description.
+
+**Stadification** (κ 5 classes, sonde BiGRU, IC à 95 % par bootstrap sur les nuits)
+
+| Cohorte | Nuits de test | SleepFM | OSF | OSF − SleepFM | Statut | Section |
+|---|---|---|---|---|---|---|
+| PhysioNet 2018 | 100 | 0,664 [0,634 ; 0,694] | 0,717 | +0,052 [+0,032 ; +0,073] | exploratoire | [détail](#comparaison-exploratoire-avec-osf) |
+| PhysioNet 2018 | 494 jamais ouvertes | 0,672 (logistique 0,578) | non mesuré | — | confirmation du gain BiGRU | [détail](#run-de-référence-à-500-sujets) |
+| MESA | 500 | 0,772 | 0,766 | −0,005 [−0,014 ; +0,003] | confirmation : aucune différence démontrée | [détail](#confirmation-sur-mesa-26-novembre-2026--aucune-différence-démontrée) |
+| SHHS-1 | — | — | — | — | plan du 3 décembre, à valider | — |
+
+Les sondes ne se transfèrent pas d'une cohorte à l'autre : apprises sur PhysioNet et appliquées à MESA,
+κ 0,298 pour SleepFM et 0,568 pour OSF.
+
+**Apnée** (IAH ≥ 15 par nuit ; sensibilité et spécificité avec IC à 95 %)
+
+| Cohorte | Nuits | Modèle ou règle | Sensibilité | Spécificité | AUC | Statut | Section |
+|---|---|---|---|---|---|---|---|
+| PhysioNet 2018 | 100 | SleepFM | 83 % [73 ; 92] | 74 % [60 ; 86] | 0,81 | exploratoire | [détail](#iah--15-par-nuit-12-novembre-2026) |
+| PhysioNet 2018 | 100 | OSF | 69 % [55 ; 81] | 83 % [71 ; 93] | 0,84 | exploratoire | [détail](#iah--15-par-nuit-12-novembre-2026) |
+| UCDDB | 25 | OSF, règle PhysioNet | 50 % [23 ; 76] | 100 % (11 sur 11) | 0,88 | descriptif | [détail](#contrôle-externe-ucddb-13-novembre-2026) |
+| PSG-Audio | 284 | OSF, règle PhysioNet | 73 % [68 ; 78] | 100 % [69 ; 100] | 0,93 | non concluant (10 nuits négatives) | [détail](#contrôle-externe-psg-audio-26-novembre-2026--non-concluant) |
+| MESA | 2 053 | OSF, règle PhysioNet | 56 % [54 ; 59] | 75 % [72 ; 79] | 0,72 | échoué | [détail](#confirmation-nsrr-mesa-24-novembre-2026--échec-au-critère) |
+| SHHS-1 | 1 349 | OSF, règle réapprise sur MESA | 22 % [17 ; 25] | 96 % [94 ; 97] | 0,75 | échoué | [détail](#confirmation-sur-shhs-1-1er-décembre-2026--échec-au-critère) |
+| SHHS-1 | 679 | C : seuil recalé | 72 % [66 ; 77] | 68 % [64 ; 72] | 0,75 | réussi | [détail](#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026) |
+| SHHS-1 | 679 | B : embeddings OSF et ODI | 93 % [90 ; 96] | 92 % [89 ; 94] | 0,98 | réussi | [détail](#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026) |
+| SHHS-1 | 679 | A : ODI seul | 94 % | 90 % | 0,97 | référence, hors verdict | [détail](#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026) |
+
+SleepFM n'est pas jugé pour l'apnée hors PhysioNet : il reçoit la respiration à basse fréquence et ne
+détecte presque aucun événement (décision du 18 novembre). Sur SHHS-1, B ne fait pas mieux que l'ODI
+seul : +0,004 [−0,007 ; +0,014]. L'oxymétrie porte l'essentiel du signal.
+
 ## Run de référence à 500 sujets
 
 
