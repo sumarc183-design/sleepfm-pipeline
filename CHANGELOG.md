@@ -12,6 +12,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   mesurée nulle, correction reportée après J90 avec une nouvelle version du contrat des caches).
 - `scripts/evaluate_nsrr_ahi.py` : `clopper_pearson` importé de `src/data/ahi_secondary.py` au lieu d'une
   copie identique (docstring reportée).
+- `scripts/evaluate_nsrr_ahi.py` : `clopper_pearson` importé de `src/data/ahi_secondary.py` au lieu d'une
+  copie identique (docstring reportée).
 
 ### Ajouté (2 décembre 2026)
 - Passage unique sur 800 nuits SHHS-1 jamais vues (679 évaluées) : seuil recalé **réussi** (sensibilité
