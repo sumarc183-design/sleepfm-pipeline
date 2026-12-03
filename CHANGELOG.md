@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (3 décembre 2026)
+- `docs/PARTENAIRES.md` : section « Comment travailler ensemble » (vérification des exports, étude de
+  stadification, apnée et oxymétrie) et résultat des 800 nuits SHHS-1, en miroir de la fiche anglaise.
+
 ### Ajouté (2 décembre 2026)
 - Passage unique sur 800 nuits SHHS-1 jamais vues (679 évaluées) : seuil recalé **réussi** (sensibilité
   72 %, spécificité 68 %) ; embeddings et ODI **réussi** (93 %, 92 %), sans gain démontré sur l'ODI seul

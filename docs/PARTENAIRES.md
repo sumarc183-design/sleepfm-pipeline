@@ -7,7 +7,7 @@ d'objets connectés. Il dit ce que le projet apporte, ce qu'il ne prétend pas, 
 demanderait. Les chiffres viennent de [RESULTATS.md](RESULTATS.md) et de la
 [note de synthèse J90](NOTE_SYNTHESE_J90.md), qui les détaillent avec leurs intervalles de confiance.
 
-État au 27 novembre 2026. Projet de recherche, non commercial.
+État au 2 décembre 2026. Projet de recherche, non commercial.
 
 ## En une phrase
 
@@ -29,6 +29,7 @@ enregistrements, ni combien de nuits annotées il lui faudrait pour les adapter.
 | Une fois adaptés, SleepFM et OSF ne montrent pas de différence démontrée en stadification (κ 0,772 et 0,766). | Le choix de l'encodeur peut se faire sur d'autres critères : licence, canaux disponibles, coût de calcul. |
 | SleepFM échoue pour l'apnée quand la respiration est enregistrée à basse fréquence (8 à 32 Hz). | Les capteurs comptent autant que le modèle. C'est un point clé pour un objet connecté. |
 | Pour l'apnée (IAH ≥ 15), la règle apprise sur PhysioNet **échoue** sur MESA (sensibilité 56 %, spécificité 75 %). Réapprise sur MESA, elle atteint une AUC de 0,83 en validation interne. | Sur SHHS-1 (1er décembre, 1 349 nuits), la règle réapprise sur MESA **échoue** aussi (sensibilité 22 %, spécificité 96 %). L'IAH estimé n'est pas utilisable comme diagnostic. |
+| Recalé dans SHHS-1 et testé sur 800 nuits jamais vues (2 décembre), le seuil passe le critère (sensibilité 72 %, spécificité 68 %). Avec l'oxymétrie (ODI), on atteint 93 % et 92 %, mais l'ODI seul fait aussi bien (94 % et 90 %). | Pour l'apnée, **c'est l'oxymétrie qui fait le travail** : les embeddings n'apportent rien de démontré. Un seuil recalé tient dans une cohorte, pas d'un centre à l'autre. |
 
 ## Ce que nous apportons
 
@@ -60,6 +61,21 @@ Les données n'ont pas besoin de quitter votre infrastructure : le pipeline peut
 seuls des résultats agrégés sont échangés. C'est déjà la règle appliquée aux données NSRR. Le détail
 des quantités, du temps et du calcul est dans [ADAPTATION_CENTRE.md](ADAPTATION_CENTRE.md).
 
+## Comment travailler ensemble
+
+Chaque option commence petit et se définit par écrit avant tout calcul : un plan d'analyse figé à
+l'avance, un seul passage d'évaluation, et seuls des résultats agrégés échangés.
+
+| Option | En quoi elle consiste | Ce que vous fournissez | Ce que vous obtenez |
+|---|---|---|---|
+| 1. Vérification des exports | Faire tourner le pipeline sur 10 à 20 de vos enregistrements, pour vérifier que vos exports EDF, vos voies et vos annotations sont lisibles | 10 à 20 enregistrements désidentifiés, sur votre infrastructure | Un court rapport : voies utilisées, enregistrements refusés et pourquoi |
+| 2. Étude de stadification | Adapter la sonde de stadification à votre centre et mesurer l'accord avec vos techniciens (rétrospectif) | Plusieurs centaines de nuits annotées, un interlocuteur, votre cadre réglementaire | L'accord (κ) avec intervalles de confiance chez vous, et le nombre de nuits qu'il a fallu |
+| 3. Apnée et oxymétrie | Mesurer jusqu'où va l'oxymétrie de vos capteurs pour l'IAH ≥ 15, avant tout modèle | Des enregistrements avec SpO2 et événements respiratoires annotés | La sensibilité et la spécificité d'une règle figée sur vos données, avec un critère fixé à l'avance |
+
+Ce qui ne change pas d'une option à l'autre : vos données restent chez vous ; nous publions les échecs
+comme les succès ; aucun résultat ne vaut diagnostic ; le cadre de réutilisation du code et des
+résultats (licence, auteurs, publication) est convenu par écrit avant le début de l'étude.
+
 ## Questions fréquentes
 
 **Pourquoi pas un seul modèle prêt à l'emploi ?** Parce que nos mesures montrent qu'il ne se transfère
@@ -70,8 +86,10 @@ OSF reste exploitable pour l'apnée sur des enregistrements à respiration basse
 recommandation retenue avec le tuteur le 26 novembre 2026.
 
 **Et un objet connecté ou un téléphone ?** C'est la suite envisagée. Une étude de faisabilité
-(quels capteurs, quelle qualité de signal) passe avant tout modèle. Nos résultats indiquent déjà que
-la fréquence d'échantillonnage de la respiration et la présence de la SpO2 pèsent lourd.
+(quels capteurs, quelle qualité de signal) passe avant tout modèle. Nos résultats montrent que la SpO2
+porte l'essentiel du signal de l'apnée et que la fréquence d'échantillonnage de la respiration compte.
+Nos chiffres d'oxymétrie reposent sur un ODI coté par un technicien, plus fiable qu'un capteur au
+poignet : ils sont un plafond pour un produit.
 
 **Puis-je réutiliser le code ?** Pas pour l'instant sans accord écrit : le dépôt est sous « tous droits
 réservés » (voir [LICENSE](../LICENSE)). Le cadre d'une collaboration reste à définir. Le code tiers
@@ -81,10 +99,11 @@ réservés » (voir [LICENSE](../LICENSE)). Le cadre d'une collaboration reste �
 de la NSRR, avec un accord d'utilisation. PhysioNet, UCDDB et PSG-Audio sont accessibles publiquement
 sous leurs propres conditions.
 
-**Quand aurez-vous la conclusion sur l'apnée ?** La confirmation sur SHHS-1 est terminée : elle a
-échoué le 1er décembre 2026. Une nouvelle étude, distincte, recale le seuil dans SHHS-1 et mesure ce que
-les embeddings apportent au-delà de l'oxymétrie. Elle sera jugée sur 800 nuits jamais vues, avant le
-bilan J90 du 30 janvier 2027. Son verdict sera publié quel qu'il soit.
+**Quelle est la conclusion sur l'apnée ?** Disponible depuis le 2 décembre 2026. Les règles apprises
+sur un centre ont échoué sur le suivant (PhysioNet vers MESA, MESA vers SHHS-1). Recalé dans SHHS-1, le
+seuil passe le critère sur 800 nuits jamais vues, et l'oxymétrie seule atteint 94 % de sensibilité et
+90 % de spécificité, sans gain démontré des embeddings. L'apnée passe désormais par l'oxymétrie et
+l'étude de faisabilité objet connecté ; le bilan J90 (30 janvier 2027) porte sur la stadification.
 
 ## Pour aller plus loin
 
