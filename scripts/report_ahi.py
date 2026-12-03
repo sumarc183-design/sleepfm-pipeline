@@ -51,7 +51,8 @@ def ci(bounds, percent: bool = True) -> str:
     if not all(isinstance(b, (int, float)) for b in bounds):
         return ""
     low, high = bounds
-    return f" [{100 * low:.0f}-{100 * high:.0f}]" if percent else f" [{low:.2f}-{high:.2f}]"
+    # « ; » et non « - » : une borne négative reste lisible (« [-0.01 ; 0.01] »)
+    return f" [{100 * low:.0f} ; {100 * high:.0f}]" if percent else f" [{low:.2f} ; {high:.2f}]"
 
 
 def model_name(model: str) -> str:

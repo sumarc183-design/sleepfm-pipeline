@@ -48,3 +48,8 @@ def test_recalibrated_report_tolerates_missing_blocks(tmp_path):
     path.write_text(json.dumps({"kind": report_ahi.RECALIBRATED_KIND}), encoding="utf-8")
     text = report_ahi.render(path)
     assert report_ahi.NOT_COMPUTED in text and "non calculable" in text
+
+
+def test_negative_interval_stays_readable():
+    assert report_ahi.ci([-0.007, 0.014], percent=False) == " [-0.01 ; 0.01]"
+    assert report_ahi.ci([0.66, 0.77]) == " [66 ; 77]"

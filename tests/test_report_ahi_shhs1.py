@@ -61,8 +61,8 @@ def test_shhs1_report_shows_counts_criterion_and_verdict(tmp_path):
     assert "IAH officiel `ahi_a0h3`" in text
     assert "évaluées : 1380 ; exclues : 220" in text
     assert "positives (IAH ≥ 15) : 400 ; négatives : 980" in text
-    assert "| Sensibilité | 70 % | [65-75] | [65-75] | réussi |" in text
-    assert "| AUC de l'IAH estimé | 0.83 | — | [0.80-0.86] | — |" in text
+    assert "| Sensibilité | 70 % | [65 ; 75] | [65 ; 75] | réussi |" in text
+    assert "| AUC de l'IAH estimé | 0.83 | — | [0.80 ; 0.86] | — |" in text
     assert "**Verdict** : réussi\n" in text
     assert "dépasser 60 %, avec au moins 80 nuits par classe" in text
 
@@ -70,7 +70,7 @@ def test_shhs1_report_shows_counts_criterion_and_verdict(tmp_path):
 def test_shhs1_report_secondary_and_comparisons(tmp_path):
     text = write(tmp_path, synthetic_report())
     assert "| IAH officiel à 4 % (`ahi_a0h4`) | 1380 | 85 % | 70 % |" in text
-    assert "| Démographie (âge, sexe, IMC), ajustée sur MESA | 1370 | 0.71 | 0.83 | [0.09-0.15] |" in text
+    assert "| Démographie (âge, sexe, IMC), ajustée sur MESA | 1370 | 0.71 | 0.83 | [0.09 ; 0.15] |" in text
     assert "| ODI à 3 % | 12 | couverture insuffisante | — | — |" in text
     assert "Seconde lecture : en échec" in text
 

@@ -14,6 +14,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   copie identique (docstring reportée).
 - `scripts/evaluate_nsrr_ahi.py` : `clopper_pearson` importé de `src/data/ahi_secondary.py` au lieu d'une
   copie identique (docstring reportée).
+- `scripts/report_ahi.py` : intervalles affichés « [a ; b] » au lieu de « [a-b] », pour qu'une borne
+  négative reste lisible ; test ajouté.
 
 ### Ajouté (2 décembre 2026)
 - Passage unique sur 800 nuits SHHS-1 jamais vues (679 évaluées) : seuil recalé **réussi** (sensibilité
