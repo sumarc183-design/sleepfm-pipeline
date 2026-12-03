@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (3 décembre 2026)
+- Plan de stadification SleepFM contre OSF sur SHHS-1 (1 350 nuits d'apprentissage, 679 de test,
+  listes déjà figées), validé par le tuteur le 3 décembre : `docs/plans/Plan stadification SleepFM OSF SHHS-1 03-12.md`.
+
 ### Modifié (3 décembre 2026)
 - `docs/PARTENAIRES.md` : section « Comment travailler ensemble » (vérification des exports, étude de
   stadification, apnée et oxymétrie) et résultat des 800 nuits SHHS-1, en miroir de la fiche anglaise.
@@ -12,10 +16,6 @@ selon [SemVer](https://semver.org/lang/fr/).
   mesurée nulle, correction reportée après J90 avec une nouvelle version du contrat des caches).
 - `scripts/evaluate_nsrr_ahi.py` : `clopper_pearson` importé de `src/data/ahi_secondary.py` au lieu d'une
   copie identique (docstring reportée).
-- `scripts/evaluate_nsrr_ahi.py` : `clopper_pearson` importé de `src/data/ahi_secondary.py` au lieu d'une
-  copie identique (docstring reportée).
-- `scripts/report_ahi.py` : intervalles affichés « [a ; b] » au lieu de « [a-b] », pour qu'une borne
-  négative reste lisible ; test ajouté.
 - `scripts/report_ahi.py` : intervalles affichés « [a ; b] » au lieu de « [a-b] », pour qu'une borne
   négative reste lisible ; test ajouté.
 - `docs/RESULTATS.md` : vue d'ensemble par cohorte (stadification et apnée, statut de chaque chiffre),
