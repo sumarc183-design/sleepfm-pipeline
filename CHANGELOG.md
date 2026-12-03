@@ -8,6 +8,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Modifié (3 décembre 2026)
 - `docs/PARTENAIRES.md` : section « Comment travailler ensemble » (vérification des exports, étude de
   stadification, apnée et oxymétrie) et résultat des 800 nuits SHHS-1, en miroir de la fiche anglaise.
+- Carte du modèle : voie constante en entrée OSF documentée dans les limites connues (cause, exposition
+  mesurée nulle, correction reportée après J90 avec une nouvelle version du contrat des caches).
 
 ### Ajouté (2 décembre 2026)
 - Passage unique sur 800 nuits SHHS-1 jamais vues (679 évaluées) : seuil recalé **réussi** (sensibilité

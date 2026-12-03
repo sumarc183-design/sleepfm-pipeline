@@ -77,6 +77,17 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   montages.
 - **Canaux** : le montage 13 canaux est requis ; un enregistrement auquel il
   manque un canal est rejeté à l'extraction.
+- **Voie constante en entrée OSF** (`night_to_osf`, défaut connu, non corrigé) :
+  le rééchantillonnage se fait époque par époque ; une voie source constante
+  mais non nulle reçoit des effets de bord à chaque époque, son écart-type
+  devient positif, elle n'est pas signalée comme plate et la normalisation en
+  fait un faux signal périodique. Exposition mesurée le 1er décembre 2026 :
+  aucune nuit concernée sur MESA (2 056), SHHS-1 (1 350), PSG-Audio (284),
+  UCDDB (25) ni sur les 41 nuits PhysioNet brutes disponibles en local ; les
+  500 et 494 nuits PhysioNet extraites sur Kaggle ne sont pas vérifiables sans
+  les signaux bruts. Le précontrôle IAH refuse toute nuit exposée. La
+  correction modifie le contrat des caches : elle est reportée à une nouvelle
+  version du prétraitement, après J90 (décision du tuteur, 2 décembre 2026).
 - **Variabilité** : avec 20 à 100 sujets de test, les chiffres peuvent varier
   de quelques centièmes selon le tirage des sujets ; d'où les intervalles de
   confiance par bootstrap sur les sujets.
