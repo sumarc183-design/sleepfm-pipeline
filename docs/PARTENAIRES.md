@@ -7,7 +7,7 @@ d'objets connectés. Il dit ce que le projet apporte, ce qu'il ne prétend pas, 
 demanderait. Les chiffres viennent de [RESULTATS.md](RESULTATS.md) et de la
 [note de synthèse J90](NOTE_SYNTHESE_J90.md), qui les détaillent avec leurs intervalles de confiance.
 
-État au 2 décembre 2026. Projet de recherche, non commercial.
+État au 4 décembre 2026. Projet de recherche, non commercial.
 
 ## En une phrase
 
@@ -30,6 +30,30 @@ enregistrements, ni combien de nuits annotées il lui faudrait pour les adapter.
 | SleepFM échoue pour l'apnée quand la respiration est enregistrée à basse fréquence (8 à 32 Hz). | Les capteurs comptent autant que le modèle. C'est un point clé pour un objet connecté. |
 | Pour l'apnée (IAH ≥ 15), la règle apprise sur PhysioNet **échoue** sur MESA (sensibilité 56 %, spécificité 75 %). Réapprise sur MESA, elle atteint une AUC de 0,83 en validation interne. | Sur SHHS-1 (1er décembre, 1 349 nuits), la règle réapprise sur MESA **échoue** aussi (sensibilité 22 %, spécificité 96 %). L'IAH estimé n'est pas utilisable comme diagnostic. |
 | Recalé dans SHHS-1 et testé sur 800 nuits jamais vues (2 décembre), le seuil passe le critère (sensibilité 72 %, spécificité 68 %). Avec l'oxymétrie (ODI), on atteint 93 % et 92 %, mais l'ODI seul fait aussi bien (94 % et 90 %). | Pour l'apnée, **c'est l'oxymétrie qui fait le travail** : les embeddings n'apportent rien de démontré. Un seuil recalé tient dans une cohorte, pas d'un centre à l'autre. |
+
+### Résultats par cohorte
+
+Chiffres déjà publiés dans [RESULTATS.md](RESULTATS.md#vue-densemble-par-cohorte-3-décembre-2026),
+avec leur statut : confirmation (passage unique, critère fixé avant), exploratoire ou descriptif.
+
+**Stadification** (κ 5 classes, sonde BiGRU apprise sur la même cohorte)
+
+| Cohorte | Nuits de test | SleepFM | OSF | Statut |
+|---|---|---|---|---|
+| PhysioNet 2018 | 100 | 0,664 | 0,717 | exploratoire : OSF au-dessus, +0,052 [+0,032 ; +0,073] |
+| MESA | 500 | 0,772 | 0,766 | confirmation : aucune différence démontrée |
+| SHHS-1 | 679 | — | — | passage unique du 3 décembre 2026, en cours |
+
+**Apnée** (IAH ≥ 15 par nuit, OSF ; sensibilité / spécificité)
+
+| Cohorte | Nuits | Règle | Sensibilité | Spécificité | Statut |
+|---|---|---|---|---|---|
+| UCDDB | 25 | règle PhysioNet | 50 % | 100 % | descriptif |
+| PSG-Audio | 284 | règle PhysioNet | 73 % | 100 % | non concluant (10 nuits négatives) |
+| MESA | 2 053 | règle PhysioNet | 56 % | 75 % | échoué |
+| SHHS-1 | 1 349 | règle réapprise sur MESA | 22 % | 96 % | échoué |
+| SHHS-1 | 679 | seuil recalé | 72 % | 68 % | réussi |
+| SHHS-1 | 679 | embeddings + oxymétrie | 93 % | 92 % | réussi, sans gain sur l'oxymétrie seule (94 % / 90 %) |
 
 ## Ce que nous apportons
 
@@ -108,7 +132,7 @@ l'étude de faisabilité objet connecté ; le bilan J90 (30 janvier 2027) porte 
 ## Pour aller plus loin
 
 - [Résultats détaillés](RESULTATS.md) · [Note de synthèse J90](NOTE_SYNTHESE_J90.md)
-- [Carte du modèle](MODEL_CARD.md) · [Feuille de route](ROADMAP.md)
+- [Carte du modèle](MODEL_CARD.md) (en anglais : [MODEL_CARD.en.md](MODEL_CARD.en.md)) · [Feuille de route](ROADMAP.md)
 - [Droits et inventaire des données](DROITS_DONNEES.md)
 - [Adapter le pipeline à votre centre](ADAPTATION_CENTRE.md) : données à fournir, temps et calcul
 - [Contexte](CONTEXTE.md) : besoin, acteurs existants, cadre réglementaire

@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (4 décembre 2026)
+- `docs/PARTENAIRES.md` : résultats par cohorte (stadification et apnée, avec leur statut), en miroir de
+  la fiche anglaise, et lien vers la carte du modèle en anglais.
+
 ### Ajouté (3 décembre 2026)
 - Plan de stadification SleepFM contre OSF sur SHHS-1 (1 350 nuits d'apprentissage, 679 de test,
   listes déjà figées), validé par le tuteur le 3 décembre : `docs/plans/Plan stadification SleepFM OSF SHHS-1 03-12.md`.
@@ -22,8 +26,6 @@ selon [SemVer](https://semver.org/lang/fr/).
   copie identique (docstring reportée).
 - `scripts/report_ahi.py` : intervalles affichés « [a ; b] » au lieu de « [a-b] », pour qu'une borne
   négative reste lisible ; test ajouté.
-- `docs/RESULTATS.md` : vue d'ensemble par cohorte (stadification et apnée, statut de chaque chiffre),
-  sans nouveau calcul ; feuille de route : MESA et tableau consolidé cochés.
 - `docs/RESULTATS.md` : vue d'ensemble par cohorte (stadification et apnée, statut de chaque chiffre),
   sans nouveau calcul ; feuille de route : MESA et tableau consolidé cochés.
 - `docs/PARTNERS.md` : résultats par cohorte (stadification et apnée, avec leur statut) et lien vers la
