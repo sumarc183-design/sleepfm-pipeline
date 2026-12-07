@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (7 décembre 2026)
+- Plan de stadification SHHS-1 : section datée, écrite avant le résultat d'OSF, sur les nuits vues au
+  préentraînement d'OSF (588 des 679 nuits de test) ; SHHS-1 classé « externe exposé », MESA « externe
+  indépendant » ; lecture exploratoire sur les 91 nuits non vues.
+- CI : Actions épinglées par SHA (checkout v4.4.0, setup-python v5.6.0), permissions limitées à la
+  lecture du dépôt, identifiants non conservés après le checkout.
+
 ### Modifié (4 décembre 2026)
 - `docs/PARTENAIRES.md` : résultats par cohorte (stadification et apnée, avec leur statut), en miroir de
   la fiche anglaise, et lien vers la carte du modèle en anglais.
