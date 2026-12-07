@@ -11,6 +11,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   indépendant » ; lecture exploratoire sur les 91 nuits non vues.
 - CI : Actions épinglées par SHA (checkout v4.4.0, setup-python v5.6.0), permissions limitées à la
   lecture du dépôt, identifiants non conservés après le checkout.
+- `SECURITY.md` : signalement privé d'une faille, données et secrets qui n'entrent jamais dans le dépôt,
+  périmètre de la CI.
 
 ### Modifié (4 décembre 2026)
 - `docs/PARTENAIRES.md` : résultats par cohorte (stadification et apnée, avec leur statut), en miroir de
