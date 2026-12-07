@@ -5,6 +5,15 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.4.0] — 2026-12-07
+
+Version de la comparaison de stadification sur trois cohortes : OSF au-dessus de SleepFM sur SHHS-1
+(BiGRU κ 0,798 contre 0,768), aucune différence démontrée sur MESA, OSF au-dessus sur PhysioNet 2018 ;
+OSF devient la représentation recommandée. Elle regroupe aussi l'apnée sur SHHS-1 (règle réapprise en
+échec, seuil recalé réussi, aucun gain démontré des embeddings sur l'ODI), la vue d'ensemble par cohorte,
+la carte du modèle en anglais et les suites de l'audit du 7 décembre (exposition au préentraînement
+d'OSF, CI épinglée, `SECURITY.md`). Manifeste : `results/MANIFEST_v0.4.0.json`.
+
 ### Ajouté (7 décembre 2026)
 - Stadification SleepFM contre OSF sur SHHS-1 (passage unique du plan du 3 décembre, fini le 7) :
   **OSF au-dessus**, BiGRU κ 0,798 contre 0,768, écart +0,030 [+0,024 ; +0,036] sur 679 nuits de test ;
