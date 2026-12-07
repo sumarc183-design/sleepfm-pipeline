@@ -14,6 +14,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   `docs/RESULTATS.md` (vue d'ensemble et exposition au préentraînement), `docs/ROADMAP.md`.
 
 ### Modifié (7 décembre 2026)
+- README, cartes du modèle (français et anglais), fiches partenaires (français et anglais) : résultat
+  SHHS-1 (OSF au-dessus), exposition au préentraînement d'OSF, transfert des sondes MESA ; OSF
+  recommandé pour la stadification.
 - Plan de stadification SHHS-1 : section datée, écrite avant le résultat d'OSF, sur les nuits vues au
   préentraînement d'OSF (588 des 679 nuits de test) ; SHHS-1 classé « externe exposé », MESA « externe
   indépendant » ; lecture exploratoire sur les 91 nuits non vues.

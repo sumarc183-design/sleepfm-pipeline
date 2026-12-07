@@ -40,8 +40,10 @@ French.* Format inspired by *Model Cards* (Mitchell et al., 2019).
   runs.
 - **NSRR MESA**: 2,056 nights; sleep staging compared between SleepFM and OSF on 500 test nights drawn at
   random (single pass, 26 November 2026).
-- **NSRR SHHS-1**: 2,029 nights extracted; sleep staging plan of 3 December 2026 (1,350 training nights,
-  679 test nights), single pass in progress.
+- **NSRR SHHS-1**: 2,029 nights extracted; sleep staging single pass of 3 December 2026, completed on
+  7 December (1,350 training nights, 679 test nights). 588 of the 679 test nights were part of OSF's
+  self-supervised pretraining (external, exposed); MESA and PhysioNet 2018 were not (external,
+  independent). SleepFM was most likely pretrained on Stanford's internal data only.
 - **Apnea only**: UCDDB (25 nights), PSG-Audio (284 nights), MESA and SHHS-1 (see below).
 
 ## Metrics
@@ -58,10 +60,11 @@ over nights. Up-to-date results: [README](../README.md#résultats-en-bref) and t
 | PhysioNet 2018 | 100 | 0.664 [0.634 ; 0.694] | 0.717 | exploratory: OSF ahead, +0.052 [+0.032 ; +0.073] |
 | PhysioNet 2018 | 494 never opened | 0.672 (baseline 0.578) | not measured | confirmation of the BiGRU gain |
 | MESA | 500 | 0.772 | 0.766 | confirmation: no demonstrated difference, −0.005 [−0.014 ; +0.003] |
-| SHHS-1 | 679 | — | — | single pass of 3 December 2026, in progress |
+| SHHS-1 | 679 | 0.768 | 0.798 | confirmation: OSF ahead, +0.030 [+0.024 ; +0.036]; exposed to OSF pretraining, same gap on the 91 unseen nights (+0.029 [+0.008 ; +0.049], exploratory) |
 
 Probes do not transfer across sites: trained on PhysioNet and applied to MESA, κ drops to 0.298
-(SleepFM) and 0.568 (OSF). On MESA, about 800 scored nights recover the staging performance within 0.02.
+(SleepFM) and 0.568 (OSF); trained on MESA and applied to SHHS-1, κ drops by 0.395 (SleepFM) and 0.060
+(OSF). On MESA, about 800 scored nights recover the staging performance within 0.02.
 
 ## Known limitations
 

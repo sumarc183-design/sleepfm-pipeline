@@ -25,7 +25,11 @@ passage ; les échecs sont publiés comme les succès.
 > re-learned on the cohort), SleepFM and OSF show no demonstrated difference (κ 0.772 and 0.766). On
 > MESA, about 800 scored nights were enough to re-learn the staging probe: a descriptive benchmark
 > from one cohort and a single draw at that size, not a general rule. Probes learned on PhysioNet
-> transferred poorly to MESA, the only pair of cohorts compared for staging; likewise, the apnea rule
+> transferred poorly to MESA. On SHHS-1 (679 test nights, single pass), OSF is ahead of SleepFM
+> (κ 0.798 vs 0.768, +0.030 [+0.024 ; +0.036]); these nights were part of OSF's self-supervised
+> pretraining, but the gap is the same on the 91 test nights OSF never saw (exploratory). OSF is
+> therefore the recommended representation for staging, with the probe re-learned at each site:
+> probes learned on MESA lose 0.06 (OSF) to 0.40 (SleepFM) of κ on SHHS-1. Likewise, the apnea rule
 > learned on PhysioNet fails on MESA, and a rule re-learned on MESA fails on SHHS-1 (1,349 nights:
 > sensitivity 22%, specificity 96%; AUC 0.75, no better than age, sex and BMI). Recalibrated within
 > SHHS-1, the threshold passes on 800 unseen nights, but the embeddings add nothing demonstrable to
@@ -70,6 +74,13 @@ capteurs et nuits difficiles : **[résultats détaillés](docs/RESULTATS.md)**.
 sondes apprises sur PhysioNet se transfèrent mal (κ 0,30 et 0,57) : il faut les réapprendre par centre,
 avec de l'ordre de **800 nuits annotées** d'après la courbe d'apprentissage (repère descriptif, un seul
 centre). Voir [résultats](docs/RESULTATS.md) et [adapter le pipeline à un centre](docs/ADAPTATION_CENTRE.md).
+
+**Sur SHHS-1** (679 nuits de test, passage unique fini le 7 décembre 2026) : **OSF au-dessus**, κ 0,798
+contre 0,768 pour SleepFM, écart +0,030 [+0,024 ; +0,036]. Ces nuits ont servi au préentraînement
+auto-supervisé d'OSF (résultat « externe exposé ») ; l'écart est le même sur les 91 nuits qu'OSF n'a
+jamais vues (lecture exploratoire). OSF devient la représentation recommandée pour la stadification,
+avec une sonde réapprise sur chaque centre : une sonde apprise sur MESA perd 0,06 de κ sur SHHS-1 avec
+OSF et 0,40 avec SleepFM. [Détail](docs/RESULTATS.md#confirmation-sur-shhs-1-3-décembre-2026--osf-au-dessus).
 
 ## Apnée du sommeil en bref
 

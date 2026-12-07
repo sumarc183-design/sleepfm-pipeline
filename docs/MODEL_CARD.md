@@ -49,6 +49,13 @@ Format inspiré des *Model Cards* (Mitchell et al., 2019). English version:
   par validation croisée par sujet sur le train ; le test ne sert à aucun
   choix, mais les 20 premières nuits de test ont été évaluées par plusieurs
   runs.
+- **NSRR MESA** : 2 056 nuits ; stadification SleepFM contre OSF sur 500 nuits de test tirées au sort
+  (passage unique, 26 novembre 2026) : aucune différence démontrée. Ni SleepFM ni OSF n'ont vu MESA en
+  préentraînement (externe indépendant).
+- **NSRR SHHS-1** (passage unique du 3 décembre 2026, fini le 7, 1 350 nuits d'apprentissage, 679 de
+  test) : κ 0,768 pour SleepFM, 0,798 pour OSF avec le BiGRU, écart +0,030 [+0,024 ; +0,036] : **OSF
+  au-dessus**. 588 des 679 nuits de test ont servi au préentraînement d'OSF (externe exposé) ; même
+  écart sur les 91 nuits non vues (+0,029 [+0,008 ; +0,049], exploratoire).
 
 ## Métriques
 
