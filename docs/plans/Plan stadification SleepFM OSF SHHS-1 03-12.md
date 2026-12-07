@@ -124,3 +124,36 @@ Plan validé avant tout calcul, sans modification :
 - **Conséquences pour J90** : celles proposées pour chacune des trois issues.
 - **Transfert MESA → SHHS-1** : reproduction du κ MESA à 0,001 près, puis sonde dite transférable si
   elle perd moins de 0,02 de κ ; description, pas une confirmation.
+
+## Ajout du 7 décembre 2026 : nuits vues au préentraînement d'OSF
+
+Écrit le 7 décembre à 9 h 50, pendant le passage unique, **avant tout résultat d'OSF** : seuls les κ
+de SleepFM étaient affichés, ni le fichier de résultats ni le critère principal n'existaient. Le
+critère principal, les seuils et les conséquences ci-dessus ne changent pas.
+
+**Constat.** Un audit du 7 décembre signale que les nuits SHHS-1 de ce plan figurent dans la
+partition de préentraînement d'OSF. Vérifié sur les listes officielles du dépôt OSF au commit épinglé
+(`osf/splits/patient_pretrain_*_ids.csv`), en comptes agrégés seulement :
+
+| Tirage | Apprentissage OSF | Validation OSF | Test du préentraînement OSF | Absentes d'OSF |
+|---|---|---|---|---|
+| Test, 800 tirées | 620 | 72 | 90 | 18 |
+| Apprentissage, 1 600 tirées | 1 256 | 151 | 157 | 36 |
+
+Parmi les **679 nuits de test** extraites, **588** ont servi à l'apprentissage ou à la validation du
+préentraînement d'OSF et **91** non. Le préentraînement est auto-supervisé : les stades n'y entrent
+pas, il n'y a pas de fuite des étiquettes, mais le réseau d'OSF a déjà vu ces enregistrements.
+MESA et PhysioNet 2018 n'apparaissent pas dans le préentraînement d'OSF (MESA ne figure que dans ses
+partitions d'évaluation aval). Les données d'entraînement de SleepFM restent à documenter.
+
+**Statut des résultats.**
+
+- SHHS-1 est rapporté comme **« externe exposé (préentraînement OSF) »**, MESA comme **« externe
+  indépendant »** pour les deux modèles. La conclusion de stadification de J90 s'appuie d'abord sur
+  MESA. Si OSF sort au-dessus sur SHHS-1, l'écart n'est pas attribué à la représentation.
+- **Lecture exploratoire ajoutée**, calculée après le passage à partir des prédictions enregistrées
+  dans `prive/`, sans réapprentissage ni nouveau passage : κ 5 classes du BiGRU (SleepFM, OSF et
+  écart OSF − SleepFM) sur les seules **91 nuits de test non vues** par l'apprentissage et la
+  validation du préentraînement d'OSF, IC 95 % par bootstrap apparié par nuit (1 000 tirages,
+  graine 42), et la même mesure sur les 588 nuits vues. Lecture descriptive : elle ne change ni le
+  critère principal ni les conséquences, et 91 nuits donnent un intervalle large.
