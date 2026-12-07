@@ -14,6 +14,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   `docs/RESULTATS.md` (vue d'ensemble et exposition au préentraînement), `docs/ROADMAP.md`.
 
 ### Modifié (7 décembre 2026)
+- `docs/NOTE_SYNTHESE_J90.md` : stadification SHHS-1 (OSF au-dessus, exposition, transfert), seule
+  l'issue obtenue gardée dans les conclusions ; recommandation OSF confirmée.
 - README, cartes du modèle (français et anglais), fiches partenaires (français et anglais) : résultat
   SHHS-1 (OSF au-dessus), exposition au préentraînement d'OSF, transfert des sondes MESA ; OSF
   recommandé pour la stadification.

@@ -12,7 +12,9 @@ est-il le meilleur choix face à OSF, un modèle concurrent ?
 
 - **J30, reproduction** : SleepFM sur PhysioNet 2018, comparé à l'article.
 - **J60, comparaison** : SleepFM contre OSF, sur PhysioNet 2018 puis sur MESA.
-- **J90, différenciation** : l'apnée, la tâche retenue avec le tuteur le 12 novembre.
+- **J90, différenciation** : l'apnée, la tâche retenue avec le tuteur le 12 novembre. Depuis le verdict
+  du 2 décembre (l'oxymétrie fait le travail), J90 porte sur la stadification, comparée sur trois
+  cohortes : PhysioNet 2018, MESA et SHHS-1.
 
 ## 2. Données
 
@@ -23,6 +25,7 @@ est-il le meilleur choix face à OSF, un modèle concurrent ?
 | UCDDB (Dublin) | 25 | Contrôle externe de l'IAH, descriptif | Fait (13 nov.) |
 | MESA (NSRR) | 2 056 | Confirmation de l'IAH, puis apprentissage de la règle réapprise ; stadification | IAH fait (24 nov.) ; stadification faite (26 nov.) |
 | SHHS-1 (NSRR) | 1 600 tirées au sort sur 5 793 | Confirmation de la règle réapprise | Fait (1er déc.), 1 349 évaluées ; 251 exclues (250 refusées pour qualité du signal), jamais remplacées |
+| SHHS-1 (NSRR), stadification | 1 350 apprentissage (échantillon de 1 600), 679 test (échantillon de 800) | Comparaison SleepFM / OSF, transfert des sondes MESA | Fait (passage unique du 3 au 7 déc.) : OSF au-dessus ; nuits vues au préentraînement d'OSF (externe exposé) |
 | PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | Fait (26 nov.), 284 évaluées, 3 exclues |
 
 Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés sont publics.
@@ -56,6 +59,20 @@ Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés son
   0,766 pour OSF avec le BiGRU, écart −0,005 [−0,014 ; +0,003] : **aucune différence démontrée**.
   L'avantage d'OSF sur PhysioNet ne se confirme pas. Les sondes apprises sur PhysioNet se transfèrent
   mal à MESA (κ 0,30 pour SleepFM, 0,57 pour OSF avec le BiGRU) : il faut les réapprendre par centre.
+- **SHHS-1** (passage unique du 3 au 7 décembre,
+  [plan](plans/Plan%20stadification%20SleepFM%20OSF%20SHHS-1%2003-12.md)) : sondes apprises sur
+  1 350 nuits, testées sur 679 nuits : κ 0,768 pour SleepFM contre 0,798 pour OSF avec le BiGRU, écart
+  +0,030 [+0,024 ; +0,036] : **OSF au-dessus**. OSF est aussi au-dessus en F1 macro (0,777 contre 0,740),
+  surtout sur N1 et REM, et dans toutes les classes d'IAH.
+  - **Exposition** : 588 des 679 nuits de test ont servi au préentraînement auto-supervisé d'OSF
+    (constat du 7 décembre, consigné dans le plan avant le résultat). Le résultat est donc « externe
+    exposé » pour OSF ; MESA reste la comparaison externe indépendante pour les deux modèles. Sur les
+    91 nuits qu'OSF n'a jamais vues, l'écart est le même (+0,029 [+0,008 ; +0,049], lecture
+    exploratoire) : l'exposition ne semble pas l'expliquer.
+  - **Transfert** : les sondes BiGRU apprises sur MESA retrouvent exactement leur κ MESA, mais perdent
+    0,395 de κ sur SHHS-1 avec SleepFM et 0,060 avec OSF : **non transférables** au seuil de 0,02 fixé
+    avant (lecture descriptive). La sonde se réapprend sur chaque centre, quel que soit le modèle ;
+    celles d'OSF se dégradent beaucoup moins.
 
 ### 4.3 Apnée du sommeil (J90)
 
@@ -127,16 +144,20 @@ descriptive.
 ## 6. Conclusions
 
 - Stadification : SleepFM reproduit l'ordre de grandeur de l'article. OSF fait mieux sur PhysioNet
-  2018, mais pas sur MESA : une fois la sonde apprise sur la cohorte, aucune différence n'est
-  démontrée (κ 0,772 pour SleepFM, 0,766 pour OSF, écart −0,005 [−0,014 ; +0,003]).
+  2018 et sur SHHS-1 (écart +0,030 [+0,024 ; +0,036]) ; sur MESA, aucune différence n'est démontrée
+  (κ 0,772 pour SleepFM, 0,766 pour OSF, écart −0,005 [−0,014 ; +0,003]).
+- **Stadification sur SHHS-1 : OSF au-dessus.** Conclusion fixée avant le calcul pour cette issue :
+  OSF est au moins équivalent partout et au-dessus sur deux cohortes sur trois ; il devient la
+  représentation recommandée (768 dimensions contre 1 536), SleepFM reste décrit. Réserve : SHHS-1 a
+  servi au préentraînement d'OSF, mais l'écart est le même sur les nuits qu'il n'a jamais vues.
 - Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
   ne passe pas le critère sur MESA avec la règle PhysioNet, ni sur SHHS-1 avec la règle réapprise sur
   MESA (1er décembre). Ses embeddings ne classent pas mieux les nuits que la démographie seule. Un seuil
   recalé dans la cohorte passe le critère (validation interne à SHHS-1, 2 décembre), mais pas de transfert
   démontré d'un centre à l'autre.
-- **Orientation de la recommandation** (accord du tuteur, 26 novembre) : OSF comme modèle unique. Il
-  ne fait pas moins bien que SleepFM en stadification sur MESA (aucune différence démontrée) et il est
-  le seul exploitable pour l'apnée. Deux conditions :
+- **Recommandation** (orientation du 26 novembre, confirmée par SHHS-1 le 7 décembre) : OSF comme
+  modèle unique. Il n'est jamais en dessous de SleepFM en stadification, il est au-dessus sur deux
+  cohortes sur trois, et il est le seul exploitable pour l'apnée. Deux conditions :
   - réapprendre la sonde sur chaque centre, avec de l'ordre de **800 nuits annotées**. C'est un repère
     descriptif mesuré sur MESA : la plus petite taille testée qui retrouve le κ obtenu avec 1 556 nuits
     à 0,02 près, sur un seul tirage ; avec 400 nuits, on en est à 0,01–0,02 (courbe d'apprentissage du
