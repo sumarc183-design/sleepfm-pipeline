@@ -5,6 +5,12 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (7 décembre 2026)
+- Plan de l'étude de faisabilité objet connecté pour l'apnée, validé le 7 décembre :
+  `docs/plans/Plan étude de faisabilité objet connecté apnée 07-12.md` (phase 0 documentaire
+  faite ; ODI automatique et SpO2 dégradée sur SHHS-1 et MESA, accéléromètre au poignet sur DREAMT ;
+  calcul autorisé dès décembre, une fois les paramètres figés, la note J90 restant prioritaire).
+
 ## [0.4.0] — 2026-12-07
 
 Version de la comparaison de stadification sur trois cohortes : OSF au-dessus de SleepFM sur SHHS-1
