@@ -5,6 +5,14 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (7 décembre 2026)
+- Stadification SleepFM contre OSF sur SHHS-1 (passage unique du plan du 3 décembre, fini le 7) :
+  **OSF au-dessus**, BiGRU κ 0,798 contre 0,768, écart +0,030 [+0,024 ; +0,036] sur 679 nuits de test ;
+  même écart sur les 91 nuits non vues au préentraînement d'OSF (lecture exploratoire). Sondes MESA non
+  transférables vers SHHS-1 (perte 0,395 pour SleepFM, 0,060 pour OSF). Résultats agrégés
+  `results/staging_shhs1.json`, marqueur `results/nsrr_runs/staging_shhs1_03-12.json`, section dans
+  `docs/RESULTATS.md` (vue d'ensemble et exposition au préentraînement), `docs/ROADMAP.md`.
+
 ### Modifié (7 décembre 2026)
 - Plan de stadification SHHS-1 : section datée, écrite avant le résultat d'OSF, sur les nuits vues au
   préentraînement d'OSF (588 des 679 nuits de test) ; SHHS-1 classé « externe exposé », MESA « externe

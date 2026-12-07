@@ -1,0 +1,8 @@
+{
+  "code_commit": "69cd4a888bd2dc940437c5bf6bb81b31c9dffa45",
+  "plan_sha256": "5de1107565f770362af61dcfb5bf2c302dc2c30859d16cfd07dc8fd4e89f0269",
+  "report_sha256": "9421b5dbf7ec2d9edcf9b9e92a433065a9c50df3a2fc33700da4bab1374ba7ae",
+  "state": "completed",
+  "test_list_sha256": "b2338711ff609c14df0aeb00698dd3c1b3f8732fb085e51fd63d8d39b94abcbf",
+  "train_list_sha256": "869822fd7566b04a67f910d9036eef5e78183c715e3fc6ec684c12dab2cc5aa4"
+}

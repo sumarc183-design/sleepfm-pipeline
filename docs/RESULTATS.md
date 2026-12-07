@@ -21,10 +21,17 @@ analyse exploratoire ou d'une description.
 | PhysioNet 2018 | 100 | 0,664 [0,634 ; 0,694] | 0,717 | +0,052 [+0,032 ; +0,073] | exploratoire | [détail](#comparaison-exploratoire-avec-osf) |
 | PhysioNet 2018 | 494 jamais ouvertes | 0,672 (logistique 0,578) | non mesuré | — | confirmation du gain BiGRU | [détail](#run-de-référence-à-500-sujets) |
 | MESA | 500 | 0,772 | 0,766 | −0,005 [−0,014 ; +0,003] | confirmation : aucune différence démontrée | [détail](#confirmation-sur-mesa-26-novembre-2026--aucune-différence-démontrée) |
-| SHHS-1 | — | — | — | — | plan du 3 décembre, à valider | — |
+| SHHS-1 | 679 | 0,768 | 0,798 | +0,030 [+0,024 ; +0,036] | confirmation : OSF au-dessus (externe exposé pour OSF) | [détail](#confirmation-sur-shhs-1-3-décembre-2026--osf-au-dessus) |
 
 Les sondes ne se transfèrent pas d'une cohorte à l'autre : apprises sur PhysioNet et appliquées à MESA,
-κ 0,298 pour SleepFM et 0,568 pour OSF.
+κ 0,298 pour SleepFM et 0,568 pour OSF ; apprises sur MESA et appliquées à SHHS-1, perte de 0,395 pour
+SleepFM et de 0,060 pour OSF.
+
+**Exposition au préentraînement** (vérifiée le 7 décembre 2026) : les nuits SHHS-1 figurent dans le
+préentraînement auto-supervisé d'OSF (588 des 679 nuits de test), pas MESA ni PhysioNet 2018. SleepFM a
+très probablement été préentraîné sur la seule base interne de Stanford. MESA est donc la comparaison
+**externe indépendante** pour les deux modèles ; SHHS-1 est **externe exposé** pour OSF. Les passages
+apnée SHHS-1 des 1er et 2 décembre (OSF) sont exposés de la même façon.
 
 **Apnée** (IAH ≥ 15 par nuit ; sensibilité et spécificité avec IC à 95 %)
 
@@ -470,6 +477,50 @@ que sur PhysioNet 2018, apprises sur MESA ; IC par bootstrap apparié par nuit (
 - κ du BiGRU selon `ahi_a0h3` (SleepFM / OSF) : < 5, 0,785 / 0,800 (110 nuits) ; 5 à 15, 0,787 / 0,769
   (149) ; 15 à 30, 0,773 / 0,765 (135) ; ≥ 30, 0,727 / 0,723 (106). La stadification se dégrade un
   peu avec l'apnée, de la même façon pour les deux modèles.
+
+### Confirmation sur SHHS-1 (3 décembre 2026) : OSF au-dessus
+
+Passage unique du [plan du 3 décembre](plans/Plan%20stadification%20SleepFM%20OSF%20SHHS-1%2003-12.md)
+(code `69cd4a8`, lancé le 3 décembre, fini le 7 décembre ; `results/staging_shhs1.json`). Listes déjà
+figées, sans nouveau tirage : 1 350 nuits d'apprentissage, 679 de test (692 260 fenêtres, 39 non
+stadifiées retirées). Mêmes sondes et réglages que sur MESA, apprises sur SHHS-1 ; IC par bootstrap
+apparié par nuit (1 000 tirages).
+
+| 679 nuits de test, κ 5 classes | SleepFM | OSF | OSF − SleepFM [IC 95 %] |
+|---|---|---|---|
+| **BiGRU (critère principal)** | **0,768** | **0,798** | **+0,030 [+0,024 ; +0,036]** |
+| Logistique | 0,587 | 0,724 | +0,137 [+0,129 ; +0,145] |
+| BiGRU appris sur MESA, appliqué à SHHS-1 | 0,373 | 0,738 | +0,365 [+0,348 ; +0,380] |
+| BiGRU appris sur PhysioNet, appliqué à SHHS-1 | 0,176 | 0,734 | +0,558 [+0,544 ; +0,573] |
+| Logistique apprise sur PhysioNet, appliquée à SHHS-1 | 0,066 | 0,647 | +0,580 [+0,569 ; +0,593] |
+
+- **Critère principal : OSF au-dessus.** Conséquence fixée avant le calcul : OSF est au moins
+  équivalent partout et au-dessus sur deux cohortes sur trois ; il devient la représentation
+  recommandée (768 dimensions contre 1 536), SleepFM reste décrit.
+- **Statut : externe exposé pour OSF.** 588 des 679 nuits de test ont servi au préentraînement d'OSF
+  (section du 7 décembre du plan, écrite avant le résultat, `e531696`). L'écart n'est donc pas attribué
+  à la seule représentation.
+- **Lecture exploratoire** (définie le 7 décembre avant le résultat d'OSF) : même BiGRU, même écart,
+  selon que la nuit de test a servi ou non à l'apprentissage ou à la validation du préentraînement d'OSF.
+
+  | Nuits de test | Nuits | SleepFM | OSF | OSF − SleepFM [IC 95 %] |
+  |---|---|---|---|---|
+  | non vues par OSF | 91 | 0,743 | 0,772 | +0,029 [+0,008 ; +0,049] |
+  | vues par OSF | 588 | 0,772 | 0,802 | +0,030 [+0,023 ; +0,037] |
+
+  L'écart est le même sur les nuits qu'OSF n'a jamais vues : l'exposition ne semble pas l'expliquer.
+  C'est un indice sur 91 nuits, pas une confirmation.
+- Transfert MESA → SHHS-1, SleepFM : κ MESA reproduit à 0,7717 (référence 0,7717) ; perte 0,395
+  [IC de l'écart −0,409 ; −0,381] : **non transférable** (lecture descriptive, seuil 0,02 fixé avant).
+- Transfert MESA → SHHS-1, OSF : κ MESA reproduit à 0,7662 (référence 0,7662) ; perte 0,060
+  [IC de l'écart −0,066 ; −0,055] : **non transférable** (lecture descriptive, seuil 0,02 fixé avant).
+  La sonde se réapprend donc sur chaque centre, pour les deux modèles.
+- Secondaires, BiGRU : F1 macro 0,740 / 0,777 (écart +0,037 [+0,032 ; +0,042]) ; κ 4 classes
+  0,791 / 0,818 (écart +0,027 [+0,021 ; +0,034]).
+- F1 par stade, BiGRU (SleepFM / OSF) : éveil 0,91 / 0,93, N1 0,34 / 0,45, N2 0,84 / 0,86,
+  N3 0,76 / 0,75, REM 0,85 / 0,89.
+- κ du BiGRU selon `ahi_a0h3` (SleepFM / OSF) : < 5, 0,781 / 0,819 (191 nuits) ; 5 à 15,
+  0,771 / 0,793 (240) ; 15 à 30, 0,770 / 0,796 (148) ; ≥ 30, 0,735 / 0,774 (100).
 
 ### Combien de nuits annotées pour réapprendre la sonde ? (27 novembre 2026, descriptif)
 
