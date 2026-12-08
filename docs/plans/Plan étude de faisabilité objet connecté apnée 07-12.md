@@ -252,3 +252,37 @@ polysomnographie complète sont enregistrés la même nuit, avec les événement
 - DREAMT : [PhysioNet](https://physionet.org/content/dreamt/).
 - FDA : [projet de recommandation sur les oxymètres](https://www.fda.gov/news-events/press-announcements/fda-proposes-updated-recommendations-help-improve-performance-pulse-oximeters-across-skin-tones).
 - Index NSRR (tailles des EDF) : API publique de sleepdata.org, consultée le 7 décembre 2026.
+
+## Précisions de calcul de la phase A (7 décembre 2026, avant toute lecture de nuit)
+
+Validées le 7 décembre, après un essai sur signal synthétique seulement. Cette section complète les
+scénarios ci-dessus et remplace le modèle d'erreur d'A1.
+
+**Ce que l'essai a montré.** Sur une nuit synthétique sans aucune désaturation, le modèle d'erreur d'A2
+donne à lui seul un ODI d'environ 30 par heure : le résultat dépendra beaucoup de la part d'erreur lente,
+que les sources ne chiffrent pas. Pour A1, le décalage de 2 % consomme toute l'erreur quadratique de 2 %,
+et il ne reste aucune erreur lente.
+
+- **A2 inchangé, critère principal** : décalage 2 %, erreur lente 2,87 %, 32 % de pertes. L'adoucir sans
+  source reviendrait à faciliter la réussite.
+- **A1 corrigé** : même partage de l'erreur que pour A2, soit décalage 1,14 %, erreur lente 1,64 %
+  (total 2 %), 4 % de pertes.
+- **Sensibilité à l'erreur lente (descriptif, sans verdict)** : A2 avec une erreur lente de 0, 0,5, 1 et
+  2 %, décalage et pertes inchangés.
+- **Lecture d'un échec d'A2** : « échec sous cette hypothèse d'erreur », pas « les montres ne
+  conviennent pas ». La conséquence « le capteur est le point faible » se lit avec cette réserve.
+- **Règle ODI** : SpO2 arrondie à 0,1 point (erreur de conversion des EDF), valeurs hors de 50 à 100 %
+  écartées, puis ramenée à 1 Hz ; référence = 90e centile des 120 s précédentes (au moins 60 s valides) ; une désaturation = au moins 10 s d'affilée à 3 points ou
+  plus sous la référence ; une perte de signal coupe l'événement. ODI = désaturations par heure de signal
+  valide, et non de sommeil : un oxymètre seul ne connaît pas le sommeil.
+- **Erreur lente** : bruit gaussien d'ordre 1, autocorrélation exp(−t / 60 s). Ordre : décalage et erreur
+  lente, arrondi à 1 %, puis pertes. Pas de plafond à 100 %, pour que le décalage reste sans effet.
+- **Nuits** : liste figée `configs/faisabilite_spo2_nights.json` (400 + 679 SHHS-1, 500 MESA). Une nuit
+  est gardée avec au moins 4 h de SpO2 valide avant dégradation et un `ahi_a0h3` officiel ; les mêmes
+  nuits servent à tous les scénarios, et les exclusions sont comptées et publiées.
+- **Seuil** : maximise la moyenne de la sensibilité et de la spécificité sur l'apprentissage SHHS-1 (à
+  égalité, le plus bas), comme le 1er décembre. Au moins 80 nuits par classe pour un verdict.
+- **Verdicts** : A2 sur SHHS-1 (critère principal), puis A2 sur MESA avec le même seuil et le même
+  critère, lu comme confirmation dans un autre centre. Tout le reste est descriptif.
+- **ODI du technicien** (`ndes3ph` / `ndes3ph5` par heure de sommeil) sur les mêmes nuits, avec un seuil
+  appris de la même façon : point de départ de la décomposition.
