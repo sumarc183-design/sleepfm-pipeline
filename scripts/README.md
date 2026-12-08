@@ -25,6 +25,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `embed_raw_grid.py` | Embeddings SleepFM sur une grille fixe de 30 s (PSG brute) |
 | `embed_nsrr.py` | Embeddings SleepFM et OSF des cohortes externes (MESA, SHHS-1, UCDDB, PSG-Audio) |
 | `run_nsrr_local.py` | Variante locale (ce PC) du notebook Kaggle NSRR |
+| `extract_spo2_nsrr.py` | Voie SpO2 seule des nuits de l'étude de faisabilité (EDF supprimés après lecture) |
 | `merge_embedding_parts.py` | Fusion des parties Kaggle, contrôles et liste de rattrapage |
 | `compare_embedding_caches.py` | Compare deux dossiers d'embeddings sur leurs sujets communs |
 | `check_osf_checkpoint.py`, `check_osf_input.py` | Contrôles du checkpoint et des entrées OSF |
@@ -60,5 +61,6 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | Script | Rôle |
 |---|---|
 | `evaluate_nsrr_ahi.py` | Confirmation de l'IAH ≥ 15 (MESA, SHHS-1, UCDDB, PSG-Audio), un seul passage |
+| `evaluate_wearable_odi.py` | ODI automatique et SpO2 dégradée type objet connecté contre l'IAH ≥ 15, un seul passage |
 | `after_extraction.py` | Une commande : couverture, statut, précontrôle, puis évaluation et rapport sur demande |
 | `report_ahi.py` | Rapport Markdown agrégé d'une évaluation |

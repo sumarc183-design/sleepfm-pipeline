@@ -10,6 +10,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   `docs/plans/Plan étude de faisabilité objet connecté apnée 07-12.md` (phase 0 documentaire
   faite ; ODI automatique et SpO2 dégradée sur SHHS-1 et MESA, accéléromètre au poignet sur DREAMT ;
   calcul autorisé dès décembre, une fois les paramètres figés, la note J90 restant prioritaire).
+- Précisions de calcul de la phase A (section datée du plan, avant toute lecture de nuit) : règle ODI,
+  scénario bague corrigé, sensibilité à l'erreur lente ; liste figée `configs/faisabilite_spo2_nights.json`.
+- ODI automatique et dégradation de la SpO2 (`src/data/oximetry.py`), extraction de la voie SpO2
+  (`scripts/extract_spo2_nsrr.py`) et évaluation en un seul passage (`scripts/evaluate_wearable_odi.py`).
 
 ## [0.4.0] — 2026-12-07
 
