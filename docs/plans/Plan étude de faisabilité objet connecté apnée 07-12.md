@@ -286,3 +286,34 @@ et il ne reste aucune erreur lente.
   critère, lu comme confirmation dans un autre centre. Tout le reste est descriptif.
 - **ODI du technicien** (`ndes3ph` / `ndes3ph5` par heure de sommeil) sur les mêmes nuits, avec un seuil
   appris de la même façon : point de départ de la décomposition.
+
+## Scénario C : proposition de paramètres (9 décembre 2026, avant tout téléchargement complet)
+
+**Proposition, pas encore figée.** Rédigée à partir de la page publique de DREAMT 2.2.0 (2 juin 2026),
+sans aucune donnée lue. Elle sera figée, avec les corrections qu'imposera la structure réelle des
+fichiers, dans une section datée commitée avant tout calcul d'indice. Le contrôle de structure ne lit
+que les noms de colonnes, les fréquences, les durées et le nombre de patients par classe d'IAH, jamais
+un indice.
+
+- **Version** : DREAMT 2.2.0, qui corrige un décalage entre l'accéléromètre et la polysomnographie
+  présent dans les versions antérieures.
+- **Signal** : accéléromètre du bracelet (`ACC_X`, `ACC_Y`, `ACC_Z`, 32 Hz, unité 1/64 g) des fichiers
+  `data_64Hz`, pour garder la fréquence d'origine ; norme euclidienne, moyenne glissante de 30 s retirée.
+- **Composante respiratoire** : filtre de Butterworth passe-bande 0,1 à 0,5 Hz (6 à 30 respirations par
+  minute), ordre 2, appliqué dans les deux sens.
+- **Amplitude** : écart-type sur des fenêtres glissantes de 10 s, calculé chaque seconde.
+- **Mouvement** : une seconde est écartée si l'écart-type de la norme brute (fenêtre de 10 s) dépasse
+  0,05 g ; une période de mouvement coupe l'événement en cours. Valeur à confirmer au contrôle de
+  structure sur l'ordre de grandeur du signal au repos, sans regarder l'IAH.
+- **Événement** : amplitude à moins de 70 % de la référence (médiane des 120 s précédentes, au moins
+  60 s valides) pendant au moins 10 s d'affilée, à l'image de la baisse de 30 % du débit dans la
+  définition de l'hypopnée.
+- **Indice** : événements par heure de sommeil, d'après la colonne `Sleep_Stage` de la
+  polysomnographie (N1, N2, N3, R) : c'est un indice optimiste, puisqu'un bracelet seul estime mal le
+  sommeil ; un indice par heure d'enregistrement est rapporté à côté, en lecture descriptive.
+- **Nuits** : patients avec au moins 4 h de sommeil et d'accéléromètre valide, et un IAH de référence
+  dans `participant_info.csv` (nom de colonne à confirmer). Exclusions comptées et publiées.
+- **Seuil et lecture** : inchangés par rapport au scénario C du 7 décembre (deux moitiés par tirage,
+  graine 42, seuil qui maximise la moyenne de la sensibilité et de la spécificité sur la première
+  moitié, à égalité le plus bas ; description, pas confirmation).
+- **Exposition** : aucune, la règle n'utilise ni SleepFM ni OSF.
