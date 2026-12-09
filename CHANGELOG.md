@@ -5,6 +5,17 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (9 décembre 2026)
+- Phase A de l'étude de faisabilité objet connecté (passage unique) : l'ODI d'une SpO2 de montre
+  simulée (erreur 3,5 %, 32 % de la nuit perdue) **passe le critère** sur SHHS-1 (sensibilité 85 %
+  [80 ; 89], spécificité 66 % [61 ; 70]) et sur MESA avec le seuil SHHS-1 tel quel (78 % [72 ; 82],
+  82 % [77 ; 86]). Rapport agrégé `results/faisabilite_odi.json`, section dans `docs/RESULTATS.md`.
+- Note J90 proposée pour la 1.0.0 et résumé d'une page en anglais (`docs/SUMMARY_J90.en.md`) ;
+  DREAMT dans `docs/DROITS_DONNEES.md` ; paramètres proposés du scénario C (section datée du plan).
+
+### Modifié (9 décembre 2026)
+- Téléchargement NSRR : un transfert figé est relancé au bout de 60 s au lieu de 600 s, trois essais.
+
 ### Ajouté (7 décembre 2026)
 - Plan de l'étude de faisabilité objet connecté pour l'apnée, validé le 7 décembre :
   `docs/plans/Plan étude de faisabilité objet connecté apnée 07-12.md` (phase 0 documentaire

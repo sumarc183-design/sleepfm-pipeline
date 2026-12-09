@@ -1,0 +1,929 @@
+{
+  "code_commit": "da08931771129f47942e684c8ebd5ef3af2ca11e",
+  "environment": {
+    "code_commit": "da08931771129f47942e684c8ebd5ef3af2ca11e",
+    "code_modified": false,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "kind": "wearable_odi_feasibility",
+  "mesa_test": {
+    "A0": {
+      "auc": 0.9548423423423423,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.8847697056030389,
+          0.9524012158054711
+        ],
+        "specificity": [
+          0.7606137234464231,
+          0.8550185873605948
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.8791311489754812,
+          0.9516647825669179
+        ],
+        "specificity": [
+          0.7577162300267151,
+          0.8566361755623784
+        ]
+      },
+      "false_negative": 19,
+      "false_positive": 49,
+      "median_odi": 9.932152811013204,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 117
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 47
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 2
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 104
+        }
+      },
+      "sensitivity": 0.9208333333333333,
+      "specificity": 0.8108108108108109,
+      "true_negative": 210,
+      "true_positive": 221
+    },
+    "A1": {
+      "auc": 0.9439028314028314,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.754537750385208,
+          0.8547854683499603
+        ],
+        "specificity": [
+          0.8918837512211006,
+          0.9583411654135339
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.7482339627733721,
+          0.8524164506532436
+        ],
+        "specificity": [
+          0.8878095995778665,
+          0.955257596945072
+        ]
+      },
+      "false_negative": 47,
+      "false_positive": 19,
+      "median_odi": 28.01015979165997,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 90
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 18
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 1
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 103
+        }
+      },
+      "sensitivity": 0.8041666666666667,
+      "specificity": 0.9266409266409267,
+      "true_negative": 240,
+      "true_positive": 193
+    },
+    "A2": {
+      "auc": 0.8731177606177606,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.7226835227483064,
+          0.8235350462023889
+        ],
+        "specificity": [
+          0.7694659574468085,
+          0.8647540983606558
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.7168508149479629,
+          0.826219974356094
+        ],
+        "specificity": [
+          0.766098130258339,
+          0.8635118780713574
+        ]
+      },
+      "false_negative": 54,
+      "false_positive": 47,
+      "median_odi": 33.285509325681495,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 89
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 42
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 5
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 97
+        }
+      },
+      "sensitivity": 0.775,
+      "specificity": 0.8185328185328186,
+      "success_criterion": {
+        "by_class": {
+          "sensitivity": "réussi",
+          "specificity": "réussi"
+        },
+        "lower_bound": 0.6,
+        "min_nights_per_class": 80,
+        "sensitivity_lower": 0.7226835227483064,
+        "specificity_lower": 0.7694659574468085,
+        "success": true,
+        "verdict": "réussi"
+      },
+      "true_negative": 212,
+      "true_positive": 186
+    },
+    "A2_lente_0": {
+      "auc": 0.9484716859716861,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.7558919941874218,
+          0.8512396694214877
+        ],
+        "specificity": [
+          0.9042531028368794,
+          0.9598433734939759
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.7482339627733721,
+          0.8524164506532436
+        ],
+        "specificity": [
+          0.8969869088262635,
+          0.9613023076530163
+        ]
+      },
+      "false_negative": 47,
+      "false_positive": 17,
+      "median_odi": 8.373145587125975,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 90
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 17
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 0
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 103
+        }
+      },
+      "sensitivity": 0.8041666666666667,
+      "specificity": 0.9343629343629344,
+      "true_negative": 242,
+      "true_positive": 193
+    },
+    "A2_lente_0.5": {
+      "auc": 0.9513674388674389,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.7808721255329558,
+          0.873962765022327
+        ],
+        "specificity": [
+          0.8783176401904135,
+          0.9475527749404155
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.7709041372129091,
+          0.8708688255025092
+        ],
+        "specificity": [
+          0.8742207150708765,
+          0.9460016433772062
+        ]
+      },
+      "false_negative": 42,
+      "false_positive": 22,
+      "median_odi": 11.11048762695696,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 95
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 22
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 0
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 103
+        }
+      },
+      "sensitivity": 0.825,
+      "specificity": 0.915057915057915,
+      "true_negative": 237,
+      "true_positive": 198
+    },
+    "A2_lente_1": {
+      "auc": 0.9599581724581725,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.7652165111776096,
+          0.8600042372881356
+        ],
+        "specificity": [
+          0.9264500874699323,
+          0.9776140209732009
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.7572748376535432,
+          0.8598252657140935
+        ],
+        "specificity": [
+          0.9204664267068838,
+          0.975833586389732
+        ]
+      },
+      "false_negative": 45,
+      "false_positive": 12,
+      "median_odi": 16.6144717323224,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 94
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 12
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 0
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 101
+        }
+      },
+      "sensitivity": 0.8125,
+      "specificity": 0.9536679536679536,
+      "true_negative": 247,
+      "true_positive": 195
+    },
+    "A2_lente_2": {
+      "auc": 0.9192084942084943,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.6653221691902567,
+          0.7715667285028371
+        ],
+        "specificity": [
+          0.8810186152068279,
+          0.94821230949219
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.6551294880360659,
+          0.7727633253659252
+        ],
+        "specificity": [
+          0.8742207150708765,
+          0.9460016433772062
+        ]
+      },
+      "false_negative": 68,
+      "false_positive": 22,
+      "median_odi": 28.64673086670046,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 72
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 22
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 0
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 100
+        }
+      },
+      "sensitivity": 0.7166666666666667,
+      "specificity": 0.915057915057915,
+      "true_negative": 237,
+      "true_positive": 172
+    },
+    "technicien": {
+      "auc": 0.9549147361647362,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.9786301859799713,
+          1.0
+        ],
+        "specificity": [
+          0.36254117388712864,
+          0.4829268654942966
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.9702230225881304,
+          0.9989891965967328
+        ],
+        "specificity": [
+          0.36375113730118697,
+          0.4874128634606815
+        ]
+      },
+      "false_negative": 2,
+      "false_positive": 149,
+      "median_odi": 24.82233502538071,
+      "nights": 499,
+      "positive_15": 240,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 134,
+          "positive": 133
+        },
+        "5-15": {
+          "nights": 149,
+          "positive": 120
+        },
+        "<5": {
+          "nights": 110,
+          "positive": 29
+        },
+        ">=30": {
+          "nights": 106,
+          "positive": 105
+        }
+      },
+      "sensitivity": 0.9916666666666667,
+      "specificity": 0.4247104247104247,
+      "true_negative": 110,
+      "true_positive": 238
+    }
+  },
+  "nights": {
+    "mesa_test": {
+      "excluded": {
+        "moins de 4 h de SpO2 valide": 1
+      },
+      "kept": 499
+    },
+    "shhs1_test": {
+      "excluded": {},
+      "kept": 679
+    },
+    "shhs1_train": {
+      "excluded": {
+        "moins de 4 h de SpO2 valide": 1
+      },
+      "kept": 399
+    }
+  },
+  "nights_sha256": "20834898ff8d3060fda5bfa5e63d64e5eda67f65060c4366bb7af658eb07bf74",
+  "plan_sha256": "507c1bf9582c1d688c86ba10925f9c412f95217011778486a5e8da741165d773",
+  "private_sha256": "c78a987982cf4e8e84825fe424c0a4a29446314baa3108ea794d33fd771ffd82",
+  "scenarios": {
+    "A0": null,
+    "A1": {
+      "integer": true,
+      "lost_fraction": 0.04,
+      "offset_sd": 1.1428571428571428,
+      "slow_sd": 1.6413036132965797
+    },
+    "A2": {
+      "integer": true,
+      "lost_fraction": 0.32,
+      "offset_sd": 2.0,
+      "slow_sd": 2.8722813232690143
+    },
+    "A2_lente_0": {
+      "integer": true,
+      "lost_fraction": 0.32,
+      "offset_sd": 2.0,
+      "slow_sd": 0.0
+    },
+    "A2_lente_0.5": {
+      "integer": true,
+      "lost_fraction": 0.32,
+      "offset_sd": 2.0,
+      "slow_sd": 0.5
+    },
+    "A2_lente_1": {
+      "integer": true,
+      "lost_fraction": 0.32,
+      "offset_sd": 2.0,
+      "slow_sd": 1.0
+    },
+    "A2_lente_2": {
+      "integer": true,
+      "lost_fraction": 0.32,
+      "offset_sd": 2.0,
+      "slow_sd": 2.0
+    }
+  },
+  "shhs1_test": {
+    "A0": {
+      "auc": 0.9530349524736172,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.9029329383248047,
+          0.9647110423116615
+        ],
+        "specificity": [
+          0.7962433932062823,
+          0.8661808762434414
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.8973425107935803,
+          0.9626770446549728
+        ],
+        "specificity": [
+          0.7918143897246477,
+          0.8648243544550934
+        ]
+      },
+      "false_negative": 16,
+      "false_positive": 73,
+      "median_odi": 7.745854955068979,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 132
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 66
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 7
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 100
+        }
+      },
+      "sensitivity": 0.9354838709677419,
+      "specificity": 0.8306264501160093,
+      "true_negative": 358,
+      "true_positive": 232
+    },
+    "A1": {
+      "auc": 0.9507989671431779,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.8541563735177865,
+          0.9330361812612075
+        ],
+        "specificity": [
+          0.8137914131169709,
+          0.8803704930933791
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.850167918331801,
+          0.930364497735249
+        ],
+        "specificity": [
+          0.8093413436980292,
+          0.8795453313224484
+        ]
+      },
+      "false_negative": 26,
+      "false_positive": 66,
+      "median_odi": 28.020346157785138,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 122
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 59
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 7
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 100
+        }
+      },
+      "sensitivity": 0.8951612903225806,
+      "specificity": 0.8468677494199536,
+      "true_negative": 365,
+      "true_positive": 222
+    },
+    "A2": {
+      "auc": 0.8533043933837288,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.8007926829268293,
+          0.8943495531281033
+        ],
+        "specificity": [
+          0.6131905835485707,
+          0.7025201806518172
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.8002679559192328,
+          0.8927279077065369
+        ],
+        "specificity": [
+          0.6120427008963668,
+          0.7036232505750732
+        ]
+      },
+      "false_negative": 37,
+      "false_positive": 147,
+      "median_odi": 33.781232648528594,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 112
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 101
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 46
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 99
+        }
+      },
+      "sensitivity": 0.8508064516129032,
+      "specificity": 0.6589327146171694,
+      "success_criterion": {
+        "by_class": {
+          "sensitivity": "réussi",
+          "specificity": "réussi"
+        },
+        "lower_bound": 0.6,
+        "min_nights_per_class": 80,
+        "sensitivity_lower": 0.8007926829268293,
+        "specificity_lower": 0.6131905835485707,
+        "success": true,
+        "verdict": "réussi"
+      },
+      "true_negative": 284,
+      "true_positive": 211
+    },
+    "A2_lente_0": {
+      "auc": 0.9533296534690516,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.8542489035087719,
+          0.9322763797132146
+        ],
+        "specificity": [
+          0.8429883649724433,
+          0.9060297439759036
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.850167918331801,
+          0.930364497735249
+        ],
+        "specificity": [
+          0.8397033079022952,
+          0.9044596531706153
+        ]
+      },
+      "false_negative": 26,
+      "false_positive": 54,
+      "median_odi": 8.631437613887025,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 122
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 50
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 4
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 100
+        }
+      },
+      "sensitivity": 0.8951612903225806,
+      "specificity": 0.8747099767981439,
+      "true_negative": 377,
+      "true_positive": 222
+    },
+    "A2_lente_0.5": {
+      "auc": 0.9594154629144525,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.875,
+          0.9449210648644784
+        ],
+        "specificity": [
+          0.8568075117370892,
+          0.9153501912428867
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.8687734831126804,
+          0.9435698527266715
+        ],
+        "specificity": [
+          0.8524928927349034,
+          0.9146988208095862
+        ]
+      },
+      "false_negative": 22,
+      "false_positive": 49,
+      "median_odi": 10.43336503192501,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 126
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 45
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 4
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 100
+        }
+      },
+      "sensitivity": 0.9112903225806451,
+      "specificity": 0.8863109048723898,
+      "true_negative": 382,
+      "true_positive": 226
+    },
+    "A2_lente_1": {
+      "auc": 0.9591675398548013,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.8769731040564374,
+          0.9461607142857142
+        ],
+        "specificity": [
+          0.8551384938371936,
+          0.9114496024070492
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.8734742160590839,
+          0.946819137470058
+        ],
+        "specificity": [
+          0.8499276096733269,
+          0.9126585326111908
+        ]
+      },
+      "false_negative": 21,
+      "false_positive": 50,
+      "median_odi": 16.362740266140957,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 127
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 47
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 3
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 100
+        }
+      },
+      "sensitivity": 0.9153225806451613,
+      "specificity": 0.8839907192575406,
+      "true_negative": 381,
+      "true_positive": 227
+    },
+    "A2_lente_2": {
+      "auc": 0.9177737444802035,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.7398991460921258,
+          0.8373176642198381
+        ],
+        "specificity": [
+          0.8289444049312471,
+          0.8907417153942386
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.734303636824327,
+          0.8392577940847139
+        ],
+        "specificity": [
+          0.8244681835747858,
+          0.8920577258461977
+        ]
+      },
+      "false_negative": 52,
+      "false_positive": 60,
+      "median_odi": 28.703972165845173,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 99
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 50
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 10
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 97
+        }
+      },
+      "sensitivity": 0.7903225806451613,
+      "specificity": 0.8607888631090487,
+      "true_negative": 371,
+      "true_positive": 196
+    },
+    "technicien": {
+      "auc": 0.9721577726218097,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.9073245744298376,
+          0.967618300338001
+        ],
+        "specificity": [
+          0.873013018156903,
+          0.9263443106804333
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.9022024257617128,
+          0.965755901818623
+        ],
+        "specificity": [
+          0.8679697914923337,
+          0.9268530877858565
+        ]
+      },
+      "false_negative": 15,
+      "false_positive": 43,
+      "median_odi": 9.23076923076923,
+      "nights": 679,
+      "positive_15": 248,
+      "positive_by_severity": {
+        "15-30": {
+          "nights": 148,
+          "positive": 133
+        },
+        "5-15": {
+          "nights": 240,
+          "positive": 43
+        },
+        "<5": {
+          "nights": 191,
+          "positive": 0
+        },
+        ">=30": {
+          "nights": 100,
+          "positive": 100
+        }
+      },
+      "sensitivity": 0.9395161290322581,
+      "specificity": 0.9002320185614849,
+      "true_negative": 388,
+      "true_positive": 233
+    }
+  },
+  "thresholds": {
+    "A0": 8.98892668451907,
+    "A1": 29.334216628022524,
+    "A2": 33.58631024314787,
+    "A2_lente_0": 10.72370348666862,
+    "A2_lente_0.5": 12.614005255835524,
+    "A2_lente_1": 18.31002196277887,
+    "A2_lente_2": 30.120043652237175,
+    "technicien": 11.598513011152416
+  }
+}

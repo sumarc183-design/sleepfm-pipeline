@@ -442,6 +442,63 @@ Seconde lecture, hors plan : AUC 0,75 pour l'IAH estimé (C), 0,97 pour l'ODI (A
 Décisions du tuteur du 2 décembre 2026 : l'oxymétrie est présentée comme la piste pour l'apnée, avec
 l'apport des embeddings non démontré, et la suite passe par l'étude de faisabilité objet connecté.
 
+### Faisabilité objet connecté, phase A : ODI d'une SpO2 de bague ou de montre (9 décembre 2026)
+
+Passage unique le 9 décembre 2026 (code `da08931`), avec les paramètres figés les 7 et 8 décembre avant
+toute lecture de nuit
+([plan](plans/Plan%20%C3%A9tude%20de%20faisabilit%C3%A9%20objet%20connect%C3%A9%20apn%C3%A9e%2007-12.md) ;
+marqueur `results/nsrr_runs/faisabilite_odi_07-12.json` ; rapport agrégé `results/faisabilite_odi.json`).
+La SpO2 de la polysomnographie est dégradée selon les erreurs publiées des capteurs, puis un ODI
+automatique (désaturations ≥ 3 % par heure de signal valide) est comparé à `ahi_a0h3` ≥ 15.
+
+- **Nuits** : 399 nuits SHHS-1 pour apprendre le seuil (139 positives), 679 nuits SHHS-1 de test
+  (248 positives), 499 nuits MESA de test (240 positives) ; une nuit écartée en apprentissage et une
+  sur MESA (moins de 4 h de SpO2 valide).
+- **Seuils appris** sur les nuits d'apprentissage (moyenne de la sensibilité et de la spécificité) :
+  ODI ≥ 9,0 sans dégradation, ≥ 29,3 pour la bague, ≥ 33,6 pour la montre.
+
+| Scénario (SHHS-1, 679 nuits) | Sensibilité [IC 95 %] | Spécificité [IC 95 %] | AUC | Verdict |
+|---|---|---|---|---|
+| **A2, montre** (erreur 3,5 %, 32 % de la nuit perdue) | 85 % [80 ; 89] | 66 % [61 ; 70] | 0,85 | **réussi** |
+| A1, bague (erreur 2 %, 4 % perdus) | 90 % [85 ; 93] | 85 % [81 ; 88] | 0,95 | — |
+| A0, ODI automatique sans dégradation | 94 % [90 ; 96] | 83 % [80 ; 87] | 0,95 | — |
+| ODI du technicien (même règle de seuil) | 94 % [91 ; 97] | 90 % [87 ; 93] | 0,97 | — |
+
+| Scénario (MESA, 499 nuits, seuils SHHS-1 tels quels) | Sensibilité [IC 95 %] | Spécificité [IC 95 %] | AUC | Verdict |
+|---|---|---|---|---|
+| **A2, montre** | 78 % [72 ; 82] | 82 % [77 ; 86] | 0,87 | **réussi** |
+| A1, bague | 80 % [75 ; 85] | 93 % [89 ; 96] | 0,94 | — |
+| A0, ODI automatique sans dégradation | 92 % [88 ; 95] | 81 % [76 ; 86] | 0,95 | — |
+| ODI du technicien | 99 % [98 ; 100] | 42 % [36 ; 48] | 0,95 | — |
+
+IC par bootstrap des nuits (1 000 tirages, graine 42) ; les intervalles de Clopper-Pearson donnent la
+même conclusion.
+
+**Sensibilité à l'erreur lente** (montre, décalage et pertes inchangés, descriptif, sans verdict) :
+
+| Erreur lente | SHHS-1 : sensibilité / spécificité | MESA : sensibilité / spécificité |
+|---|---|---|
+| 0 % | 90 % / 87 % | 80 % / 93 % |
+| 0,5 % | 91 % / 89 % | 83 % / 92 % |
+| 1 % | 92 % / 88 % | 81 % / 95 % |
+| 2 % | 79 % / 86 % | 72 % / 92 % |
+| 2,87 % (A2) | 85 % / 66 % | 78 % / 82 % |
+
+**Lecture** :
+- **La montre passe le critère sur les deux cohortes**, sous l'hypothèse d'erreur du plan. Sur SHHS-1,
+  la spécificité passe de justesse (borne basse 0,613) : environ une nuit sur trois sans apnée
+  significative est signalée à tort.
+- **Premier transfert confirmé d'une règle d'apnée** : le seuil appris sur SHHS-1 passe le critère
+  tel quel sur MESA, un autre centre.
+- **L'erreur lente du capteur pèse plus que les pertes de signal** : avec une erreur lente de 1 % ou
+  moins, la montre rejoint la bague malgré un tiers de la nuit perdu. C'est une hypothèse de
+  modélisation (bruit corrélé sur 60 s), pas une mesure sur un vrai capteur ; la phase B le vérifiera.
+- L'ODI du technicien ne se transfère pas à MESA avec le seuil SHHS-1 (spécificité 42 %) : les
+  variables officielles de désaturation ne sont pas calculées de la même façon dans les deux cohortes.
+  Lecture descriptive.
+- Le résultat reste optimiste pour un produit : la référence `ahi_a0h3` compte les hypopnées avec 3 %
+  de désaturation, ce qui avantage tout indice fondé sur la SpO2.
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change
