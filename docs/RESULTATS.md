@@ -485,11 +485,18 @@ même conclusion.
 | 2,87 % (A2) | 85 % / 66 % | 78 % / 82 % |
 
 **Lecture** :
-- **La montre passe le critère sur les deux cohortes**, sous l'hypothèse d'erreur du plan. Sur SHHS-1,
+- **La montre passe le critère sur les deux cohortes**, sous l'hypothèse d'erreur du plan. Ce verdict
+  dépend des hypothèses de simulation : il ne permet pas, à lui seul, de dire que les montres
+  conviennent ou ne conviennent pas en général. Sur SHHS-1,
   la spécificité passe de justesse (borne basse 0,613) : environ une nuit sur trois sans apnée
   significative est signalée à tort.
-- **Premier transfert confirmé d'une règle d'apnée** : le seuil appris sur SHHS-1 passe le critère
-  tel quel sur MESA, un autre centre.
+- **Statut des nuits.** Les 679 nuits SHHS-1 de test sont celles du passage ODI du 2 décembre : sur
+  SHHS-1, la phase A **mesure la perte par rapport à ce passage**, ce n'est pas une nouvelle validation
+  indépendante (le plan le prévoyait). Les 500 nuits MESA font toutes partie des 2 056 nuits des
+  analyses d'apnée du 24 novembre, où l'ODI du technicien avait déjà été regardé (AUC 0,98). Le seuil
+  n'a jamais été appris sur MESA, mais ces nuits ne sont pas neuves pour la question de l'oxymétrie :
+  le volet MESA se lit comme un **transfert exploratoire** vers un autre centre, pas comme une
+  confirmation indépendante.
 - **L'erreur lente du capteur pèse plus que les pertes de signal** : avec une erreur lente de 1 % ou
   moins, la montre rejoint la bague malgré un tiers de la nuit perdu. C'est une hypothèse de
   modélisation (bruit corrélé sur 60 s), pas une mesure sur un vrai capteur ; la phase B le vérifiera.

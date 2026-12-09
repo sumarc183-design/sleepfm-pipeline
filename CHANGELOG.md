@@ -9,7 +9,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Phase A de l'étude de faisabilité objet connecté (passage unique) : l'ODI d'une SpO2 de montre
   simulée (erreur 3,5 %, 32 % de la nuit perdue) **passe le critère** sur SHHS-1 (sensibilité 85 %
   [80 ; 89], spécificité 66 % [61 ; 70]) et sur MESA avec le seuil SHHS-1 tel quel (78 % [72 ; 82],
-  82 % [77 ; 86]). Rapport agrégé `results/faisabilite_odi.json`, section dans `docs/RESULTATS.md`.
+  82 % [77 ; 86]). Sur SHHS-1, mesure de perte par rapport au passage ODI du 2 décembre (mêmes nuits) ;
+  sur MESA, transfert exploratoire (nuits déjà vues dans les analyses d'apnée du 24 novembre). Verdict
+  sous les hypothèses de simulation du plan. Rapport agrégé `results/faisabilite_odi.json`, section dans `docs/RESULTATS.md`.
 - Note J90 proposée pour la 1.0.0 et résumé d'une page en anglais (`docs/SUMMARY_J90.en.md`) ;
   DREAMT dans `docs/DROITS_DONNEES.md` ; paramètres proposés du scénario C (section datée du plan).
 
