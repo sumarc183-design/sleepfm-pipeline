@@ -85,8 +85,12 @@ def folder_index(dataset: str, path: str, token: str) -> dict[str, dict]:
     }
 
 
-def download_file(dataset: str, entry: dict, dest: Path, token: str, attempts: int = 2) -> None:
-    """Fichier complet vers `dest` (via `.part`), taille et MD5 vérifiés ; AccessError si page HTML."""
+def download_file(dataset: str, entry: dict, dest: Path, token: str, attempts: int = 3) -> None:
+    """Fichier complet vers `dest` (via `.part`), taille et MD5 vérifiés ; AccessError si page HTML.
+
+    Délai de 60 s par lecture : un transfert figé est relancé en une minute au lieu de dix (lot MESA
+    bloqué le 9-12) ; un fichier lent mais actif n'est pas interrompu.
+    """
     url = f"{WEBSITE}/datasets/{dataset}/files/a/{token}/m/nsrr-gem-v{GEM_VERSION}/{entry['full_path']}"
     partial = dest.with_name(dest.name + ".part")
     problem = ""
@@ -94,7 +98,7 @@ def download_file(dataset: str, entry: dict, dest: Path, token: str, attempts: i
         digest, size = hashlib.md5(), 0
         try:
             request = urllib.request.Request(url, headers=HEADERS)
-            with urllib.request.urlopen(request, timeout=600, context=TLS) as response:
+            with urllib.request.urlopen(request, timeout=60, context=TLS) as response:
                 if "text/html" in response.headers.get("Content-Type", ""):
                     raise AccessError(f"{entry['full_path']} : page HTML au lieu du fichier (accès non ouvert ?)")
                 with partial.open("wb") as handle:
