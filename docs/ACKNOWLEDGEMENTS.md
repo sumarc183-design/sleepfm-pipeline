@@ -1,7 +1,9 @@
 # Acknowledgements and data citations
 
 Required by the NSRR Data Access and Use Agreement (sections 11 and 16, read on 9 December 2026) for any
-publication or presentation using MESA or SHHS data. Other datasets: see
+publication or presentation using MESA or SHHS data. Citations and acknowledgement texts copied verbatim
+from the NSRR dataset pages (https://sleepdata.org/datasets/mesa, https://sleepdata.org/datasets/shhs) on
+9 December 2026. Other datasets: see
 [DROITS_DONNEES.md](DROITS_DONNEES.md).
 
 ## National Sleep Research Resource (NSRR)
@@ -11,8 +13,8 @@ MESA and SHHS data were obtained through the National Sleep Research Resource (h
 NSRR R24 HL114473: NHLBI National Sleep Research Resource.
 
 - Zhang GQ, Cui L, Mueller R, Tao S, Kim M, Rueschman M, Mariani S, Mobley D, Redline S. The National
-  Sleep Research Resource: towards a sleep data commons. J Am Med Inform Assoc. 2018;25(10):1351-1358.
-  doi:10.1093/jamia/ocy064.
+  Sleep Research Resource: towards a sleep data commons. J Am Med Inform Assoc. 2018 Oct
+  1;25(10):1351-1358. doi: 10.1093/jamia/ocy064. PMID: 29860441; PMCID: PMC6188513.
 
 ## Multi-Ethnic Study of Atherosclerosis (MESA)
 
@@ -27,7 +29,7 @@ was supported by the National Heart, Lung, and Blood Institute (R24 HL114473, 75
 
 - Chen X, Wang R, Zee P, Lutsey PL, Javaheri S, Alcántara C, Jackson CL, Williams MA, Redline S.
   Racial/Ethnic Differences in Sleep Disturbances: The Multi-Ethnic Study of Atherosclerosis (MESA).
-  Sleep. 2015;38(6):877-888. doi:10.5665/sleep.4732.
+  Sleep. 2015 Jun 1;38(6):877-88. doi: 10.5665/sleep.4732. PMID: 25409106; PMCID: PMC4434554.
 
 ## Sleep Heart Health Study (SHHS)
 
@@ -39,5 +41,5 @@ U01HL63463 (Case Western Reserve University). The National Sleep Research Resour
 National Heart, Lung, and Blood Institute (R24 HL114473, 75N92019R002, 75N92025R00007).
 
 - Quan SF, Howard BV, Iber C, Kiley JP, Nieto FJ, O'Connor GT, Rapoport DM, Redline S, Robbins J,
-  Samet JM, Wahl PW. The Sleep Heart Health Study: design, rationale, and methods. Sleep.
-  1997;20(12):1077-1085.
+  Samet JM, Wahl PW. The Sleep Heart Health Study: design, rationale, and methods. Sleep. 1997
+  Dec;20(12):1077-85. PMID: 9493915.

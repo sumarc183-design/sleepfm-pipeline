@@ -90,8 +90,8 @@ avis juridique.
 | 11 | Pas de nom ni de logo de BWH ; **citer NSRR** dans toute publication ou présentation. Marc a refusé que son nom et son projet soient affichés sur sleepdata.org | Remerciements à ajouter |
 | 16 | Citer les subventions et références de chaque cohorte (page NSRR de la cohorte) et « NSRR R24 HL114473: NHLBI National Sleep Research Resource. » | Remerciements à ajouter |
 
-**Remerciements à reprendre dans toute publication** (pages publiques NSRR de MESA et de SHHS, lues le
-9 décembre 2026, à recopier mot pour mot depuis ces pages avant publication) : Zhang GQ et al., *The
+**Remerciements à reprendre dans toute publication** (pages publiques NSRR de MESA et de SHHS, recopiés
+mot pour mot le 9 décembre 2026 dans [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)) : Zhang GQ et al., *The
 National Sleep Research Resource: towards a sleep data commons*, JAMIA 2018, DOI 10.1093/jamia/ocy064 ;
 pour MESA, Chen X et al., Sleep 2015 (PMID 25409106) et les financements NHLBI de MESA et de son étude
 ancillaire du sommeil (R01 HL098433) ; pour SHHS, Quan SF et al., Sleep 1997 (PMID 9493915) et les
