@@ -1,16 +1,18 @@
 # Note de synthèse SleepFM — J90 (30 janvier 2027)
 
-**Version proposée pour la 1.0.0, 9 décembre 2026** (squelette du 25 novembre). Tous les calculs prévus
-pour J90 sont faits ; les chiffres sont ceux publiés dans [RESULTATS.md](RESULTATS.md). Un échec y
-figure comme les succès. L'étude de faisabilité objet connecté, en cours, n'entre pas dans cette note :
-elle ira dans une version 1.1 (section 7). Résumé d'une page en anglais :
-[SUMMARY_J90.en.md](SUMMARY_J90.en.md).
+**Résultats J90 achevés en avance.** L'échéance J90 reste le 30 janvier 2027 ; le dernier calcul
+prévu pour J90 (stadification SHHS-1) s'est terminé le 7 décembre 2026. **Version de la note :
+9 décembre 2026**, proposée pour la 1.0.0 (squelette du 25 novembre). Les chiffres sont ceux publiés
+dans [RESULTATS.md](RESULTATS.md). Un échec y figure comme les succès. L'étude de faisabilité objet
+connecté n'entre pas dans cette note : elle ira dans une version 1.1 (section 7). Résumé d'une page en
+anglais : [SUMMARY_J90.en.md](SUMMARY_J90.en.md).
 
 ## 1. Question
 
-Un modèle de fondation du sommeil, appliqué sans réentraînement à des polysomnographies d'autres
-centres, permet-il de stadifier le sommeil et de repérer l'apnée du sommeil (IAH ≥ 15) ? Et SleepFM
-est-il le meilleur choix face à OSF, un modèle concurrent ?
+Un modèle de fondation du sommeil, dont l'encodeur reste gelé (ni réentraînement ni ajustement fin)
+et sur lequel on apprend seulement des sondes légères pour chaque cohorte, permet-il, sur des
+polysomnographies d'autres centres, de stadifier le sommeil et de repérer l'apnée du sommeil
+(IAH ≥ 15) ? Et SleepFM est-il le meilleur choix face à OSF, un modèle concurrent ?
 
 - **J30, reproduction** : SleepFM sur PhysioNet 2018, comparé à l'article.
 - **J60, comparaison** : SleepFM contre OSF, sur PhysioNet 2018 puis sur MESA.
@@ -35,7 +37,9 @@ Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés son
 ## 3. Méthode commune
 
 - Embeddings figés, sans réentraînement des modèles de fondation : sondes linéaires ou BiGRU par-dessus.
-- Plans écrits et validés **avant** chaque calcul, dans `docs/plans/`, avec leur empreinte.
+- Ce n'est pas une prédiction zéro-shot : les sondes sont apprises sur des nuits annotées de chaque
+  cohorte.
+- Chaque analyse confirmatoire présentée ici a un plan écrit et validé **avant** le calcul, dans `docs/plans/`, avec leur empreinte.
 - Cohortes de confirmation évaluées **en un seul passage**, avec un marqueur qui interdit un
   second passage. Aucun seuil n'est réajusté après avoir vu un résultat.
 - Critère pour l'IAH ≥ 15 : bornes basses des IC 95 % de la sensibilité et de la spécificité
@@ -178,12 +182,17 @@ descriptive.
 
 Question : l'ODI garde-t-il ses performances quand la SpO2 vient d'une bague ou d'une montre ?
 [Plan](plans/Plan%20%C3%A9tude%20de%20faisabilit%C3%A9%20objet%20connect%C3%A9%20apn%C3%A9e%2007-12.md)
-validé le 7 décembre, paramètres figés et commités le 8, avant toute lecture de nuit.
+validé le 7 décembre, paramètres figés et commités le 8, avant toute lecture de nuit. Calendrier en
+vigueur : calcul autorisé dès décembre (décision du 7 décembre, rappelée en tête du plan), la note J90
+restant prioritaire ; la règle initiale « aucun calcul avant J90 » est levée.
 
 - **Phase A** : la SpO2 de la polysomnographie est dégradée selon les erreurs publiées des capteurs
   (bague : erreur 2 %, 4 % de la nuit perdue ; montre, critère principal : erreur 3,5 %, 32 % de la nuit
   perdue), puis un ODI automatique est comparé à l'IAH ≥ 15. Seuil appris sur 400 nuits SHHS-1, verdict
   sur 679 nuits SHHS-1, confirmation sur 500 nuits MESA, même critère que le reste du projet.
+- **Statut des nuits** : les nuits SHHS-1 de test sont celles du passage ODI du 2 décembre (la phase A
+  mesure la perte par rapport à ce passage) ; les nuits MESA ont servi aux analyses d'apnée du
+  24 novembre (volet MESA lu comme un transfert exploratoire).
 - **Réserve écrite avant le calcul** : sur une nuit synthétique sans désaturation, l'erreur supposée de
   la montre crée à elle seule un ODI d'environ 30 par heure. Un échec se lira « échec sous cette
   hypothèse d'erreur », avec une analyse de sensibilité (erreur lente de 0 à 2 %).

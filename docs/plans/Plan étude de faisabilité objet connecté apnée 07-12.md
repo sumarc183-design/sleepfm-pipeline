@@ -1,5 +1,11 @@
 # Étude de faisabilité objet connecté pour l'apnée — plan du 7 décembre 2026
 
+> **Calendrier en vigueur (rappel ajouté le 9 décembre 2026, sans modifier le texte figé)** : la règle
+> « aucun calcul avant J90 » de l'introduction, du tableau d'options et du calendrier ci-dessous a été
+> levée le 7 décembre (section « Décisions du 7 décembre ») : calcul autorisé dès décembre, une fois les
+> paramètres figés, la note J90 restant prioritaire. La phase A a été calculée le 9 décembre avec la
+> version de ce plan d'empreinte SHA-256 `507c1bf9…` (commit `b5c5421`).
+
 **Proposé et validé le 7 décembre 2026**, avant tout calcul ; les trois choix « à trancher » sont
 discutés au point du 9 décembre. On a décidé le 2 décembre que l'apnée passe par l'oxymétrie, avec une
 étude de faisabilité (téléphone et objet connecté) avant tout nouveau modèle, et le 7 décembre que ce

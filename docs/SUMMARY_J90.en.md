@@ -1,17 +1,22 @@
 # SleepFM project — one-page summary (J90, 30 January 2027)
 
-English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md), version
-proposed for release 1.0.0 (9 December 2026). Detailed figures: [RESULTATS.md](RESULTATS.md).
+English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). **J90
+results completed ahead of schedule**: the J90 deadline remains 30 January 2027, and the last planned
+J90 computation finished on 7 December 2026. Version of this summary: 9 December 2026, proposed for
+release 1.0.0. Detailed figures: [RESULTATS.md](RESULTATS.md).
 
 ## Question
 
-Can a sleep foundation model, used **without retraining** on polysomnography from other centres, stage
-sleep and flag sleep apnea (AHI ≥ 15)? Is SleepFM the right choice against OSF, a competing model?
+Can a sleep foundation model with a **frozen encoder** (no retraining, no fine-tuning), with only
+lightweight probes trained on each cohort, stage sleep and flag sleep apnea (AHI ≥ 15) on
+polysomnography from other centres? This is not zero-shot prediction: the probes are trained on
+labelled nights from each cohort. Is SleepFM the right choice against OSF, a competing model?
 
 ## Method
 
 - Frozen embeddings; only linear or BiGRU probes are trained on top.
-- Every experiment has a written plan, committed with its hash **before** any computation.
+- Every confirmatory analysis presented here has a written plan, committed with its hash **before**
+  computation.
 - Confirmation cohorts are evaluated in a **single pass**; no threshold is tuned after seeing a result.
 - Apnea criterion: lower bounds of the 95 % CIs of sensitivity and specificity ≥ 60 %, with at least
   80 nights per class.
@@ -25,7 +30,7 @@ sleep and flag sleep apnea (AHI ≥ 15)? Is SleepFM the right choice against OSF
 | Reproduction (PhysioNet 2018) | Same order of magnitude as the SleepFM paper: κ 0.664 with a BiGRU probe; confirmed on 494 unseen subjects (κ 0.672) |
 | Staging, PhysioNet 2018 | OSF better: κ 0.717 vs 0.664, difference +0.052 [+0.032; +0.073] |
 | Staging, MESA (500 test nights) | No difference shown: κ 0.772 (SleepFM) vs 0.766 (OSF), −0.005 [−0.014; +0.003] |
-| Staging, SHHS-1 (679 test nights) | OSF better: κ 0.798 vs 0.768, +0.030 [+0.024; +0.036]; same gap on the 91 nights OSF never saw during pretraining |
+| Staging, SHHS-1 (679 test nights) | OSF better: κ 0.798 vs 0.768, +0.030 [+0.024; +0.036]; same gap on the 91 nights OSF never saw during pretraining (exploratory) |
 | Probe transfer between centres | Not transferable: probes must be retrained per centre (about 800 labelled nights, descriptive) |
 | Apnea, OSF embeddings, rule learned elsewhere | **Failed** on MESA and on SHHS-1 |
 | Apnea, threshold recalibrated within SHHS-1 | Passed (72 % / 68 %), internal validation only |
@@ -46,13 +51,15 @@ sleep and flag sleep apnea (AHI ≥ 15)? Is SleepFM the right choice against OSF
 
 Different hypopnea definitions across cohorts; one seed for respiratory probes (logistic, so seed-free
 fitting); SHHS-1 was part of OSF's self-supervised pretraining; the NSRR data use agreement still has
-to be transcribed clause by clause.
+to be transcribed clause by clause (checked before this release is published).
 
 ## Next: connected-device feasibility study (release 1.1)
 
 Does the ODI keep its performance when SpO2 comes from a ring or a watch? Polysomnography SpO2 is
 degraded according to published sensor errors (watch, primary criterion: 3.5 % RMS error, 32 % of the
 night lost), with a threshold learned on 400 SHHS-1 nights, a verdict on 679 SHHS-1 nights and a
-confirmation on 500 MESA nights. A wrist-accelerometer scenario (no SpO2) is described on DREAMT. No
+an exploratory transfer to 500 MESA nights (SHHS-1 test nights reused from the 2 December ODI analysis;
+MESA nights already used in earlier apnea analyses). Phase A was run on 9 December 2026; its result
+depends on the simulation assumptions and will be reported in release 1.1. A wrist-accelerometer scenario (no SpO2) is described on DREAMT. No
 public dataset pairs consumer-watch SpO2 with same-night polysomnography: real-device validation needs
 a partner.
