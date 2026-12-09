@@ -1,8 +1,10 @@
 # Note de synthèse SleepFM — J90 (30 janvier 2027)
 
-**Brouillon, squelette du 25 novembre 2026.** Les chiffres présents sont déjà publiés dans
-[RESULTATS.md](RESULTATS.md). Les passages marqués **[à venir]** attendent un calcul planifié. Un
-résultat n'entre dans cette note qu'une fois son passage fait, et un échec y figure comme les succès.
+**Version proposée pour la 1.0.0, 9 décembre 2026** (squelette du 25 novembre). Tous les calculs prévus
+pour J90 sont faits ; les chiffres sont ceux publiés dans [RESULTATS.md](RESULTATS.md). Un échec y
+figure comme les succès. L'étude de faisabilité objet connecté, en cours, n'entre pas dans cette note :
+elle ira dans une version 1.1 (section 7). Résumé d'une page en anglais :
+[SUMMARY_J90.en.md](SUMMARY_J90.en.md).
 
 ## 1. Question
 
@@ -171,3 +173,21 @@ descriptive.
   l'IAH de référence.
 - **J90 se concentre sur la stadification** (décision du tuteur, 2 décembre) : aucune nouvelle règle
   d'apnée n'est cherchée sur les embeddings.
+
+## 7. Suite : étude de faisabilité objet connecté (version 1.1)
+
+Question : l'ODI garde-t-il ses performances quand la SpO2 vient d'une bague ou d'une montre ?
+[Plan](plans/Plan%20%C3%A9tude%20de%20faisabilit%C3%A9%20objet%20connect%C3%A9%20apn%C3%A9e%2007-12.md)
+validé le 7 décembre, paramètres figés et commités le 8, avant toute lecture de nuit.
+
+- **Phase A** : la SpO2 de la polysomnographie est dégradée selon les erreurs publiées des capteurs
+  (bague : erreur 2 %, 4 % de la nuit perdue ; montre, critère principal : erreur 3,5 %, 32 % de la nuit
+  perdue), puis un ODI automatique est comparé à l'IAH ≥ 15. Seuil appris sur 400 nuits SHHS-1, verdict
+  sur 679 nuits SHHS-1, confirmation sur 500 nuits MESA, même critère que le reste du projet.
+- **Réserve écrite avant le calcul** : sur une nuit synthétique sans désaturation, l'erreur supposée de
+  la montre crée à elle seule un ODI d'environ 30 par heure. Un échec se lira « échec sous cette
+  hypothèse d'erreur », avec une analyse de sensibilité (erreur lente de 0 à 2 %).
+- **Scénario C** : accéléromètre au poignet, sans SpO2, à la manière de la fonction d'Apple, mesuré sur
+  DREAMT (100 patients) ; description seulement.
+- **Phase B** : aucune base publique n'associe la SpO2 d'une montre grand public à une polysomnographie
+  de la même nuit. Elle attend un partenaire ou des données demandées à des auteurs.

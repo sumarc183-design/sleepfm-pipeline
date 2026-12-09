@@ -1,0 +1,58 @@
+# SleepFM project — one-page summary (J90, 30 January 2027)
+
+English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md), version
+proposed for release 1.0.0 (9 December 2026). Detailed figures: [RESULTATS.md](RESULTATS.md).
+
+## Question
+
+Can a sleep foundation model, used **without retraining** on polysomnography from other centres, stage
+sleep and flag sleep apnea (AHI ≥ 15)? Is SleepFM the right choice against OSF, a competing model?
+
+## Method
+
+- Frozen embeddings; only linear or BiGRU probes are trained on top.
+- Every experiment has a written plan, committed with its hash **before** any computation.
+- Confirmation cohorts are evaluated in a **single pass**; no threshold is tuned after seeing a result.
+- Apnea criterion: lower bounds of the 95 % CIs of sensitivity and specificity ≥ 60 %, with at least
+  80 nights per class.
+- Cohorts: PhysioNet 2018 (994 subjects), UCDDB (25), PSG-Audio (287), MESA (2,056) and SHHS-1 (up to
+  1,600 + 800 nights). NSRR data are never redistributed; only aggregate results are public.
+
+## Results
+
+| Task | Result |
+|---|---|
+| Reproduction (PhysioNet 2018) | Same order of magnitude as the SleepFM paper: κ 0.664 with a BiGRU probe; confirmed on 494 unseen subjects (κ 0.672) |
+| Staging, PhysioNet 2018 | OSF better: κ 0.717 vs 0.664, difference +0.052 [+0.032; +0.073] |
+| Staging, MESA (500 test nights) | No difference shown: κ 0.772 (SleepFM) vs 0.766 (OSF), −0.005 [−0.014; +0.003] |
+| Staging, SHHS-1 (679 test nights) | OSF better: κ 0.798 vs 0.768, +0.030 [+0.024; +0.036]; same gap on the 91 nights OSF never saw during pretraining |
+| Probe transfer between centres | Not transferable: probes must be retrained per centre (about 800 labelled nights, descriptive) |
+| Apnea, OSF embeddings, rule learned elsewhere | **Failed** on MESA and on SHHS-1 |
+| Apnea, threshold recalibrated within SHHS-1 | Passed (72 % / 68 %), internal validation only |
+| Apnea, embeddings + oximetry (ODI) | 93 % / 92 %, but the ODI alone does as well (94 % / 90 %): **no gain from embeddings** |
+
+## Conclusions
+
+- **Recommended representation: OSF.** It is never below SleepFM for staging, better on two cohorts
+  out of three, half the size (768 vs 1,536 dimensions), and SleepFM is unusable for apnea on low-rate respiratory
+  channels. SleepFM remains documented.
+- **Conditions of use:** retrain the probe on each new centre; do not use the AHI estimated from
+  embeddings as a diagnosis.
+- **Apnea: oximetry is the way forward.** The embeddings add nothing over the oxygen desaturation
+  index on 800 unseen SHHS-1 nights. Caveat: the ODI is technician-scored and partly defines the
+  reference AHI.
+
+## Limits
+
+Different hypopnea definitions across cohorts; one seed for respiratory probes (logistic, so seed-free
+fitting); SHHS-1 was part of OSF's self-supervised pretraining; the NSRR data use agreement still has
+to be transcribed clause by clause.
+
+## Next: connected-device feasibility study (release 1.1)
+
+Does the ODI keep its performance when SpO2 comes from a ring or a watch? Polysomnography SpO2 is
+degraded according to published sensor errors (watch, primary criterion: 3.5 % RMS error, 32 % of the
+night lost), with a threshold learned on 400 SHHS-1 nights, a verdict on 679 SHHS-1 nights and a
+confirmation on 500 MESA nights. A wrist-accelerometer scenario (no SpO2) is described on DREAMT. No
+public dataset pairs consumer-watch SpO2 with same-night polysomnography: real-device validation needs
+a partner.
