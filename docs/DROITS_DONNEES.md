@@ -1,6 +1,6 @@
 # Droits sur les données et les modèles
 
-Relevé du 20 novembre 2026, complété le 23 novembre (licences du dépôt PSG-Audio et des poids). Ce n'est pas un avis juridique : ce document reprend ce que disent les
+Relevé du 20 novembre 2026, complété le 23 novembre (licences du dépôt PSG-Audio et des poids) et le 9 décembre (DREAMT, accord NSRR). Ce n'est pas un avis juridique : ce document reprend ce que disent les
 pages officielles lues ce jour-là, et liste ce qui reste à vérifier. Une licence peut changer :
 vérifier à nouveau avant toute publication ou tout usage commercial.
 
@@ -10,9 +10,10 @@ vérifier à nouveau avant toute publication ou tout usage commercial.
   permise, **à condition de citer** la source (voir plus bas).
 - **PSG-Audio** : article sous licence CC BY ; dépôt de données V3 sous **CC BY 4.0** (métadonnées
   DataCite du DOI, lues le 23 novembre 2026). Réutilisation permise, **à condition de citer**.
-- **NSRR (MESA, SHHS-1)** : accès individuel soumis à un accord d'utilisation (DUA) signé. **Texte non
-  relu à ce jour** : il n'est visible qu'une fois connecté à sleepdata.org. Il conditionne le calcul
-  chez un tiers (Kaggle), la conservation des données dérivées et la formule de remerciement.
+- **NSRR (MESA, SHHS-1)** : accès individuel soumis à un accord d'utilisation (DAUA) signé avec le
+  Brigham and Women's Hospital. **Relu le 9 décembre 2026** (voir la section dédiée) : la publication
+  des **résultats** est permise, sans relecture préalable par NSRR ; les données elles-mêmes, ou tout
+  élément ou extrait, ne peuvent pas être publiées sans accord écrit.
 - **DREAMT** (ajout du 9 décembre 2026) : accès restreint sur PhysioNet, *PhysioNet Restricted Health
   Data License 1.5.0* et accord d'utilisation du même numéro, signé par Marc avec son compte. Données
   gardées sur ce PC, **jamais republiées** ; seuls des agrégats sont publiés. L'accord demande de
@@ -55,7 +56,8 @@ Markdown (`scripts/report_ahi.py`) ne lit que des champs agrégés. Le registre 
 
 Sur Kaggle, chaque EDF est supprimé après lecture et n'entre jamais dans la sortie ; seuls les
 embeddings sont exportés.
-**À confirmer dans le DUA avant toute nouvelle partie sur Kaggle** (audit indépendant du 23-11, constat 3).
+**Kaggle n'est pas une entité déclarée dans la demande d'accès** (DAUA, section 5, relu le 9-12) :
+aucune nouvelle partie NSRR sur Kaggle ; tout calcul NSRR se fait sur ce PC depuis fin novembre.
 
 ## Jeux de données
 
@@ -71,6 +73,30 @@ Citation standard de PhysioNet, demandée par les trois pages lues : Pollard T, 
 Fernandes C, Xie C, Johnson A, Mark RG, Heldt T. *PhysioNet as a global platform for biomedical
 research.* Nature Health 2026;1(8):792-795. DOI 10.1038/s44360-026-00096-z.
 
+## Accord NSRR relu le 9 décembre 2026
+
+Texte copié par Marc depuis son compte sleepdata.org (demande n° 30917, déposée le 3 novembre 2026,
+approuvée, accès ouvert le 20 novembre) ; copie dans `prive/`, jamais commitée. Ce relevé n'est pas un
+avis juridique.
+
+| Section | Ce qu'elle dit | Conséquence pour le projet |
+|---|---|---|
+| Usage déclaré | « Research evaluation and benchmarking of existing open-source models within a work-study program (education / internal R&D evaluation) » ; tester un produit est permis, y intégrer les données ne l'est pas | Stadification, apnée et faisabilité objet connecté restent de l'évaluation de recherche ; aucune donnée NSRR dans un produit |
+| 3 | Données dé-identifiées ; aucune tentative de ré-identification | Respecté |
+| 4 | Usage limité à l'objectif déclaré ; un changement substantiel demande un avenant | À revoir si le projet sort de l'évaluation de recherche |
+| 5 | Aucun partage avec une personne ou entité non déclarée sans accord écrit. Les **résultats** peuvent être publiés ou présentés ; les **données, ou tout élément ou extrait**, non, sans accord écrit préalable | Résultats agrégés publiables. Pas de Kaggle pour NSRR. Les listes d'identifiants NSRR suivies par Git (`configs/nsrr_*.json`, `configs/mesa_staging_split.json`, `configs/faisabilite_spo2_nights.json`) sont à trancher (voir les questions) |
+| 7 | Mesures de sécurité ; signaler à BWH tout usage non prévu | PC protégé par mot de passe (attesté dans la demande) |
+| 8, 12 | Fin au bout de 3 ans ou à la fin de l'objectif ; alors, destruction des données et des notes ou rapports qui les contiennent | Supprimer EDF, SpO2 extraite, embeddings et sorties par nuit de `prive/` à la fin du projet |
+| 11 | Pas de nom ni de logo de BWH ; **citer NSRR** dans toute publication ou présentation. Marc a refusé que son nom et son projet soient affichés sur sleepdata.org | Remerciements à ajouter |
+| 16 | Citer les subventions et références de chaque cohorte (page NSRR de la cohorte) et « NSRR R24 HL114473: NHLBI National Sleep Research Resource. » | Remerciements à ajouter |
+
+**Remerciements à reprendre dans toute publication** (pages publiques NSRR de MESA et de SHHS, lues le
+9 décembre 2026, à recopier mot pour mot depuis ces pages avant publication) : Zhang GQ et al., *The
+National Sleep Research Resource: towards a sleep data commons*, JAMIA 2018, DOI 10.1093/jamia/ocy064 ;
+pour MESA, Chen X et al., Sleep 2015 (PMID 25409106) et les financements NHLBI de MESA et de son étude
+ancillaire du sommeil (R01 HL098433) ; pour SHHS, Quan SF et al., Sleep 1997 (PMID 9493915) et les
+accords de coopération NHLBI de SHHS ; et « NSRR R24 HL114473: NHLBI National Sleep Research Resource. »
+
 ## Modèles
 
 | Modèle | Code | Poids |
@@ -80,9 +106,10 @@ research.* Nature Health 2026;1(8):792-795. DOI 10.1038/s44360-026-00096-z.
 
 ## Questions à trancher
 
-1. **DUA NSRR** : le calcul sur Kaggle est-il permis ? Combien de temps peut-on garder les embeddings ?
-   Quelle formule de remerciement faut-il ? Récupérer le DUA signé depuis le compte NSRR, puis recopier
-   ici les clauses avec leur date (audit B1).
+1. ~~**DUA NSRR** : Kaggle, conservation, remerciements~~ : relu le 9 décembre 2026 (section dédiée).
+   Reste ouvert : les **identifiants d'enregistrements NSRR** publiés dans les listes figées sont-ils des
+   « éléments » des données au sens de la section 5 ? Prudence proposée : les retirer de toute version
+   publiée (remplacés par leur empreinte), ou demander l'accord écrit de BWH.
 2. ~~**PSG-Audio** : licence du dépôt ScienceDB~~ : CC BY 4.0, réglé le 23 novembre 2026.
 3. **Poids SleepFM** : `best.pt` n'a pas de licence propre ; on le traite comme couvert par la licence MIT
    du dépôt qui le distribue. À confirmer auprès des auteurs seulement en cas d'usage commercial. Poids
