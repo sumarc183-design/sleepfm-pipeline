@@ -245,6 +245,7 @@ def test_unknown_concept_refused_and_truncated_xml_excluded(setup, monkeypatch):
     assert "pour 7800 s de signal" in report["nights"]["excluded"]["mesa-sleep-0005"]
 
 
+@pytest.mark.nsrr_lists
 def test_approved_lists_pass_metadata_checks():
     from scripts.embed_nsrr import subject_list
 

@@ -72,6 +72,7 @@ def test_judge_reports_counts_and_verdict():
     assert out["success_criterion"]["verdict"] == "réussi"
 
 
+@pytest.mark.nsrr_lists
 def test_eval_subjects_matches_frozen_list_and_is_disjoint():
     subjects, sha = ev.eval_subjects(ev.SAMPLE)
     assert len(subjects) == 800 and sha == ev.SAMPLE_SHA256

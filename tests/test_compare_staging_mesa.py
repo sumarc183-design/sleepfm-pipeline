@@ -65,6 +65,7 @@ def test_load_split_checks_hash_sizes_and_overlap(tmp_path, monkeypatch):
         cs.load_split(short, write_split(short, ["a", "b"], ["d", "e"]))
 
 
+@pytest.mark.nsrr_lists
 def test_real_split_matches_registered_hash():
     split = cs.load_split()
     assert len(split["test"]) == 500 and len(split["train"]) == 1556

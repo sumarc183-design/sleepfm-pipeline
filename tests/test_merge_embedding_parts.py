@@ -8,6 +8,9 @@ import pytest
 from scripts import merge_embedding_parts as merge
 
 MANIFEST = {"cohort": "mesa", "subjects_sha256": "abc"}
+# Listes d'identifiants NSRR gardées hors du dépôt (accord NSRR, section 5, relu le 9-12) : test local seulement.
+if not (merge.ROOT / "configs/nsrr_mesa_subjects.json").exists():
+    pytest.skip("listes NSRR privées absentes (configs/NSRR_LISTES.md)", allow_module_level=True)
 SUBJECTS = json.loads((merge.ROOT / "configs/nsrr_mesa_subjects.json").read_text(encoding="utf-8"))["subjects"]
 
 

@@ -33,7 +33,7 @@ eux et à la source, pas à une personne.
 
 | Famille | Fichiers | Contenu | Source |
 |---|---|---|---|
-| Listes figées | `configs/*_subjects.json` | identifiants d'enregistrements | PhysioNet 2018, UCDDB, PSG-Audio, NSRR (identifiants seuls) |
+| Listes figées | `configs/*_subjects.json` | identifiants d'enregistrements | PhysioNet 2018, UCDDB, PSG-Audio ; listes NSRR retirées du dépôt le 9-12 (empreintes dans `configs/NSRR_LISTES.md`) |
 | Prédictions par époque | `results/*.predictions.npz`, `*.groups.npz` | stade prédit et vérité terrain par époque de 30 s, par enregistrement | PhysioNet 2018 |
 | Valeurs par nuit | `results/respiratory_ahi_physionet2018.nights.npz`, `results/ucddb_ahi*.nights.npz` | IAH de référence et estimé, taux par nuit | PhysioNet 2018, UCDDB |
 | Événements et seuils | `results/respiratory_*.npz` (events, runs, intervals, ordering, bootstrap, validation) | fenêtres et événements respiratoires prédits ou annotés, par enregistrement | PhysioNet 2018 |
@@ -84,7 +84,7 @@ avis juridique.
 | Usage déclaré | « Research evaluation and benchmarking of existing open-source models within a work-study program (education / internal R&D evaluation) » ; tester un produit est permis, y intégrer les données ne l'est pas | Stadification, apnée et faisabilité objet connecté restent de l'évaluation de recherche ; aucune donnée NSRR dans un produit |
 | 3 | Données dé-identifiées ; aucune tentative de ré-identification | Respecté |
 | 4 | Usage limité à l'objectif déclaré ; un changement substantiel demande un avenant | À revoir si le projet sort de l'évaluation de recherche |
-| 5 | Aucun partage avec une personne ou entité non déclarée sans accord écrit. Les **résultats** peuvent être publiés ou présentés ; les **données, ou tout élément ou extrait**, non, sans accord écrit préalable | Résultats agrégés publiables. Pas de Kaggle pour NSRR. Les listes d'identifiants NSRR suivies par Git (`configs/nsrr_*.json`, `configs/mesa_staging_split.json`, `configs/faisabilite_spo2_nights.json`) sont à trancher (voir les questions) |
+| 5 | Aucun partage avec une personne ou entité non déclarée sans accord écrit. Les **résultats** peuvent être publiés ou présentés ; les **données, ou tout élément ou extrait**, non, sans accord écrit préalable | Résultats agrégés publiables. Pas de Kaggle pour NSRR. Listes d'identifiants NSRR retirées du suivi Git le 9-12, par prudence (empreintes dans `configs/NSRR_LISTES.md`) |
 | 7 | Mesures de sécurité ; signaler à BWH tout usage non prévu | PC protégé par mot de passe (attesté dans la demande) |
 | 8, 12 | Fin au bout de 3 ans ou à la fin de l'objectif ; alors, destruction des données et des notes ou rapports qui les contiennent | Supprimer EDF, SpO2 extraite, embeddings et sorties par nuit de `prive/` à la fin du projet |
 | 11 | Pas de nom ni de logo de BWH ; **citer NSRR** dans toute publication ou présentation. Marc a refusé que son nom et son projet soient affichés sur sleepdata.org | Remerciements à ajouter |
@@ -107,9 +107,10 @@ accords de coopération NHLBI de SHHS ; et « NSRR R24 HL114473: NHLBI National 
 ## Questions à trancher
 
 1. ~~**DUA NSRR** : Kaggle, conservation, remerciements~~ : relu le 9 décembre 2026 (section dédiée).
-   Reste ouvert : les **identifiants d'enregistrements NSRR** publiés dans les listes figées sont-ils des
-   « éléments » des données au sens de la section 5 ? Prudence proposée : les retirer de toute version
-   publiée (remplacés par leur empreinte), ou demander l'accord écrit de BWH.
+   Identifiants d'enregistrements NSRR : traités par prudence comme des « éléments » des données
+   (section 5) ; listes retirées du suivi Git le 9 décembre 2026, empreintes dans `configs/NSRR_LISTES.md`.
+   Elles restent dans l'historique Git et l'archive de la version 0.4.0 : réécriture de l'historique à
+   décider par Marc.
 2. ~~**PSG-Audio** : licence du dépôt ScienceDB~~ : CC BY 4.0, réglé le 23 novembre 2026.
 3. **Poids SleepFM** : `best.pt` n'a pas de licence propre ; on le traite comme couvert par la licence MIT
    du dépôt qui le distribue. À confirmer auprès des auteurs seulement en cas d'usage commercial. Poids

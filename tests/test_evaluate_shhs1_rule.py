@@ -69,6 +69,7 @@ def test_load_rule_checks_model_and_threshold(tmp_path):
         ev.load_rule(path, file_sha256(path))
 
 
+@pytest.mark.nsrr_lists
 def test_sample_is_drawn_from_frozen_list():
     subjects, sha = ev.sample_subjects(ev.SAMPLE)
     assert len(subjects) == 1600 and len(sha) == 64
@@ -92,6 +93,7 @@ def _copy_sample(tmp_path, subjects):
     return path, data["subjects"]
 
 
+@pytest.mark.nsrr_lists
 def test_sample_rejects_subset_and_other_list(tmp_path):
     _, original = _copy_sample(tmp_path, [])
     subset, _ = _copy_sample(tmp_path, original[:1])

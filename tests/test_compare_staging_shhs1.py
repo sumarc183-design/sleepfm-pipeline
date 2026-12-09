@@ -65,6 +65,7 @@ def test_split_refuses_overlap(tmp_path, monkeypatch):
         ss.load_split(tmp_path)
 
 
+@pytest.mark.nsrr_lists
 def test_real_lists_match_registered_hashes():
     assert file_sha256(ss.TRAIN_LIST) == ss.TRAIN_LIST_SHA256
     assert file_sha256(ss.TEST_LIST) == ss.TEST_LIST_SHA256

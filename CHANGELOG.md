@@ -16,6 +16,11 @@ selon [SemVer](https://semver.org/lang/fr/).
   DREAMT dans `docs/DROITS_DONNEES.md` ; paramètres proposés du scénario C (section datée du plan).
 
 ### Modifié (9 décembre 2026)
+- Accord NSRR relu (`docs/DROITS_DONNEES.md`) : résultats publiables, données et extraits non ;
+  remerciements exigés dans `docs/ACKNOWLEDGEMENTS.md`. Listes d'identifiants NSRR retirées du suivi Git
+  par prudence, empreintes dans `configs/NSRR_LISTES.md` ; le test qui les lit ne tourne qu'en local.
+- Note J90 et résumé corrigés après relecture : résultats J90 achevés en avance, encodeur gelé et sondes
+  apprises par cohorte (pas de zéro-shot), statut des nuits de la phase A.
 - Téléchargement NSRR : un transfert figé est relancé au bout de 60 s au lieu de 600 s, trois essais.
 
 ### Ajouté (7 décembre 2026)

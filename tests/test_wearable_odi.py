@@ -17,6 +17,7 @@ def spo2_night(events_per_hour, hours=6):
     return spo2
 
 
+@pytest.mark.nsrr_lists
 def test_frozen_list_is_the_committed_one_and_groups_are_disjoint():
     assert ev.file_sha256(ex.NIGHTS) == ev.NIGHTS_SHA256
     nights = json.loads(ex.NIGHTS.read_text(encoding="utf-8"))

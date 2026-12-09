@@ -22,3 +22,12 @@ __pycache__/
 # Évaluations externes : exports par sujet (NSRR, PSG-Audio), jamais versionnés
 /results/nsrr_ahi*
 /results/psgaudio_ahi*
+
+# Listes d'identifiants NSRR : hors du dépôt (accord NSRR, section 5) ; empreintes dans configs/NSRR_LISTES.md
+/configs/nsrr_mesa_subjects.json
+/configs/nsrr_mesa_rattrapage.json
+/configs/mesa_staging_split.json
+/configs/nsrr_shhs1_subjects.json
+/configs/nsrr_shhs1_sample1600.json
+/configs/nsrr_shhs1_eval800.json
+/configs/faisabilite_spo2_nights.json
