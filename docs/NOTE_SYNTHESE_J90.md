@@ -32,7 +32,9 @@ polysomnographies d'autres centres, de stadifier le sommeil et de repérer l'apn
 | SHHS-1 (NSRR), stadification | 1 350 apprentissage (échantillon de 1 600), 679 test (échantillon de 800) | Comparaison SleepFM / OSF, transfert des sondes MESA | Fait (passage unique du 3 au 7 déc.) : OSF au-dessus ; nuits vues au préentraînement d'OSF (externe exposé) |
 | PSG-Audio (ScienceDB) | 287 | Contrôle externe de l'IAH | Fait (26 nov.), 284 évaluées, 3 exclues |
 
-Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés sont publics.
+Les données NSRR ne sont jamais republiées. Seuls les résultats agrégés sont publics, comme le permet
+l'accord NSRR (relu le 9 décembre 2026) ; remerciements et références exigés :
+[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
 ## 3. Méthode commune
 

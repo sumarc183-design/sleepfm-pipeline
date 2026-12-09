@@ -50,8 +50,10 @@ labelled nights from each cohort. Is SleepFM the right choice against OSF, a com
 ## Limits
 
 Different hypopnea definitions across cohorts; one seed for respiratory probes (logistic, so seed-free
-fitting); SHHS-1 was part of OSF's self-supervised pretraining; the NSRR data use agreement still has
-to be transcribed clause by clause (checked before this release is published).
+fitting); SHHS-1 was part of OSF's self-supervised pretraining; NSRR data are used under a signed data
+access and use agreement, read on 9 December 2026, which allows publication of results but not of the
+data or any part of it; NSRR record identifiers are therefore kept out of the repository. Required
+acknowledgements: [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
 ## Next: connected-device feasibility study (release 1.1)
 

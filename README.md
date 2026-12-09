@@ -178,6 +178,8 @@ d'attention : [docs/GUIDE.md](docs/GUIDE.md).
 Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md). Licences et citations à faire pour chaque jeu de
 données et chaque modèle : [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md). PhysioNet 2018 et UCDDB sont sous
 licence ODC-BY 1.0 : toute réutilisation doit citer leurs sources.
+Toute publication utilisant MESA ou SHHS doit reprendre les remerciements et références exigés par l'accord
+NSRR : [docs/ACKNOWLEDGEMENTS.md](docs/ACKNOWLEDGEMENTS.md).
 
 ## Structure
 
