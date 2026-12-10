@@ -5,6 +5,15 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.0.0] — 2026-12-10
+
+Version de la note de synthèse J90 et de son résumé anglais d'une page. Les résultats J90 sont achevés
+en avance ; l'échéance J90 reste le 30 janvier 2027. La note porte sur la stadification : OSF est
+recommandé (au-dessus de SleepFM sur SHHS-1 et PhysioNet 2018, aucune différence démontrée sur MESA),
+encodeurs gelés et sondes apprises par cohorte. L'apnée passe par l'oxymétrie. La phase A de l'étude de
+faisabilité objet connecté figure dans `docs/RESULTATS.md` ; elle sera présentée dans la version 1.1
+avec le scénario DREAMT. Manifeste : `results/MANIFEST_v1.0.0.json`.
+
 ### Ajouté (9 décembre 2026)
 - Phase A de l'étude de faisabilité objet connecté (passage unique) : l'ODI d'une SpO2 de montre
   simulée (erreur 3,5 %, 32 % de la nuit perdue) **passe le critère** sur SHHS-1 (sensibilité 85 %

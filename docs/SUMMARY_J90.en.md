@@ -2,8 +2,8 @@
 
 English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). **J90
 results completed ahead of schedule**: the J90 deadline remains 30 January 2027, and the last planned
-J90 computation finished on 7 December 2026. Version of this summary: 9 December 2026, proposed for
-release 1.0.0. Detailed figures: [RESULTATS.md](RESULTATS.md).
+J90 computation finished on 7 December 2026. Version of this summary: 9 December 2026, published in
+release 1.0.0 of 10 December 2026. Detailed figures: [RESULTATS.md](RESULTATS.md).
 
 ## Question
 

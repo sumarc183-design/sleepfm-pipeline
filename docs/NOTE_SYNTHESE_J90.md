@@ -2,7 +2,7 @@
 
 **Résultats J90 achevés en avance.** L'échéance J90 reste le 30 janvier 2027 ; le dernier calcul
 prévu pour J90 (stadification SHHS-1) s'est terminé le 7 décembre 2026. **Version de la note :
-9 décembre 2026**, proposée pour la 1.0.0 (squelette du 25 novembre). Les chiffres sont ceux publiés
+9 décembre 2026**, publiée dans la version 1.0.0 du 10 décembre 2026 (squelette du 25 novembre). Les chiffres sont ceux publiés
 dans [RESULTATS.md](RESULTATS.md). Un échec y figure comme les succès. L'étude de faisabilité objet
 connecté n'entre pas dans cette note : elle ira dans une version 1.1 (section 7). Résumé d'une page en
 anglais : [SUMMARY_J90.en.md](SUMMARY_J90.en.md).
