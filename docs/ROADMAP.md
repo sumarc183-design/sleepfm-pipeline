@@ -14,7 +14,7 @@
 
 ## J60 — Comparaison
 - [x] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire ; accès NSRR ouvert le 20 novembre) : 2 056 nuits extraites ; stadification en passage unique le 26 novembre (BiGRU κ 0,772 pour SleepFM, 0,766 pour OSF, aucune différence démontrée) ; [résultat](RESULTATS.md#confirmation-sur-mesa-26-novembre-2026--aucune-différence-démontrée)
-- [x] Comparaison SleepFM vs OSF, même protocole et mêmes données, sur PhysioNet 2018, MESA et SHHS-1 (7 décembre 2026) ; conformité au prétraitement de SleepBench non vérifiable (non publié)
+- [x] Comparaison SleepFM vs OSF, même protocole et mêmes données, sur PhysioNet 2018, MESA et SHHS-1 (7 décembre 2026) ; conformité au prétraitement de SleepBench non vérifiable (non publié) ; [note J60](NOTE_J60.md)
   - [x] Comparaison exploratoire sur PhysioNet 2018 (option A, critère fixé avant) : OSF au-dessus, BiGRU κ 0,717 contre 0,664, écart +0,052 [+0,032 ; +0,073], avec 4 canaux OSF absents (`results/osf_vs_sleepfm_physionet2018.json`). À confirmer sur MESA ou SHHS
   - [x] Confirmation sur MESA (26 novembre) : aucune différence démontrée ; sur SHHS-1 (passage unique fini le 7 décembre) : OSF au-dessus, BiGRU κ 0,798 contre 0,768, écart +0,030 [+0,024 ; +0,036] ; SHHS-1 vue au préentraînement d'OSF (externe exposé), même écart sur les 91 nuits non vues ; [résultat](RESULTATS.md#confirmation-sur-shhs-1-3-décembre-2026--osf-au-dessus)
   - [x] Compatibilité du backbone avec le code officiel : noms de poids, deux modes de découpage, vérification indépendante sur tenseurs synthétiques. Checkpoint préentraîné et comparaison sur patients non exécutés (`results/osf_backbone_compatibility.json`)

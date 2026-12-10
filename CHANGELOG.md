@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (10 décembre 2026)
+- Note J60 (`docs/NOTE_J60.md`), livrée en avance : comparaison SleepFM / OSF sur PhysioNet 2018,
+  MESA et SHHS-1, sans nouveau calcul ; lien depuis la feuille de route.
+
 ## [1.1.0] — 2026-12-10
 
 Version de la note de faisabilité objet connecté (`docs/NOTE_FAISABILITE_1.1.md`) : phase A (SpO2 de
