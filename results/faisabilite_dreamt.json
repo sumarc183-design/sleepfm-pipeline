@@ -1,0 +1,206 @@
+{
+  "code_commit": "8b5ca9df50a65c5b4f5db910860bc26a5b846555",
+  "dataset": "DREAMT 2.2.0 (PhysioNet, DOI 10.13026/3f7y-2d80)",
+  "environment": {
+    "code_commit": "8b5ca9df50a65c5b4f5db910860bc26a5b846555",
+    "code_modified": false,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "excluded_before": {},
+  "kind": "wrist_accelerometer_feasibility_dreamt",
+  "nights": {
+    "principale": {
+      "excluded_valid_signal": 2,
+      "kept": 80,
+      "sleep_ok": 82
+    },
+    "secondaire_2h": {
+      "excluded_valid_signal": 1,
+      "kept": 96,
+      "sleep_ok": 97
+    }
+  },
+  "plan_sha256": "3916bcae6dbea78ba5998e1361ffdc5417d793a3228523fb908c7dc5c5cfe0c4",
+  "private_sha256": "cd33c9991654d42345ffb5f7065e637ab48ef29b04530c875be132ed79a7aba9",
+  "readings": {
+    "principale": {
+      "indice_signal": {
+        "auc": 0.7460913070669168,
+        "bootstrap_ci95": {
+          "sensitivity": [
+            0.4443627450980392,
+            0.7576839826839826
+          ],
+          "specificity": [
+            0.38225357710651825,
+            0.7001470588235292
+          ],
+          "valid_draws": 1000
+        },
+        "clopper_pearson_ci95": {
+          "sensitivity": [
+            0.44619056822199377,
+            0.7663606749341801
+          ],
+          "specificity": [
+            0.3742484283137492,
+            0.6934405671485986
+          ]
+        },
+        "false_negative": 15,
+        "false_positive": 19,
+        "median_by_class": {
+          "<15": 19.15030346304891,
+          ">=15": 22.1078413971815
+        },
+        "nights": 80,
+        "positive_15": 39,
+        "sensitivity": 0.6153846153846154,
+        "spearman_ahi": 0.44144118790395204,
+        "specificity": 0.5365853658536586,
+        "thresholds_by_fold": [
+          18.41773559724179,
+          23.247591904469857
+        ],
+        "true_negative": 22,
+        "true_positive": 24
+      },
+      "indice_sommeil": {
+        "auc": 0.7598499061913695,
+        "bootstrap_ci95": {
+          "sensitivity": [
+            0.45,
+            0.7619360902255639
+          ],
+          "specificity": [
+            0.4418604651162791,
+            0.7441860465116279
+          ],
+          "valid_draws": 1000
+        },
+        "clopper_pearson_ci95": {
+          "sensitivity": [
+            0.44619056822199377,
+            0.7663606749341801
+          ],
+          "specificity": [
+            0.42109614271232965,
+            0.7368320053113375
+          ]
+        },
+        "false_negative": 15,
+        "false_positive": 17,
+        "median_by_class": {
+          "<15": 18.17461888734904,
+          ">=15": 23.62204724409449
+        },
+        "nights": 80,
+        "positive_15": 39,
+        "sensitivity": 0.6153846153846154,
+        "spearman_ahi": 0.4598023067863654,
+        "specificity": 0.5853658536585366,
+        "thresholds_by_fold": [
+          17.814000873235337,
+          24.52703935762516
+        ],
+        "true_negative": 24,
+        "true_positive": 24
+      },
+      "nights": 80,
+      "positive_15": 39
+    },
+    "secondaire_2h": {
+      "indice_signal": {
+        "auc": 0.7057291666666666,
+        "bootstrap_ci95": {
+          "sensitivity": [
+            0.48834227787716156,
+            0.7555691056910568
+          ],
+          "specificity": [
+            0.3571031746031746,
+            0.6666666666666666
+          ],
+          "valid_draws": 1000
+        },
+        "clopper_pearson_ci95": {
+          "sensitivity": [
+            0.473505760646776,
+            0.7604775965434142
+          ],
+          "specificity": [
+            0.3522516305533438,
+            0.6477483694466561
+          ]
+        },
+        "false_negative": 18,
+        "false_positive": 24,
+        "median_by_class": {
+          "<15": 19.563813940362714,
+          ">=15": 22.60352450351813
+        },
+        "nights": 96,
+        "positive_15": 48,
+        "sensitivity": 0.625,
+        "spearman_ahi": 0.36243184155705344,
+        "specificity": 0.5,
+        "thresholds_by_fold": [
+          18.41773559724179,
+          22.77215027567637
+        ],
+        "true_negative": 24,
+        "true_positive": 30
+      },
+      "indice_sommeil": {
+        "auc": 0.7157118055555556,
+        "bootstrap_ci95": {
+          "sensitivity": [
+            0.4185940803382664,
+            0.6938775510204082
+          ],
+          "specificity": [
+            0.46808510638297873,
+            0.7501179245283017
+          ],
+          "valid_draws": 1000
+        },
+        "clopper_pearson_ci95": {
+          "sensitivity": [
+            0.4118083588406455,
+            0.7051987586661679
+          ],
+          "specificity": [
+            0.45269580091067974,
+            0.7423010271535913
+          ]
+        },
+        "false_negative": 21,
+        "false_positive": 19,
+        "median_by_class": {
+          "<15": 19.496914536099382,
+          ">=15": 23.838293303554792
+        },
+        "nights": 96,
+        "positive_15": 48,
+        "sensitivity": 0.5625,
+        "spearman_ahi": 0.38559467671462944,
+        "specificity": 0.6041666666666666,
+        "thresholds_by_fold": [
+          19.424460431654676,
+          23.933800127307446
+        ],
+        "true_negative": 29,
+        "true_positive": 27
+      },
+      "nights": 96,
+      "positive_15": 48
+    }
+  },
+  "verdict": "descriptif, moins de 80 nuits par classe"
+}

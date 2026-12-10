@@ -506,6 +506,57 @@ même conclusion.
 - Le résultat reste optimiste pour un produit : la référence `ahi_a0h3` compte les hypopnées avec 3 %
   de désaturation, ce qui avantage tout indice fondé sur la SpO2.
 
+### Faisabilité objet connecté, scénario C : accéléromètre du poignet sur DREAMT (10 décembre 2026)
+
+Passage unique le 10 décembre 2026, de 12 h 40 à 13 h 03 (code `8b5ca9d`), avec les paramètres figés
+le même jour avant tout calcul d'indice
+([plan](plans/Plan%20%C3%A9tude%20de%20faisabilit%C3%A9%20objet%20connect%C3%A9%20apn%C3%A9e%2007-12.md),
+section « Scénario C : paramètres figés » ; marqueur `results/nsrr_runs/faisabilite_dreamt_10-12.json` ;
+rapport agrégé `results/faisabilite_dreamt.json`). Sur DREAMT 2.2.0 (bracelet Empatica E4 et
+polysomnographie la même nuit), une règle simple compte les chutes d'amplitude respiratoire mesurées
+par l'accéléromètre du poignet (sous 70 % de la référence pendant au moins 10 s), par heure de sommeil.
+Référence : IAH ≥ 15 de `participant_info.csv`. Deux plis croisés stratifiés (graine 42) : chaque
+nuit est lue avec un seuil appris sur l'autre moitié. **Descriptif, sans verdict** : moins de
+80 nuits par classe.
+
+- **Nuits** : 82 nuits d'au moins 4 h de sommeil ; 2 écartées pour moins de 4 h de signal valide
+  pendant le sommeil ; **80 lues** (39 d'IAH ≥ 15, 41 sous 15).
+
+| Lecture | Nuits | Sensibilité [IC 95 %] | Spécificité [IC 95 %] | AUC |
+|---|---|---|---|---|
+| **Principale** : chutes par heure de sommeil | 80 | 62 % [45 ; 76] | 59 % [44 ; 74] | 0,76 |
+| Bracelet seul : chutes par heure de signal valide | 80 | 62 % [44 ; 76] | 54 % [38 ; 70] | 0,75 |
+| Secondaire : nuits d'au moins 2 h de sommeil | 96 | 56 % [42 ; 69] | 60 % [47 ; 75] | 0,72 |
+
+IC par bootstrap des nuits (1 000 tirages, graine 42) ; ils tiennent les deux seuils pour fixés et
+sous-estiment donc un peu l'incertitude. Seuils appris : 17,8 et 24,5 chutes par heure de sommeil selon
+le pli.
+
+**Lecture** :
+- **Le signal existe mais il est faible.** L'indice est plus élevé chez les patients d'IAH ≥ 15
+  (médiane 23,6 chutes par heure de sommeil, contre 18,2) et suit l'IAH modérément (corrélation de
+  Spearman 0,46). Mais les deux classes se chevauchent largement : la règle compte environ 18 chutes par
+  heure même sans apnée significative, donc beaucoup de variations normales passent pour des
+  événements.
+- **Nettement en dessous de l'oxymétrie** : la montre simulée de la phase A donnait 85 % de
+  sensibilité, 66 % de spécificité et une AUC de 0,85 sur SHHS-1. Les deux résultats ne portent pas sur
+  les mêmes patients ; l'écart reste net.
+- Le résultat tient sans le sommeil de la PSG (indice par heure de signal valide, ce que calculerait un
+  bracelet seul) et en gardant presque toutes les nuits (96 nuits).
+- **Limite du capteur** : une unité de l'accéléromètre de l'Empatica E4 vaut 0,016 g, du même ordre que
+  l'amplitude respiratoire au poignet. On ne peut pas séparer ce qui vient de la règle et ce qui vient
+  de la résolution du capteur ; le résultat se lit « signal faible avec ce capteur », pas « l'accéléromètre
+  ne convient pas ».
+- Les chiffres déclarés par Apple pour sa fonction apnée (sensibilité 66,3 %, spécificité 98,5 %) ne se
+  comparent pas directement : autre capteur, autre algorithme, seuil choisi pour la spécificité. Un
+  bracelet de recherche n'est pas une Apple Watch.
+- **Conséquence pour l'étude** : l'oxymétrie reste la piste principale ; l'accéléromètre seul n'est ni
+  exclu ni démontré. Une suite possible : des cohortes avec des capteurs plus récents (cohortes Amazfit
+  de Stanford, accès sur demande).
+
+Source : DREAMT 2.2.0, PhysioNet, DOI 10.13026/3f7y-2d80 ; citations dans
+[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

@@ -5,6 +5,17 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (10 décembre 2026)
+- Scénario C de l'étude de faisabilité objet connecté (passage unique sur DREAMT 2.2.0) : chutes
+  d'amplitude respiratoire à l'accéléromètre du poignet, par heure de sommeil, contre l'IAH ≥ 15.
+  Sur 80 nuits lues en deux plis croisés : sensibilité 62 % [45 ; 76], spécificité 59 % [44 ; 74],
+  AUC 0,76 ; descriptif, sans verdict (moins de 80 nuits par classe). Signal faible, nettement en
+  dessous de l'oxymétrie de la phase A ; la résolution du capteur (Empatica E4) limite la lecture.
+  Rapport agrégé `results/faisabilite_dreamt.json`, section dans `docs/RESULTATS.md`.
+- Calcul de l'amplitude respiratoire au poignet (`src/data/wrist_respiration.py`) et script du
+  passage unique (`scripts/evaluate_wrist_dreamt.py`) ; paramètres figés dans le plan avant calcul.
+- Citations DREAMT dans `docs/ACKNOWLEDGEMENTS.md`.
+
 ## [1.0.0] — 2026-12-10
 
 Version de la note de synthèse J90 et de son résumé anglais d'une page. Les résultats J90 sont achevés
