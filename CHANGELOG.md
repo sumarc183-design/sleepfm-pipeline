@@ -5,7 +5,15 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.1.0] — 2026-12-10
+
+Version de la note de faisabilité objet connecté (`docs/NOTE_FAISABILITE_1.1.md`) : phase A (SpO2 de
+montre et de bague simulées) et scénario C (accéléromètre du poignet sur DREAMT). L'oxymétrie reste
+la piste principale ; l'accéléromètre seul donne un signal faible. La conclusion J90 ne change pas.
+Manifeste : `results/MANIFEST_v1.1.0.json`.
+
 ### Ajouté (10 décembre 2026)
+- Note de faisabilité objet connecté d'une page (`docs/NOTE_FAISABILITE_1.1.md`).
 - Scénario C de l'étude de faisabilité objet connecté (passage unique sur DREAMT 2.2.0) : chutes
   d'amplitude respiratoire à l'accéléromètre du poignet, par heure de sommeil, contre l'IAH ≥ 15.
   Sur 80 nuits lues en deux plis croisés : sensibilité 62 % [45 ; 76], spécificité 59 % [44 ; 74],

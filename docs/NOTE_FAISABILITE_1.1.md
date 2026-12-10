@@ -1,7 +1,6 @@
-# Note de faisabilité objet connecté — version 1.1 (projet)
+# Note de faisabilité objet connecté — version 1.1
 
-**Projet de note, non publié.** Rédigé le 10 décembre 2026 ; il deviendra la note de la version 1.1
-quand Marc décidera de la publier. Les chiffres sont ceux de [RESULTATS.md](RESULTATS.md), obtenus
+Rédigée et publiée dans la version 1.1.0 du 10 décembre 2026. Les chiffres sont ceux de [RESULTATS.md](RESULTATS.md), obtenus
 chacun en un seul passage avec des paramètres figés et commités avant le calcul
 ([plan](plans/Plan%20%C3%A9tude%20de%20faisabilit%C3%A9%20objet%20connect%C3%A9%20apn%C3%A9e%2007-12.md)).
 Suite de la [note J90](NOTE_SYNTHESE_J90.md), section 7.
@@ -38,9 +37,9 @@ manière de la fonction apnée d'Apple (scénario C, mesuré).
 ## Suite
 
 - **Phase B** : vérifier l'erreur lente sur de vrais enregistrements au poignet. Aucune base publique ne
-  l'offre ; un mail aux auteurs de deux études de SpO2 au poignet est prêt, en attente de Marc.
+  l'offre ; il faudra le demander aux auteurs d'études de SpO2 au poignet.
 - **Accéléromètre avec un capteur récent** : deux cohortes de Stanford (bracelets Amazfit, environ
-  67 nuits avec apnée annotée) sont accessibles sur demande ; une demande est prête, en attente de Marc.
+  67 nuits avec apnée annotée) sont accessibles sur demande.
 - Aucune de ces suites ne change la conclusion J90 : la stadification recommande OSF, l'apnée passe
   par l'oxymétrie.
 
