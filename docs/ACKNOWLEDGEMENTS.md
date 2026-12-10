@@ -3,8 +3,8 @@
 Required by the NSRR Data Access and Use Agreement (sections 11 and 16, read on 9 December 2026) for any
 publication or presentation using MESA or SHHS data. Citations and acknowledgement texts copied verbatim
 from the NSRR dataset pages (https://sleepdata.org/datasets/mesa, https://sleepdata.org/datasets/shhs) on
-9 December 2026. Other datasets: see
-[DROITS_DONNEES.md](DROITS_DONNEES.md).
+9 December 2026. DREAMT citations follow its PhysioNet page (https://physionet.org/content/dreamt/2.2.0/),
+read on 10 December 2026. Other datasets: see [DROITS_DONNEES.md](DROITS_DONNEES.md).
 
 ## National Sleep Research Resource (NSRR)
 
@@ -43,3 +43,18 @@ National Heart, Lung, and Blood Institute (R24 HL114473, 75N92019R002, 75N92025R
 - Quan SF, Howard BV, Iber C, Kiley JP, Nieto FJ, O'Connor GT, Rapoport DM, Redline S, Robbins J,
   Samet JM, Wahl PW. The Sleep Heart Health Study: design, rationale, and methods. Sleep. 1997
   Dec;20(12):1077-85. PMID: 9493915.
+
+## DREAMT (PhysioNet)
+
+DREAMT 2.2.0 is used under the PhysioNet Restricted Health Data License 1.5.0, after signing the
+PhysioNet Restricted Health Data Use Agreement 1.5.0. Only aggregate results are published.
+
+- Wang, K., Yang, J., Shetty, A., & Dunn, J. (2026). DREAMT: Dataset for Real-time sleep stage
+  EstimAtion using Multisensor wearable Technology (version 2.2.0). PhysioNet. RRID:SCR_007345.
+  https://doi.org/10.13026/3f7y-2d80
+- Wang, W. K., Yang, J., Hershkovich, L., Jeong, H., Chen, B., Singh, K., Roghanizad, A. R., Shandhi,
+  M. M. H., Spector, A. R., & Dunn, J. (2024). Proceedings of the fifth Conference on Health, Inference,
+  and Learning, PMLR 248:380-396. https://proceedings.mlr.press/v248/wang24a.html
+- Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., &
+  Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health.
+  https://doi.org/10.1038/s44360-026-00096-z
