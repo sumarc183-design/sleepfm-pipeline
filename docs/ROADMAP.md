@@ -14,7 +14,7 @@
 
 ## J60 — Comparaison
 - [x] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire ; accès NSRR ouvert le 20 novembre) : 2 056 nuits extraites ; stadification en passage unique le 26 novembre (BiGRU κ 0,772 pour SleepFM, 0,766 pour OSF, aucune différence démontrée) ; [résultat](RESULTATS.md#confirmation-sur-mesa-26-novembre-2026--aucune-différence-démontrée)
-- [ ] Comparaison SleepFM vs OSF sur SleepBench (même protocole, mêmes données)
+- [x] Comparaison SleepFM vs OSF, même protocole et mêmes données, sur PhysioNet 2018, MESA et SHHS-1 (7 décembre 2026) ; conformité au prétraitement de SleepBench non vérifiable (non publié)
   - [x] Comparaison exploratoire sur PhysioNet 2018 (option A, critère fixé avant) : OSF au-dessus, BiGRU κ 0,717 contre 0,664, écart +0,052 [+0,032 ; +0,073], avec 4 canaux OSF absents (`results/osf_vs_sleepfm_physionet2018.json`). À confirmer sur MESA ou SHHS
   - [x] Confirmation sur MESA (26 novembre) : aucune différence démontrée ; sur SHHS-1 (passage unique fini le 7 décembre) : OSF au-dessus, BiGRU κ 0,798 contre 0,768, écart +0,030 [+0,024 ; +0,036] ; SHHS-1 vue au préentraînement d'OSF (externe exposé), même écart sur les 91 nuits non vues ; [résultat](RESULTATS.md#confirmation-sur-shhs-1-3-décembre-2026--osf-au-dessus)
   - [x] Compatibilité du backbone avec le code officiel : noms de poids, deux modes de découpage, vérification indépendante sur tenseurs synthétiques. Checkpoint préentraîné et comparaison sur patients non exécutés (`results/osf_backbone_compatibility.json`)
@@ -54,7 +54,7 @@
   testée sur EDF synthétiques seulement
 - [x] Listes MESA (2 056 nuits) et SHHS-1 (5 793) figées depuis l'index public NSRR (13 novembre)
 - [x] Contrôles de l'audit du 13 novembre : liste et contrat vérifiés, caches empreintés, précontrôle et marqueur de passage unique, concepts XML inconnus bloquants, IAH officiel 3 % et 4 % complet
-- [ ] Confirmation NSRR : vérifier les premiers EDF et XML, extraire, évaluer une fois
+- [x] Confirmation NSRR : vérifier les premiers EDF et XML, extraire, évaluer une fois
   - [x] Accès ouvert et vérifié (20 novembre) ; annotations MESA complètes, sans concept inconnu
   - [x] MESA, partie 0 extraite (400 nuits sur 2 056, Kaggle, 20 novembre) ; embeddings Kaggle identiques au calcul local
   - [x] MESA, parties 1 à 3 extraites et fusionnées (1 600 nuits sur 2 056, 23 novembre), aucune nuit manquante ni rejetée
@@ -68,5 +68,6 @@
   - [x] Seuil recalé et ODI (2 décembre, 679 nuits SHHS-1 jamais vues sur 800) : seuil recalé réussi (72 %, 68 %) ; embeddings et ODI réussi (93 %, 92 %), sans gain démontré sur l'ODI seul (+0,004 [−0,007 ; +0,014]) ; décision du tuteur : l'oxymétrie est la piste, J90 centré sur la stadification
 - [x] Contrôle externe PSG-Audio (26 novembre) : 284 nuits évaluées en un seul passage, 3 exclues pour défaut du fichier source ; OSF **non concluant** (10 nuits négatives pour 80 requises)
 - [x] Stadification SleepFM contre OSF sur MESA (26 novembre) : aucune différence démontrée avec les sondes apprises sur la cohorte ; courbe d'apprentissage (27 novembre) : repère descriptif de 800 nuits annotées
-- [ ] Baseline mesurée sur cette tâche
-- [ ] Note de synthèse pour décision sur la phase 2
+- [x] Baseline mesurée sur cette tâche : ODI seul sur 679 nuits SHHS-1 jamais vues (2 décembre 2026) ; [résultat](RESULTATS.md#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026)
+- [x] Faisabilité objet connecté : phase A (SpO2 simulée, 9 décembre 2026) et scénario C (accéléromètre du poignet sur DREAMT, 10 décembre 2026) ; [note 1.1](NOTE_FAISABILITE_1.1.md)
+- [x] Note de synthèse pour décision sur la phase 2 : [note J90](NOTE_SYNTHESE_J90.md), version 1.0.0 du 10 décembre 2026
