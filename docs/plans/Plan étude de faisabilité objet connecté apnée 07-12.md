@@ -323,3 +323,68 @@ un indice.
   graine 42, seuil qui maximise la moyenne de la sensibilité et de la spécificité sur la première
   moitié, à égalité le plus bas ; description, pas confirmation).
 - **Exposition** : aucune, la règle n'utilise ni SleepFM ni OSF.
+
+## Scénario C : paramètres figés (10 décembre 2026, avant tout calcul d'indice)
+
+Ces paramètres reprennent la proposition du 9 décembre, corrigée d'après le contrôle de structure de
+DREAMT 2.2.0 fait le 10 décembre. L'archive a été vérifiée fichier par fichier contre `SHA256SUMS.txt`
+(103 conformes), et seul `data_64Hz` a été extrait. Le contrôle n'a lu ni l'IAH nuit par nuit ni les
+colonnes d'événements, et aucun indice n'a été calculé.
+
+**Constats du contrôle de structure**
+
+- 100 fichiers, 100 participants, mêmes colonnes partout, temps régulier à 64 Hz, aucune valeur
+  d'accéléromètre manquante, enregistrements de 7,3 à 10,3 h.
+- Unité confirmée : la norme médiane vaut 64,4 unités, soit 1 g au repos ; les valeurs sont plafonnées
+  entre −128 et 127 (±2 g).
+- L'accéléromètre est du 32 Hz doublé : les paires d'échantillons (0, 1), (2, 3)… sont identiques dans
+  100 % des cas.
+- Stades : `W`, `N1`, `N2`, `N3`, `R`, plus `P` (préparation) et `Missing` (6 nuits, au plus 0,26 h).
+- IAH renseigné pour les 100 participants : 26 sous 5, 25 de 5 à 15, 24 de 15 à 30, 25 à 30 et plus.
+- Au repos (secondes de sommeil), l'écart-type de l'axe le plus agité sur 10 s vaut 0,007 g en
+  médiane ; le seuil de 0,05 g écarte en médiane 1,5 % des secondes de sommeil (au plus 21 % sur une
+  nuit). Une unité brute vaut 0,016 g : l'amplitude respiratoire au poignet sera proche de la résolution
+  du capteur. C'est un risque connu pour le scénario, pas une raison de changer les paramètres.
+
+**Paramètres figés**
+
+- **Signal** : `ACC_X`, `ACC_Y`, `ACC_Z` des fichiers `data_64Hz`, ramenés à 32 Hz en gardant un
+  échantillon sur deux à partir du premier (`from_dreamt_64hz`, qui refuse un fichier non doublé), puis
+  multipliés par 1/64 pour passer en g. Norme euclidienne, moyenne glissante de 30 s retirée.
+- **Composante respiratoire** : Butterworth passe-bande 0,1 à 0,5 Hz, ordre 2, appliqué dans les deux
+  sens.
+- **Amplitude** : écart-type sur des fenêtres de 10 s, une valeur par seconde.
+- **Mouvement (correction)** : une seconde est écartée si l'écart-type d'**au moins un axe brut** sur
+  10 s dépasse 0,05 g. La proposition parlait de la norme, mais une rotation du poignet ne change pas la
+  norme : le test synthétique l'a montré le 9 décembre. Le seuil de 0,05 g est confirmé par la mesure au
+  repos. Une période de mouvement coupe l'événement en cours.
+- **Événement** : amplitude sous 70 % de la référence (médiane des 120 s précédentes, au moins 60 s
+  valides) pendant au moins 10 s d'affilée.
+- **Indice principal** : événements par heure de sommeil PSG (`N1`, `N2`, `N3`, `R` ; `W`, `P` et
+  `Missing` comptent hors sommeil). Indice par heure de signal valide (sommeil et éveil confondus),
+  comme un bracelet seul le calculerait, rapporté à côté avec les mêmes plis.
+- **Nuits** : au moins 4 h de sommeil PSG, dont au moins 4 h de secondes d'amplitude valide. D'après le
+  contrôle, la première condition garde 82 nuits (41 d'IAH ≥ 15, 41 sous 15). La seconde n'est connue
+  qu'au calcul ; ses exclusions sont comptées et publiées.
+- **Référence** : colonne `AHI` de `participant_info.csv` ; classe positive à IAH ≥ 15, comme le reste
+  du projet.
+- **Seuil et lecture (changement décidé au gel, avant tout calcul)** : la proposition apprenait le
+  seuil sur une moitié et ne lisait que l'autre, soit une quarantaine de nuits. Pour lire toutes les
+  nuits retenues, on fait **deux plis croisés** : deux moitiés tirées au hasard (graine 42), stratifiées
+  par classe ; le seuil appris sur la moitié A (celui qui maximise la moyenne de la sensibilité et de
+  la spécificité, à égalité le plus bas) s'applique à la moitié B, et inversement. Chaque nuit est donc
+  lue une fois, avec un seuil appris sans elle. Sensibilité et spécificité sont calculées sur toutes
+  les nuits retenues (au plus 82), avec IC à 95 % par bootstrap (1 000 tirages, graine 42) ; ces IC tiennent les deux seuils pour
+  fixés, ils sous-estiment donc un peu l'incertitude. L'AUC de l'indice est
+  rapportée sur les mêmes nuits, sans seuil. Avec moins de 80 nuits par classe (DREAMT n'a que
+  49 participants d'IAH ≥ 15), **aucun verdict** : le scénario C est descriptif.
+- **Lecture secondaire, descriptive** : mêmes calculs sur les nuits d'au moins 2 h de sommeil PSG,
+  dont 2 h d'amplitude valide pendant le sommeil (97 nuits au plus d'après le contrôle, 48 d'IAH ≥ 15), pour voir si le résultat tient quand on garde presque
+  tout le monde. La lecture principale reste celle des nuits d'au moins 4 h, car un indice par heure
+  de sommeil n'est pas stable sur moins de 4 h.
+- **Passage unique** : `scripts/evaluate_wrist_dreamt.py`, d'abord `--precheck-only` (fichiers, IAH,
+  heures de sommeil, sans amplitude ni indice), puis un seul passage lancé avec l'accord de Marc, après
+  le commit de cette section. Les colonnes d'événements de la PSG ne sont pas lues : la référence est
+  l'IAH de `participant_info.csv`. Valeurs par nuit dans `prive/`, agrégats dans
+  `results/faisabilite_dreamt.json`.
+- **Exposition** : aucune, la règle n'utilise ni SleepFM ni OSF.
