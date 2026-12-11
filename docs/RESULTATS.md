@@ -490,6 +490,11 @@ même conclusion.
   conviennent ou ne conviennent pas en général. Sur SHHS-1,
   la spécificité passe de justesse (borne basse 0,613) : environ une nuit sur trois sans apnée
   significative est signalée à tort.
+- **Simulation sans doute optimiste pour le poignet** (ajout du 11 décembre 2026). L'étude d'où viennent les
+  paramètres ([ODI, arXiv 2507.08399](https://arxiv.org/abs/2507.08399), 170 patients) mesure l'ODI du vrai
+  prototype au poignet : AUC 0,76, sensibilité 82 %, spécificité 58 % (IAH > 15, seuil choisi sur les mêmes
+  patients), contre 0,92, 96 % et 70 % au bras. Patients différents, donc comparaison indicative ; chiffres
+  et verdict de la phase A inchangés.
 - **Statut des nuits.** Les 679 nuits SHHS-1 de test sont celles du passage ODI du 2 décembre : sur
   SHHS-1, la phase A **mesure la perte par rapport à ce passage**, ce n'est pas une nouvelle validation
   indépendante (le plan le prévoyait). Les 500 nuits MESA font toutes partie des 2 056 nuits des

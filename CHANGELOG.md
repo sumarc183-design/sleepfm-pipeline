@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé (11 décembre 2026)
+- Note de faisabilité et résultats de la phase A : ajout du résultat publié d'un vrai capteur au poignet
+  (arXiv 2507.08399, AUC 0,76, contre 0,85 pour la montre simulée), qui manquait. La simulation est sans doute
+  trop optimiste pour le poignet ; chiffres et verdict de la phase A inchangés.
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.

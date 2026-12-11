@@ -34,6 +34,22 @@ manière de la fonction apnée d'Apple (scénario C, mesuré).
 - **Aucune de ces mesures n'est un essai d'appareil.** La phase A simule un capteur ; le scénario C
   utilise un bracelet de recherche de 2015, pas une montre grand public.
 
+## Ajout du 11 décembre 2026 : un vrai capteur au poignet fait moins bien
+
+L'étude d'où viennent les paramètres de la montre simulée ([ODI, arXiv 2507.08399](https://arxiv.org/abs/2507.08399), 170 patients)
+mesure aussi l'ODI du prototype réel contre la polysomnographie. La version 1.1.0 ne le citait pas.
+
+| IAH > 15 | AUC | Sensibilité | Spécificité |
+|---|---|---|---|
+| Vrai capteur, poignet | 0,76 | 82 % | 58 % |
+| Vrai capteur, bras | 0,92 | 96 % | 70 % |
+| Montre simulée (SHHS-1, IAH ≥ 15) | 0,85 | 85 % | 66 % |
+
+Les patients diffèrent (près de la moitié ont une apnée sévère dans cette étude) et ses seuils sont choisis
+sur les mêmes patients : la comparaison est indicative. Elle suggère que **la simulation est trop optimiste
+pour le poignet**. L'oxymétrie reste la piste, mais le bras ou le doigt paraît plus sûr que le poignet. Les
+chiffres et le verdict de la phase A, fixés avant calcul, ne changent pas.
+
 ## Suite
 
 - **Phase B** : vérifier l'erreur lente sur de vrais enregistrements au poignet. Aucune base publique ne

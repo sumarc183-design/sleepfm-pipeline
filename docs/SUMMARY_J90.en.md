@@ -64,7 +64,8 @@ exploratory transfer to 500 MESA nights (SHHS-1 test nights reused from the 2 De
 MESA nights already used in earlier apnea analyses). Phase A was run on 9 December 2026 and
 published in release 1.1.0 ([note in French](NOTE_FAISABILITE_1.1.md)): the simulated watch meets the
 criterion on SHHS-1 (sensitivity 85 %, specificity 66 %) and reaches 78 % and 82 % on MESA
-(exploratory); the result depends on the simulation assumptions. A wrist accelerometer alone (DREAMT,
+(exploratory); the result depends on the simulation assumptions, which are probably optimistic: a published
+real wrist prototype reached an AUC of 0.76, against 0.85 here (different patients). A wrist accelerometer alone (DREAMT,
 80 nights, no SpO2) gives a weak, descriptive signal (62 %, 59 %, AUC 0.76). No
 public dataset pairs consumer-watch SpO2 with same-night polysomnography: real-device validation needs
 a partner.
