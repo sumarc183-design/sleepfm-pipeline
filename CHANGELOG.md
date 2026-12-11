@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.1.1] — 2026-12-11
+
+Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.
+Manifeste : `results/MANIFEST_v1.1.1.json`.
+
 ### Modifié (11 décembre 2026)
 - Protocole de passage unique (marqueur, état Git, sorties privées) regroupé dans `src/single_pass.py` et
   testé ; il était recopié dans cinq scripts d'évaluation. Aucun calcul ni résultat modifié.
