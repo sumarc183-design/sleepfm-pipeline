@@ -22,12 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.evaluate_nsrr_ahi import (  # noqa: E402
-    MARKER_DIR,
     OFFICIAL_ID_COLUMN,
-    ignored_by_git,
     official_reference,
     subject_number,
-    uncommitted,
 )
 from scripts.evaluate_shhs1_recalibrated import auc_or_none, best_threshold, fmt, judge  # noqa: E402
 from scripts.extract_spo2_nsrr import NIGHTS  # noqa: E402
@@ -35,6 +32,7 @@ from src.data.ahi import AHI_CUTOFF, severity  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.oximetry import Scenario, degrade, odi, to_one_hertz  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
+from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
 PLAN = ROOT / "docs/plans/Plan étude de faisabilité objet connecté apnée 07-12.md"
 NIGHTS_SHA256 = "20834898ff8d3060fda5bfa5e63d64e5eda67f65060c4366bb7af658eb07bf74"
@@ -73,6 +71,7 @@ CODE = (
     "src/data/oximetry.py",
     "src/data/nsrr_signals.py",
     "src/data/nsrr_channels.py",
+    "src/single_pass.py",
 )
 
 
@@ -209,21 +208,18 @@ def main() -> None:
     if args.precheck_only:
         return
     state = {
-        "state": "started",
         "plan_sha256": file_sha256(PLAN),
         "nights_sha256": NIGHTS_SHA256,
         "code_commit": checked["environment"]["code_commit"],
     }
-    with MARKER.open("x", encoding="utf-8", newline="\n") as handle:
-        json.dump(state, handle)
-    try:
+    with single_pass(MARKER, state, OUT):
         tables = {
             group: group_table(subjects, group.split("_")[0], args.data, checked["official"][group.split("_")[0]])
             for group, subjects in checked["kept"].items()
         }
         report = {
             "kind": "wearable_odi_feasibility",
-            **{k: v for k, v in state.items() if k != "state"},
+            **state,
             "scenarios": {k: None if s is None else vars(s) for k, s in SCENARIOS.items()},
             "nights": counts,
             **summarize(tables),
@@ -237,10 +233,6 @@ def main() -> None:
         )
         report["private_sha256"] = file_sha256(PRIVATE)
         write_json_atomic(OUT, report)
-    except BaseException as exc:
-        write_json_atomic(MARKER, state | {"state": "failed", "error": type(exc).__name__})
-        raise
-    write_json_atomic(MARKER, state | {"state": "completed", "report_sha256": file_sha256(OUT)})
     for group in TESTS:
         r = report[group][PRIMARY]
         print(

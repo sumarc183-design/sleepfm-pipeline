@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (11 décembre 2026)
+- Protocole de passage unique (marqueur, état Git, sorties privées) regroupé dans `src/single_pass.py` et
+  testé ; il était recopié dans cinq scripts d'évaluation. Aucun calcul ni résultat modifié.
+
 ### Ajouté (10 décembre 2026)
 - Note J60 (`docs/NOTE_J60.md`), livrée en avance : comparaison SleepFM / OSF sur PhysioNet 2018,
   MESA et SHHS-1, sans nouveau calcul ; lien depuis la feuille de route.

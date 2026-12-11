@@ -38,17 +38,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.embed_nsrr import subject_list  # noqa: E402
 from scripts.evaluate_nsrr_ahi import (  # noqa: E402
     APPROVED_SUBJECTS,
-    MARKER_DIR,
     MIN_NIGHTS_PER_CLASS,
     SUCCESS_LOWER_BOUND,
     annotation_problems,
     clopper_pearson,
     constant_channels,
-    ignored_by_git,
     load_frozen,
     official_reference,
     subject_number,
-    uncommitted,
 )
 from scripts.evaluate_shhs1_rule import (  # noqa: E402
     OFFICIAL_COLUMNS,
@@ -66,6 +63,7 @@ from scripts.evaluate_shhs1_rule import (  # noqa: E402
 from src.data.ahi import AHI_CUTOFF, bootstrap_draws, percentile_ci  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
+from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "docs/plans/Plan seuil recalibré et ODI IAH SHHS-1 01-12.md"
@@ -88,6 +86,7 @@ CODE = (
     "scripts/evaluate_nsrr_ahi.py",
     "src/data/ahi.py",
     "src/data/nsrr_annotations.py",
+    "src/single_pass.py",
 )
 
 
@@ -462,21 +461,13 @@ def run(args) -> dict:
     checked = precheck(args)
     marker = checked["marker"]
     state = {
-        "state": "started",
         "cohort": "shhs1",
         "sample_sha256": checked["sample_sha"],
         "rule_sha256": args.expected_rule_sha,
         "plan_sha256": file_sha256(PLAN),
     }
-    marker.parent.mkdir(parents=True, exist_ok=True)
-    with marker.open("x", encoding="utf-8", newline="\n") as handle:
-        json.dump(state, handle)
-    try:
+    with single_pass(marker, state, checked["outputs"]["json"]):
         report = evaluate(args, checked)
-    except BaseException as exc:
-        write_json_atomic(marker, state | {"state": "failed", "error": type(exc).__name__})
-        raise
-    write_json_atomic(marker, state | {"state": "completed", "report_sha256": file_sha256(checked["outputs"]["json"])})
     return report
 
 

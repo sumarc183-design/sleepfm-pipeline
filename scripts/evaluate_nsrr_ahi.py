@@ -29,7 +29,6 @@ import argparse
 import csv
 import json
 import re
-import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -50,6 +49,7 @@ from src.data.nsrr_cache import EPOCH_S, check_cache  # noqa: E402
 from src.data.psg_audio_annotations import parse_rml  # noqa: E402
 from src.data.ucddb_annotations import parse_ucddb  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
+from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN_AHI_SHA256 = "eda69eb95c167a1df729b4c728e744ef0275a4ec725b7ace2727f40954bd2990"
@@ -72,6 +72,7 @@ CODE = tuple(
             "scripts/download_psg_audio.py",
             "scripts/check_psg_audio_headers.py",
             "scripts/reject_psg_audio_nights.py",
+            "src/single_pass.py",
             *PREPARATION_CODE,
         }
     )
@@ -100,7 +101,6 @@ DESCRIPTIVE_COHORTS = frozenset({"ucddb"})
 OFFICIAL_COLUMNS = ("ahi_a0h3", "ahi_a0h4")
 # Politique fixée avant le passage : annotations dépassant la fin du signal de plus d'une époque = nuit exclue.
 XML_OVERRUN_TOLERANCE_S = EPOCH_S
-MARKER_DIR = ROOT / "results/nsrr_runs"
 
 
 def load_frozen(ahi_json: Path, baseline: Path, comparison: Path, expected_sha: str = FROZEN_AHI_SHA256) -> dict:
@@ -173,30 +173,6 @@ def check_embeddings(folder: Path, cohort: str, frozen: dict, subjects_path: Pat
     for subject in done:
         records[subject] = check_cache(folder, subject, MODELS)
     return {"subjects": subjects, "list_sha": list_sha, "done": done, "rejected": rejected, "records": records}
-
-
-def uncommitted(paths) -> list[str]:
-    """Fichiers modifiés ou non suivis par git parmi `paths` (tout si git est indisponible)."""
-    try:
-        out = subprocess.run(
-            ["git", "status", "--porcelain", "-z", "--", *map(str, paths)], cwd=ROOT, capture_output=True, text=True
-        )
-    except OSError:
-        return [str(p) for p in paths]
-    if out.returncode != 0:
-        return [str(p) for p in paths]
-    return [entry[3:] for entry in out.stdout.split("\0") if entry.strip()]
-
-
-def ignored_by_git(path: Path) -> bool:
-    """Vrai si `path` est hors du dépôt ou ignoré par Git : les exports par sujet n'y sont jamais proposés."""
-    resolved = path.resolve()
-    if not resolved.is_relative_to(ROOT):
-        return True
-    result = subprocess.run(
-        ["git", "check-ignore", "-q", "--no-index", str(resolved.relative_to(ROOT))], cwd=ROOT, capture_output=True
-    )
-    return result.returncode == 0
 
 
 PSG_AUDIO_EVIDENCE = ("download_log.json", "source_header_check.json")
@@ -564,24 +540,14 @@ def run(args) -> dict:
     checked = precheck(args)
     marker = checked["marker"]
     state = {
-        "state": "started",
         "cohort": args.cohort,
         "out": str(args.out),
         "subjects_sha256": checked["extraction"]["list_sha"],
         "frozen_ahi_sha256": args.expected_sha,
         "plan_sha256": file_sha256(args.plan),
     }
-    marker.parent.mkdir(parents=True, exist_ok=True)
-    with marker.open("x", encoding="utf-8", newline="\n") as handle:  # échoue si un autre passage l'a créé entre-temps
-        json.dump(state, handle)
-    try:
+    with single_pass(marker, state, checked["outputs"]["json"]):
         report = evaluate(args, checked)
-    except BaseException as exc:
-        # Registre publiable (audit du 23-11, constat 7) : le type d'erreur seulement ; le message, qui
-        # peut nommer une nuit ou un chemin, reste dans la sortie de la commande.
-        write_json_atomic(marker, state | {"state": "failed", "error": type(exc).__name__})
-        raise
-    write_json_atomic(marker, state | {"state": "completed", "report_sha256": file_sha256(checked["outputs"]["json"])})
     return report
 
 

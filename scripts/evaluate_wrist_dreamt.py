@@ -26,7 +26,6 @@ from scipy.stats import spearmanr
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.evaluate_nsrr_ahi import MARKER_DIR, ignored_by_git, uncommitted  # noqa: E402
 from scripts.evaluate_shhs1_recalibrated import auc_or_none, best_threshold, fmt, judge  # noqa: E402
 from src.data.ahi import AHI_CUTOFF  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
@@ -38,6 +37,7 @@ from src.data.wrist_respiration import (  # noqa: E402
     respiratory_amplitude,
 )
 from src.models.probe_export import run_environment  # noqa: E402
+from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
 PLAN = ROOT / "docs/plans/Plan étude de faisabilité objet connecté apnée 07-12.md"
 MARKER = MARKER_DIR / "faisabilite_dreamt_10-12.json"
@@ -54,6 +54,7 @@ CODE = (
     "scripts/evaluate_shhs1_recalibrated.py",
     "src/data/ahi.py",
     "src/data/wrist_respiration.py",
+    "src/single_pass.py",
 )
 
 
@@ -177,10 +178,8 @@ def main() -> None:
     print("Précontrôle réussi :", json.dumps({"lectures": counts, "exclus": checked["excluded"]}, ensure_ascii=False))
     if args.precheck_only:
         return
-    state = {"state": "started", "plan_sha256": file_sha256(PLAN), "code_commit": checked["environment"]["code_commit"]}
-    with MARKER.open("x", encoding="utf-8", newline="\n") as handle:
-        json.dump(state, handle)
-    try:
+    state = {"plan_sha256": file_sha256(PLAN), "code_commit": checked["environment"]["code_commit"]}
+    with single_pass(MARKER, state, OUT):
         subjects = checked["candidates"]["secondaire_2h"]  # contient la lecture principale
         rows = [{"sid": s, "ahi": ahi[s], **night_scores(checked["files"][s])} for s in subjects]
         table = {key: np.array([row[key] for row in rows]) for key in rows[0]}
@@ -196,7 +195,7 @@ def main() -> None:
             readings[name] = describe(table, kept)
         report = {
             "kind": "wrist_accelerometer_feasibility_dreamt",
-            **{k: v for k, v in state.items() if k != "state"},
+            **state,
             "dataset": "DREAMT 2.2.0 (PhysioNet, DOI 10.13026/3f7y-2d80)",
             "nights": nights,
             "excluded_before": checked["excluded"],
@@ -208,10 +207,6 @@ def main() -> None:
         np.savez_compressed(PRIVATE, **table)
         report["private_sha256"] = file_sha256(PRIVATE)
         write_json_atomic(OUT, report)
-    except BaseException as exc:
-        write_json_atomic(MARKER, state | {"state": "failed", "error": type(exc).__name__})
-        raise
-    write_json_atomic(MARKER, state | {"state": "completed", "report_sha256": file_sha256(OUT)})
     for name, reading in readings.items():
         r = reading["indice_sommeil"]
         print(
