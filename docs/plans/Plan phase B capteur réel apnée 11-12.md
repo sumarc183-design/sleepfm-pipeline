@@ -17,7 +17,7 @@ dans la question 2.
 1. **Erreur du capteur.** L'erreur réelle ressemble-t-elle à celle simulée en phase A (3,5 % au total,
    dont 2,87 % d'erreur lente corrélée sur 60 s, 32 % de pertes) ?
 2. **Dépistage.** L'ODI du capteur repère-t-il un IAH ≥ 15, avec le critère du projet (bornes basses des
-   IC 95 % de la sensibilité et de la spécificité au-dessus de 60 %) ?
+   IC 95 % de la sensibilité et de la spécificité strictement au-dessus de 60 %) ?
 
 La question 1 peut être traitée avec une cinquantaine de nuits ; la question 2 en demande bien plus.
 
@@ -41,20 +41,24 @@ passe le critère, selon la valeur réelle de sa sensibilité ou de sa spécific
 | 200 | 67 % | 41 % | 84 % | > 99 % | > 99 % | > 99 % |
 | 300 | 66 % | 57 % | 95 % | > 99 % | > 99 % | > 99 % |
 
-Au bras, où l'étude du CSEM trouve une AUC de 0,92, 80 nuits par classe devraient suffire. Au poignet, viser
-au moins 200 nuits par classe : avec la spécificité simulée de la montre (66 %), **même 300 nuits par classe
-échoueraient près d'une fois sur deux** : un échec ne voudrait pas dire que le capteur fait moins bien que
-la simulation.
+Au poignet, viser au moins 200 nuits par classe. Avec la spécificité simulée de la montre (66 %), **même
+300 nuits par classe échoueraient près d'une fois sur deux** : un échec ne voudrait pas dire que le capteur
+fait moins bien que la simulation. Au bras, la spécificité publiée par le CSEM est de 70 % au seuil qu'il a
+choisi : à cette valeur, 80 nuits ne suffiraient qu'une fois sur deux environ. Un seuil plus équilibré
+ferait mieux, mais on ne le connaît pas d'avance : viser aussi 200 nuits par classe.
 
 ## Données possibles
 
 | Source | Effectif publié | Capteur | Attendu |
 |---|---|---|---|
 | Samsung Medical Center ([Nat Sci Sleep 2025](https://www.dovepress.com/aienhanced-smartwatch-ahi-estimation-and-aiscored-polysomnography-for--peer-reviewed-fulltext-article-NSS)) | 90 enregistrés, 53 analysés | Montre, poignet | Description |
-| CSEM ([arXiv 2507.08399](https://arxiv.org/abs/2507.08399)) | 170 | Prototype, poignet et bras | Description ou verdict selon les classes |
+| CSEM ([arXiv 2507.08399](https://arxiv.org/abs/2507.08399)) | 170 | Prototype, poignet et bras | **Description** : 57 patients seulement ont un IAH ≤ 15 |
 
 Demander **les 90 nuits** de la première : les 53 analysées ont au moins 3 h de signal de montre
 valide, et ne garder qu'elles cacherait les échecs de mesure.
+
+Les 170 patients du CSEM font partie d'une campagne de 700 (même article). Un verdict n'est envisageable que
+sur cette campagne : demander d'abord le nombre de nuits par classe et par emplacement, sans aucune mesure.
 
 **Ce qu'on sait déjà.** Ces articles ont été lus avant d'écrire ce plan. CSEM : au poignet, AUC 0,76,
 sensibilité 82 %, spécificité 58 % ; au bras, 0,92, 96 % et 70 %. Montre : sensibilité 92 %, spécificité
@@ -84,6 +88,8 @@ pigmentation de la peau.
 - Une nuit par patient, la première. IAH de polysomnographie coté par un humain obligatoire.
 - Au moins **4 h de SpO2 valide du capteur** après ses propres rejets. En phase A, les 4 h se comptaient
   avant les pertes simulées : la règle est plus sévère ici.
+- Une seconde est valide si une valeur a été mesurée ou maintenue (10 s au plus, voir question 1) ; une perte
+  plus longue coupe la désaturation en cours, comme en phase A.
 - Les nuits écartées sont comptées par raison et par classe d'IAH. On publie aussi la part des nuits
   mesurables : une montre qui échoue sur une nuit sur trois est un résultat.
 - Secondaire : mêmes calculs avec au moins 2 h.
@@ -126,15 +132,17 @@ publie la médiane entre nuits, avec un IC 95 % par bootstrap des nuits (1 000 t
 - **Indice** : ODI automatique de la phase A, inchangé (baisse d'au moins 3 points pendant au moins 10 s,
   par heure de signal valide).
 - **Emplacement principal** : bras ou doigt si l'équipe l'a mesuré (le bras d'abord s'il y a les deux), sinon
-  poignet. Le poignet est **toujours publié** à côté, même mauvais. Un verdict par source, sans regrouper
+  poignet. Le doigt ne compte que pour un capteur porté (bague) : l'oxymètre au doigt de la
+  polysomnographie, comme chez le CSEM, est la référence. Le poignet est **toujours publié** à côté, même mauvais. Un verdict par source, sans regrouper
   les équipes.
 - **Seuil principal : appris sur ce capteur, en deux plis croisés** (méthode du scénario C). Deux moitiés
   tirées au hasard (graine 42), stratifiées par classe ; le seuil appris sur l'une (celui qui maximise la
   moyenne de la sensibilité et de la spécificité, à égalité le plus bas) s'applique à l'autre, et
   inversement. Chaque nuit est lue une fois, avec un seuil appris sans elle.
 - **Verdict** : fonction `judge` de `src/evaluation.py` (bootstrap des nuits, 1 000 tirages, graine 42),
-  selon l'effectif ci-dessus. Les IC tiennent les deux seuils pour fixés et sous-estiment un peu
-  l'incertitude.
+  selon l'effectif ci-dessus. Les IC tiennent les deux seuils pour fixés : ils sont conditionnels à ces
+  seuils et sous-estiment un peu l'incertitude. Si une moitié n'a pas les deux classes, le résultat est
+  « non calculable ».
 - **Comparaison, descriptive : seuil de la phase A sans réapprentissage**, repris de
   `results/faisabilite_odi.json` : poignet 33,58631024314787 (A2) ; bague ou bras 29,334216628022524 (A1).
   C'était le critère du 7 décembre ; il est publié dans tous les cas.
@@ -159,8 +167,9 @@ Question 1, sur la médiane de l'erreur lente au poignet :
 | IC contenant 2,87 % | Compatible avec la simulation |
 | IC entièrement au-dessus de 2,87 % | La simulation était trop optimiste : la note de faisabilité est corrigée |
 
-Contre-épreuve : si l'IC de l'écart d'AUC exclut 0, le modèle d'erreur est jugé insuffisant, et la phase A
-n'est plus citée comme estimation de ce que ferait une montre.
+Contre-épreuve : les paramètres d'erreur sont mesurés et testés sur les mêmes nuits, c'est donc une description
+et non une validation de la simulation. Si l'IC de l'écart d'AUC exclut 0, la note de faisabilité le signale
+et ne cite plus la phase A seule comme estimation de ce que ferait une montre.
 
 Question 2 :
 
@@ -168,11 +177,12 @@ Question 2 :
 |---|---|
 | Réussi (80 nuits ou plus par classe) | La piste est soutenue pour cet emplacement et ce capteur, après réglage du seuil ; à confirmer sur d'autres nuits |
 | Réussi, et le seuil de la phase A passe aussi | Elle est soutenue même sans réglage |
-| Échoué au bras ou au doigt | L'oxymétrie portée n'est pas soutenue avec ce capteur ; l'oxymètre de laboratoire reste la référence |
-| Échoué au poignet, seul emplacement mesuré | Le poignet n'est pas soutenu ; la piste passe au bras ou au doigt |
+| Critère non atteint au bras ou au doigt | L'oxymétrie portée n'est pas soutenue avec ce capteur ; l'oxymètre de laboratoire reste la référence |
+| Critère non atteint au poignet, seul emplacement mesuré | Le poignet n'est pas soutenu ; la piste passe au bras ou au doigt |
 | Sans verdict (moins de 80 nuits dans une classe) | Chiffres publiés avec leurs intervalles ; aucune décision produit |
 
-Un verdict obtenu au bras ou au doigt ne dit rien de la montre.
+Un verdict obtenu au bras ou au doigt ne dit rien de la montre. « Non atteint » veut dire que la borne basse ne
+dépasse pas 60 % : cela peut venir du capteur ou d'un effectif trop faible, et on publie toujours l'intervalle.
 
 ## Déroulement
 
