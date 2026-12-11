@@ -139,6 +139,9 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
     PhysioNet (25 novembre, descriptif, réponses surtout « incertain »).
   - Un simple index de désaturation (ODI 3 %) classe les nuits MESA bien mieux qu'OSF (AUC 0,98), en
     partie parce que la référence `ahi_a0h3` repose sur ces désaturations ; OSF ne voit pas la SpO2.
+  - Les deux études d'objet connecté ([note 1.1](NOTE_FAISABILITE_1.1.md)) n'utilisent ni SleepFM ni OSF :
+    ODI d'une SpO2 de montre simulée (critère atteint sur SHHS-1) et accéléromètre du poignet (DREAMT,
+    signal faible, descriptif). Aucune n'est un essai d'appareil.
   - Aucune règle n'est confirmée d'une cohorte à l'autre ; le seuil recalé ne vaut que dans SHHS-1. Pas
     d'usage clinique.
 

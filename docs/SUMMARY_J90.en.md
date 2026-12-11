@@ -3,7 +3,7 @@
 English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). **J90
 results completed ahead of schedule**: the J90 deadline remains 30 January 2027, and the last planned
 J90 computation finished on 7 December 2026. Version of this summary: 9 December 2026, published in
-release 1.0.0 of 10 December 2026. Detailed figures: [RESULTATS.md](RESULTATS.md).
+release 1.0.0 of 10 December 2026; last section updated on 11 December 2026. Detailed figures: [RESULTATS.md](RESULTATS.md).
 
 ## Question
 
@@ -59,9 +59,12 @@ acknowledgements: [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
 Does the ODI keep its performance when SpO2 comes from a ring or a watch? Polysomnography SpO2 is
 degraded according to published sensor errors (watch, primary criterion: 3.5 % RMS error, 32 % of the
-night lost), with a threshold learned on 400 SHHS-1 nights, a verdict on 679 SHHS-1 nights and a
-an exploratory transfer to 500 MESA nights (SHHS-1 test nights reused from the 2 December ODI analysis;
-MESA nights already used in earlier apnea analyses). Phase A was run on 9 December 2026; its result
-depends on the simulation assumptions and will be reported in release 1.1. A wrist-accelerometer scenario (no SpO2) is described on DREAMT. No
+night lost), with a threshold learned on 400 SHHS-1 nights, a verdict on 679 SHHS-1 nights and an
+exploratory transfer to 500 MESA nights (SHHS-1 test nights reused from the 2 December ODI analysis;
+MESA nights already used in earlier apnea analyses). Phase A was run on 9 December 2026 and
+published in release 1.1.0 ([note in French](NOTE_FAISABILITE_1.1.md)): the simulated watch meets the
+criterion on SHHS-1 (sensitivity 85 %, specificity 66 %) and reaches 78 % and 82 % on MESA
+(exploratory); the result depends on the simulation assumptions. A wrist accelerometer alone (DREAMT,
+80 nights, no SpO2) gives a weak, descriptive signal (62 %, 59 %, AUC 0.76). No
 public dataset pairs consumer-watch SpO2 with same-night polysomnography: real-device validation needs
 a partner.

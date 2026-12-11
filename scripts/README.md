@@ -30,7 +30,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `compare_embedding_caches.py` | Compare deux dossiers d'embeddings sur leurs sujets communs |
 | `check_osf_checkpoint.py`, `check_osf_input.py` | Contrôles du checkpoint et des entrées OSF |
 
-## Stadification (PhysioNet 2018)
+## Stadification (PhysioNet 2018, MESA, SHHS-1)
 
 | Script | Rôle |
 |---|---|
@@ -39,9 +39,12 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `compare_weighted_sequence.py`, `compare_test_nights.py` | Variantes de sonde, nuits de test difficiles |
 | `analyse_errors.py`, `eeg_spectra_by_group.py`, `embedding_block_variance.py` | Analyses d'erreurs et descriptives |
 | `compare_osf_sleepfm.py` | Comparaison exploratoire SleepFM / OSF |
+| `compare_staging_mesa.py`, `compare_staging_shhs1.py` | Comparaison SleepFM / OSF sur MESA et SHHS-1, un seul passage chacune |
+| `staging_learning_curve_mesa.py` | Nombre de nuits annotées pour réapprendre la sonde (MESA) |
 | `predict_night.py`, `predict_raw_night.py` | Prédiction d'une nuit (annotée ou brute) avec des sondes exportées |
 | `evaluate_raw_grid.py`, `evaluate_grid_transitions.py`, `analyse_stage_boundaries.py` | Évaluation sur PSG brute |
 | `consolidate_results.py` | Tableau consolidé des métriques déjà enregistrées |
+| `export_strict_json.py` | Copies des archives JSON lisibles par un lecteur strict |
 | `demo_night.py` | Page HTML d'une nuit de test |
 
 ## Respiration et apnée
@@ -50,6 +53,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 |---|---|
 | `respiratory_baseline.py`, `compare_respiratory_osf.py` | Sondes respiratoires SleepFM et OSF |
 | `evaluate_respiratory_thresholds.py`, `analyse_threshold_stability.py` | Seuils choisis sur validation, stabilité |
+| `respiratory_partition_variability.py` | Variabilité de l'écart OSF / SleepFM selon les nuits de validation |
 | `evaluate_respiratory_events.py`, `analyse_respiratory_runs.py`, `analyse_respiratory_errors.py` | Événements, séquences, erreurs |
 | `respiratory_amplitude_physionet2018.py`, `robustness_sleepfm_channels.py` | Amplitude des voies, robustesse aux canaux |
 | `estimate_respiratory_ahi.py` | IAH ≥ 15 par nuit sur PhysioNet (règle figée) |
@@ -61,6 +65,9 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | Script | Rôle |
 |---|---|
 | `evaluate_nsrr_ahi.py` | Confirmation de l'IAH ≥ 15 (MESA, SHHS-1, UCDDB, PSG-Audio), un seul passage |
+| `fit_mesa_ahi_rule.py`, `evaluate_shhs1_rule.py` | Règle d'IAH réapprise sur MESA, puis confirmée sur SHHS-1 (un seul passage) |
+| `evaluate_shhs1_recalibrated.py` | Seuil recalé et ODI sur 800 nuits SHHS-1 jamais vues, un seul passage |
 | `evaluate_wearable_odi.py` | ODI automatique et SpO2 dégradée type objet connecté contre l'IAH ≥ 15, un seul passage |
+| `evaluate_wrist_dreamt.py` | Accéléromètre du poignet (DREAMT) contre l'IAH ≥ 15, un seul passage, descriptif |
 | `after_extraction.py` | Une commande : couverture, statut, précontrôle, puis évaluation et rapport sur demande |
 | `report_ahi.py` | Rapport Markdown agrégé d'une évaluation |

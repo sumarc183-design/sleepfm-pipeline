@@ -33,7 +33,9 @@ passage ; les échecs sont publiés comme les succès.
 > learned on PhysioNet fails on MESA, and a rule re-learned on MESA fails on SHHS-1 (1,349 nights:
 > sensitivity 22%, specificity 96%; AUC 0.75, no better than age, sex and BMI). Recalibrated within
 > SHHS-1, the threshold passes on 800 unseen nights, but the embeddings add nothing demonstrable to
-> oximetry (ODI) alone. Documentation is in French; a partner sheet in English is in
+> oximetry (ODI) alone. In a simulation of a watch's SpO2 sensor, the ODI still meets the criterion
+> (SHHS-1: 85% and 66%), while a wrist accelerometer alone gives a weak, descriptive signal (DREAMT, 80
+> nights, AUC 0.76); neither is a device test. Documentation is in French; a partner sheet in English is in
 > [docs/PARTNERS.md](docs/PARTNERS.md).
 
 ```mermaid
@@ -96,14 +98,17 @@ OSF et 0,40 avec SleepFM. [Détail](docs/RESULTATS.md#confirmation-sur-shhs-1-3-
 | **SHHS-1, 1 349 nuits (passage unique) : la règle réapprise échoue** (sensibilité 22 %, spécificité 96 %, AUC 0,75, comme la démographie seule) | [Résultats](docs/RESULTATS.md#confirmation-sur-shhs-1-1er-décembre-2026--échec-au-critère) |
 | **SHHS-1, 800 nuits jamais vues (passage unique) : seuil recalé réussi** (72 % / 68 %) ; embeddings et ODI 93 % / 92 %, **sans gain démontré sur l'ODI seul** | [Résultats](docs/RESULTATS.md#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026) |
 | PSG-Audio, 284 nuits (passage unique) : **non concluant**, 10 nuits négatives seulement (sensibilité 73 %, AUC 0,93) | [Résultats](docs/RESULTATS.md) |
+| **Montre simulée** (SpO2 de PSG dégradée, ODI) : critère atteint sur SHHS-1 (sensibilité 85 %, spécificité 66 %) ; 78 % et 82 % sur MESA, transfert exploratoire. Verdict sous les hypothèses de simulation | [Phase A](docs/RESULTATS.md#faisabilité-objet-connecté-phase-a--odi-dune-spo2-de-bague-ou-de-montre-9-décembre-2026) |
+| **Accéléromètre du poignet seul** (DREAMT, 80 nuits) : signal faible, descriptif (sensibilité 62 %, spécificité 59 %, AUC 0,76) | [Scénario C](docs/RESULTATS.md#faisabilité-objet-connecté-scénario-c--accéléromètre-du-poignet-sur-dreamt-10-décembre-2026) |
 
 ## État du projet
 
 | Jalon | Échéance | État |
 |---|---|---|
 | J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
-| J60, comparaison | 31 décembre 2026 | Fait : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) ; sur MESA, sondes apprises sur la cohorte, aucune différence démontrée (κ 0,772 SleepFM, 0,766 OSF) ; environ 800 nuits annotées pour réapprendre la sonde (repère descriptif MESA) |
-| J90, différenciation | 30 janvier 2027 | En cours : tâche choisie (apnée) ; UCDDB descriptif ; MESA : règle PhysioNet en échec ; SHHS-1 : règle réapprise sur MESA en échec (1 349 nuits évaluées) ; seuil recalé réussi sur 800 nuits jamais vues, sans gain démontré des embeddings sur l'ODI (2 décembre) ; J90 centré sur la stadification ; PSG-Audio **non concluant** (284 nuits, 10 négatives) |
+| J60, comparaison | 31 décembre 2026 | Livré le 10 décembre ([note J60](docs/NOTE_J60.md)) : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) et SHHS-1 (externe exposé) ; aucune différence démontrée sur MESA |
+| J90, différenciation | 30 janvier 2027 | Livré le 10 décembre, version 1.0.0 ([note J90](docs/NOTE_SYNTHESE_J90.md)) : OSF recommandé pour la stadification, sonde réapprise par centre ; l'apnée passe par l'oxymétrie |
+| Faisabilité objet connecté | décembre 2026 | Version 1.1.0 ([note](docs/NOTE_FAISABILITE_1.1.md)) : phase A (SpO2 simulée) et scénario C (accéléromètre) faits ; phase B en attente de vrais enregistrements au poignet |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
@@ -187,6 +192,7 @@ NSRR : [docs/ACKNOWLEDGEMENTS.md](docs/ACKNOWLEDGEMENTS.md).
 run_baseline.py   point d'entrée : split par sujet -> extraction -> embeddings -> sondes -> évaluation
 src/data/         lecture et découpage des PSG en époques
 src/models/       encodeurs SleepFM, sondes (logistique, MLP, XGBoost, BiGRU), backbone OSF
+src/evaluation.py, src/single_pass.py   critères de verdict et garde-fous du passage unique
 scripts/          téléchargement, analyses, confirmation, prédiction, générateur de données synthétiques
 notebooks/        notebook Google Colab / Kaggle
 tests/            tests unitaires, bout-en-bout synthétique, données réelles
@@ -202,6 +208,7 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 | [RESULTATS.md](docs/RESULTATS.md) | Tous les résultats, comparaison à l'article, limites ; comptes rendus datés dans [docs/resultats/](docs/resultats/) |
 | [GUIDE.md](docs/GUIDE.md) | Installation, modes d'exécution, sondes, tests, pièges connus |
 | [MODEL_CARD.md](docs/MODEL_CARD.md) | Usage prévu, données, métriques, limites |
+| [NOTE_J60.md](docs/NOTE_J60.md), [NOTE_SYNTHESE_J90.md](docs/NOTE_SYNTHESE_J90.md), [NOTE_FAISABILITE_1.1.md](docs/NOTE_FAISABILITE_1.1.md) | Notes de synthèse : comparaison, bilan J90 ([résumé anglais](docs/SUMMARY_J90.en.md)), objet connecté |
 | [PROTOCOLE_CONFIRMATION.md](docs/PROTOCOLE_CONFIRMATION.md) | Protocole et résultat de la confirmation sur les 494 sujets réservés |
 | [ROADMAP.md](docs/ROADMAP.md) | Jalons J30 / J60 / J90 |
 | [DATA_ACCESS.md](docs/DATA_ACCESS.md) | Accès NSRR (MESA, SHHS) |

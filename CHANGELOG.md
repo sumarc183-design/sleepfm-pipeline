@@ -10,6 +10,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   testé ; il était recopié dans cinq scripts d'évaluation. Aucun calcul ni résultat modifié.
 - Critères d'évaluation (seuil appris, intervalles, verdict) regroupés dans `src/evaluation.py` ; les scripts
   de faisabilité ne dépendent plus de ceux de SHHS-1. Chiffres publiés retrouvés à l'identique.
+- README, cartes du modèle, résumé anglais et index des scripts mis à jour avec la note J60 et la version 1.1.0.
 
 ### Ajouté (10 décembre 2026)
 - Note J60 (`docs/NOTE_J60.md`), livrée en avance : comparaison SleepFM / OSF sur PhysioNet 2018,

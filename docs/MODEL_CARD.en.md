@@ -1,6 +1,6 @@
 # Model card â€” SleepFM Pipeline
 
-*English version of [MODEL_CARD.md](MODEL_CARD.md), as of 3 December 2026. The linked documents are in
+*English version of [MODEL_CARD.md](MODEL_CARD.md), as of 11 December 2026. The linked documents are in
 French.* Format inspired by *Model Cards* (Mitchell et al., 2019).
 
 ## Description
@@ -126,6 +126,9 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, Î
     (25 November, descriptive, mostly "uncertain" answers).
   - A simple desaturation index (ODI 3 %) ranks MESA nights much better than OSF (AUC 0.98), partly
     because the `ahi_a0h3` reference relies on those desaturations; OSF does not see SpO2.
+  - The two wearable studies ([note 1.1, in French](NOTE_FAISABILITE_1.1.md)) use neither SleepFM nor OSF:
+    ODI from a simulated watch SpO2 (criterion met on SHHS-1) and wrist accelerometer (DREAMT, weak,
+    descriptive signal). Neither is a device test.
   - No rule is confirmed from one cohort to another; the recalibrated threshold only holds within
     SHHS-1. No clinical use.
 
