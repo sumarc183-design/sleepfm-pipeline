@@ -26,7 +26,6 @@ from scipy.stats import spearmanr
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.evaluate_shhs1_recalibrated import auc_or_none, best_threshold, fmt, judge  # noqa: E402
 from src.data.ahi import AHI_CUTOFF  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.wrist_respiration import (  # noqa: E402
@@ -36,6 +35,7 @@ from src.data.wrist_respiration import (  # noqa: E402
     from_dreamt_64hz,
     respiratory_amplitude,
 )
+from src.evaluation import auc_or_none, best_threshold, fmt, judge  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
 from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
@@ -50,10 +50,10 @@ SCORES = ("indice_sommeil", "indice_signal")
 COLUMNS = ("ACC_X", "ACC_Y", "ACC_Z", "Sleep_Stage")
 CODE = (
     "scripts/evaluate_wrist_dreamt.py",
-    "scripts/evaluate_nsrr_ahi.py",
-    "scripts/evaluate_shhs1_recalibrated.py",
     "src/data/ahi.py",
+    "src/data/ahi_secondary.py",
     "src/data/wrist_respiration.py",
+    "src/evaluation.py",
     "src/single_pass.py",
 )
 

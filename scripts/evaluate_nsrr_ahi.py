@@ -48,15 +48,14 @@ from src.data.nsrr_annotations import parse_nsrr_xml, reference_ahi_nsrr  # noqa
 from src.data.nsrr_cache import EPOCH_S, check_cache  # noqa: E402
 from src.data.psg_audio_annotations import parse_rml  # noqa: E402
 from src.data.ucddb_annotations import parse_ucddb  # noqa: E402
+from src.evaluation import MIN_NIGHTS_PER_CLASS, SUCCESS_LOWER_BOUND, class_verdict  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
 from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN_AHI_SHA256 = "eda69eb95c167a1df729b4c728e744ef0275a4ec725b7ace2727f40954bd2990"
 RESPIRATORY_RULE = "physionet_median_v2"  # 16 novembre : recentrage ajouté (défaut trouvé sur UCDDB)
-SUCCESS_LOWER_BOUND = 0.60
-# Décisions du tuteur du 18 novembre (plan, dernière section), fixées avant tout passage NSRR ou PSG-Audio.
-MIN_NIGHTS_PER_CLASS = 80  # en dessous : « non concluant (effectif insuffisant) » pour la classe concernée
+# Décision du tuteur du 18 novembre (plan, dernière section), fixée avant tout passage NSRR ou PSG-Audio.
 JUDGED_MODELS = ("osf",)  # SleepFM inutilisable avec la respiration à basse fréquence : publié, non jugé
 PLAN = ROOT / "docs/plans/Plan confirmation IAH NSRR SleepFM OSF 13-11.md"
 CODE = tuple(
@@ -72,6 +71,7 @@ CODE = tuple(
             "scripts/download_psg_audio.py",
             "scripts/check_psg_audio_headers.py",
             "scripts/reject_psg_audio_nights.py",
+            "src/evaluation.py",
             "src/single_pass.py",
             *PREPARATION_CODE,
         }
@@ -350,12 +350,6 @@ def exact_intervals(results: dict) -> dict:
             "specificity": clopper_pearson(c["true_negative"], c["true_negative"] + c["false_positive"]),
         }
     return out
-
-
-def class_verdict(lower: float | None, nights: int) -> str:
-    if nights < MIN_NIGHTS_PER_CLASS:
-        return "non concluant (effectif insuffisant)"
-    return "réussi" if lower is not None and lower > SUCCESS_LOWER_BOUND else "échoué"
 
 
 def criterion(uncertainty: dict, positives: int, negatives: int) -> dict:

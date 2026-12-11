@@ -26,11 +26,11 @@ from scripts.evaluate_nsrr_ahi import (  # noqa: E402
     official_reference,
     subject_number,
 )
-from scripts.evaluate_shhs1_recalibrated import auc_or_none, best_threshold, fmt, judge  # noqa: E402
 from scripts.extract_spo2_nsrr import NIGHTS  # noqa: E402
 from src.data.ahi import AHI_CUTOFF, severity  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.oximetry import Scenario, degrade, odi, to_one_hertz  # noqa: E402
+from src.evaluation import auc_or_none, best_threshold, fmt, judge  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
 from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
@@ -65,12 +65,12 @@ CODE = (
     "scripts/evaluate_wearable_odi.py",
     "scripts/extract_spo2_nsrr.py",
     "scripts/evaluate_nsrr_ahi.py",
-    "scripts/evaluate_shhs1_recalibrated.py",
-    "scripts/evaluate_shhs1_rule.py",
     "src/data/ahi.py",
+    "src/data/ahi_secondary.py",
     "src/data/oximetry.py",
     "src/data/nsrr_signals.py",
     "src/data/nsrr_channels.py",
+    "src/evaluation.py",
     "src/single_pass.py",
 )
 

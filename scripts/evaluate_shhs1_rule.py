@@ -36,12 +36,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.embed_nsrr import expected_contract, subject_list  # noqa: E402
 from scripts.evaluate_nsrr_ahi import (  # noqa: E402
     APPROVED_SUBJECTS,
-    MIN_NIGHTS_PER_CLASS,
     RESPIRATORY_RULE,
-    SUCCESS_LOWER_BOUND,
     XML_OVERRUN_TOLERANCE_S,
     annotation_problems,
-    class_verdict,
     clopper_pearson,
     constant_channels,
     load_frozen,
@@ -54,6 +51,7 @@ from src.data.ahi_secondary import secondary_reading  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.nsrr_annotations import reference_ahi_nsrr  # noqa: E402
 from src.data.nsrr_cache import EPOCH_S, check_cache  # noqa: E402
+from src.evaluation import MIN_NIGHTS_PER_CLASS, SUCCESS_LOWER_BOUND, proportions, verdict  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
 from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
@@ -78,6 +76,7 @@ CODE = (
     "src/data/ahi.py",
     "src/data/ahi_secondary.py",
     "src/data/nsrr_annotations.py",
+    "src/evaluation.py",
     "src/single_pass.py",
 )
 
@@ -202,20 +201,6 @@ def shhs_odi(values: dict) -> float:
     return values["ndes3ph"] / (minutes / 60)
 
 
-def proportions(truth, predicted) -> dict:
-    truth, predicted = np.asarray(truth, bool), np.asarray(predicted, bool)
-    tp, fn = int((predicted & truth).sum()), int((~predicted & truth).sum())
-    tn, fp = int((~predicted & ~truth).sum()), int((predicted & ~truth).sum())
-    return {
-        "true_positive": tp,
-        "false_negative": fn,
-        "true_negative": tn,
-        "false_positive": fp,
-        "sensitivity": tp / (tp + fn) if tp + fn else None,
-        "specificity": tn / (tn + fp) if tn + fp else None,
-    }
-
-
 def bootstrap_primary(truth, estimate, draws) -> dict:
     """IC 95 % par nuit (mêmes tirages pour toutes les mesures) : sensibilité, spécificité, AUC."""
     sens, spec, auc = [], [], []
@@ -232,26 +217,6 @@ def bootstrap_primary(truth, estimate, draws) -> dict:
         "specificity": percentile_ci(spec),
         "auc": percentile_ci(auc),
         "valid_draws": len(sens),
-    }
-
-
-def verdict(ci: dict, positives: int, negatives: int) -> dict:
-    parts = {
-        "sensitivity": class_verdict(ci["sensitivity"][0], positives),
-        "specificity": class_verdict(ci["specificity"][0], negatives),
-    }
-    if "échoué" in parts.values():
-        overall = "échoué"
-    elif all(v == "réussi" for v in parts.values()):
-        overall = "réussi"
-    else:
-        overall = "non concluant (effectif insuffisant)"
-    return {
-        "sensitivity_lower": ci["sensitivity"][0],
-        "specificity_lower": ci["specificity"][0],
-        "by_class": parts,
-        "verdict": overall,
-        "success": overall == "réussi",
     }
 
 

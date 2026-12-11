@@ -31,17 +31,13 @@ from pathlib import Path
 
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.embed_nsrr import subject_list  # noqa: E402
 from scripts.evaluate_nsrr_ahi import (  # noqa: E402
     APPROVED_SUBJECTS,
-    MIN_NIGHTS_PER_CLASS,
-    SUCCESS_LOWER_BOUND,
     annotation_problems,
-    clopper_pearson,
     constant_channels,
     load_frozen,
     official_reference,
@@ -55,13 +51,12 @@ from scripts.evaluate_shhs1_rule import (  # noqa: E402
     csv_columns,
     load_rule,
     night_values,
-    proportions,
     shhs_covariates,
     shhs_odi,
-    verdict,
 )
-from src.data.ahi import AHI_CUTOFF, bootstrap_draws, percentile_ci  # noqa: E402
+from src.data.ahi import AHI_CUTOFF, bootstrap_draws  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
+from src.evaluation import auc_or_none, balanced, best_threshold, fmt, judge, safe_ci, two_classes  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
 from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
@@ -85,26 +80,14 @@ CODE = (
     "scripts/evaluate_shhs1_rule.py",
     "scripts/evaluate_nsrr_ahi.py",
     "src/data/ahi.py",
+    "src/data/ahi_secondary.py",
     "src/data/nsrr_annotations.py",
+    "src/evaluation.py",
     "src/single_pass.py",
 )
 
 
 # --- Ajustement (calibration) -------------------------------------------------------------------
-
-
-def best_threshold(score, truth) -> float:
-    """Seuil (décision `score >= seuil`) qui maximise la moyenne sensibilité-spécificité ; à égalité, le plus bas."""
-    score, truth = np.asarray(score, float), np.asarray(truth, bool)
-    if not (truth.any() and (~truth).any()):
-        raise ValueError("Calibration sans les deux classes")
-    best, chosen = -1.0, None
-    for threshold in np.unique(score):
-        predicted = score >= threshold
-        balanced = (predicted[truth].mean() + (~predicted[~truth]).mean()) / 2
-        if balanced > best + 1e-12:
-            best, chosen = balanced, float(threshold)
-    return chosen
 
 
 def features_b(estimated_ahi, odi) -> np.ndarray:
@@ -221,62 +204,6 @@ def load_recalibrated(path: Path, expected_sha: str | None) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def safe_ci(values) -> list[float] | None:
-    """IC percentile, ou `None` si aucun tirage n'est valide (sous-ensemble vide ou à une seule classe)."""
-    return percentile_ci(values) if len(values) else None
-
-
-def bootstrap_decision(truth, predicted, draws) -> dict:
-    sens, spec = [], []
-    for rows in draws:
-        t, p = truth[rows], predicted[rows]
-        if t.all() or not t.any():
-            continue
-        sens.append(float(p[t].mean()))
-        spec.append(float((~p[~t]).mean()))
-    none = [None, None]  # `verdict` lit la borne basse ; `class_verdict` traite `None`
-    return {
-        "sensitivity": safe_ci(sens) or none,
-        "specificity": safe_ci(spec) or none,
-        "valid_draws": len(sens),
-    }
-
-
-def two_classes(truth) -> bool:
-    return bool(truth.any() and (~truth).any())
-
-
-def balanced(truth, predicted) -> float:
-    return float((predicted[truth].mean() + (~predicted[~truth]).mean()) / 2)
-
-
-def judge(truth, predicted) -> dict:
-    """Verdict d'un candidat aux seuils figés : mêmes critères que les passages précédents.
-
-    Un sous-ensemble vide ou à une seule classe donne « non concluant », sans erreur (audit du 1er décembre).
-    """
-    truth, predicted = np.asarray(truth, bool), np.asarray(predicted, bool)
-    positives, negatives = int(truth.sum()), int((~truth).sum())
-    draws = bootstrap_draws(len(truth), N_BOOT, SEED) if len(truth) else []
-    ci = bootstrap_decision(truth, predicted, draws)
-    counts = proportions(truth, predicted)
-    return {
-        "nights": len(truth),
-        "positive_15": positives,
-        **counts,
-        "bootstrap_ci95": ci,
-        "clopper_pearson_ci95": {
-            "sensitivity": clopper_pearson(counts["true_positive"], positives),
-            "specificity": clopper_pearson(counts["true_negative"], negatives),
-        },
-        "success_criterion": {
-            "lower_bound": SUCCESS_LOWER_BOUND,
-            "min_nights_per_class": MIN_NIGHTS_PER_CLASS,
-            **verdict(ci, positives, negatives),
-        },
-    }
-
-
 def added_value(truth, predicted_b, predicted_a) -> dict:
     """B contre A sur les mêmes nuits : différence de moyenne sensibilité-spécificité, bootstrap apparié.
 
@@ -302,14 +229,6 @@ def added_value(truth, predicted_b, predicted_a) -> dict:
         "valid_draws": len(differences),
         "embeddings_add_value": ci is not None and ci[0] > 0,
     }
-
-
-def auc_or_none(truth, score) -> float | None:
-    return float(roc_auc_score(truth, score)) if two_classes(np.asarray(truth, bool)) else None
-
-
-def fmt(value) -> str:
-    return "n.c." if value is None else f"{value:.3f}"
 
 
 def precheck(args) -> dict:
