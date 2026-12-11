@@ -32,9 +32,12 @@ def ignored_by_git(path: Path) -> bool:
     resolved = path.resolve()
     if not resolved.is_relative_to(ROOT):
         return True
-    result = subprocess.run(
-        ["git", "check-ignore", "-q", "--no-index", str(resolved.relative_to(ROOT))], cwd=ROOT, capture_output=True
-    )
+    relative = str(resolved.relative_to(ROOT))
+    # Un fichier déjà suivi le reste, même si une règle d'ignorance lui correspond.
+    tracked = subprocess.run(["git", "ls-files", "-z", "--", relative], cwd=ROOT, capture_output=True)
+    if tracked.returncode != 0 or tracked.stdout:
+        return False
+    result = subprocess.run(["git", "check-ignore", "-q", "--no-index", relative], cwd=ROOT, capture_output=True)
     return result.returncode == 0
 
 
@@ -51,7 +54,8 @@ def single_pass(marker: Path, state: dict, report: Path) -> Iterator[None]:
         json.dump(state, handle)
     try:
         yield
+        report_sha256 = file_sha256(report)  # rapport absent : échec inscrit, pas un marqueur resté « started »
     except BaseException as exc:
         write_json_atomic(marker, state | {"state": "failed", "error": type(exc).__name__})
         raise
-    write_json_atomic(marker, state | {"state": "completed", "report_sha256": file_sha256(report)})
+    write_json_atomic(marker, state | {"state": "completed", "report_sha256": report_sha256})

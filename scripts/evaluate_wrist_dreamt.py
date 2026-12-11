@@ -18,6 +18,7 @@ import argparse
 import csv
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -35,7 +36,7 @@ from src.data.wrist_respiration import (  # noqa: E402
     from_dreamt_64hz,
     respiratory_amplitude,
 )
-from src.evaluation import auc_or_none, best_threshold, fmt, judge  # noqa: E402
+from src.evaluation import auc_or_none, best_threshold, fmt, judge, two_classes  # noqa: E402
 from src.models.probe_export import run_environment  # noqa: E402
 from src.single_pass import MARKER_DIR, ignored_by_git, single_pass, uncommitted  # noqa: E402
 
@@ -100,6 +101,8 @@ def precheck(args) -> dict:
         _, stages = read_night(path, with_acc=False)
         sleep_s[sid] = int(np.isin(stages, SLEEP_STAGES).sum())
     candidates = {name: sorted(s for s, v in sleep_s.items() if v >= minimum) for name, minimum in READINGS.items()}
+    if not any(candidates.values()):
+        raise SystemExit("Aucune nuit retenue")
     return {"ahi": ahi, "files": files, "candidates": candidates, "excluded": excluded, "environment": environment}
 
 
@@ -112,6 +115,11 @@ def night_scores(path: Path) -> dict[str, float]:
         "indice_sommeil": drop_index(amplitude, asleep),
         "indice_signal": drop_index(amplitude),
     }
+
+
+def count_reasons(excluded: dict[str, str]) -> dict[str, int]:
+    """Exclusions par motif : aucun identifiant ne sort dans le rapport public ni dans l'affichage."""
+    return dict(sorted(Counter(excluded.values()).items()))
 
 
 def two_folds(truth: np.ndarray, seed: int = SEED) -> np.ndarray:
@@ -141,7 +149,11 @@ def describe(table: dict, subjects: list[str]) -> dict:
     truth = ahi >= AHI_CUTOFF
     fold = two_folds(truth)
     out = {"nights": int(rows.sum()), "positive_15": int(truth.sum())}
+    calibrated = all(two_classes(truth[fold == k]) for k in (0, 1))
     for name in SCORES:
+        if not calibrated:
+            out[name] = None  # non calculable : un pli n'a pas les deux classes, aucun seuil à apprendre
+            continue
         score = table[name][rows]
         if not np.isfinite(score).all():
             raise ValueError(f"{name} : indice non fini sur une nuit retenue")
@@ -175,7 +187,10 @@ def main() -> None:
         }
         for name, subjects in checked["candidates"].items()
     }
-    print("Précontrôle réussi :", json.dumps({"lectures": counts, "exclus": checked["excluded"]}, ensure_ascii=False))
+    print(
+        "Précontrôle réussi :",
+        json.dumps({"lectures": counts, "exclus": count_reasons(checked["excluded"])}, ensure_ascii=False),
+    )
     if args.precheck_only:
         return
     state = {"plan_sha256": file_sha256(PLAN), "code_commit": checked["environment"]["code_commit"]}
@@ -198,7 +213,7 @@ def main() -> None:
             **state,
             "dataset": "DREAMT 2.2.0 (PhysioNet, DOI 10.13026/3f7y-2d80)",
             "nights": nights,
-            "excluded_before": checked["excluded"],
+            "excluded_before": count_reasons(checked["excluded"]),
             "readings": readings,
             "verdict": "descriptif, moins de 80 nuits par classe",
             "environment": checked["environment"],
@@ -209,6 +224,9 @@ def main() -> None:
         write_json_atomic(OUT, report)
     for name, reading in readings.items():
         r = reading["indice_sommeil"]
+        if r is None:
+            print(f"{name} ({reading['nights']} nuits) : non calculable")
+            continue
         print(
             f"{name} ({reading['nights']} nuits) : sensibilité {fmt(r['sensitivity'])}, "
             f"spécificité {fmt(r['specificity'])}, AUC {fmt(r['auc'])}"

@@ -1,4 +1,7 @@
+import json
+
 import numpy as np
+import pytest
 
 from scripts import evaluate_wrist_dreamt as ev
 
@@ -42,3 +45,26 @@ def test_cross_fitting_never_uses_a_night_to_set_its_own_threshold():
     predicted, thresholds = ev.cross_fitted(score, truth, fold)
     assert thresholds == [7.0, 8.0]  # pli 0 lu avec le seuil du pli 1, et inversement
     np.testing.assert_array_equal(predicted, [True, True, False, False, False, False])
+
+
+@pytest.mark.parametrize("ahi", [[], [30.0, 40.0], [1.0, 2.0, 30.0], [1.0, 30.0]])
+def test_a_fold_without_both_classes_is_not_computable(ahi):
+    subjects = [f"S{i:03d}" for i in range(len(ahi))]
+    score = np.arange(len(ahi), dtype=float)
+    table = {"sid": np.array(subjects, dtype="<U4"), "ahi": np.array(ahi, float), **dict.fromkeys(ev.SCORES, score)}
+    reading = ev.describe(table, subjects)
+    assert reading["nights"] == len(ahi)
+    assert all(reading[name] is None for name in ev.SCORES)
+
+
+def test_balanced_folds_are_computed():
+    subjects = ["S001", "S002", "S003", "S004"]
+    score = np.array([1.0, 2.0, 8.0, 9.0])
+    table = {"sid": np.array(subjects), "ahi": np.array([1.0, 2.0, 30.0, 40.0]), **dict.fromkeys(ev.SCORES, score)}
+    assert ev.describe(table, subjects)["indice_sommeil"]["auc"] == 1.0
+
+
+def test_exclusions_are_published_by_reason_without_any_identifier():
+    public = ev.count_reasons({"S042": "IAH absent", "S077": "IAH absent"})
+    assert public == {"IAH absent": 2}
+    assert "S0" not in json.dumps(public)

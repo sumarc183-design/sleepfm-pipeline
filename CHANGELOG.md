@@ -14,6 +14,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Note de faisabilité et résultats de la phase A : ajout du résultat publié d'un vrai capteur au poignet
   (arXiv 2507.08399, AUC 0,76, contre 0,85 pour la montre simulée), qui manquait. La simulation est sans doute
   trop optimiste pour le poignet ; chiffres et verdict de la phase A inchangés.
+- Passage unique : un rapport manquant clôt le marqueur en échec, et un fichier déjà suivi par Git n'est plus
+  accepté comme sortie privée. DREAMT : exclusions comptées par motif, sans identifiant ; « non calculable »
+  quand un pli n'a pas les deux classes. Résultats publiés inchangés.
 
 ## [1.1.1] — 2026-12-11
 

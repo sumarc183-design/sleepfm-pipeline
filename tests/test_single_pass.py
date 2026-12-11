@@ -1,12 +1,14 @@
 """Marqueur de passage unique : réservé une fois, jamais relancé, erreurs sans détail publiable."""
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src import single_pass as sp
 from src.data.cache_contract import file_sha256
 from src.single_pass import single_pass
 
@@ -39,3 +41,24 @@ def test_interruption_is_recorded(tmp_path):
     with pytest.raises(KeyboardInterrupt), single_pass(marker, {}, tmp_path / "r.json"):
         raise KeyboardInterrupt
     assert read(marker)["error"] == "KeyboardInterrupt"
+
+
+def test_missing_report_is_recorded_as_a_failure(tmp_path):
+    marker = tmp_path / "m.json"
+    with pytest.raises(FileNotFoundError), single_pass(marker, {}, tmp_path / "absent.json"):
+        pass
+    assert read(marker) == {"state": "failed", "error": "FileNotFoundError"}
+
+
+def test_a_tracked_file_is_never_considered_ignored(tmp_path, monkeypatch):
+    monkeypatch.setattr(sp, "ROOT", tmp_path.resolve())
+    (tmp_path / ".gitignore").write_text("/prive/\n", encoding="utf-8")
+    (tmp_path / "prive").mkdir()
+    for name in ("suivi.npz", "libre.npz"):
+        (tmp_path / "prive" / name).write_text("x", encoding="utf-8")
+    for command in (["init", "-q"], ["add", "-f", "prive/suivi.npz"]):
+        subprocess.run(["git", *command], cwd=tmp_path, check=True, capture_output=True)
+    assert not sp.ignored_by_git(tmp_path / "prive/suivi.npz")
+    assert sp.ignored_by_git(tmp_path / "prive/libre.npz")
+    assert sp.ignored_by_git(tmp_path / "prive/absent.npz")
+    assert not sp.ignored_by_git(tmp_path / "public.npz")
