@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (11 décembre 2026)
+- Plan de la phase B (SpO2 d'un vrai capteur porté), proposé avant toute donnée reçue : effectifs, seuil
+  appris en deux plis croisés, lecture au bras ou au doigt en priorité, erreur du capteur et conséquences
+  fixées d'avance.
+
 ### Corrigé (11 décembre 2026)
 - Note de faisabilité et résultats de la phase A : ajout du résultat publié d'un vrai capteur au poignet
   (arXiv 2507.08399, AUC 0,76, contre 0,85 pour la montre simulée), qui manquait. La simulation est sans doute

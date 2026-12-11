@@ -54,6 +54,7 @@ chiffres et le verdict de la phase A, fixés avant calcul, ne changent pas.
 
 - **Phase B** : vérifier l'erreur lente sur de vrais enregistrements au poignet. Aucune base publique ne
   l'offre ; il faudra le demander aux auteurs d'études de SpO2 au poignet.
+  [Plan proposé le 11 décembre](plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md).
 - **Accéléromètre avec un capteur récent** : deux cohortes de Stanford (bracelets Amazfit, environ
   67 nuits avec apnée annotée) sont accessibles sur demande.
 - Aucune de ces suites ne change la conclusion J90 : la stadification recommande OSF, l'apnée passe
