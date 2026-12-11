@@ -46,7 +46,7 @@ connecté » intéresse les industriels : c'est la suite envisagée, après une 
 - Un logiciel qui fournit des informations utilisées pour un diagnostic relève du règlement (UE)
   2017/745 sur les dispositifs médicaux. Selon sa règle 11, il est au moins en **classe IIa**. Un
   logiciel de diagnostic de l'apnée est cité en exemple de classe IIa ou plus.
-  ([Johner Institute](https://www.johner-institute.com/articles/regulatory-affairs/mdr-rule-11-software/))
+  ([règlement (UE) 2017/745, annexe VIII](https://eur-lex.europa.eu/eli/reg/2017/745/oj))
 - Une proposition de révision de la Commission européenne (COM(2025) 1023) ferait partir les logiciels
   de la classe I, avec une classe plus haute selon la gravité de la situation clinique. Elle n'était pas
   adoptée en octobre 2026 : elle était encore en commission au Parlement européen, et une adoption est

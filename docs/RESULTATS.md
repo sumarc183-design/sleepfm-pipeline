@@ -402,7 +402,7 @@ Avec la référence `ahi_a0h4` (281 nuits positives), la sensibilité est de 30 
   plus haut).
 
 Le verdict reste « échoué ». Un nouveau plan, validé par le tuteur le 1er décembre 2026, recale le seuil et
-ajoute l'ODI sur ces 1 349 nuits. Il juge ensuite sur 800 nuits SHHS-1 jamais vues
+ajoute l'ODI sur ces 1 349 nuits. Il juge ensuite sur 800 nuits SHHS-1 jamais vues, dont 679 analysées
 (`configs/nsrr_shhs1_eval800.json`), en comparant les embeddings avec l'ODI contre l'ODI seul.
 
 ### Seuil recalé et ODI sur 800 nuits SHHS-1 jamais vues (2 décembre 2026)
@@ -435,7 +435,7 @@ Seconde lecture, hors plan : AUC 0,75 pour l'IAH estimé (C), 0,97 pour l'ODI (A
 - **L'échec du 1er décembre venait surtout du seuil.** Recalé dans SHHS-1, il passe le critère sur des
   nuits neuves. C'est une validation interne à SHHS-1 après adaptation, pas un transfert vers un autre
   centre. Le classement des nuits par les embeddings reste faible (AUC 0,75, comme la démographie).
-- **L'oxymétrie fait le travail.** B réussit largement, mais l'ODI seul fait aussi bien. Une partie de
+- **L'oxymétrie fait le travail.** B réussit largement, sans gain démontré sur l'ODI seul. Une partie de
   cette performance est mécanique : la référence `ahi_a0h3` compte les hypopnées avec 3 % de
   désaturation, et l'ODI est coté par un technicien, plus fiable que celui d'une montre.
 
@@ -614,8 +614,8 @@ apparié par nuit (1 000 tirages).
 | BiGRU appris sur PhysioNet, appliqué à SHHS-1 | 0,176 | 0,734 | +0,558 [+0,544 ; +0,573] |
 | Logistique apprise sur PhysioNet, appliquée à SHHS-1 | 0,066 | 0,647 | +0,580 [+0,569 ; +0,593] |
 
-- **Critère principal : OSF au-dessus.** Conséquence fixée avant le calcul : OSF est au moins
-  équivalent partout et au-dessus sur deux cohortes sur trois ; il devient la représentation
+- **Critère principal : OSF au-dessus.** Conséquence fixée avant le calcul : OSF, au-dessus sur deux
+  cohortes sur trois et sans différence démontrée sur MESA, devient la représentation
   recommandée (768 dimensions contre 1 536), SleepFM reste décrit.
 - **Statut : externe exposé pour OSF.** 588 des 679 nuits de test ont servi au préentraînement d'OSF
   (section du 7 décembre du plan, écrite avant le résultat, `e531696`). L'écart n'est donc pas attribué

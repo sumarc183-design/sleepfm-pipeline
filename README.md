@@ -7,36 +7,22 @@
 [![Ouvrir dans Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/notebooks/sleepfm_embeddings_physionet2018.ipynb)
 
 Évaluation indépendante de [SleepFM](https://github.com/rthapa84/sleepfm-codebase) et
-d'[OSF](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM), deux modèles fondamentaux du sommeil, à
-partir de leurs embeddings figés : **stadification** en 5 classes (Wake, N1, N2, N3, REM) sur PhysioNet
-2018 puis MESA, et **apnée du sommeil** (IAH ≥ 15 par nuit) sur des cohortes externes (UCDDB, NSRR MESA
-et SHHS-1, PSG-Audio). Chaque confirmation suit un plan figé avant le calcul et se fait en un seul
-passage ; les échecs sont publiés comme les succès.
+d'[OSF](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM), deux modèles fondamentaux du sommeil, sur deux
+tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15).
 
-> **In short.** An independent evaluation of the public SleepFM checkpoint on open
-> PhysioNet 2018 data: 5-class sleep staging from frozen embeddings, with subject-level
-> splits and bootstrap confidence intervals. On 100 test nights, a bidirectional GRU reaches
-> κ 0.664 to 0.682 over three seeds, against 0.599 for the official logistic baseline. A single
-> pre-registered pass on 494 never-opened subjects confirmed the gain: κ 0.672 against 0.578
-> (difference +0.094, 95 % CI +0.086 to +0.103). For sleep apnea (AHI ≥ 15), SleepFM fails once
-> respiration is recorded at low sampling rates, as in most external cohorts, so only OSF is judged
-> externally; on UCDDB it ranks nights well (AUC 0.88) but underestimates the AHI. This is
-> neither a strict reproduction of the paper nor a clinical validation. On MESA (500 test nights, probes
-> re-learned on the cohort), SleepFM and OSF show no demonstrated difference (κ 0.772 and 0.766). On
-> MESA, about 800 scored nights were enough to re-learn the staging probe: a descriptive benchmark
-> from one cohort and a single draw at that size, not a general rule. Probes learned on PhysioNet
-> transferred poorly to MESA. On SHHS-1 (679 test nights, single pass), OSF is ahead of SleepFM
-> (κ 0.798 vs 0.768, +0.030 [+0.024 ; +0.036]); these nights were part of OSF's self-supervised
-> pretraining, but the gap is the same on the 91 test nights OSF never saw (exploratory). OSF is
-> therefore the recommended representation for staging, with the probe re-learned at each site:
-> probes learned on MESA lose 0.06 (OSF) to 0.40 (SleepFM) of κ on SHHS-1. Likewise, the apnea rule
-> learned on PhysioNet fails on MESA, and a rule re-learned on MESA fails on SHHS-1 (1,349 nights:
-> sensitivity 22%, specificity 96%; AUC 0.75, no better than age, sex and BMI). Recalibrated within
-> SHHS-1, the threshold passes on 800 unseen nights, but the embeddings add nothing demonstrable to
-> oximetry (ODI) alone. In a simulation of a watch's SpO2 sensor, the ODI still meets the criterion
-> (SHHS-1: 85% and 66%), while a wrist accelerometer alone gives a weak, descriptive signal (DREAMT, 80
-> nights, AUC 0.76); neither is a device test. Documentation is in French; a partner sheet in English is in
-> [docs/PARTNERS.md](docs/PARTNERS.md).
+- **Stades du sommeil : on recommande OSF**, avec une sonde réapprise dans chaque centre. Il dépasse SleepFM sur
+  deux cohortes sur trois (κ 0,798 contre 0,768 sur SHHS-1).
+- **Apnée : aucun des deux modèles ne suffit.** Les règles apprises dans un centre échouent dans un autre ;
+  l'oxymétrie seule fait le travail.
+- **Méthode :** plan écrit avant chaque confirmation, un seul passage, échecs publiés comme les succès.
+
+**[Lire les résultats](docs/NOTE_SYNTHESE_J90.md)** · **[Démarrer](#démarrage-rapide)** ·
+**[Collaborer](docs/PARTENAIRES.md)** · **[English summary](docs/SUMMARY_J90.en.md)**
+
+> **In short.** Independent evaluation of two sleep foundation models, SleepFM and OSF, from frozen embeddings.
+> OSF is recommended for sleep staging, with a probe re-learned at each site. For sleep apnea (AHI ≥ 15), rules
+> learned at one site fail at another, and the embeddings show no gain over oximetry. Not a clinical validation.
+> Documentation is in French: see the [English summary](docs/SUMMARY_J90.en.md) and the [partner sheet](docs/PARTNERS.md).
 
 ```mermaid
 flowchart LR
@@ -96,7 +82,7 @@ OSF et 0,40 avec SleepFM. [Détail](docs/RESULTATS.md#confirmation-sur-shhs-1-3-
 | **MESA, 2 053 nuits (passage unique) : la règle PhysioNet échoue** (sensibilité 56 %, spécificité 75 %, AUC 0,72) | [Résultats](docs/RESULTATS.md) |
 | Règle réapprise sur MESA : sensibilité 84 %, spécificité 67 %, AUC 0,83 en validation croisée interne | [Plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md) |
 | **SHHS-1, 1 349 nuits (passage unique) : la règle réapprise échoue** (sensibilité 22 %, spécificité 96 %, AUC 0,75, comme la démographie seule) | [Résultats](docs/RESULTATS.md#confirmation-sur-shhs-1-1er-décembre-2026--échec-au-critère) |
-| **SHHS-1, 800 nuits jamais vues (passage unique) : seuil recalé réussi** (72 % / 68 %) ; embeddings et ODI 93 % / 92 %, **sans gain démontré sur l'ODI seul** | [Résultats](docs/RESULTATS.md#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026) |
+| **SHHS-1, 679 nuits jamais vues sur 800 tirées (passage unique) : seuil recalé réussi** (72 % / 68 %) ; embeddings et ODI 93 % / 92 %, **sans gain démontré sur l'ODI seul** | [Résultats](docs/RESULTATS.md#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026) |
 | PSG-Audio, 284 nuits (passage unique) : **non concluant**, 10 nuits négatives seulement (sensibilité 73 %, AUC 0,93) | [Résultats](docs/RESULTATS.md) |
 | **Montre simulée** (SpO2 de PSG dégradée, ODI) : critère atteint sur SHHS-1 (sensibilité 85 %, spécificité 66 %) ; 78 % et 82 % sur MESA, transfert exploratoire. Verdict sous les hypothèses de simulation, sans doute optimistes : un vrai prototype au poignet publié fait moins bien (AUC 0,76 contre 0,85) | [Phase A](docs/RESULTATS.md#faisabilité-objet-connecté-phase-a--odi-dune-spo2-de-bague-ou-de-montre-9-décembre-2026) |
 | **Accéléromètre du poignet seul** (DREAMT, 80 nuits) : signal faible, descriptif (sensibilité 62 %, spécificité 59 %, AUC 0,76) | [Scénario C](docs/RESULTATS.md#faisabilité-objet-connecté-scénario-c--accéléromètre-du-poignet-sur-dreamt-10-décembre-2026) |
@@ -108,38 +94,13 @@ OSF et 0,40 avec SleepFM. [Détail](docs/RESULTATS.md#confirmation-sur-shhs-1-3-
 | J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
 | J60, comparaison | 31 décembre 2026 | Livré le 10 décembre ([note J60](docs/NOTE_J60.md)) : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) et SHHS-1 (externe exposé) ; aucune différence démontrée sur MESA |
 | J90, différenciation | 30 janvier 2027 | Livré le 10 décembre, version 1.0.0 ([note J90](docs/NOTE_SYNTHESE_J90.md)) : OSF recommandé pour la stadification, sonde réapprise par centre ; l'apnée passe par l'oxymétrie |
-| Faisabilité objet connecté | décembre 2026 | Version 1.1.0 ([note](docs/NOTE_FAISABILITE_1.1.md)) : phase A (SpO2 simulée) et scénario C (accéléromètre) faits ; phase B en attente de vrais enregistrements au poignet |
+| Faisabilité objet connecté | décembre 2026 | Version 1.1.0 ([note](docs/NOTE_FAISABILITE_1.1.md)) : phase A (SpO2 simulée) et scénario C (accéléromètre) faits ; phase B ([plan proposé](docs/plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md)) en attente de vrais enregistrements |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
-**Exploration apnées/hypopnées** : baseline, comparaison OSF/SleepFM et
-[démonstration comparative d'une nuit](results/demo_night_comparison.html)
-(HTML à télécharger et ouvrir localement). Commandes dans le [guide](docs/GUIDE.md#baseline-respiratoire-et-démonstration-dune-nuit),
-résultats dans [RESULTATS.md](docs/RESULTATS.md#exploration-apnéeshypopnées-12-novembre-2026).
-
-**Confirmation NSRR de l'IAH** : accès NSRR ouvert le 20 novembre ; règle figée
-sur PhysioNet appliquée sans réajustement à MESA, en un seul passage ([plan validé](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md)).
-1. Listes de nuits figées depuis l'index public NSRR : `configs/nsrr_mesa_subjects.json` (2 056 nuits),
-   `configs/nsrr_shhs1_subjects.json` (5 793), via `scripts/freeze_nsrr_subjects.py`.
-2. Extraction par parties de 400 nuits sur Kaggle (`notebooks/sleepfm_nsrr_embeddings.ipynb`) ou en local
-   (`scripts/run_nsrr_local.py`) : EDF téléchargés par lots avec le jeton NSRR, lus puis supprimés,
-   `scripts/embed_nsrr.py`, une fiche empreintée par nuit ; parties réunies par
-   `scripts/merge_embedding_parts.py`. Prérequis : accord d'utilisation NSRR compatible avec le lieu de calcul.
-3. Évaluation en local : `scripts/evaluate_nsrr_ahi.py`. Précontrôle sans cible (code et plan commités,
-   liste approuvée, contrat d'extraction, caches, concepts XML, CSV officiel), puis marqueur de passage
-   unique dans `results/nsrr_runs/`.
-4. **MESA (24 novembre)** : OSF échoue au critère (sensibilité 56 %, spécificité 75 %,
-   [résultats](docs/RESULTATS.md)). Nouveau plan validé par le tuteur
-   ([plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md)) :
-   règle réapprise sur MESA (`scripts/fit_mesa_ahi_rule.py`), confirmée en un seul passage sur un
-   échantillon SHHS-1 de 1 600 nuits (`notebooks/sleepfm_nsrr_shhs1_embeddings.ipynb`,
-   `scripts/evaluate_shhs1_rule.py`).
-   **SHHS-1 (1er décembre)** : la règle réapprise échoue au critère (sensibilité 22 %, spécificité
-   96 % sur 1 349 nuits).
-   **800 nuits SHHS-1 jamais vues (2 décembre)** : seuil recalé réussi (72 %, 68 %) ; embeddings et
-   ODI 93 % et 92 %, mais sans gain démontré sur l'ODI seul (`scripts/evaluate_shhs1_recalibrated.py`).
-5. **PSG-Audio (26 novembre)** : 284 nuits évaluées, 3 exclues ; OSF **non concluant**, faute de nuits
-   négatives (10 pour 80 requises) ; sensibilité 73 %, AUC 0,93 ([résultats](docs/RESULTATS.md)).
+Démonstration comparative d'une nuit : [demo_night_comparison.html](results/demo_night_comparison.html) (à
+télécharger et ouvrir localement). Déroulé de la confirmation NSRR, en local seulement :
+[guide](docs/GUIDE.md#cohortes-externes--iah--15-nsrr-ucddb-psg-audio).
 
 ## Démarrage rapide
 
@@ -151,12 +112,19 @@ secrets Kaggle ou Colab sous le nom `GITHUB_TOKEN`, jamais affiché. Sans ce sec
 
 **Sans installation** : bouton *Open in Colab* ci-dessus, `GPU T4`, `Tout exécuter`. Quota Colab épuisé : bouton *Open in Kaggle*, même notebook ([détails](docs/GUIDE.md#kaggle-autre-gpu-gratuit)).
 
-**En local** : cloner avec un compte GitHub autorisé (`gh auth login` ou jeton), puis :
+**En local** : cloner avec un compte GitHub autorisé (`gh auth login` ou jeton). Essai sur données synthétiques,
+sans GPU ni base à télécharger (vérifie que le pipeline tourne, les scores n'ont pas de sens ;
+quelques minutes) :
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate   # Windows (Git Bash) : source .venv/Scripts/activate
 python -m pip install -r requirements-dev.txt
+python run_baseline.py
+```
+
+Sur de vraies nuits :
+
+```bash
 bash scripts/setup_sleepfm.sh   # checkpoint officiel best.pt
 python scripts/download_physionet2018.py --out data/raw/physionet2018/training --limit 20
 python run_baseline.py --raw-data data/raw/physionet2018/training \

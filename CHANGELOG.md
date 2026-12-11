@@ -19,6 +19,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   quand un pli n'a pas les deux classes. Résultats publiés inchangés.
 - Données NSRR : calcul local seulement dans les guides, notebooks Kaggle marqués « archive », registre des lieux
   de calcul complété ; `SECURITY.md` décrit ce que le dépôt contient réellement.
+- README raccourci, liens directs et essai sur données synthétiques ; « 679 nuits sur 800 tirées » ; « aucune
+  différence démontrée » à la place des formules d'équivalence. Conclusions inchangées.
 
 ## [1.1.1] — 2026-12-11
 

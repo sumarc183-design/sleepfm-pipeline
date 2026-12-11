@@ -103,7 +103,7 @@ PSG-Audio, seul OSF est jugé.
 | UCDDB | 25 | 50 % / 100 % | 0,88 | Descriptif |
 | MESA, règle PhysioNet | 2 053 | 56 % [54 ; 59] / 75 % [72 ; 79] | 0,72 | **Échoué** |
 | SHHS-1, règle réapprise sur MESA | 1 349 (465 positives) | 22 % [17 ; 25] / 96 % [94 ; 97] | 0,75 | **Échoué** |
-| SHHS-1, seuil recalé dans SHHS-1 (800 nuits jamais vues) | 679 (248 positives) | 72 % [66 ; 77] / 68 % [64 ; 72] | 0,75 | Réussi (validation interne à SHHS-1) |
+| SHHS-1, seuil recalé dans SHHS-1 (nuits jamais vues ; 800 tirées) | 679 (248 positives) | 72 % [66 ; 77] / 68 % [64 ; 72] | 0,75 | Réussi (validation interne à SHHS-1) |
 | SHHS-1, embeddings et ODI (mêmes nuits) | 679 | 93 % [90 ; 96] / 92 % [89 ; 94] | 0,98 | Réussi, sans gain sur l'ODI seul |
 | PSG-Audio | 284 (274 positives) | 73 % [68 ; 78] / 100 % [69 ; 100] sur 10 nuits | 0,93 | Non concluant (10 négatives) |
 
@@ -116,9 +116,9 @@ PSG-Audio, seul OSF est jugé.
 - **Sur SHHS-1**, la règle réapprise échoue : son seuil, calé sur MESA, laisse passer près de 4 nuits
   positives sur 5. Son AUC (0,75) égale celle de l'âge, du sexe et de l'IMC seuls (0,75, écart
   [−0,04 ; +0,03]), loin de l'ODI (0,98).
-- **Seuil recalé et ODI** (2 décembre, 800 nuits SHHS-1 jamais vues) : recalé dans SHHS-1, le seuil
+- **Seuil recalé et ODI** (2 décembre, 679 nuits SHHS-1 jamais vues sur 800 tirées) : recalé dans SHHS-1, le seuil
   passe le critère ; l'échec venait surtout du seuil. Avec l'ODI, la règle atteint 93 % et 92 %, mais
-  l'ODI seul fait aussi bien (94 % et 90 %) : écart de la moyenne +0,004 [−0,007 ; +0,014], **aucun
+  l'ODI seul donne 94 % et 90 % : écart de la moyenne +0,004 [−0,007 ; +0,014], **aucun
   gain démontré des embeddings sur l'oxymétrie**.
 
 **Hypopnées** : relecture à l'aveugle de 40 fenêtres PhysioNet par un médecin (25 novembre),
@@ -154,8 +154,8 @@ descriptive.
 - Stadification : SleepFM reproduit l'ordre de grandeur de l'article. OSF fait mieux sur PhysioNet
   2018 et sur SHHS-1 (écart +0,030 [+0,024 ; +0,036]) ; sur MESA, aucune différence n'est démontrée
   (κ 0,772 pour SleepFM, 0,766 pour OSF, écart −0,005 [−0,014 ; +0,003]).
-- **Stadification sur SHHS-1 : OSF au-dessus.** Conclusion fixée avant le calcul pour cette issue :
-  OSF est au moins équivalent partout et au-dessus sur deux cohortes sur trois ; il devient la
+- **Stadification sur SHHS-1 : OSF au-dessus.** Conséquence fixée avant le calcul pour cette issue : OSF,
+  au-dessus sur deux cohortes sur trois et sans différence démontrée sur MESA, devient la
   représentation recommandée (768 dimensions contre 1 536), SleepFM reste décrit. Réserve : SHHS-1 a
   servi au préentraînement d'OSF, mais l'écart est le même sur les nuits qu'il n'a jamais vues.
 - Apnée : SleepFM n'est pas utilisable sur les enregistrements à respiration basse fréquence. OSF
@@ -164,15 +164,15 @@ descriptive.
   recalé dans la cohorte passe le critère (validation interne à SHHS-1, 2 décembre), mais pas de transfert
   démontré d'un centre à l'autre.
 - **Recommandation** (orientation du 26 novembre, confirmée par SHHS-1 le 7 décembre) : OSF comme
-  modèle unique. Il n'est jamais en dessous de SleepFM en stadification, il est au-dessus sur deux
-  cohortes sur trois, et il est le seul exploitable pour l'apnée. Deux conditions :
+  modèle unique. En stadification, il est au-dessus de SleepFM sur deux cohortes sur trois, sans
+  différence démontrée sur MESA, et il est le seul exploitable pour l'apnée. Deux conditions :
   - réapprendre la sonde sur chaque centre, avec de l'ordre de **800 nuits annotées**. C'est un repère
     descriptif mesuré sur MESA : la plus petite taille testée qui retrouve le κ obtenu avec 1 556 nuits
     à 0,02 près, sur un seul tirage ; avec 400 nuits, on en est à 0,01–0,02 (courbe d'apprentissage du
     27 novembre). Un autre centre (autres capteurs, autre population) peut demander plus ou moins ;
   - ne pas utiliser l'IAH estimé par OSF comme diagnostic : aucune règle n'a été confirmée hors de sa
     cohorte d'apprentissage.
-- **Apnée : l'oxymétrie est la piste** (décision du tuteur, 2 décembre). Sur 800 nuits SHHS-1 jamais
+- **Apnée : l'oxymétrie est la piste** (décision du tuteur, 2 décembre). Sur 679 nuits SHHS-1 jamais
   vues, l'apport des embeddings au-delà de l'ODI n'est pas démontré. La suite passe par l'étude de
   faisabilité objet connecté (SpO2 d'une montre), avant tout nouveau modèle. Le résultat de l'ODI est
   optimiste pour un produit : il est coté par un technicien et entre en partie dans la définition de

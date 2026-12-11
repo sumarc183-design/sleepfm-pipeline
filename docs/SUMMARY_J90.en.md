@@ -34,17 +34,17 @@ labelled nights from each cohort. Is SleepFM the right choice against OSF, a com
 | Probe transfer between centres | Not transferable: probes must be retrained per centre (about 800 labelled nights, descriptive) |
 | Apnea, OSF embeddings, rule learned elsewhere | **Failed** on MESA and on SHHS-1 |
 | Apnea, threshold recalibrated within SHHS-1 | Passed (72 % / 68 %), internal validation only |
-| Apnea, embeddings + oximetry (ODI) | 93 % / 92 %, but the ODI alone does as well (94 % / 90 %): **no gain from embeddings** |
+| Apnea, embeddings + oximetry (ODI) | 93 % / 92 %, against 94 % / 90 % for the ODI alone: **no gain from embeddings shown** |
 
 ## Conclusions
 
-- **Recommended representation: OSF.** It is never below SleepFM for staging, better on two cohorts
-  out of three, half the size (768 vs 1,536 dimensions), and SleepFM is unusable for apnea on low-rate respiratory
+- **Recommended representation: OSF.** Better than SleepFM for staging on two cohorts out of three, no
+  difference shown on MESA, half the size (768 vs 1,536 dimensions), and SleepFM is unusable for apnea on low-rate respiratory
   channels. SleepFM remains documented.
 - **Conditions of use:** retrain the probe on each new centre; do not use the AHI estimated from
   embeddings as a diagnosis.
-- **Apnea: oximetry is the way forward.** The embeddings add nothing over the oxygen desaturation
-  index on 800 unseen SHHS-1 nights. Caveat: the ODI is technician-scored and partly defines the
+- **Apnea: oximetry is the way forward.** No gain from the embeddings over the oxygen
+  desaturation index was shown on 679 unseen SHHS-1 nights. Caveat: the ODI is technician-scored and partly defines the
   reference AHI.
 
 ## Limits

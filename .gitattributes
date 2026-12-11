@@ -10,3 +10,6 @@
 *.zip binary
 *.png binary
 *.pdf binary
+
+# Pages de démonstration produites par le projet : hors des statistiques de langage de GitHub
+results/*.html linguist-generated=true

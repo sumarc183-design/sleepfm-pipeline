@@ -127,7 +127,7 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   [17 ; 25], spécificité 96 % [94 ; 97] sur 1 349 nuits ; AUC 0,75, au niveau de l'âge, du sexe et de
   l'IMC seuls.
 - **Seuil recalé et ODI (2 décembre 2026, 679 nuits SHHS-1 jamais vues)** : recalé dans SHHS-1, le seuil
-  passe le critère (72 % / 68 %) ; avec l'ODI, 93 % / 92 %, mais l'ODI seul fait aussi bien (94 % / 90 %) :
+  passe le critère (72 % / 68 %) ; avec l'ODI, 93 % / 92 %, contre 94 % / 90 % pour l'ODI seul :
   aucun gain démontré des embeddings sur l'oxymétrie.
 - **Limites connues** :
   - SleepFM devient inutilisable quand la respiration est enregistrée à basse fréquence (8 à 32 Hz),

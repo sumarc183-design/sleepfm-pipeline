@@ -19,7 +19,7 @@ SleepFM fait-il mieux qu'OSF, un modèle de fondation concurrent ?
 
 ## Lecture
 
-- **OSF est au moins au niveau de SleepFM** : au-dessus sur PhysioNet 2018 et SHHS-1, sans différence
+- **OSF est le choix recommandé** : au-dessus sur PhysioNet 2018 et SHHS-1, sans différence
   démontrée sur MESA, qui reste la seule comparaison externe indépendante pour les deux modèles.
 - **Exposition** : 588 des 679 nuits SHHS-1 de test ont servi au préentraînement d'OSF. Sur les 91
   nuits jamais vues, l'écart est le même (+0,029 [+0,008 ; +0,049], lecture exploratoire).
