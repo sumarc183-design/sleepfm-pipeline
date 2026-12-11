@@ -9,13 +9,21 @@ sous 7 jours ouvrés.
 
 ## Ce qui ne doit jamais entrer dans le dépôt
 
-- **Données de patients** : signaux, annotations, fiches ou prédictions par nuit issus de NSRR
-  (MESA, SHHS), de PhysioNet ou de PSG-Audio. Ils restent dans `data/`, `embeddings/` ou `prive/`,
-  ignorés par Git. Seuls des résultats agrégés sont publiés (voir [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
+- **Données à accès restreint** : signaux, annotations, listes d'identifiants, fiches ou prédictions par nuit
+  issus de NSRR (MESA, SHHS) ou de DREAMT, et fiches par patient de PSG-Audio. Ils restent dans `data/`, `embeddings/` ou `prive/`,
+  ignorés par Git ; seuls des résultats agrégés en sont publiés (voir [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md)).
 - **Secrets** : jeton NSRR (`~/.nsrr_token`), jetons GitHub ou Kaggle. Ils ne sont ni commités, ni
   affichés, ni écrits dans un journal.
-- **Poids restreints** : les poids tiers sont téléchargés depuis leur source officielle et vérifiés par
+- **Poids tiers** : ceux de SleepFM et d'OSF sont téléchargés depuis leur source officielle et vérifiés par
   empreinte, pas redistribués ici.
+
+## Ce que le dépôt contient
+
+Des données dérivées de bases ouvertes sous licence ODC-BY (PhysioNet 2018 et UCDDB) : prédictions par
+fenêtre ou par nuit (`results/*.npz`), sondes entraînées (`models/`, `results/*.joblib`) et pages HTML
+avec des extraits de signaux. Les identifiants sont ceux, anonymes, de ces bases publiques. Les anciennes
+étiquettes `v0.2.0` à `v0.4.0` contiennent aussi des listes d'identifiants NSRR, retirées depuis
+([détail](configs/NSRR_LISTES.md)).
 
 En cas de commit accidentel de l'un de ces éléments : révoquer le secret immédiatement, prévenir le
 mainteneur, puis réécrire l'historique concerné.

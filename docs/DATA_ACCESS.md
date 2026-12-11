@@ -37,9 +37,10 @@ processus peut évoluer)
 
 Demande MESA et SHHS déposée le 2026-11-04 (n° 30917), **accès ouvert, vérifié le 2026-11-20** :
 EDF et annotations MESA (2 056 nuits de la liste figée) et SHHS-1 (5 793) téléchargeables avec le
-jeton personnel (`~/.nsrr_token`, jamais affiché ni commité). Téléchargement et extraction :
-`scripts/run_nsrr_local.py` (local) ou `notebooks/sleepfm_nsrr_embeddings.ipynb` (Kaggle, par parties
-de 400 nuits ; les EDF sont supprimés après lecture et ne figurent pas dans la sortie). sleepdata.org
+jeton personnel (`~/.nsrr_token`, jamais affiché ni commité). Téléchargement et extraction : **en local
+seulement**, avec `scripts/run_nsrr_local.py` (EDF supprimés après lecture). Kaggle, utilisé en novembre et
+début décembre 2026, ne l'est plus : il n'est pas déclaré dans la demande d'accès
+([droits](DROITS_DONNEES.md#accord-nsrr-relu-le-9-décembre-2026)). sleepdata.org
 n'envoie pas son certificat intermédiaire : il est joint dans `configs/certs/sectigo_dv_r36.pem`.
 
 ## Pourquoi ne pas attendre

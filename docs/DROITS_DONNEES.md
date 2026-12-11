@@ -50,14 +50,16 @@ Markdown (`scripts/report_ahi.py`) ne lit que des champs agrégés. Le registre 
 
 | Cohorte | Étape | Lieu | Parties |
 |---|---|---|---|
-| MESA | téléchargement des EDF et extraction des embeddings | Kaggle (GPU) | 0 (et son rattrapage), 1, 2, 3 au 23-11 |
+| MESA | téléchargement des EDF et extraction des embeddings | Kaggle (GPU) | 0 à 5 et rattrapages, du 20 au 23-11 |
+| SHHS-1 | téléchargement des EDF et extraction des embeddings | Kaggle (surtout GPU) | 0 à 3 (1 600 nuits), du 24 au 30-11 ; échantillon de 800 nuits, 1er et 2-12 |
 | MESA | essai d'extraction sur processeur | ce PC | 5 nuits, 20-11 (`embeddings/nsrr_mesa_essai_cpu`) |
-| MESA, SHHS-1 | annotations XML, CSV officiel, évaluation | ce PC | — |
+| MESA, SHHS-1 | annotations XML, CSV officiel, SpO2 de la phase A, évaluation | ce PC | — |
 
 Sur Kaggle, chaque EDF est supprimé après lecture et n'entre jamais dans la sortie ; seuls les
 embeddings sont exportés.
 **Kaggle n'est pas une entité déclarée dans la demande d'accès** (DAUA, section 5, relu le 9-12) :
-aucune nouvelle partie NSRR sur Kaggle ; tout calcul NSRR se fait sur ce PC depuis fin novembre.
+aucune nouvelle partie NSRR sur Kaggle. La dernière date du 2 décembre 2026 ; depuis, tout calcul NSRR
+se fait sur ce PC. Suites à donner à ces calculs passés (section 7 de l'accord) : à décider.
 
 ## Jeux de données
 

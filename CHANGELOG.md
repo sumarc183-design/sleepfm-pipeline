@@ -17,6 +17,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Passage unique : un rapport manquant clôt le marqueur en échec, et un fichier déjà suivi par Git n'est plus
   accepté comme sortie privée. DREAMT : exclusions comptées par motif, sans identifiant ; « non calculable »
   quand un pli n'a pas les deux classes. Résultats publiés inchangés.
+- Données NSRR : calcul local seulement dans les guides, notebooks Kaggle marqués « archive », registre des lieux
+  de calcul complété ; `SECURITY.md` décrit ce que le dépôt contient réellement.
 
 ## [1.1.1] — 2026-12-11
 
