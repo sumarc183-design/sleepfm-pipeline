@@ -21,6 +21,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   de calcul complété ; `SECURITY.md` décrit ce que le dépôt contient réellement.
 - README raccourci, liens directs et essai sur données synthétiques ; « 679 nuits sur 800 tirées » ; « aucune
   différence démontrée » à la place des formules d'équivalence. Conclusions inchangées.
+- `pytest` 9, `filelock` 4.5.0 et actions GitHub Node 24, pour corriger des avis de sécurité et un avertissement.
 
 ## [1.1.1] — 2026-12-11
 
