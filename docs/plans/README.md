@@ -5,6 +5,10 @@ dans les résultats : un plan n'est donc jamais réécrit. Une décision prise a
 tuteur, règle d'exclusion) est ajoutée en fin de plan, dans une section datée, avant le calcul
 concerné.
 
+**Exception : UCDDB.** Les passages descriptifs des 13 et 16 novembre 2026 ont eu lieu avant que le plan soit
+commité ici (20 novembre). L'empreinte inscrite au premier passage correspond aux 99 premières lignes du plan
+actuel ; la version exacte utilisée au second passage n'a pas été retrouvée. Aucun verdict n'en dépend.
+
 ## Liens devenus inexacts
 
 Certains plans ont été rédigés dans le journal de travail, puis rangés ici le 20 novembre 2026 sans

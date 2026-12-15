@@ -23,6 +23,14 @@ selon [SemVer](https://semver.org/lang/fr/).
   différence démontrée » à la place des formules d'équivalence. Conclusions inchangées.
 - `pytest` 9, `filelock` 4.5.0 et actions GitHub Node 24, pour corriger des avis de sécurité et un avertissement.
 
+### Corrigé (15 décembre 2026)
+- Formulations : « aucun gain démontré par rapport à l'oxymétrie seule » et « aucune différence démontrée » sur
+  MESA ; 679 nuits évaluées sur 800 tirées dans les fiches partenaires. Conclusions inchangées.
+- Phase A : précision qu'elle repose sur un seul tirage du bruit et que l'écart avec le vrai capteur ne mesure pas
+  l'erreur de la simulation. Chiffres et verdict inchangés.
+- Résumé anglais : les identifiants NSRR ont été retirés le 9 décembre, les versions antérieures en contenaient.
+- Index des plans : le plan UCDDB a été commité après ses deux passages descriptifs.
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.

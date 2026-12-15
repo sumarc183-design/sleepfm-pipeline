@@ -46,9 +46,16 @@ mesure aussi l'ODI du prototype réel contre la polysomnographie. La version 1.1
 | Montre simulée (SHHS-1, IAH ≥ 15) | 0,85 | 85 % | 66 % |
 
 Les patients diffèrent (près de la moitié ont une apnée sévère dans cette étude) et ses seuils sont choisis
-sur les mêmes patients : la comparaison est indicative. Elle suggère que **la simulation est trop optimiste
+sur les mêmes patients : la comparaison est indicative, et l'écart ne mesure pas l'erreur de la simulation. Elle suggère que **la simulation est trop optimiste
 pour le poignet**. L'oxymétrie reste la piste, mais le bras ou le doigt paraît plus sûr que le poignet. Les
 chiffres et le verdict de la phase A, fixés avant calcul, ne changent pas.
+
+## Précision du 15 décembre 2026 : un seul tirage du bruit
+
+Dans la phase A, chaque nuit est dégradée une seule fois par scénario. Les intervalles ne comptent ni ce hasard,
+ni l'incertitude du seuil appris sur 399 nuits. Sur SHHS-1, la borne basse de la spécificité est à 0,613 pour un
+minimum de 0,60 : **un autre tirage pourrait changer le verdict**, ce qui n'a pas été mesuré. Chiffres et verdict
+inchangés.
 
 ## Suite
 

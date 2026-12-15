@@ -435,7 +435,7 @@ Seconde lecture, hors plan : AUC 0,75 pour l'IAH estimé (C), 0,97 pour l'ODI (A
 - **L'échec du 1er décembre venait surtout du seuil.** Recalé dans SHHS-1, il passe le critère sur des
   nuits neuves. C'est une validation interne à SHHS-1 après adaptation, pas un transfert vers un autre
   centre. Le classement des nuits par les embeddings reste faible (AUC 0,75, comme la démographie).
-- **L'oxymétrie fait le travail.** B réussit largement, sans gain démontré sur l'ODI seul. Une partie de
+- **Aucun gain démontré sur l'oxymétrie seule.** B réussit largement, mais l'ODI seul aussi. Une partie de
   cette performance est mécanique : la référence `ahi_a0h3` compte les hypopnées avec 3 % de
   désaturation, et l'ODI est coté par un technicien, plus fiable que celui d'une montre.
 
@@ -490,11 +490,15 @@ même conclusion.
   conviennent ou ne conviennent pas en général. Sur SHHS-1,
   la spécificité passe de justesse (borne basse 0,613) : environ une nuit sur trois sans apnée
   significative est signalée à tort.
+- **Un seul tirage du bruit** (précision du 15 décembre 2026). Chaque nuit est dégradée une seule fois par
+  scénario. Les intervalles ne comptent ni ce hasard, ni l'incertitude du seuil appris sur 399 nuits. Comme la
+  spécificité sur SHHS-1 passe de justesse (0,613 pour un minimum de 0,60), un autre tirage pourrait changer le
+  verdict ; ce n'est pas mesuré. Chiffres et verdict inchangés.
 - **Simulation sans doute optimiste pour le poignet** (ajout du 11 décembre 2026). L'étude d'où viennent les
   paramètres ([ODI, arXiv 2507.08399](https://arxiv.org/abs/2507.08399), 170 patients) mesure l'ODI du vrai
   prototype au poignet : AUC 0,76, sensibilité 82 %, spécificité 58 % (IAH > 15, seuil choisi sur les mêmes
-  patients), contre 0,92, 96 % et 70 % au bras. Patients différents, donc comparaison indicative ; chiffres
-  et verdict de la phase A inchangés.
+  patients), contre 0,92, 96 % et 70 % au bras. Patients, seuils et calculs d'ODI différents : la comparaison
+  est indicative et l'écart ne mesure pas l'erreur de la simulation. Chiffres et verdict de la phase A inchangés.
 - **Statut des nuits.** Les 679 nuits SHHS-1 de test sont celles du passage ODI du 2 décembre : sur
   SHHS-1, la phase A **mesure la perte par rapport à ce passage**, ce n'est pas une nouvelle validation
   indépendante (le plan le prévoyait). Les 500 nuits MESA font toutes partie des 2 056 nuits des

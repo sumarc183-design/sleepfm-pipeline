@@ -115,7 +115,7 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
 | SHHS-1 (2 Dec.) | 679 unseen | ODI alone (reference) | 94 % | 90 % | — |
 
 - **Conclusion**: no gain of the embeddings over oximetry is demonstrated (+0.004 [−0.007 ; +0.014]).
-  For apnea, oximetry does the work; the J90 review focuses on sleep staging.
+  For apnea, the embeddings show no demonstrated gain over oximetry alone (SHHS-1); the J90 review focuses on sleep staging.
 - **Known limitations**:
   - SleepFM becomes unusable when breathing is recorded at low sampling rates (8 to 32 Hz), as in NSRR,
     UCDDB and PSG-Audio: on these cohorts, only OSF is judged.

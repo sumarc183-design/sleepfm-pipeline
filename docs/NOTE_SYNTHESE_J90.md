@@ -17,7 +17,7 @@ polysomnographies d'autres centres, de stadifier le sommeil et de repérer l'apn
 - **J30, reproduction** : SleepFM sur PhysioNet 2018, comparé à l'article.
 - **J60, comparaison** : SleepFM contre OSF, sur PhysioNet 2018 puis sur MESA.
 - **J90, différenciation** : l'apnée, la tâche retenue avec le tuteur le 12 novembre. Depuis le verdict
-  du 2 décembre (l'oxymétrie fait le travail), J90 porte sur la stadification, comparée sur trois
+  du 2 décembre (aucun gain démontré des embeddings sur l'oxymétrie), J90 porte sur la stadification, comparée sur trois
   cohortes : PhysioNet 2018, MESA et SHHS-1.
 
 ## 2. Données

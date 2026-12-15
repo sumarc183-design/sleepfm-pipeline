@@ -26,10 +26,10 @@ scored nights it would need to adapt them.
 |---|---|
 | A probe trained at one site transfers poorly to another (sleep staging κ 0.30 to 0.57 instead of 0.77). | A model will not work as-is at your site: it has to be adapted locally. |
 | On MESA, about **800 scored nights** recover, within 0.02, the staging performance obtained with 1,556 nights. With 400 nights, the gap is 0.01 to 0.02. | A rough entry cost. It is a descriptive benchmark from a single cohort: your site may need more or fewer. |
-| Once adapted, SleepFM and OSF show no demonstrated difference in sleep staging on MESA (κ 0.772 and 0.766); on SHHS-1, OSF is ahead (κ 0.798 vs 0.768, +0.030 [+0.024 ; +0.036]). | OSF is the recommended encoder: never behind, ahead on two cohorts out of three, and twice as compact. |
+| Once adapted, SleepFM and OSF show no demonstrated difference in sleep staging on MESA (κ 0.772 and 0.766); on SHHS-1, OSF is ahead (κ 0.798 vs 0.768, +0.030 [+0.024 ; +0.036]). | OSF is the recommended encoder: ahead on two cohorts out of three, no demonstrated difference on the third, and twice as compact. |
 | SleepFM fails for apnea when breathing is recorded at low sampling rates (8 to 32 Hz). | Sensors matter as much as the model. This is key for a wearable. |
 | For apnea (AHI ≥ 15), the rule learned on PhysioNet **fails** on MESA (sensitivity 56 %, specificity 75 %). Re-learned on MESA, it reaches an AUC of 0.83 in internal cross-validation. | On SHHS-1 (1 December, 1,349 nights), the rule re-learned on MESA **fails** too (sensitivity 22 %, specificity 96 %). The estimated AHI cannot be used for diagnosis. |
-| Recalibrated within SHHS-1 and tested on 800 unseen nights (2 December), the threshold passes (sensitivity 72 %, specificity 68 %). Adding oximetry (ODI) gives 93 % and 92 %, but the ODI alone does as well (94 % and 90 %). | For apnea, **oximetry does the work**: the embeddings add nothing demonstrable. A recalibrated threshold holds within one cohort, not across sites. |
+| Recalibrated within SHHS-1 and tested on 679 unseen nights out of 800 drawn (2 December), the threshold passes (sensitivity 72 %, specificity 68 %). Adding oximetry (ODI) gives 93 % and 92 %, against 94 % and 90 % for the ODI alone. | For apnea, **no demonstrated gain from the embeddings over oximetry alone**. A recalibrated threshold holds within one cohort, not across sites. |
 
 ### Results by cohort
 
@@ -107,7 +107,7 @@ authorship, publication) is agreed in writing before the study starts.
 **Why not a single ready-to-use model?** Because our measurements show it does not transfer from one site
 to another without re-learning. Promising otherwise would be inaccurate.
 
-**Why OSF rather than SleepFM?** In staging, OSF is ahead on PhysioNet and SHHS-1 and equivalent on
+**Why OSF rather than SleepFM?** In staging, OSF is ahead on PhysioNet and SHHS-1, with no demonstrated difference on
 MESA; its representation is twice as compact (768 dimensions vs 1,536) and its probes transfer less
 poorly across sites. It is also the only one usable for apnea on recordings with low-rate breathing
 channels. Recommendation agreed on 26 November 2026, confirmed by the SHHS-1 result of 7 December.

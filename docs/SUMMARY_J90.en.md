@@ -52,7 +52,8 @@ labelled nights from each cohort. Is SleepFM the right choice against OSF, a com
 Different hypopnea definitions across cohorts; one seed for respiratory probes (logistic, so seed-free
 fitting); SHHS-1 was part of OSF's self-supervised pretraining; NSRR data are used under a signed data
 access and use agreement, read on 9 December 2026, which allows publication of results but not of the
-data or any part of it; NSRR record identifiers are therefore kept out of the repository. Required
+data or any part of it; NSRR record identifiers were therefore removed from the current version on
+9 December 2026 (earlier versions contained them). Required
 acknowledgements: [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
 ## Next: connected-device feasibility study (release 1.1)
@@ -65,7 +66,8 @@ MESA nights already used in earlier apnea analyses). Phase A was run on 9 Decemb
 published in release 1.1.0 ([note in French](NOTE_FAISABILITE_1.1.md)): the simulated watch meets the
 criterion on SHHS-1 (sensitivity 85 %, specificity 66 %) and reaches 78 % and 82 % on MESA
 (exploratory); the result depends on the simulation assumptions, which are probably optimistic: a published
-real wrist prototype reached an AUC of 0.76, against 0.85 here (different patients). A wrist accelerometer alone (DREAMT,
+real wrist prototype reached an AUC of 0.76, against 0.85 here (different patients, so this gap does not measure the simulation error). The verdict also rests on a single noise draw
+per night. A wrist accelerometer alone (DREAMT,
 80 nights, no SpO2) gives a weak, descriptive signal (62 %, 59 %, AUC 0.76). No
 public dataset pairs consumer-watch SpO2 with same-night polysomnography: real-device validation needs
 a partner.
