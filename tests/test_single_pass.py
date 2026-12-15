@@ -50,6 +50,20 @@ def test_missing_report_is_recorded_as_a_failure(tmp_path):
     assert read(marker) == {"state": "failed", "error": "FileNotFoundError"}
 
 
+def test_failed_final_write_leaves_started_and_still_blocks(tmp_path, monkeypatch):
+    marker, report = tmp_path / "m.json", tmp_path / "r.json"
+
+    def refuse(*_):
+        raise PermissionError
+
+    monkeypatch.setattr(sp, "write_json_atomic", refuse)
+    with pytest.raises(PermissionError), single_pass(marker, {}, report):
+        report.write_text("{}", encoding="utf-8")
+    assert read(marker) == {"state": "started"} and report.exists()
+    with pytest.raises(FileExistsError), single_pass(marker, {}, report):
+        pytest.fail("second passage lancé")
+
+
 def test_a_tracked_file_is_never_considered_ignored(tmp_path, monkeypatch):
     monkeypatch.setattr(sp, "ROOT", tmp_path.resolve())
     (tmp_path / ".gitignore").write_text("/prive/\n", encoding="utf-8")

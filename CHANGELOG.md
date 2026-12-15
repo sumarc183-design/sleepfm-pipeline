@@ -31,6 +31,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Résumé anglais : les identifiants NSRR ont été retirés le 9 décembre, les versions antérieures en contenaient.
 - `run_baseline.py` : plus de « significatif » affiché sous 10 nuits de test ; intervalle « non estimable » avec une
   seule nuit, ce qui est le cas de la démonstration synthétique. Aucun résultat publié concerné.
+- Notebooks NSRR archivés : arrêt dès la première cellule de code, avant tout accès au réseau ou à un secret.
+- Passage unique : conduite à tenir quand un marqueur reste à « started » (`docs/GUIDE.md`), comportement testé.
+- `robustness_sleepfm_channels.py` : empreinte de la sonde vérifiée avant son chargement, plus après.
 - Index des plans : le plan UCDDB a été commité après ses deux passages descriptifs.
 
 ## [1.1.1] — 2026-12-11

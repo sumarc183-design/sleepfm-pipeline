@@ -47,6 +47,9 @@ def single_pass(marker: Path, state: dict, report: Path) -> Iterator[None]:
 
     Registre publiable (audit du 23-11, constat 7) : en cas d'échec, le type d'erreur seulement ; le message,
     qui peut nommer une nuit ou un chemin, reste dans la sortie de la commande.
+
+    Si l'écriture finale du marqueur échoue, il reste « started » et bloque tout second passage, même avec un
+    rapport complet : voir « Marqueur resté à started » dans docs/GUIDE.md, sans jamais relancer le calcul.
     """
     state = {"state": "started", **state}
     marker.parent.mkdir(parents=True, exist_ok=True)

@@ -120,9 +120,9 @@ def main() -> None:
     frozen_path = ROOT / "results/respiratory_ahi_physionet2018.json"
     frozen = json.loads(frozen_path.read_text(encoding="utf-8"))
     baseline = ROOT / "results/respiratory_baseline_physionet2018.json"
-    bundle = joblib.load(baseline.with_suffix(".joblib"))
     if file_sha256(baseline.with_suffix(".joblib")) != json.loads(baseline.read_text(encoding="utf-8"))["model_sha256"]:
         raise SystemExit("Sonde SleepFM modifiée")
+    bundle = joblib.load(baseline.with_suffix(".joblib"))
     threshold = float(frozen["thresholds"]["sleepfm"])
     nights_npz = np.load(ROOT / "results/respiratory_ahi_physionet2018.nights.npz", allow_pickle=True)
     validation = nights_npz["partition"] == "validation"

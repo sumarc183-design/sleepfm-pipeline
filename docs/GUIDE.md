@@ -198,6 +198,14 @@ passage du 1er décembre (`scripts/evaluate_shhs1_rule.py`) puis de calibration.
 `embeddings/nsrr_shhs1_parts.log`. Partie arrêtée au budget : relancer la même partie avec `SKIP` égal
 au nombre de nuits déjà fusionnées au début de la partie.
 
+**Marqueur resté à `started`.** Le calcul a été interrompu brutalement, ou l'écriture finale du marqueur a échoué.
+Le second passage reste bloqué, et c'est voulu : ne pas supprimer le marqueur et ne pas relancer.
+
+1. Garder la sortie de la commande et le rapport, sans les modifier.
+2. Vérifier que le rapport est complet : le JSON se lit, et son plan et son commit sont ceux du marqueur.
+3. S'il est complet, noter son empreinte SHA-256 et la cause dans une section datée du plan. S'il manque ou
+   s'il est tronqué, le passage est déclaré en échec, de la même façon.
+
 ### Google Colab (GPU gratuit)
 
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/sleepfm-pipeline/blob/main/notebooks/sleepfm_embeddings_physionet2018.ipynb)
