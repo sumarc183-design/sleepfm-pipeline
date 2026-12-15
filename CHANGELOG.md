@@ -29,6 +29,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Phase A : précision qu'elle repose sur un seul tirage du bruit et que l'écart avec le vrai capteur ne mesure pas
   l'erreur de la simulation. Chiffres et verdict inchangés.
 - Résumé anglais : les identifiants NSRR ont été retirés le 9 décembre, les versions antérieures en contenaient.
+- `run_baseline.py` : plus de « significatif » affiché sous 10 nuits de test ; intervalle « non estimable » avec une
+  seule nuit, ce qui est le cas de la démonstration synthétique. Aucun résultat publié concerné.
 - Index des plans : le plan UCDDB a été commité après ses deux passages descriptifs.
 
 ## [1.1.1] — 2026-12-11

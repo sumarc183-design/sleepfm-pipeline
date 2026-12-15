@@ -623,6 +623,17 @@ PROBE_LABELS = {
 }
 
 
+# Sous ce nombre de nuits de test, le bootstrap par nuit ne permet pas de conclure (choix d'affichage).
+MIN_NIGHTS_FOR_VERDICT = 10
+
+
+def difference_verdict(ci95: list[float], n_nights: int) -> str:
+    """Lecture d'un écart apparié : aucune conclusion statistique avec trop peu de nuits de test."""
+    if n_nights < MIN_NIGHTS_FOR_VERDICT:
+        return "trop peu de nuits pour conclure"
+    return "significatif" if ci95[0] > 0 or ci95[1] < 0 else "non significatif"
+
+
 def print_results(
     results: dict, data_desc: str, checkpoint_desc: str, not_interpretable: bool, selection: dict | None = None
 ) -> None:
@@ -666,7 +677,9 @@ def print_results(
     print("Intervalles de confiance à 95 % (bootstrap sur les sujets de test)")
     for kind, r in results.items():
         ci = r["test"].get("ci95")
-        if ci:
+        if ci and ci["n_subjects"] < 2:
+            print(f"  {PROBE_LABELS.get(kind, kind):<20}non estimable (une seule nuit de test)")
+        elif ci:
             print(
                 f"  {PROBE_LABELS.get(kind, kind):<20}kappa [{ci['cohen_kappa'][0]:.3f} ; {ci['cohen_kappa'][1]:.3f}]"
                 f"   F1 macro [{ci['macro_f1'][0]:.3f} ; {ci['macro_f1'][1]:.3f}]   ({ci['n_subjects']} sujets)"
@@ -677,7 +690,13 @@ def print_results(
         print("Comparaison appariée à la baseline (mêmes nuits de test) : écart, IC 95 %")
         for kind, d in paired.items():
             k, f = d["cohen_kappa"], d["macro_f1"]
-            verdict = "significatif" if k["ci95"][0] > 0 or k["ci95"][1] < 0 else "non significatif"
+            if d["n_subjects"] < 2:
+                print(
+                    f"  {PROBE_LABELS.get(kind, kind):<20}kappa {k['diff']:+.3f}   F1 macro {f['diff']:+.3f}   "
+                    "(une seule nuit de test : IC non estimable, aucune conclusion)"
+                )
+                continue
+            verdict = difference_verdict(k["ci95"], d["n_subjects"])
             print(
                 f"  {PROBE_LABELS.get(kind, kind):<20}kappa {k['diff']:+.3f} "
                 f"[{k['ci95'][0]:+.3f} ; {k['ci95'][1]:+.3f}]   F1 macro {f['diff']:+.3f} "
