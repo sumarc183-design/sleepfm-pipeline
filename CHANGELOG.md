@@ -36,6 +36,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `robustness_sleepfm_channels.py` : empreinte de la sonde vérifiée avant son chargement, plus après.
 - Index des plans : le plan UCDDB a été commité après ses deux passages descriptifs.
 
+### Modifié (16 décembre 2026)
+- README : résultats ramenés à deux tableaux courts, lisibles sur téléphone ; le détail reste dans
+  `docs/RESULTATS.md`. Aucun chiffre modifié.
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.

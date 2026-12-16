@@ -37,55 +37,42 @@ flowchart LR
 
 ## Résultats en bref
 
-Sur 100 nuits de test PhysioNet 2018 (89 132 époques), un BiGRU qui lit la nuit entière fait mieux
-que la baseline officielle : son gain de κ va de +0,065 à +0,083 selon la graine.
+**Stades du sommeil**, κ du BiGRU qui lit la nuit entière, sondes apprises sur chaque cohorte :
 
-| Sonde (test, 100 nuits) | Cohen's κ [IC 95 %] | F1 macro | ROC-AUC | AUPRC |
-|---|---|---|---|---|
-| Régression logistique pondérée (baseline officielle) | 0,599 [0,570 ; 0,627] | 0,686 | 0,921 | 0,750 |
-| **BiGRU sur la nuit**, graine 42 | **0,664** [0,634 ; 0,694] | **0,731** | **0,940** | **0,800** |
-| Article SleepFM 2024, tableau 8 (pas de κ publié) | | 0,700 | 0,924 | 0,759 |
+| Nuits de test | SleepFM | OSF | Lecture |
+|---|---|---|---|
+| PhysioNet 2018, 100 | 0,664 | **0,717** | OSF au-dessus |
+| MESA, 500 | 0,772 | 0,766 | Aucune différence démontrée |
+| SHHS-1, 679 | 0,768 | **0,798** | OSF au-dessus, mais il avait déjà vu la plupart de ces nuits |
 
-**Confirmation sur 494 sujets jamais ouverts** (passage unique, protocole fixé à l'avance, modèles figés de la
-graine 42) : κ 0,672 pour le BiGRU contre 0,578 pour la baseline, écart **+0,094 [+0,086 ; +0,103]**,
-gain confirmé ([protocole et résultat](docs/PROTOCOLE_CONFIRMATION.md#résultat-2026-11-09-passage-unique)).
+- **Gain du BiGRU confirmé** sur 494 sujets jamais ouverts : κ 0,672 contre 0,578 pour la baseline officielle,
+  écart **+0,094 [+0,086 ; +0,103]** ([protocole](docs/PROTOCOLE_CONFIRMATION.md#résultat-2026-11-09-passage-unique)).
+- **Sondes à réapprendre dans chaque centre** : apprises sur PhysioNet, elles tombent à κ 0,30 (SleepFM) et 0,57
+  (OSF) sur MESA. Repère : de l'ordre de 800 nuits annotées ([adapter à un centre](docs/ADAPTATION_CENTRE.md)).
 
-Sur 3 graines, le κ du BiGRU va de 0,664 à 0,682. Comparaison à l'article, effet du volume, ablation par
-capteurs et nuits difficiles : **[résultats détaillés](docs/RESULTATS.md)**.
+**Apnée (IAH ≥ 15)**, avec OSF puis avec l'oxymétrie. Critère : bornes basses des IC 95 % de la sensibilité et de
+la spécificité au-dessus de 60 % :
 
-**Limites à garder en tête**
-- **Pas une reproduction stricte de l'article :** seul le nombre de nuits de test est identique ; sujets, découpage, sonde et poids exacts restent différents ou inconnus.
-- **Pas une validation clinique :** sur les 100 nuits de test PhysioNet, 40 avaient déjà été examinées ; la confirmation sur 494 sujets réservés reste dans la même cohorte.
+| Test | Sens. / spéc. | Critère |
+|---|---|---|
+| Règle PhysioNet sur MESA, 2 053 nuits | 56 % / 75 % | **Échec** |
+| Règle réapprise sur MESA, testée sur SHHS-1, 1 349 nuits | 22 % / 96 % | **Échec** |
+| Seuil recalé dans SHHS-1, testé sur 679 autres nuits | 72 % / 68 % | Atteint |
+| Embeddings et oxymétrie, mêmes nuits | 93 % / 92 % | Atteint, sans gain démontré sur l'oxymétrie seule |
+| Montre simulée (oxymétrie dégradée), mêmes nuits | 85 % / 66 % | Atteint, sous des hypothèses sans doute optimistes |
 
-**Sur MESA** (500 nuits de test, passage unique, sondes apprises sur la cohorte) : κ 0,772 pour SleepFM et
-0,766 pour OSF avec le BiGRU, **aucune différence démontrée** (écart −0,005 [−0,014 ; +0,003]). Les
-sondes apprises sur PhysioNet se transfèrent mal (κ 0,30 et 0,57) : il faut les réapprendre par centre,
-avec de l'ordre de **800 nuits annotées** d'après la courbe d'apprentissage (repère descriptif, un seul
-centre). Voir [résultats](docs/RESULTATS.md) et [adapter le pipeline à un centre](docs/ADAPTATION_CENTRE.md).
+PSG-Audio est non concluant (10 nuits négatives). UCDDB et l'accéléromètre de poignet (DREAMT) sont descriptifs.
 
-**Sur SHHS-1** (679 nuits de test, passage unique fini le 7 décembre 2026) : **OSF au-dessus**, κ 0,798
-contre 0,768 pour SleepFM, écart +0,030 [+0,024 ; +0,036]. Ces nuits ont servi au préentraînement
-auto-supervisé d'OSF (résultat « externe exposé ») ; l'écart est le même sur les 91 nuits qu'OSF n'a
-jamais vues (lecture exploratoire). OSF devient la représentation recommandée pour la stadification,
-avec une sonde réapprise sur chaque centre : une sonde apprise sur MESA perd 0,06 de κ sur SHHS-1 avec
-OSF et 0,40 avec SleepFM. [Détail](docs/RESULTATS.md#confirmation-sur-shhs-1-3-décembre-2026--osf-au-dessus).
+**Limites**
+- **Pas une validation clinique**, et pas une reproduction stricte de l'article : sujets, découpage et sonde exacts
+  restent différents ou inconnus. Sur les 100 nuits PhysioNet, 40 avaient déjà été examinées.
+- **SleepFM ne détecte presque plus l'apnée quand la respiration est enregistrée à basse fréquence**, comme dans les
+  cohortes externes : seul OSF y est jugé sur l'apnée.
+- **Montre** : le résultat repose sur un seul tirage du bruit, et un vrai prototype au poignet publié fait moins
+  bien (AUC 0,76 contre 0,85).
 
-## Apnée du sommeil en bref
-
-| Résultat | Où |
-|---|---|
-| IAH ≥ 15 sur 100 nuits de test PhysioNet (exploratoire) : SleepFM sensibilité 83 %, spécificité 74 % ; OSF 69 % et 83 % ; AUC 0,81 et 0,84 | [Résultats](docs/RESULTATS.md#iah--15-par-nuit-12-novembre-2026) |
-| **SleepFM inutilisable dès que la respiration est enregistrée à basse fréquence** (AUC 0,57 à 0,75, la plupart des nuits à zéro), ce qui est le cas des cohortes externes ; la perte d'EEG pèse peu | [Robustesse](docs/RESULTATS.md#robustesse-de-sleepfm-aux-canaux-16-novembre-2026) |
-| Contrôle externe UCDDB (25 nuits) : OSF classe bien les nuits (AUC 0,88) mais sous-estime l'IAH (sensibilité 50 %, spécificité 100 %) ; SleepFM ne détecte rien | [UCDDB](docs/RESULTATS.md#contrôle-externe-ucddb-13-novembre-2026) |
-| Décision du 18 novembre : sur NSRR et PSG-Audio, **OSF seul est jugé**, SleepFM publié « non jugé » ; au moins 80 nuits par classe, sinon « non concluant » | [Plan NSRR](docs/plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md) |
-| Seconde lecture hors plan : VPP, VPN, F1, AUPRC, compromis à plusieurs seuils, calibration de l'IAH | [Seconde lecture](docs/RESULTATS.md#seconde-lecture-de-liah-20-novembre-2026-hors-plan) |
-| **MESA, 2 053 nuits (passage unique) : la règle PhysioNet échoue** (sensibilité 56 %, spécificité 75 %, AUC 0,72) | [Résultats](docs/RESULTATS.md) |
-| Règle réapprise sur MESA : sensibilité 84 %, spécificité 67 %, AUC 0,83 en validation croisée interne | [Plan du 24 novembre](docs/plans/Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md) |
-| **SHHS-1, 1 349 nuits (passage unique) : la règle réapprise échoue** (sensibilité 22 %, spécificité 96 %, AUC 0,75, comme la démographie seule) | [Résultats](docs/RESULTATS.md#confirmation-sur-shhs-1-1er-décembre-2026--échec-au-critère) |
-| **SHHS-1, 679 nuits jamais vues sur 800 tirées (passage unique) : seuil recalé réussi** (72 % / 68 %) ; embeddings et ODI 93 % / 92 %, **sans gain démontré sur l'ODI seul** | [Résultats](docs/RESULTATS.md#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026) |
-| PSG-Audio, 284 nuits (passage unique) : **non concluant**, 10 nuits négatives seulement (sensibilité 73 %, AUC 0,93) | [Résultats](docs/RESULTATS.md) |
-| **Montre simulée** (SpO2 de PSG dégradée, ODI) : critère atteint sur SHHS-1 (sensibilité 85 %, spécificité 66 %) ; 78 % et 82 % sur MESA, transfert exploratoire. Verdict sous les hypothèses de simulation, sans doute optimistes, et sur un seul tirage du bruit : un vrai prototype au poignet publié fait moins bien (AUC 0,76 contre 0,85) | [Phase A](docs/RESULTATS.md#faisabilité-objet-connecté-phase-a--odi-dune-spo2-de-bague-ou-de-montre-9-décembre-2026) |
-| **Accéléromètre du poignet seul** (DREAMT, 80 nuits) : signal faible, descriptif (sensibilité 62 %, spécificité 59 %, AUC 0,76) | [Scénario C](docs/RESULTATS.md#faisabilité-objet-connecté-scénario-c--accéléromètre-du-poignet-sur-dreamt-10-décembre-2026) |
+Intervalles, autres mesures et analyses exploratoires : **[résultats détaillés](docs/RESULTATS.md)** ·
+[objet connecté](docs/NOTE_FAISABILITE_1.1.md) · [plans](docs/plans/README.md).
 
 ## État du projet
 
