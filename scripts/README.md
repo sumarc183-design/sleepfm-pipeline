@@ -68,6 +68,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `fit_mesa_ahi_rule.py`, `evaluate_shhs1_rule.py` | Règle d'IAH réapprise sur MESA, puis confirmée sur SHHS-1 (un seul passage) |
 | `evaluate_shhs1_recalibrated.py` | Seuil recalé et ODI sur 800 nuits SHHS-1 jamais vues, un seul passage |
 | `evaluate_wearable_odi.py` | ODI automatique et SpO2 dégradée type objet connecté contre l'IAH ≥ 15, un seul passage |
+| `evaluate_wearable_draws.py` | Montre simulée refaite avec 500 tirages du bruit, exploratoire, un seul passage |
 | `evaluate_wrist_dreamt.py` | Accéléromètre du poignet (DREAMT) contre l'IAH ≥ 15, un seul passage, descriptif |
 | `after_extraction.py` | Une commande : couverture, statut, précontrôle, puis évaluation et rapport sur demande |
 | `report_ahi.py` | Rapport Markdown agrégé d'une évaluation |
