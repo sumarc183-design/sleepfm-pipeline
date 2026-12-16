@@ -79,5 +79,6 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `evaluate_wearable_odi.py` | ODI automatique et SpO2 dégradée type objet connecté contre l'IAH ≥ 15, un seul passage |
 | `evaluate_wearable_draws.py` | Montre simulée refaite avec 500 tirages du bruit, exploratoire, un seul passage |
 | `evaluate_wrist_dreamt.py` | Accéléromètre du poignet (DREAMT) contre l'IAH ≥ 15, un seul passage, descriptif |
+| `evaluate_wrist_accelerest.py` | Encodeur AcceleRest contre la règle simple sur DREAMT, exploratoire, un seul passage |
 | `after_extraction.py` | Une commande : couverture, statut, précontrôle, puis évaluation et rapport sur demande |
 | `report_ahi.py` | Rapport Markdown agrégé d'une évaluation |

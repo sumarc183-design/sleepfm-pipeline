@@ -23,6 +23,16 @@ sans évaluation sur patients. Voir
 `docs/OSF_COMPARISON.md` pour les différences de canaux et de schéma de
 labels à traiter avant de comparer directement SleepFM et OSF.
 
+## AcceleRest (`src/models/accelerest_encoder.py`)
+
+- Article : npj Biological Timing and Sleep, https://doi.org/10.1038/s44323-026-00116-x
+- Dépôt : https://github.com/NielsRLorenzen/AcceleRest (version v0.1.1, aucun fichier de licence au 16 décembre 2026 ;
+  l'article annonce un usage académique libre)
+
+Encodeur réécrit après lecture de l'article et du code des auteurs, pour charger leurs poids. Sortie vérifiée contre la
+leur sur des signaux synthétiques (commit `9c57771e016141792b27bcf718b4b83885bbe6a0`). Ni le code ni les poids des auteurs ne sont
+redistribués ici. Usage de recherche seulement ; demander l'accord des auteurs avant tout autre usage.
+
 ## Textes des licences
 
 Ces licences couvrent seulement les parties adaptées citées ci-dessus. Le reste du dépôt suit le fichier [LICENSE](LICENSE).
