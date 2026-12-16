@@ -1,0 +1,158 @@
+{
+  "code_commit": "b759440c925958d18ff68cf8eba97782c0d1eb21",
+  "draws": 500,
+  "environment": {
+    "code_commit": "b759440c925958d18ff68cf8eba97782c0d1eb21",
+    "code_modified": true,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [
+      "scripts/check_centre_edf.py",
+      "scripts/fit_centre_osf.py",
+      "scripts/predict_centre_osf.py",
+      "scripts/sleepfm_desktop.py",
+      "src/centre_report.py",
+      "src/centre_session.py",
+      "src/data/centre_edf.py",
+      "src/data/sensor_error.py"
+    ],
+    "xgboost": "3.4.1"
+  },
+  "kind": "wearable_draws_exploratory",
+  "lower_bound": 0.6,
+  "mesa_test": {
+    "auc": {
+      "median": 0.8754142535392535,
+      "p2_5": 0.8481867358429859,
+      "p97_5": 0.8993251287001287,
+      "published": 0.8731177606177606,
+      "share_below_published": 0.416
+    },
+    "published": {
+      "auc": 0.8731177606177606,
+      "sensitivity": 0.775,
+      "sensitivity_lower": 0.7226835227483064,
+      "specificity": 0.8185328185328186,
+      "specificity_lower": 0.7694659574468085,
+      "success": true
+    },
+    "sensitivity": {
+      "median": 0.6791666666666667,
+      "p2_5": 0.5541666666666667,
+      "p97_5": 0.8041666666666667,
+      "published": 0.775,
+      "share_below_published": 0.922
+    },
+    "sensitivity_lower": {
+      "median": 0.6208935429010314,
+      "p2_5": 0.4912011798230349,
+      "p97_5": 0.7543580191019018,
+      "published": 0.7226835227483064,
+      "share_below_published": 0.932
+    },
+    "specificity": {
+      "median": 0.8918918918918919,
+      "p2_5": 0.7760617760617761,
+      "p97_5": 0.9613899613899614,
+      "published": 0.8185328185328186,
+      "share_below_published": 0.102
+    },
+    "specificity_lower": {
+      "median": 0.8523576399048747,
+      "p2_5": 0.7267363262751037,
+      "p97_5": 0.9350377295929516,
+      "published": 0.7694659574468085,
+      "share_below_published": 0.1
+    },
+    "success_share": 0.614,
+    "wide_interval95": {
+      "sensitivity": [
+        0.5064907432992539,
+        0.837508445945946
+      ],
+      "specificity": [
+        0.7519992125984252,
+        0.9762020566981656
+      ]
+    }
+  },
+  "nights": {
+    "mesa_test": 499,
+    "shhs1_test": 679,
+    "shhs1_train": 399
+  },
+  "plan_sha256": "27455e0c0931bb321ac255f9258f2f5e439500edb130b5bc83b26b100b6deaf8",
+  "reading": "dépend en partie du tirage",
+  "scenario": {
+    "integer": true,
+    "lost_fraction": 0.32,
+    "offset_sd": 2.0,
+    "slow_sd": 2.8722813232690143
+  },
+  "shhs1_test": {
+    "auc": {
+      "median": 0.8489236396976274,
+      "p2_5": 0.8246684613801363,
+      "p97_5": 0.8710388443978745,
+      "published": 0.8533043933837288,
+      "share_below_published": 0.652
+    },
+    "published": {
+      "auc": 0.8533043933837288,
+      "sensitivity": 0.8508064516129032,
+      "sensitivity_lower": 0.8007926829268293,
+      "specificity": 0.6589327146171694,
+      "specificity_lower": 0.6131905835485707,
+      "success": true
+    },
+    "sensitivity": {
+      "median": 0.75,
+      "p2_5": 0.6269153225806452,
+      "p97_5": 0.8590725806451611,
+      "published": 0.8508064516129032,
+      "share_below_published": 0.962
+    },
+    "sensitivity_lower": {
+      "median": 0.6956433095933213,
+      "p2_5": 0.5647487213651775,
+      "p97_5": 0.814896042006156,
+      "published": 0.8007926829268293,
+      "share_below_published": 0.962
+    },
+    "specificity": {
+      "median": 0.7749419953596288,
+      "p2_5": 0.6213457076566126,
+      "p97_5": 0.8747099767981439,
+      "published": 0.6589327146171694,
+      "share_below_published": 0.054
+    },
+    "specificity_lower": {
+      "median": 0.7340275561055353,
+      "p2_5": 0.5750910780533269,
+      "p97_5": 0.8438467965690841,
+      "published": 0.6131905835485707,
+      "share_below_published": 0.054
+    },
+    "success_share": 0.878,
+    "wide_interval95": {
+      "sensitivity": [
+        0.5725983660816636,
+        0.8771237634679604
+      ],
+      "specificity": [
+        0.5985191050609879,
+        0.9048857151815389
+      ]
+    }
+  },
+  "threshold": {
+    "median": 34.41237589471254,
+    "p2_5": 33.410798403527046,
+    "p97_5": 35.3931080746476,
+    "published": 33.58631024314787,
+    "share_below_published": 0.054
+  }
+}

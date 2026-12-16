@@ -494,6 +494,25 @@ même conclusion.
   scénario. Les intervalles ne comptent ni ce hasard, ni l'incertitude du seuil appris sur 399 nuits. Comme la
   spécificité sur SHHS-1 passe de justesse (0,613 pour un minimum de 0,60), un autre tirage pourrait changer le
   verdict ; ce n'est pas mesuré. Chiffres et verdict inchangés.
+- **Mesuré le 16 décembre 2026 : le verdict dépend en partie du tirage** ([plan](plans/Plan%20montre%20simul%C3%A9e%20plusieurs%20tirages%2016-12.md) commité avant le calcul,
+  code `b759440`, rapport `results/montre_tirages.json`, marqueur `results/nsrr_runs/montre_tirages_16-12.json`).
+  Analyse exploratoire sur les mêmes nuits : 500 nouveaux tirages, seuil réappris à chaque fois. **Le critère est
+  atteint dans 87,8 % des tirages sur SHHS-1** et 61,4 % sur MESA. Lecture fixée d'avance : la réussite est
+  probable, pas acquise. Le verdict publié reste celui du passage unique.
+
+| Montre simulée, 500 tirages : médiane [2,5e ; 97,5e centiles] | SHHS-1 | Tirage publié | MESA | Tirage publié |
+|---|---|---|---|---|
+| Sensibilité | 75 % [63 ; 86] | 85 % | 68 % [55 ; 80] | 78 % |
+| Spécificité | 77 % [62 ; 87] | 66 % | 89 % [78 ; 96] | 82 % |
+| AUC | 0,85 [0,82 ; 0,87] | 0,85 | 0,88 [0,85 ; 0,90] | 0,87 |
+| Intervalle élargi, sensibilité | [57 ; 88] | — | [51 ; 84] | — |
+| Intervalle élargi, spécificité | [59,9 ; 90] | — | [75 ; 98] | — |
+
+  Le seuil va de 33,4 à 35,4 (médiane 34,4 ; publié 33,6). L'AUC bouge peu : c'est surtout le seuil qui déplace
+  l'équilibre entre sensibilité et spécificité. Le tirage publié avait un seuil bas, donc une sensibilité plus haute
+  que dans 96 % des tirages et une spécificité plus basse que dans 95 %. L'intervalle élargi compte le bruit, le
+  seuil et les nuits à la fois.
+
 - **Simulation sans doute optimiste pour le poignet** (ajout du 11 décembre 2026). L'étude d'où viennent les
   paramètres ([ODI, arXiv 2507.08399](https://arxiv.org/abs/2507.08399), 170 patients) mesure l'ODI du vrai
   prototype au poignet : AUC 0,76, sensibilité 82 %, spécificité 58 % (IAH > 15, seuil choisi sur les mêmes

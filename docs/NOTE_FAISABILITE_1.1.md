@@ -57,6 +57,17 @@ ni l'incertitude du seuil appris sur 399 nuits. Sur SHHS-1, la borne basse de la
 minimum de 0,60 : **un autre tirage pourrait changer le verdict**, ce qui n'a pas été mesuré. Chiffres et verdict
 inchangés.
 
+## Ajout du 16 décembre 2026 : le verdict dépend en partie du tirage
+
+La montre simulée a été refaite avec 500 autres tirages du bruit, en réapprenant le seuil à chaque fois
+([plan](plans/Plan%20montre%20simul%C3%A9e%20plusieurs%20tirages%2016-12.md) fixé avant le calcul, analyse exploratoire sur les mêmes nuits).
+**Le critère est atteint dans 87,8 % des tirages sur SHHS-1**, et dans 61,4 % sur MESA. La réussite est donc
+probable, pas acquise, même en acceptant les hypothèses de la simulation.
+
+Sur SHHS-1, la sensibilité médiane est de 75 % et la spécificité médiane de 77 %, contre 85 % et 66 % dans le
+tirage publié. L'AUC ne change presque pas (0,85) : c'est surtout le seuil qui se déplace. Le verdict de la
+phase A reste affiché comme il a été obtenu. [Détail](RESULTATS.md#faisabilité-objet-connecté-phase-a--odi-dune-spo2-de-bague-ou-de-montre-9-décembre-2026).
+
 ## Suite
 
 - **Phase B** : vérifier l'erreur lente sur de vrais enregistrements au poignet. Aucune base publique ne

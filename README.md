@@ -59,7 +59,7 @@ la spécificité au-dessus de 60 % :
 | Règle réapprise sur MESA, testée sur SHHS-1, 1 349 nuits | 22 % / 96 % | **Échec** |
 | Seuil recalé dans SHHS-1, testé sur 679 autres nuits | 72 % / 68 % | Atteint |
 | Embeddings et oxymétrie, mêmes nuits | 93 % / 92 % | Atteint, sans gain démontré sur l'oxymétrie seule |
-| Montre simulée (oxymétrie dégradée), mêmes nuits | 85 % / 66 % | Atteint, sous des hypothèses sans doute optimistes |
+| Montre simulée (oxymétrie dégradée), mêmes nuits | 85 % / 66 % | Atteint, de justesse : 88 % de 500 autres tirages du bruit |
 
 PSG-Audio est non concluant (10 nuits négatives). UCDDB et l'accéléromètre de poignet (DREAMT) sont descriptifs.
 
@@ -68,8 +68,8 @@ PSG-Audio est non concluant (10 nuits négatives). UCDDB et l'accéléromètre d
   restent différents ou inconnus. Sur les 100 nuits PhysioNet, 40 avaient déjà été examinées.
 - **SleepFM ne détecte presque plus l'apnée quand la respiration est enregistrée à basse fréquence**, comme dans les
   cohortes externes : seul OSF y est jugé sur l'apnée.
-- **Montre** : le résultat repose sur un seul tirage du bruit, et un vrai prototype au poignet publié fait moins
-  bien (AUC 0,76 contre 0,85).
+- **Montre** : le résultat dépend en partie du hasard du bruit simulé (critère atteint dans 88 % des tirages sur
+  SHHS-1, 61 % sur MESA), et un vrai prototype au poignet publié fait moins bien (AUC 0,76 contre 0,85).
 
 Intervalles, autres mesures et analyses exploratoires : **[résultats détaillés](docs/RESULTATS.md)** ·
 [objet connecté](docs/NOTE_FAISABILITE_1.1.md) · [plans](docs/plans/README.md).

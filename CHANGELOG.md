@@ -45,6 +45,9 @@ selon [SemVer](https://semver.org/lang/fr/).
   mesurée**, ni sur des nuits indépendantes, ni sur un autre appareil ; recherche seulement.
 - Application Windows (`SleepFM.cmd`, `docs/INTERFACE.md`) : démonstration, contrôle, analyse et relecture d'une
   nuit, en local.
+- Montre simulée refaite avec 500 autres tirages du bruit, plan commité avant le calcul, analyse exploratoire :
+  critère atteint dans 87,8 % des tirages sur SHHS-1 et 61,4 % sur MESA. Le verdict publié de la phase A ne change
+  pas, mais il dépend en partie du tirage (`docs/RESULTATS.md`, `results/montre_tirages.json`).
 
 ### Modifié (16 décembre 2026)
 - README : résultats ramenés à deux tableaux courts, lisibles sur téléphone ; le détail reste dans
