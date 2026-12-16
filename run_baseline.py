@@ -627,10 +627,25 @@ PROBE_LABELS = {
 MIN_NIGHTS_FOR_VERDICT = 10
 
 
+def _interval(bounds: list[float], nights: int) -> list[float] | None:
+    if nights < 2 or not np.isfinite(bounds).all() or bounds[0] > bounds[1]:
+        return None
+    return bounds
+
+
+def _format_interval(bounds: list[float], nights: int, signed: bool = False) -> str:
+    if _interval(bounds, nights) is None:
+        return "IC non estimable"
+    fmt = "+.3f" if signed else ".3f"
+    return f"[{bounds[0]:{fmt}} ; {bounds[1]:{fmt}}]"
+
+
 def difference_verdict(ci95: list[float], n_nights: int) -> str:
     """Lecture d'un écart apparié : aucune conclusion statistique avec trop peu de nuits de test."""
     if n_nights < MIN_NIGHTS_FOR_VERDICT:
         return "trop peu de nuits pour conclure"
+    if _interval(ci95, n_nights) is None:
+        return "IC non estimable, aucune conclusion"
     return "significatif" if ci95[0] > 0 or ci95[1] < 0 else "non significatif"
 
 
@@ -681,8 +696,8 @@ def print_results(
             print(f"  {PROBE_LABELS.get(kind, kind):<20}non estimable (une seule nuit de test)")
         elif ci:
             print(
-                f"  {PROBE_LABELS.get(kind, kind):<20}kappa [{ci['cohen_kappa'][0]:.3f} ; {ci['cohen_kappa'][1]:.3f}]"
-                f"   F1 macro [{ci['macro_f1'][0]:.3f} ; {ci['macro_f1'][1]:.3f}]   ({ci['n_subjects']} sujets)"
+                f"  {PROBE_LABELS.get(kind, kind):<20}kappa {_format_interval(ci['cohen_kappa'], ci['n_subjects'])}"
+                f"   F1 macro {_format_interval(ci['macro_f1'], ci['n_subjects'])}   ({ci['n_subjects']} sujets)"
             )
     paired = {kind: r["vs_baseline"] for kind, r in results.items() if "vs_baseline" in r}
     if paired:
@@ -699,8 +714,8 @@ def print_results(
             verdict = difference_verdict(k["ci95"], d["n_subjects"])
             print(
                 f"  {PROBE_LABELS.get(kind, kind):<20}kappa {k['diff']:+.3f} "
-                f"[{k['ci95'][0]:+.3f} ; {k['ci95'][1]:+.3f}]   F1 macro {f['diff']:+.3f} "
-                f"[{f['ci95'][0]:+.3f} ; {f['ci95'][1]:+.3f}]   ({verdict} sur le kappa)"
+                f"{_format_interval(k['ci95'], d['n_subjects'], signed=True)}   F1 macro {f['diff']:+.3f} "
+                f"{_format_interval(f['ci95'], d['n_subjects'], signed=True)}   ({verdict} sur le kappa)"
             )
     for kind, r in results.items():
         if r.get("converged") is False:
@@ -789,7 +804,8 @@ def save_results_json(
     """Métriques au format JSON, pour comparer des runs sans relire les logs.
     `per_class_report` est réduit au F1 et à l'effectif de chaque stade.
     Les sujets et les réglages sont enregistrés : deux runs ne se comparent
-    que s'ils ont été évalués sur les mêmes nuits, avec les mêmes règles."""
+    que s'ils ont été évalués sur les mêmes nuits, avec les mêmes règles.
+    Les mesures non calculables et les intervalles non estimables valent `null`."""
     label_to_stage = {v: k for k, v in STAGE_NAME_TO_LABEL.items()}
 
     def summarize(metrics: dict) -> dict:
@@ -800,7 +816,21 @@ def save_results_json(
             if label.isdigit()
         }
         hidden = ("per_class_report", "per_class_auc")
-        return {k: v for k, v in metrics.items() if k not in hidden} | {"per_stage": per_stage}
+        summary = {k: v for k, v in metrics.items() if k not in hidden} | {"per_stage": per_stage}
+        ci = summary.get("ci95")
+        if ci:
+            summary["ci95"] = ci | {
+                metric: _interval(ci[metric], ci["n_subjects"]) for metric in ("cohen_kappa", "macro_f1")
+            }
+        return summary
+
+    def summarize_comparison(comparison: dict | None) -> dict | None:
+        if comparison is None:
+            return None
+        return comparison | {
+            metric: comparison[metric] | {"ci95": _interval(comparison[metric]["ci95"], comparison["n_subjects"])}
+            for metric in ("cohen_kappa", "macro_f1")
+        }
 
     payload = {
         "data": data_desc,
@@ -829,7 +859,7 @@ def save_results_json(
                 "fit_seconds": r["fit_seconds"],
                 "converged": r.get("converged"),
                 "n_iter": r.get("n_iter"),
-                "vs_baseline": r.get("vs_baseline"),
+                "vs_baseline": summarize_comparison(r.get("vs_baseline")),
             }
             for kind, r in results.items()
         },
@@ -838,7 +868,7 @@ def save_results_json(
         else {"chosen": selection["chosen"], "reason": selection["reason"], "cv": selection["cv"]},
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+    write_json_atomic(path, payload)
     print(f"Résultats JSON : {path}")
     if y_test is not None and test_groups is not None:
         save_test_predictions(path.with_suffix(".predictions.npz"), results, y_test, test_groups)

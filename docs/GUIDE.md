@@ -358,6 +358,12 @@ au notebook (`Add Input`) : seuls les sujets manquants sont recalculés. Pour
 relancer les sondes sur les mêmes sujets, Kaggle n'est plus utile : le PC local
 suffit.
 
+**Lecture du JSON**. Une mesure non calculable vaut `null`. Avec une seule
+nuit de test, les intervalles à 95 % du kappa et du F1 macro valent `null`,
+y compris pour les écarts entre sondes. Si un intervalle a une borne
+indéfinie, seul cet intervalle est écarté. La console ne donne aucun verdict
+statistique sur le kappa sous dix nuits ou si son intervalle est invalide.
+
 **Prédictions sauvegardées** : avec `--results-json run.json`, le script écrit
 aussi `run.predictions.npz` : pour chaque époque de test, le sujet, le numéro
 d'époque, le vrai stade, puis la prédiction et les probabilités de chaque
