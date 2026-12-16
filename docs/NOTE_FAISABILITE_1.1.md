@@ -68,6 +68,16 @@ Sur SHHS-1, la sensibilité médiane est de 75 % et la spécificité médiane de
 tirage publié. L'AUC ne change presque pas (0,85) : c'est surtout le seuil qui se déplace. Le verdict de la
 phase A reste affiché comme il a été obtenu. [Détail](RESULTATS.md#faisabilité-objet-connecté-phase-a--odi-dune-spo2-de-bague-ou-de-montre-9-décembre-2026).
 
+## Ajout du 16 décembre 2026 : un modèle préentraîné ne fait pas mieux à l'accéléromètre
+
+La règle simple a été comparée à [AcceleRest](https://doi.org/10.1038/s44323-026-00116-x), un encodeur préentraîné sur
+l'accéléromètre de UK Biobank, sur les mêmes 80 nuits DREAMT ([plan](plans/Plan%20acc%C3%A9l%C3%A9rom%C3%A8tre%20AcceleRest%20DREAMT%2016-12.md) fixé avant le calcul, essai exploratoire). **Aucun gain
+démontré** : AUC 0,774 contre 0,766, écart +0,007 [−0,109 ; +0,116]. L'intervalle est large : ce n'est pas une preuve
+d'égalité.
+
+**L'accéléromètre seul s'arrête donc là sur DREAMT.** Il ne serait repris qu'avec un capteur plus récent et un nouveau plan.
+[Détail](RESULTATS.md#essai-exploratoire-du-16-décembre-2026--encodeur-accelerest-aucun-gain-démontré).
+
 ## Suite
 
 - **Phase B** : vérifier l'erreur lente sur de vrais enregistrements au poignet. Aucune base publique ne

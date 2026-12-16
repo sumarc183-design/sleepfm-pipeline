@@ -1,0 +1,150 @@
+{
+  "code_commit": "0ec8cacff02b3605d524c63359ac29a89a658698",
+  "conclusion": "aucun gain démontré",
+  "counts": {
+    "event_patches": 11367,
+    "nights": 80,
+    "not_calibrated": 0,
+    "positive_15": 39,
+    "sleep_patches": 52796
+  },
+  "dataset": "DREAMT 2.2.0 (PhysioNet, DOI 10.13026/3f7y-2d80)",
+  "environment": {
+    "code_commit": "0ec8cacff02b3605d524c63359ac29a89a658698",
+    "code_modified": true,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [
+      "scripts/build_windows.py",
+      "src/centre_adaptation.py"
+    ],
+    "xgboost": "3.4.1"
+  },
+  "kind": "wrist_accelerest_dreamt_exploratory",
+  "patch_auc_by_fold": [
+    0.759977724796502,
+    0.7503276188694249
+  ],
+  "plan_sha256": "272d87f0df958b5e635a2d2e30330655e98220a6c808dd5a30081e8eb74295df",
+  "preparation_sha256": {
+    "src/data/wrist_embeddings.py": "ae38a7064544beeef33d7f4420f172f0c00778db041649d7c1f34b49caf73b67",
+    "src/data/wrist_respiration.py": "9dd61d96e8e2b31ffd6272ac16042b1587a5d0b17ffa67d59c9c2768e8b71502",
+    "src/models/accelerest_encoder.py": "7b0ec67c834317ee5a2cac12da2a5a12d3c5d3d82ed62341fe78ef2bac50d9d2"
+  },
+  "private_sha256": "6ee8493b2458c21c01059c43c3a39e951371f551e94a90b42dbab6692bc8fe8a",
+  "readings": {
+    "bracelet_seul": {
+      "auc_pooled": 0.7335834896810507,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.431737012987013,
+          0.75
+        ],
+        "specificity": [
+          0.5,
+          0.8048780487804879
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.420998669404853,
+          0.7443322031137672
+        ],
+        "specificity": [
+          0.4940525263942668,
+          0.799165886282918
+        ]
+      },
+      "comparison": {
+        "auc_accelerest": 0.7589598997493734,
+        "auc_accelerest_ci95": [
+          0.6477756892230576,
+          0.8587844611528822
+        ],
+        "auc_simple_rule": 0.7567042606516291,
+        "auc_simple_rule_ci95": [
+          0.637390350877193,
+          0.8576597744360902
+        ],
+        "difference": 0.0022556390977442886,
+        "difference_ci95": [
+          -0.12050595238095242,
+          0.12036654135338343
+        ]
+      },
+      "false_negative": 16,
+      "false_positive": 14,
+      "nights": 80,
+      "positive_15": 39,
+      "sensitivity": 0.5897435897435898,
+      "spearman_ahi": 0.41751893780731253,
+      "specificity": 0.6585365853658537,
+      "thresholds_by_fold": [
+        0.4341847002506256,
+        0.5199964642524719
+      ],
+      "true_negative": 27,
+      "true_positive": 23
+    },
+    "sommeil": {
+      "auc_pooled": 0.7592245153220762,
+      "bootstrap_ci95": {
+        "sensitivity": [
+          0.5121951219512195,
+          0.8139993880048959
+        ],
+        "specificity": [
+          0.43997560975609756,
+          0.7443313953488371
+        ],
+        "valid_draws": 1000
+      },
+      "clopper_pearson_ci95": {
+        "sensitivity": [
+          0.4978277353010904,
+          0.8091190209536538
+        ],
+        "specificity": [
+          0.42109614271232965,
+          0.7368320053113375
+        ]
+      },
+      "comparison": {
+        "auc_accelerest": 0.7737468671679197,
+        "auc_accelerest_ci95": [
+          0.6589630325814537,
+          0.8646130952380953
+        ],
+        "auc_simple_rule": 0.7662907268170427,
+        "auc_simple_rule_ci95": [
+          0.6499624060150376,
+          0.8653070175438595
+        ],
+        "difference": 0.00745614035087705,
+        "difference_ci95": [
+          -0.10928884711779452,
+          0.11620457393483706
+        ]
+      },
+      "false_negative": 13,
+      "false_positive": 17,
+      "nights": 80,
+      "positive_15": 39,
+      "sensitivity": 0.6666666666666666,
+      "spearman_ahi": 0.46401421840220336,
+      "specificity": 0.5853658536585366,
+      "thresholds_by_fold": [
+        0.32203179597854614,
+        0.40251418948173523
+      ],
+      "true_negative": 24,
+      "true_positive": 26
+    }
+  },
+  "verdict": "descriptif, moins de 80 nuits par classe, nuits déjà lues",
+  "weights_sha256": "e3bc356eb356fd1a60b007e2e9650e5d59f2f204304d074723b4f0f41c10b958"
+}

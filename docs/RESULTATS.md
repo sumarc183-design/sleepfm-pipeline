@@ -582,6 +582,26 @@ le pli.
   exclu ni démontré. Une suite possible : des cohortes avec des capteurs plus récents (cohortes Amazfit
   de Stanford, accès sur demande).
 
+#### Essai exploratoire du 16 décembre 2026 : encodeur AcceleRest, aucun gain démontré
+
+Un encodeur préentraîné sur UK Biobank ([AcceleRest](https://doi.org/10.1038/s44323-026-00116-x)) remplace la règle
+simple, sur les mêmes 80 nuits et les mêmes deux moitiés. Un détecteur linéaire d'événements respiratoires est appris
+sur une moitié et lit l'autre, puis l'inverse. [Plan](plans/Plan%20acc%C3%A9l%C3%A9rom%C3%A8tre%20AcceleRest%20DREAMT%2016-12.md) commité avant le calcul, un seul passage (code `0ec8cac`),
+marqueur `results/nsrr_runs/accelerest_dreamt_16-12.json`, rapport `results/accelerest_dreamt.json`.
+
+| Méthode (80 nuits, pendant le sommeil) | Sensibilité [IC 95 %] | Spécificité [IC 95 %] | AUC, moyenne des deux moitiés [IC 95 %] |
+|---|---|---|---|
+| Encodeur AcceleRest | 67 % [51 ; 81] | 59 % [44 ; 74] | 0,774 [0,659 ; 0,865] |
+| Règle simple du 10 décembre | 62 % [45 ; 76] | 59 % [44 ; 74] | 0,766 [0,650 ; 0,865] |
+| **Écart d'AUC, mesure principale** | — | — | **+0,007 [−0,109 ; +0,116]** |
+
+- **Aucun gain démontré.** Suite fixée d'avance : arrêt de l'accéléromètre seul sur DREAMT, sans autre réglage.
+- **Ce n'est pas une preuve d'égalité** : l'intervalle laisse possible un écart d'environ 0,11 dans les deux sens.
+- Le détecteur reconnaît une partie des événements (AUC par tranche de 30 s : 0,76 et 0,75 selon la moitié). Sans le
+  sommeil de la PSG, le résultat est le même (écart +0,002 [−0,121 ; +0,120]).
+- Deux méthodes très différentes arrivent au même niveau. Cela évoque une limite du signal de ce bracelet plutôt que
+  de la règle, sans le prouver. La séparer de celle de l'accéléromètre demande un capteur plus récent.
+
 Source : DREAMT 2.2.0, PhysioNet, DOI 10.13026/3f7y-2d80 ; citations dans
 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
