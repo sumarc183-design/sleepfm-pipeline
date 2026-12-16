@@ -17,6 +17,15 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `freeze_nsrr_subjects.py` | Listes figées des nuits NSRR (MESA, SHHS-1) |
 | `inspect_night_signals.py` | Contrôle visuel des signaux bruts de quelques nuits |
 
+## Import d'un centre
+
+| Script | Rôle |
+|---|---|
+| `check_centre_edf.py` | Contrôle local d'un EDF ou d'un dossier : voies, unités, bornes |
+| `fit_centre_osf.py` | Sonde ridge apprise sur les 400 nuits d'apprentissage PhysioNet 2018, gardée sous `prive/` |
+| `predict_centre_osf.py` | Stades estimés et rapport PDF d'un EDF contrôlé, exactitude non mesurée |
+| `sleepfm_desktop.py` | Application Windows : contrôle, analyse et relecture d'une nuit |
+
 ## Embeddings
 
 | Script | Rôle |

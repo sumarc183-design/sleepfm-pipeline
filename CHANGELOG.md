@@ -39,10 +39,17 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté (16 décembre 2026)
 - `src/data/sensor_error.py` : mesure de l'erreur d'un capteur de SpO2 porté (question 1 du plan proposé de la
   phase B), vérifiée sur des signaux synthétiques seulement. Aucune donnée de capteur lue.
+- Import d'un EDF de centre (`docs/IMPORT_EDF.md`) : contrôle local, motifs bloquants et avertissements, voies
+  désignées par un profil. Testé sur des EDF synthétiques et sur 15 nuits PSG-Audio.
+- Stades estimés depuis un EDF (`docs/PREDICTION_EDF.md`) : OSF, sonde ridge et rapport PDF. **Exactitude non
+  mesurée**, ni sur des nuits indépendantes, ni sur un autre appareil ; recherche seulement.
+- Application Windows (`SleepFM.cmd`, `docs/INTERFACE.md`) : démonstration, contrôle, analyse et relecture d'une
+  nuit, en local.
 
 ### Modifié (16 décembre 2026)
 - README : résultats ramenés à deux tableaux courts, lisibles sur téléphone ; le détail reste dans
   `docs/RESULTATS.md`. Aucun chiffre modifié.
+- `run_baseline.py` : intervalles non estimables écrits `null` dans les JSON, écriture atomique.
 
 ## [1.1.1] — 2026-12-11
 

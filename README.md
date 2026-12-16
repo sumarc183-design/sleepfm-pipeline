@@ -89,6 +89,12 @@ Démonstration comparative d'une nuit : [demo_night_comparison.html](results/dem
 télécharger et ouvrir localement). Déroulé de la confirmation NSRR, en local seulement :
 [guide](docs/GUIDE.md#cohortes-externes--iah--15-nsrr-ucddb-psg-audio).
 
+**Application Windows** · Double-cliquer sur `SleepFM.cmd` puis choisir **Essayer la démo**.
+[Guide de l’interface et de la relecture](docs/INTERFACE.md).
+
+**Exports d’un centre** · [Import EDF et contrôle qualité local](docs/IMPORT_EDF.md) sur un fichier ou un lot
+et [prédiction OSF avec rapport PDF](docs/PREDICTION_EDF.md) (prototypes, exactitude non mesurée).
+
 ## Démarrage rapide
 
 **Dépôt privé depuis le 26 novembre 2026** : les boutons Colab et Kaggle ne s'ouvrent qu'avec un compte

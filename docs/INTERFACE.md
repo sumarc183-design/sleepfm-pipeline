@@ -1,0 +1,43 @@
+# SleepFM pour Windows
+
+Prototype prévu pour la version 1.2, réservé à la recherche. Les résultats n’ont pas été validés pour les soins.
+Les essais de l’interface utilisent des EDF synthétiques.
+
+## Premier essai
+
+1. Double-cliquer sur **SleepFM.cmd** à la racine du projet.
+2. Choisir **Essayer la démo**. Le contrôle génère dix minutes de signaux synthétiques.
+3. Vérifier les huit voies puis sélectionner **Lancer l’analyse OSF**.
+4. Cliquer sur le graphique ou utiliser les boutons fléchés pour sélectionner une fenêtre de 30 secondes.
+5. Pour tester une correction, changer le stade dans la liste. **Rétablir** restaure la prédiction de la fenêtre sélectionnée.
+6. Choisir **Enregistrer la relecture**, puis **Dossier** pour retrouver le nouveau CSV.
+
+Les dix minutes de démonstration peuvent toutes recevoir la même classe. Elles servent à tester
+le logiciel. Les points orange repèrent les modifications et la bande verte la fenêtre sélectionnée.
+Le PDF et le CSV initial restent inchangés. Chaque enregistrement de la relecture crée un autre CSV
+avec les deux stades, l’indicateur de modification et l’origine synthétique ou réelle.
+Une fenêtre inchangée n’est pas nécessairement une fenêtre relue.
+
+## Export d’un centre
+
+Utiliser seulement des données autorisées sur un poste adapté. **Réinitialiser** efface la sélection
+et le profil en mémoire. Les fichiers déjà enregistrés restent sur disque.
+Charger si nécessaire un [profil JSON](IMPORT_EDF.md) puis choisir **Ouvrir un EDF**.
+Le profil reste actif pour les imports suivants jusqu’à la réinitialisation ou à la démo.
+Le charger après ouverture de l’EDF relance le contrôle. Double-cliquer sur une ligne pour lire
+les alertes complètes. Les motifs bloquants et les avertissements sont décrits dans le
+[guide d’import](IMPORT_EDF.md#lire-le-rapport). Un avertissement demande une confirmation avant l’analyse,
+à donner après avoir regardé les signaux. Vérifier aussi les références des électrodes
+et les capteurs. Le contrôle automatique ne les certifie pas.
+
+**Dossier** ouvre le répertoire de la session sous `prive/sessions/`. Il contient le contrôle,
+le rapport PDF, les stades, la provenance et les relectures enregistrées. Conserver ces sorties
+individuelles sur le poste autorisé. Les sessions passées se consultent par leurs fichiers.
+Le graphique montre les stades estimés, sans tracés physiologiques bruts.
+
+## Installation
+
+Le lanceur s’appuie sur l’environnement local `.venv` du dépôt Windows, Python avec Tkinter,
+les dépendances de requirements.txt et les [modèles de prédiction](PREDICTION_EDF.md).
+Aucun serveur à démarrer. Sur une nouvelle machine il faut d’abord préparer cet environnement,
+les poids OSF et la sonde ridge avec son fichier d’empreinte. Aucun poids n’est téléchargé par l’interface.
