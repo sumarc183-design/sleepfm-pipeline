@@ -36,6 +36,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - `robustness_sleepfm_channels.py` : empreinte de la sonde vérifiée avant son chargement, plus après.
 - Index des plans : le plan UCDDB a été commité après ses deux passages descriptifs.
 
+### Ajouté (16 décembre 2026)
+- `src/data/sensor_error.py` : mesure de l'erreur d'un capteur de SpO2 porté (question 1 du plan proposé de la
+  phase B), vérifiée sur des signaux synthétiques seulement. Aucune donnée de capteur lue.
+
 ### Modifié (16 décembre 2026)
 - README : résultats ramenés à deux tableaux courts, lisibles sur téléphone ; le détail reste dans
   `docs/RESULTATS.md`. Aucun chiffre modifié.
