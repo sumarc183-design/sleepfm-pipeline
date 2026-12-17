@@ -1,0 +1,189 @@
+"""Comparaison aux outils existants sur PSG-Audio : découpage, témoins, écarts, verdict (données synthétiques)."""
+
+import json
+import sys
+from argparse import Namespace
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import compare_tools_psgaudio as ct
+from src.data.psg_audio_annotations import parse_rml
+from src.data.tool_predictions import SLEEPYLAND_MODELS, TOOLS
+from src.models.linear_probe import paired_bootstrap_diff
+from src.models.paired_draws import paired_draws_diff
+
+NAMES = ["Wake", "NonREM1", "NonREM2", "NonREM3", "REM"]
+
+
+def rml(user, machine):
+    def block(name, y):
+        stages = "".join(f'<Stage Type="{NAMES[s]}" Start="{30 * i}"/>' for i, s in enumerate(y))
+        return f"<{name}><NeuroAdultAASMStaging>{stages}</NeuroAdultAASMStaging></{name}>"
+
+    staging = block("MachineStaging", machine) + block("UserStaging", user)
+    return (
+        '<?xml version="1.0"?><PatientStudy xmlns="urn:x"><Acquisition><Sessions><Session>'
+        f"<Duration>{30 * len(user)}</Duration></Session></Sessions></Acquisition><ScoringData>"
+        f"<StagingData>{staging}</StagingData><Events/></ScoringData></PatientStudy>"
+    ).encode()
+
+
+def noisy(y, accuracy, rng):
+    return np.where(rng.random(len(y)) < accuracy, y, rng.integers(0, 5, len(y)))
+
+
+def test_split_is_disjoint_complete_and_stable():
+    subjects = [f"s{i:03d}" for i in range(284)]
+    split = ct.split_subjects(subjects)
+    assert len(split["test"]) == 100 and len(split["adaptation"]) == 184
+    assert not set(split["test"]) & set(split["adaptation"])
+    assert ct.split_sha256(split) == ct.split_sha256(ct.split_subjects(subjects[::-1]))
+    with pytest.raises(ValueError):
+        ct.split_subjects(["s", "s", "t"], 1)
+
+
+def test_single_draw_matches_the_existing_paired_bootstrap():
+    rng = np.random.default_rng(0)
+    y, subjects = rng.integers(0, 5, 2000), np.repeat([f"p{i}" for i in range(20)], 100)
+    a, b = noisy(y, 0.6, rng), noisy(y, 0.8, rng)
+    expected = paired_bootstrap_diff(y, a, b, subjects, n_boot=100, seed=42)
+    got = paired_draws_diff(y, [b], [a], subjects, n_boot=100, seed=42)
+    for metric in ("cohen_kappa", "macro_f1"):
+        assert got[metric]["diff"] == pytest.approx(expected[metric]["diff"])
+        assert got[metric]["ci95"] == pytest.approx(expected[metric]["ci95"])
+
+
+def test_draws_are_averaged_not_voted():
+    rng = np.random.default_rng(1)
+    y, subjects = rng.integers(0, 5, 1000), np.repeat([f"p{i}" for i in range(10)], 100)
+    tool, draws = noisy(y, 0.6, rng), [noisy(y, a, rng) for a in (0.5, 0.7, 0.9)]
+    single = [paired_draws_diff(y, [d], [tool], subjects, n_boot=5)["cohen_kappa"]["diff"] for d in draws]
+    assert paired_draws_diff(y, draws, [tool], subjects, n_boot=5)["cohen_kappa"]["diff"] == pytest.approx(
+        np.mean(single)
+    )
+    with pytest.raises(ValueError):
+        paired_draws_diff(y, draws, draws[:2], subjects, n_boot=5)
+
+
+@pytest.mark.parametrize(
+    "gaps, expected",
+    [
+        (((0.05, 0.02), (0.04, 0.01), (0.09, 0.05)), "supérieur aux outils ouverts testés"),
+        (((0.05, 0.02), (0.015, 0.001), (0.09, 0.05)), "supérieur, mais gain trop faible"),
+        (((0.05, 0.02), (0.01, -0.01), (0.09, 0.05)), "aussi précis"),
+        (((0.05, 0.02), (0.01, -0.03), (0.09, 0.05)), "aucune supériorité"),
+        (((-0.05, -0.07), (-0.04, -0.06), (0.0, -0.02)), "aucune supériorité"),
+    ],
+)
+def test_verdict_follows_the_plan(gaps, expected):
+    by_tool = {t: {"diff": d, "ci95": [low, 2 * d - low]} for t, (d, low) in zip(TOOLS, gaps, strict=True)}
+    assert ct.verdict(by_tool).startswith(expected)
+    with pytest.raises(ValueError):
+        ct.verdict({k: by_tool[k] for k in TOOLS[:2]})
+
+
+def test_machine_staging_never_replaces_the_physicians_one():
+    raw = rml([0, 2, 2], [1, 1, 4])
+    assert [s for *_, s in parse_rml(raw)["stages"]] == ["W", "N2", "N2"]
+    assert [s for *_, s in parse_rml(ct.machine_rml(raw))["stages"]] == ["N1", "N1", "R"]
+    with pytest.raises(ValueError):
+        ct.machine_rml(rml([0, 2], []))
+
+
+@pytest.fixture
+def synthetic(tmp_path):
+    """24 nuits dont les représentations portent bien les stades et dont les outils se trompent souvent."""
+    rng = np.random.default_rng(3)
+    centers = rng.standard_normal((5, 16))
+    args = Namespace(
+        embeddings=tmp_path / "emb",
+        annotations=tmp_path / "rml",
+        tools=tmp_path / "tools",
+        out=tmp_path / "out.json",
+        private=tmp_path / "prive/p.npz",
+    )
+    for folder in (args.embeddings, args.annotations, args.tools / "sleepyland", args.tools / "yasa"):
+        folder.mkdir(parents=True)
+    subjects = [f"s{i:02d}" for i in range(24)]
+    for s in subjects:
+        y = np.repeat(rng.integers(0, 5, 12), 5)
+        (args.annotations / f"{s}.rml").write_bytes(rml(y, noisy(y, 0.7, rng)))
+        np.savez(
+            args.embeddings / f"{s}.npz",
+            onset_s=30.0 * np.arange(60),
+            epoch_idx=np.arange(60),
+            X_osf=centers[y] + 0.3 * rng.standard_normal((60, 16)),
+        )
+        tool = {m: np.eye(5, dtype=np.float32)[noisy(y, 0.4, rng)] * 0.9 + 0.02 for m in SLEEPYLAND_MODELS}
+        np.savez(args.tools / "sleepyland" / f"{s}.npz", **tool)
+        np.savez(
+            args.tools / "yasa" / f"{s}.npz",
+            yasa=np.eye(5, dtype=np.float32)[noisy(y, 0.4, rng)],
+            features=rng.standard_normal((60, 4)) + y[:, None],
+            feature_names=np.array(["a", "b", "c", "d"]),
+        )
+    return args, subjects
+
+
+def test_whole_comparison_on_synthetic_nights(synthetic, monkeypatch):
+    args, subjects = synthetic
+    monkeypatch.setattr(ct, "SIZES", {5: (1, 2), 10: (1,)})
+    monkeypatch.setattr(ct, "PRIMARY_SIZE", 10)
+    from sklearn.tree import DecisionTreeClassifier
+
+    monkeypatch.setattr(ct, "fit_yasa_classifier", lambda X, y: DecisionTreeClassifier(random_state=0).fit(X, y))
+    split = ct.split_subjects(subjects, 8)
+    checked = {"split": split, "split_sha256": ct.split_sha256(split), "environment": {}}
+    report = ct.run(args, checked)
+    stored = json.loads(args.out.read_text(encoding="utf-8"))
+    assert stored["test_windows"] == 8 * 60 and stored["draws"] == {"5": 2, "10": 1}
+    assert len(stored["by_size"]["5"]["methods"]["osf"]["cohen_kappa"]) == 2
+    assert report["primary"]["reading"].startswith("supérieur aux outils")
+    assert stored["machine_staging"]["nights"] == 8 and stored["machine_staging"]["kept"] is True
+    assert not any(s in args.out.read_text(encoding="utf-8") for s in subjects)  # aucun identifiant publié
+
+
+def test_adaptation_never_sees_a_test_label(synthetic, monkeypatch):
+    args, subjects = synthetic
+    monkeypatch.setattr(ct, "SIZES", {10: (1, 2)})
+    monkeypatch.setattr(ct, "PRIMARY_SIZE", 10)
+    split, seen = ct.split_subjects(subjects, 8), []
+
+    def spy(method, train, test):
+        seen.append(set(train[2][0]))
+        return np.zeros(len(test[1]), dtype=np.int64)
+
+    monkeypatch.setattr(ct, "fit_predict", spy)
+    ct.run(args, {"split": split, "split_sha256": "x", "environment": {}})
+    assert len(seen) == 6 and not any(s & set(split["test"]) for s in seen)
+    assert seen[0] == seen[1] == seen[2]  # mêmes nuits pour notre méthode et les deux témoins
+
+
+def test_yasa_control_uses_the_published_settings():
+    pytest.importorskip("lightgbm")
+    rng = np.random.default_rng(4)
+    y = rng.choice([0, 1, 2, 4], 400)  # N3 absent : le poids de ce stade est simplement ignoré
+    model = ct.fit_yasa_classifier(rng.standard_normal((400, 6)) + y[:, None], y)
+    assert model.get_params()["n_estimators"] == 400 and set(model.classes_) == {0, 1, 2, 4}
+
+
+def test_precheck_blocks_before_the_freeze(synthetic, monkeypatch, tmp_path):
+    args, subjects = synthetic
+    monkeypatch.setattr(ct, "check_cache", lambda *a: None)
+    monkeypatch.setattr(ct, "split_subjects", lambda s: {"test": s[:8], "adaptation": s[8:]})
+    monkeypatch.setattr(ct, "PLAN", tmp_path / "plan.md")
+    monkeypatch.setattr(ct, "uncommitted", lambda paths: [])
+    monkeypatch.setattr(ct, "run_environment", lambda root: {"code_modified": False, "code_commit": "x"})
+    monkeypatch.setattr(ct, "MARKER", tmp_path / "marker.json")
+    ct.PLAN.write_text("# Plan\n", encoding="utf-8")
+    checked = ct.precheck(args)
+    assert any("non gelé" in b for b in checked["blockers"])
+    ct.PLAN.write_text(f"# Plan\n\n## Gel du plan\n\n{checked['split_sha256']}\n", encoding="utf-8")
+    assert ct.precheck(args)["blockers"] == []
+    (args.tools / "yasa" / f"{subjects[0]}.npz").unlink()
+    with pytest.raises(SystemExit):
+        ct.precheck(args)

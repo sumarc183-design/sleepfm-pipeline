@@ -53,6 +53,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `staging_learning_curve_mesa.py` | Nombre de nuits annotées pour réapprendre la sonde (MESA) |
 | `export_tool_signals.py`, `run_yasa.py`, `run_sleepyland.py` | Outils existants (YASA, SLEEPYLAND) sur les mêmes signaux, sans annotation |
 | `check_tools_physionet2018.py` | Contrôle d'installation de ces outils, sur des nuits déjà lues |
+| `compare_tools_psgaudio.py` | Valeur ajoutée face à ces outils sur PSG-Audio, un seul passage après le gel du plan |
 | `predict_night.py`, `predict_raw_night.py` | Prédiction d'une nuit (annotée ou brute) avec des sondes exportées |
 | `evaluate_raw_grid.py`, `evaluate_grid_transitions.py`, `analyse_stage_boundaries.py` | Évaluation sur PSG brute |
 | `consolidate_results.py` | Tableau consolidé des métriques déjà enregistrées |
