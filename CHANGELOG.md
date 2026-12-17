@@ -65,6 +65,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   (`scripts/simulate_phase_b_sample_size.py`). Sans nouvelles données au 30 janvier 2027, fin avec la note 1.1.
 - Comparaison aux outils existants (YASA, SLEEPYLAND dont U-Sleep) : plan proposé, non figé, et scripts. Outils vérifiés
   sur 100 nuits PhysioNet déjà lues (F1 macro de l'ensemble 68,0 %, contre 69,4 % publiés). Aucun score sur PSG-Audio.
+- Phase B : script du passage unique (`scripts/evaluate_phase_b.py`) et format d'entrée neutre, écrits et testés sur
+  des signaux fictifs avant toute donnée reçue.
 - J60 validé, avec deux réserves : conformité à SleepBench non vérifiable, exposition d'OSF à SHHS-1.
 
 ## [1.1.1] — 2026-12-11

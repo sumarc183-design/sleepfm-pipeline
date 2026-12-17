@@ -283,3 +283,20 @@ Déjà lu avant ce gel, face à l'IAH coté par un humain : AUC 0,931, sensibili
 - Elle reste prête à reprendre : ce plan garde sa valeur, et la reprise suit les étapes de la section 1. Si des articles ou
   des données ont été lus entre-temps, une section datée le dit avant la réception.
 - L'accéléromètre seul est arrêté. Il ne serait réévalué qu'avec de nouvelles données assez intéressantes, dans un plan à part.
+
+## Précisions du script, 17 décembre 2026
+
+Toujours avant toute donnée reçue. Le passage unique est écrit (`scripts/evaluate_phase_b.py`) et testé sur des signaux
+fictifs. Il lit un format neutre (`src/data/phase_b_source.py`) : à la réception, seule la conversion vers ce format
+s'écrit. Les règles ci-dessus ne changent pas ; ces points n'y étaient pas tranchés :
+
+- **Cotation** : une seule pour toute la source, la première disponible dans l'ordre du plan. Un patient sans cette cotation
+  est écarté et compté.
+- **Moitiés** : tirées une seule fois, sur tous les patients dont l'IAH est connu, puis gardées pour tous les emplacements et
+  pour la lecture à 2 h.
+- **Capteur lent** : si l'intervalle médian entre deux mesures dépasse 10 s, l'ODI n'est pas calculé. La durée valide est
+  alors le nombre de mesures multiplié par cet intervalle.
+- **Contre-épreuve** : la simulation reprend l'erreur lente mesurée **hors des désaturations**, la lecture principale de la question 1.
+- **Nuit absente** : un emplacement manquant chez un patient doit avoir une cause écrite, sinon le précontrôle s'arrête.
+- **Réception** : la section datée s'intitule « Réception : nom de la source » et contient l'empreinte des données, affichée par
+  le précontrôle. Sans elle, le passage est refusé.

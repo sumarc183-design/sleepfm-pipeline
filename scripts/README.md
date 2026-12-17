@@ -64,6 +64,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 
 | Script | Rôle |
 |---|---|
+| `evaluate_phase_b.py` | Phase B : erreur et dépistage d'un vrai capteur de SpO2, un seul passage par source |
 | `simulate_phase_b_sample_size.py` | Phase B : chance d'atteindre le critère selon l'effectif, sur scores fictifs |
 | `respiratory_baseline.py`, `compare_respiratory_osf.py` | Sondes respiratoires SleepFM et OSF |
 | `evaluate_respiratory_thresholds.py`, `analyse_threshold_stability.py` | Seuils choisis sur validation, stabilité |
