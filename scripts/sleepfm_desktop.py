@@ -113,7 +113,10 @@ class Desktop:
             self.buttons.append(b)
         self.profile_text = label(col, "Profil standard", 10, "#bfd4df", wraplength=214)
         self.profile_text.pack(fill="x", pady=10)
-        button(col, "Guide local", lambda: self.open(ROOT / "docs/INTERFACE.md")).pack(side="bottom", fill="x")
+        guide = ROOT / "docs/INTERFACE.txt"
+        if not guide.exists():
+            guide = ROOT / "docs/INTERFACE.md"
+        button(col, "Guide local", lambda: self.open(guide)).pack(side="bottom", fill="x")
 
         self.panel = tk.Frame(wrap, bg=WHITE, padx=27, pady=22)
         self.panel.pack(side="left", fill="both", expand=True)

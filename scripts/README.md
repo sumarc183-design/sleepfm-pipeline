@@ -25,6 +25,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `fit_centre_osf.py` | Sonde ridge apprise sur les 400 nuits d'apprentissage PhysioNet 2018, gardée sous `prive/` |
 | `predict_centre_osf.py` | Stades estimés et rapport PDF d'un EDF contrôlé, exactitude non mesurée |
 | `sleepfm_desktop.py` | Application Windows : contrôle, analyse, relecture d'une nuit et adaptation à un centre |
+| `build_windows.py` | Construit l'installateur Windows x64 sous `prive/windows/` (avec `sleepfm.nsi`) |
 
 ## Embeddings
 

@@ -59,6 +59,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté (17 décembre 2026)
 - Adaptation locale (`docs/ADAPTATION_LOCALE.md`) : sonde ridge apprise sur les nuits annotées d'un centre, patients
   séparés, comparée à la sonde PhysioNet. Vérifiée sur des signaux synthétiques seulement ; aucun bénéfice démontré.
+- Installateur Windows x64 autonome (`docs/INSTALLATION_WINDOWS.md`), usage interne, sans signature numérique.
 
 ## [1.1.1] — 2026-12-11
 

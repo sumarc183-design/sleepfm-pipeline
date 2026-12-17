@@ -5,7 +5,7 @@ Les essais de l’interface utilisent des EDF synthétiques.
 
 ## Premier essai
 
-1. Double-cliquer sur **SleepFM.cmd** à la racine du projet.
+1. Ouvrir **SleepFM Recherche** dans le menu Démarrer ou **SleepFM.cmd** depuis le dépôt.
 2. Choisir **Essayer la démo**. Le contrôle génère dix minutes de signaux synthétiques.
 3. Vérifier les huit voies puis sélectionner **Analyser avec PhysioNet**.
 4. Cliquer sur le graphique ou utiliser les boutons fléchés pour sélectionner une fenêtre de 30 secondes.
@@ -42,7 +42,8 @@ décrit les CSV, la comparaison et la réutilisation de la sonde locale.
 
 ## Installation
 
-Le lanceur s’appuie sur l’environnement local `.venv` du dépôt Windows, Python avec Tkinter,
+L’[installateur Windows](INSTALLATION_WINDOWS.md) inclut son propre environnement et les modèles.
+Pour utiliser directement le dépôt, le lanceur SleepFM.cmd s’appuie sur l’environnement local `.venv` du dépôt Windows, Python avec Tkinter,
 les dépendances de requirements.txt et les [modèles de prédiction](PREDICTION_EDF.md).
-Aucun serveur à démarrer. Sur une nouvelle machine il faut d’abord préparer cet environnement,
+Aucun serveur à démarrer. Dans le dépôt de développement il faut d’abord préparer cet environnement,
 les poids OSF et la sonde ridge avec son fichier d’empreinte. Aucun poids n’est téléchargé par l’interface.
