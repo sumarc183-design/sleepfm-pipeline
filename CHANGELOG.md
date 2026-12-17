@@ -63,6 +63,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Phase B (vrai capteur de SpO2) : protocole figé avant toute donnée reçue. Séparation par patient, adaptation du seuil
   distinguée d'une validation indépendante, emplacements comparés sur les mêmes patients, effectifs simulés
   (`scripts/simulate_phase_b_sample_size.py`). Sans nouvelles données au 30 janvier 2027, fin avec la note 1.1.
+- Outils existants (YASA, SLEEPYLAND dont U-Sleep) lancés en local sur des signaux sans annotation. Installation vérifiée
+  sur 100 nuits PhysioNet déjà lues : F1 macro de l'ensemble 68,0 %, contre 69,4 % publiés.
 - J60 validé, avec deux réserves : conformité à SleepBench non vérifiable, exposition d'OSF à SHHS-1.
 
 ## [1.1.1] — 2026-12-11

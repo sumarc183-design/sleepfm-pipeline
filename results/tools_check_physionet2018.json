@@ -1,0 +1,29 @@
+{
+  "gap_to_published": -0.013654578359522884,
+  "installed_correctly": true,
+  "kind": "tools_check_physionet2018",
+  "nights": 100,
+  "published_kappa": 0.679,
+  "published_macro_f1": 0.694,
+  "reading": "contrôle d'installation sur des nuits déjà lues, aucun verdict",
+  "tools": {
+    "sleepyland_ensemble": {
+      "kappa_mean": 0.6509674664223698,
+      "kappa_sd": 0.14189156048687268,
+      "macro_f1_mean": 0.6803454216404771,
+      "macro_f1_sd": 0.0987519633060751
+    },
+    "usleep": {
+      "kappa_mean": 0.6390020654100679,
+      "kappa_sd": 0.13977040010696015,
+      "macro_f1_mean": 0.6675919989932556,
+      "macro_f1_sd": 0.10981687610639013
+    },
+    "yasa": {
+      "kappa_mean": 0.6126816412587236,
+      "kappa_sd": 0.1680928154300868,
+      "macro_f1_mean": 0.6346389823309472,
+      "macro_f1_sd": 0.13855689621410705
+    }
+  }
+}
