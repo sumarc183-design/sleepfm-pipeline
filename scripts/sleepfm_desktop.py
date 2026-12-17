@@ -20,6 +20,10 @@ AMBER = "#984409"
 
 
 def job(operation, *args):
+    if operation in ("preflight", "adapt"):
+        from src import centre_adaptation
+
+        return getattr(centre_adaptation, operation)(*args)
     from src import centre_session
 
     return getattr(centre_session, operation)(*args)
@@ -101,6 +105,7 @@ class Desktop:
             ("Ouvrir un EDF", self.choose, True),
             ("Essayer la démo", self.demo, False),
             ("Profil JSON…", self.profile, False),
+            ("Adapter au centre", self.adaptation, False),
             ("Réinitialiser", self.reset, False),
         ]:
             b = button(col, text, cmd, primary)
@@ -109,7 +114,7 @@ class Desktop:
         self.profile_text = label(col, "Profil standard", 10, "#bfd4df", wraplength=214)
         self.profile_text.pack(fill="x", pady=10)
         button(col, "Guide local", lambda: self.open(ROOT / "docs/INTERFACE.md")).pack(side="bottom", fill="x")
-        label(col, "OSF   /   Ridge\nFenêtres de 30 secondes", 10, "#bbccda").pack(side="bottom", fill="x", pady=14)
+
         self.panel = tk.Frame(wrap, bg=WHITE, padx=27, pady=22)
         self.panel.pack(side="left", fill="both", expand=True)
         self.welcome()
@@ -262,7 +267,11 @@ class Desktop:
             if review.warnings:
                 text = "Avertissements à confirmer • " + ", ".join(review.warnings)
                 label(self.panel, text, 10, AMBER, True, wraplength=490).pack(fill="x", pady=8)
-            button(self.panel, "Lancer l’analyse OSF   →", self.run, True).pack(side="bottom", anchor="e")
+            actions = tk.Frame(self.panel, bg=WHITE)
+            actions.pack(side="bottom", fill="x")
+            button(actions, "Analyser avec PhysioNet", self.run, True).pack(side="left")
+            if review.source is not None:
+                button(actions, "Avec une sonde locale…", self.choose_probe).pack(side="right")
         box = tk.Frame(self.panel, bg=WHITE)
         box.pack(expand=True, fill="both", pady=14)
         table = ttk.Treeview(box, columns=("n", "name", "hz", "unit", "flags"), show="headings", height=6)
@@ -297,11 +306,79 @@ class Desktop:
 
         table.bind("<Double-1>", details)
 
-    def run(self):
+    def adaptation(self):
+        if not self.discard():
+            return
+        path = filedialog.askopenfilename(title="Manifeste des nuits annotées", filetypes=[("Manifeste CSV", "*.csv")])
+        if path:
+            self.dirty = False
+            self.source = self.review = self.folder = None
+            self.origin.config(text="Adaptation locale")
+            self.work("preflight", "Contrôle du lot", self.batch_ready, Path(path), self.config)
+
+    def batch_ready(self, batch):
+        from src.centre_adaptation import counts
+
+        self.screen("ADAPTATION    /    CONTRÔLE", "Vérifier la répartition")
+        for key, title in [("train", "Apprentissage"), ("test", "Évaluation")]:
+            stats = counts([n for n in batch[0] if n.split == key])
+            label(self.panel, title, 12, INK, True).pack(fill="x", pady=(14, 4))
+            label(
+                self.panel,
+                f"{stats['patients']} patients  •  {stats['nights']} nuits  •  {stats['epochs']} fenêtres",
+                11,
+                GRAY,
+            ).pack(fill="x")
+        label(
+            self.panel,
+            "Vérifiez les autorisations, les références et le protocole du centre avant le calcul.",
+            10,
+            AMBER,
+            wraplength=490,
+        ).pack(fill="x", pady=24)
+        button(
+            self.panel,
+            "Entraîner et comparer",
+            lambda: self.work("adapt", "Adaptation et comparaison", self.compared, batch),
+            True,
+        ).pack(anchor="w")
+
+    def compared(self, result):
+        self.folder, report = result
+        self.screen("ADAPTATION    /    RÉSULTATS", "Accord avec les annotations")
+        label(
+            self.panel,
+            f"Évaluation descriptive sur {report['test']['patients']} patients et {report['test']['epochs']} fenêtres.",
+            11,
+            GRAY,
+        ).pack(fill="x")
+        for key, title in [("reference", "PhysioNet 2018"), ("centre", "Centre")]:
+            values = report[key]
+            k = values["kappa"]
+            score = "non estimable" if k is None else f"{k:.3f}"
+            label(self.panel, title, 12, INK, True).pack(fill="x", pady=(16, 3))
+            label(self.panel, f"Kappa   {score}      •      Accord   {values['agreement']:.1%}", 11, GREEN).pack(
+                fill="x"
+            )
+        label(
+            self.panel,
+            "Pour une nouvelle nuit, choisissez centre.npz après le contrôle EDF.",
+            10,
+            GRAY,
+            wraplength=480,
+        ).pack(fill="x", pady=22)
+        button(self.panel, "Ouvrir le dossier du modèle", lambda: self.open(self.folder), True).pack(anchor="w")
+
+    def choose_probe(self):
+        path = filedialog.askopenfilename(title="Sonde du centre", filetypes=[("Sonde locale", "*.npz")])
+        if path:
+            self.run(Path(path))
+
+    def run(self, local=None):
         warnings = self.review.warnings
         question = "Avez-vous vérifié ces points sur les signaux ?\n\n• " + "\n• ".join(warnings)
         if not warnings or messagebox.askyesno("Avertissements du contrôle", question):
-            self.work("analyze", "Estimation des stades", self.results, self.review, bool(warnings))
+            self.work("analyze", "Estimation des stades", self.results, self.review, bool(warnings), local)
 
     def results(self, result):
         from src.centre_session import STAGES

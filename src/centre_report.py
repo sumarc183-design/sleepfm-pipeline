@@ -7,7 +7,7 @@ from matplotlib.ticker import MaxNLocator
 STAGES = ("Éveil", "N1", "N2", "N3", "REM")
 
 
-def render(stages, tail, demo):
+def render(stages, tail, demo, local=False):
     ink = "#132d46"
     teal = "#00766a"
     muted = "#49667c"
@@ -62,8 +62,17 @@ def render(stages, tail, demo):
         bar.set(xlim=(0, 1), ylim=(-0.5, 0.5), xticks=[], yticks=[])
         bar.spines[:].set_visible(False)
     label(0.085, 0.185, "Limites de lecture", 12, ink, True)
-    label(0.085, 0.153, "OSF figé et classifieur linéaire entraîné sur PhysioNet 2018. Huit voies utilisées.", 9, muted)
+    training = "au centre" if local else "sur PhysioNet 2018"
+    label(0.085, 0.153, f"OSF figé et classifieur linéaire entraîné {training}. Huit voies utilisées.", 9, muted)
     label(0.085, 0.13, "Quatre voies à zéro (jambes, ronflement, second EOG). Grille fixe depuis le début.", 9, muted)
-    label(0.085, 0.107, "Exactitude non mesurée : ni sur des nuits indépendantes, ni sur cet appareil.", 9, muted)
+    label(
+        0.085,
+        0.107,
+        "Performances descriptives du lot local uniquement. Aucune validation clinique."
+        if local
+        else "Exactitude non mesurée : ni sur des nuits indépendantes, ni sur cet appareil.",
+        9,
+        muted,
+    )
     label(0.085, 0.06, "Recherche uniquement. Aucune utilisation pour le diagnostic ou les soins.", 10, "#ab480e", True)
     return fig

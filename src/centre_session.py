@@ -76,7 +76,7 @@ def check(source=None, config=None):
     return Review(source, mapping, digest, qc, problems, [w.replace("_", " ") for w in qc["warnings"]])
 
 
-def analyze(review, accept_warnings=False):
+def analyze(review, accept_warnings=False, local=None):
     if review.problems:
         raise UserError("Corrigez les alertes avant de lancer l’analyse.")
     if review.warnings and not accept_warnings:
@@ -84,7 +84,7 @@ def analyze(review, accept_warnings=False):
     if not all(p.is_file() for p in (PROBE, PROBE.with_suffix(".sha256"), CHECKPOINT)):
         raise UserError("Modèle absent. Consultez la section Installation du guide.")
     torch.set_num_threads(3)
-    weights = load_weights(PROBE)
+    probe_hash = file_sha256(local or PROBE)
     if file_sha256(CHECKPOINT) != BACKBONE:
         raise UserError("Le modèle OSF ne correspond pas au modèle attendu.")
     demo = review.source is None
@@ -100,12 +100,20 @@ def analyze(review, accept_warnings=False):
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
         if file_sha256(path) != review.digest:
             raise UserError("Le fichier a changé pendant la lecture.")
+    if local is None:
+        weights = load_weights(PROBE)
+    else:
+        from src.centre_adaptation import local_weights
+
+        weights = local_weights(local, review, series)
+    if file_sha256(local or PROBE) != probe_hash:
+        raise UserError("La sonde a changé pendant la lecture.")
     stages = classify(series, load_osf_backbone(CHECKPOINT), weights)
     name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
     out = ROOT / "prive" / "sessions" / name
     if not out.resolve().is_relative_to((ROOT / "prive").resolve()):
         raise UserError("Dossier de sortie incompatible.")
-    export(out, stages, tail, demo, file_sha256(PROBE), review.digest, warnings)
+    export(out, stages, tail, demo, probe_hash, review.digest, warnings, local is not None)
     (out / "controle.json").write_bytes((json.dumps(review.qc, indent=2) + "\n").encode())
     return out, [STAGES[i] for i in stages]
 

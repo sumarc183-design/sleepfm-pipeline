@@ -7,7 +7,7 @@ Les essais de l’interface utilisent des EDF synthétiques.
 
 1. Double-cliquer sur **SleepFM.cmd** à la racine du projet.
 2. Choisir **Essayer la démo**. Le contrôle génère dix minutes de signaux synthétiques.
-3. Vérifier les huit voies puis sélectionner **Lancer l’analyse OSF**.
+3. Vérifier les huit voies puis sélectionner **Analyser avec PhysioNet**.
 4. Cliquer sur le graphique ou utiliser les boutons fléchés pour sélectionner une fenêtre de 30 secondes.
 5. Pour tester une correction, changer le stade dans la liste. **Rétablir** restaure la prédiction de la fenêtre sélectionnée.
 6. Choisir **Enregistrer la relecture**, puis **Dossier** pour retrouver le nouveau CSV.
@@ -34,6 +34,11 @@ et les capteurs. Le contrôle automatique ne les certifie pas.
 le rapport PDF, les stades, la provenance et les relectures enregistrées. Conserver ces sorties
 individuelles sur le poste autorisé. Les sessions passées se consultent par leurs fichiers.
 Le graphique montre les stades estimés, sans tracés physiologiques bruts.
+
+## Adaptation au centre
+
+**Adapter au centre** ouvre un manifeste de nuits annotées. Le [guide d’adaptation](ADAPTATION_LOCALE.md)
+décrit les CSV, la comparaison et la réutilisation de la sonde locale.
 
 ## Installation
 

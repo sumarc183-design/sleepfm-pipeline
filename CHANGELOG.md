@@ -56,6 +56,10 @@ selon [SemVer](https://semver.org/lang/fr/).
   `docs/RESULTATS.md`. Aucun chiffre modifié.
 - `run_baseline.py` : intervalles non estimables écrits `null` dans les JSON, écriture atomique.
 
+### Ajouté (17 décembre 2026)
+- Adaptation locale (`docs/ADAPTATION_LOCALE.md`) : sonde ridge apprise sur les nuits annotées d'un centre, patients
+  séparés, comparée à la sonde PhysioNet. Vérifiée sur des signaux synthétiques seulement ; aucun bénéfice démontré.
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.

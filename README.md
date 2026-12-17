@@ -90,7 +90,7 @@ télécharger et ouvrir localement). Déroulé de la confirmation NSRR, en local
 [guide](docs/GUIDE.md#cohortes-externes--iah--15-nsrr-ucddb-psg-audio).
 
 **Application Windows** · Double-cliquer sur `SleepFM.cmd` puis choisir **Essayer la démo**.
-[Guide de l’interface et de la relecture](docs/INTERFACE.md).
+[Guide de l’interface et de la relecture](docs/INTERFACE.md) · [Adaptation locale sur EDF annotés](docs/ADAPTATION_LOCALE.md).
 
 **Exports d’un centre** · [Import EDF et contrôle qualité local](docs/IMPORT_EDF.md) sur un fichier ou un lot
 et [prédiction OSF avec rapport PDF](docs/PREDICTION_EDF.md) (prototypes, exactitude non mesurée).

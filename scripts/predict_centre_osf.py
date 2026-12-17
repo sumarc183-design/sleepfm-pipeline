@@ -76,18 +76,26 @@ def load_weights(path):
 
 
 @torch.inference_mode()
-def classify(series, model, weights):
+def encode(series, model):
     result = []
     for i in range(0, len(series), 16):
         batch = torch.from_numpy(series[i : i + 16])
         x = model(batch).cpu().numpy()
         if x.shape != (len(batch), 768) or not np.isfinite(x).all():
             raise ValueError("Sortie OSF invalide")
-        scores = x @ weights[:-1] + weights[-1]
-        if not np.isfinite(scores).all():
-            raise ValueError("Scores non finis")
-        result.extend(scores.argmax(axis=1))
-    return np.asarray(result)
+        result.append(x)
+    return np.concatenate(result)
+
+
+def predict(x, weights):
+    scores = x @ weights[:-1] + weights[-1]
+    if not np.isfinite(scores).all():
+        raise ValueError("Scores non finis")
+    return scores.argmax(axis=1)
+
+
+def classify(series, model, weights):
+    return predict(encode(series, model), weights)
 
 
 def example(path):
@@ -125,8 +133,8 @@ def example(path):
     path.write_bytes(head + (100 * waves + 20 * noise).astype("<i2").tobytes())
 
 
-def export(out, stages, tail, demo, probe_hash, source_hash, warnings=()):
-    fig = render(stages, tail, demo)
+def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=False):
+    fig = render(stages, tail, demo, local)
     out.mkdir(parents=True, exist_ok=False)
     fig.savefig(out / "rapport.pdf", metadata={"CreationDate": None})
     rows = ["debut_s,fin_s,stade,synthetique"] + [
@@ -140,7 +148,8 @@ def export(out, stages, tail, demo, probe_hash, source_hash, warnings=()):
         probe=probe_hash,
         source_sha256=source_hash,
         accepted_warnings=list(warnings),
-        split=SPLIT,
+        split=None if local else SPLIT,
+        training="centre" if local else "PhysioNet 2018",
         channels=REQUIRED,
         excluded_seconds=tail,
         epochs=len(stages),
