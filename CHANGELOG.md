@@ -67,6 +67,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   sur 100 nuits PhysioNet déjà lues (F1 macro de l'ensemble 68,0 %, contre 69,4 % publiés). Aucun score sur PSG-Audio.
 - Phase B : script du passage unique (`scripts/evaluate_phase_b.py`) et format d'entrée neutre, écrits et testés sur
   des signaux fictifs avant toute donnée reçue.
+- Second centre pour la valeur ajoutée : HMC (La Haye, 151 nuits, CC BY 4.0). Plan proposé, préparation à l'aveugle et script
+  de comparaison en trois plis par patient ; aucun score calculé.
 - J60 validé, avec deux réserves : conformité à SleepBench non vérifiable, exposition d'OSF à SHHS-1.
 
 ## [1.1.1] — 2026-12-11
