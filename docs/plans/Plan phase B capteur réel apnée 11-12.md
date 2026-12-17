@@ -1,8 +1,8 @@
 # Phase B : SpO2 d'un vrai capteur porté — plan du 11 décembre 2026
 
-> **Statut : proposé le 11 décembre 2026**, avant toute demande envoyée et toute donnée reçue. Il est
-> figé par une section datée, commitée avant toute lecture de SpO2. Ensuite, on ne fait qu'ajouter des
-> sections datées.
+> **Statut : proposé le 11 décembre 2026, figé le 17 décembre 2026**, avant toute donnée reçue. La
+> [section du 17 décembre](#gel-du-17-décembre-2026) l'emporte en cas de différence avec le texte du 11.
+> Ensuite, on ne fait qu'ajouter des sections datées.
 
 Suite du [plan du 7 décembre](Plan%20%C3%A9tude%20de%20faisabilit%C3%A9%20objet%20connect%C3%A9%20apn%C3%A9e%2007-12.md)
 (section « Phase B ») et de la [note de faisabilité](../NOTE_FAISABILITE_1.1.md).
@@ -199,3 +199,87 @@ dépasse pas 60 % : cela peut venir du capteur ou d'un effectif trop faible, et 
 - Ni nouveau modèle, ni réglage de l'algorithme d'ODI sur les données reçues.
 - Pas d'accéléromètre (Stanford, Eindhoven) : c'est la suite du scénario C, dans un plan à part.
 - Aucune collecte sur des personnes.
+
+## Gel du 17 décembre 2026
+
+Aucune donnée de capteur n'a été reçue ni lue à cette date. **On a décidé** : seuil appris en deux plis croisés
+sur le vrai capteur, bras ou doigt en priorité sans écarter le poignet, séparation par patient, et protocole
+entièrement figé avant la réception des données.
+
+### 1. Figé avant la réception, et non plus après le contrôle de structure
+
+Cette règle remplace les étapes 1 à 3 du « Déroulement ».
+
+1. Le script du passage unique et ses tests, sur données synthétiques, sont commités **avant la réception**.
+2. Accord écrit, puis réception.
+3. Contrôle de structure, sans erreur du capteur, ni ODI, ni lien entre SpO2 et IAH.
+4. Une section datée note la source, les emplacements présents, la cotation et l'effectif par classe. Elle **applique**
+   les règles de ce plan, sans en choisir de nouvelles. Seule la lecture du format des fichiers peut être adaptée.
+5. Précontrôle, puis passage unique.
+
+Tout autre changement après la réception est écrit et daté, et le résultat concerné devient **exploratoire**, sans verdict.
+
+### 2. Séparation par patient
+
+- Une nuit par patient, la première. Les deux moitiés sont tirées **par patient**.
+- Toutes les mesures d'un même patient (bras, doigt, poignet) restent dans la même moitié, pour tous les emplacements.
+- Sans identifiant stable par patient, les questions 1 et 2 sont publiées en description, sans verdict.
+
+### 3. Adapter un seuil n'est pas le valider
+
+| Ce qu'on fait | Nom employé | Ce qu'on peut dire |
+|---|---|---|
+| Seuil appris en plis croisés sur la même source | **Adaptation du seuil** à ce capteur et à cette population | La méthode marche après réglage, dans cette source |
+| Seuil de la phase A appliqué tel quel | **Transfert sans réglage** | Le seuil simulé convient, ou non, à ce capteur |
+| Seuil appris sur toute la première source, figé, puis appliqué à une autre | **Validation indépendante** | Ce seuil se transporte à d'autres patients |
+
+- Le résultat des plis croisés n'est **jamais** appelé « validation ». C'est une estimation locale, conditionnelle aux deux
+  seuils. Un succès se lit « critère atteint après adaptation du seuil ».
+- La validation indépendante demande une seconde source, avec d'autres patients, le même type de capteur et le même
+  emplacement. Le seuil est commité avant d'ouvrir cette source ; même critère, 80 nuits par classe. Si le capteur
+  ou l'emplacement change, le résultat est descriptif, car un échec pourrait venir de l'un ou de l'autre.
+
+### 4. Comparer les emplacements
+
+- Tous les emplacements reçus sont publiés dans le même tableau, avec les mêmes calculs, même si le résultat est mauvais.
+- Chaque emplacement a son propre seuil, appris dans les mêmes moitiés. Le bras, ou à défaut le doigt, reste la
+  lecture principale ; les autres n'ont pas de verdict, sauf le poignet s'il est le seul mesuré.
+- Comparaison **sur les mêmes patients**, ceux dont la nuit est valide aux deux emplacements : écarts d'AUC, de sensibilité
+  et de spécificité, IC 95 % par bootstrap apparié (1 000 tirages, graine 42, stratifié par classe). Descriptif.
+- La part des nuits mesurables est donnée pour chaque emplacement : ne comparer que les nuits réussies avantagerait
+  un capteur qui échoue souvent.
+- Deux emplacements mesurés sur des patients ou par des équipes différents ne sont pas comparés directement.
+
+### 5. Erreur lente : lecture principale hors des désaturations
+
+Sur signal synthétique, un capteur sans dérive mais qui rate des désaturations de 60 s affiche une erreur lente de
+2,6 points, presque la valeur simulée (2,87). Hors désaturations, la mesure donne 0. Les conséquences de la question 1
+se lisent donc sur l'erreur lente **hors des désaturations** (élargies de 30 s) ; celle sur toute la nuit est publiée à côté.
+
+### 6. Effectifs : estimation plus prudente
+
+Le tableau du 11 décembre traite une classe à la fois, avec un seuil déjà connu. En comptant l'apprentissage du seuil et
+les deux classes ensemble (`scripts/simulate_phase_b_sample_size.py`, scores fictifs, ordres de grandeur), la chance
+d'atteindre le critère en plis croisés devient :
+
+| Nuits par classe | AUC 0,76 (CSEM, poignet) | AUC 0,85 (montre simulée) | AUC 0,92 (CSEM, bras) |
+|---|---|---|---|
+| 80 | 7 % | 50 % | 95 % |
+| 200 | 24 % | 89 % | 100 % |
+| 400 | 46 % | 99 % | 100 % |
+
+Au poignet, un critère non atteint serait donc attendu si l'AUC réelle est proche de 0,76.
+
+### 7. Précisions sur la source de Séoul
+
+90 inscrits, 53 analysés : 28 avec un IAH ≥ 15 et 25 en dessous, selon la cotation humaine. C'est donc une **description**.
+Les témoins ont été choisis sans symptôme, ce qui facilite la séparation des classes : le résultat chez les 33 patients
+seuls est publié à côté. Les nuits perdues sont comptées à part selon la cause (signal, batterie, oubli de la montre).
+Déjà lu avant ce gel, face à l'IAH coté par un humain : AUC 0,931, sensibilité 79 %, spécificité 100 %.
+
+### 8. Arrêt et reprise
+
+- Sans nouvelles données au **30 janvier 2027**, cette phase se termine avec la note 1.1.
+- Elle reste prête à reprendre : ce plan garde sa valeur, et la reprise suit les étapes de la section 1. Si des articles ou
+  des données ont été lus entre-temps, une section datée le dit avant la réception.
+- L'accéléromètre seul est arrêté. Il ne serait réévalué qu'avec de nouvelles données assez intéressantes, dans un plan à part.

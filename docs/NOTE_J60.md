@@ -33,5 +33,8 @@ SleepFM fait-il mieux qu'OSF, un modèle de fondation concurrent ?
 Pour la stadification, on recommande OSF, avec des encodeurs gelés et une sonde apprise sur chaque
 cohorte. Cette conclusion est celle reprise dans la version 1.0.0 (note J90).
 
+**Validé le 17 décembre 2026, avec deux réserves** : la conformité au prétraitement de SleepBench n'est pas vérifiable,
+et OSF avait déjà vu 588 des 679 nuits SHHS-1 de test lors de son préentraînement.
+
 Plans figés avant calcul : `docs/plans/`. Données : PhysioNet 2018, MESA et SHHS-1 (NSRR) ; seuls des
 agrégats sont publiés. Remerciements : [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).

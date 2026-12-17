@@ -15,6 +15,7 @@
 ## J60 — Comparaison
 - [x] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire ; accès NSRR ouvert le 20 novembre) : 2 056 nuits extraites ; stadification en passage unique le 26 novembre (BiGRU κ 0,772 pour SleepFM, 0,766 pour OSF, aucune différence démontrée) ; [résultat](RESULTATS.md#confirmation-sur-mesa-26-novembre-2026--aucune-différence-démontrée)
 - [x] Comparaison SleepFM vs OSF, même protocole et mêmes données, sur PhysioNet 2018, MESA et SHHS-1 (7 décembre 2026) ; conformité au prétraitement de SleepBench non vérifiable (non publié) ; [note J60](NOTE_J60.md)
+  - [x] J60 validé le 17 décembre 2026, avec deux réserves : conformité à SleepBench non vérifiable, et OSF préentraîné sur une partie de SHHS-1 (588 des 679 nuits de test)
   - [x] Comparaison exploratoire sur PhysioNet 2018 (option A, critère fixé avant) : OSF au-dessus, BiGRU κ 0,717 contre 0,664, écart +0,052 [+0,032 ; +0,073], avec 4 canaux OSF absents (`results/osf_vs_sleepfm_physionet2018.json`). À confirmer sur MESA ou SHHS
   - [x] Confirmation sur MESA (26 novembre) : aucune différence démontrée ; sur SHHS-1 (passage unique fini le 7 décembre) : OSF au-dessus, BiGRU κ 0,798 contre 0,768, écart +0,030 [+0,024 ; +0,036] ; SHHS-1 vue au préentraînement d'OSF (externe exposé), même écart sur les 91 nuits non vues ; [résultat](RESULTATS.md#confirmation-sur-shhs-1-3-décembre-2026--osf-au-dessus)
   - [x] Compatibilité du backbone avec le code officiel : noms de poids, deux modes de découpage, vérification indépendante sur tenseurs synthétiques. Checkpoint préentraîné et comparaison sur patients non exécutés (`results/osf_backbone_compatibility.json`)
@@ -70,4 +71,5 @@
 - [x] Stadification SleepFM contre OSF sur MESA (26 novembre) : aucune différence démontrée avec les sondes apprises sur la cohorte ; courbe d'apprentissage (27 novembre) : repère descriptif de 800 nuits annotées
 - [x] Baseline mesurée sur cette tâche : ODI seul sur 679 nuits SHHS-1 jamais vues (2 décembre 2026) ; [résultat](RESULTATS.md#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026)
 - [x] Faisabilité objet connecté : phase A (SpO2 simulée, 9 décembre 2026) et scénario C (accéléromètre du poignet sur DREAMT, 10 décembre 2026) ; [note 1.1](NOTE_FAISABILITE_1.1.md)
+- [ ] Phase B, vrai capteur de SpO2 : [protocole figé le 17 décembre 2026](plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md#gel-du-17-décembre-2026), avant toute donnée. Sans nouvelles données au 30 janvier 2027, la phase se termine avec la note 1.1 et reste prête à reprendre
 - [x] Note de synthèse pour décision sur la phase 2 : [note J90](NOTE_SYNTHESE_J90.md), version 1.0.0 du 10 décembre 2026

@@ -60,6 +60,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Adaptation locale (`docs/ADAPTATION_LOCALE.md`) : sonde ridge apprise sur les nuits annotées d'un centre, patients
   séparés, comparée à la sonde PhysioNet. Vérifiée sur des signaux synthétiques seulement ; aucun bénéfice démontré.
 - Installateur Windows x64 autonome (`docs/INSTALLATION_WINDOWS.md`), usage interne, sans signature numérique.
+- Phase B (vrai capteur de SpO2) : protocole figé avant toute donnée reçue. Séparation par patient, adaptation du seuil
+  distinguée d'une validation indépendante, emplacements comparés sur les mêmes patients, effectifs simulés
+  (`scripts/simulate_phase_b_sample_size.py`). Sans nouvelles données au 30 janvier 2027, fin avec la note 1.1.
+- J60 validé, avec deux réserves : conformité à SleepBench non vérifiable, exposition d'OSF à SHHS-1.
 
 ## [1.1.1] — 2026-12-11
 

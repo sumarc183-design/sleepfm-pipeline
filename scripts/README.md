@@ -61,6 +61,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 
 | Script | Rôle |
 |---|---|
+| `simulate_phase_b_sample_size.py` | Phase B : chance d'atteindre le critère selon l'effectif, sur scores fictifs |
 | `respiratory_baseline.py`, `compare_respiratory_osf.py` | Sondes respiratoires SleepFM et OSF |
 | `evaluate_respiratory_thresholds.py`, `analyse_threshold_stability.py` | Seuils choisis sur validation, stabilité |
 | `respiratory_partition_variability.py` | Variabilité de l'écart OSF / SleepFM selon les nuits de validation |

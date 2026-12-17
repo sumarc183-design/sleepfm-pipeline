@@ -1,6 +1,6 @@
 """Erreur d'un capteur de SpO2 porté, face à l'oxymètre de la polysomnographie (phase B, question 1).
 
-Suit le plan proposé du 11 décembre 2026, pas encore figé. Vérifié sur des signaux synthétiques seulement :
+Suit le plan du 11 décembre 2026, figé le 17. Vérifié sur des signaux synthétiques seulement :
 aucune donnée de capteur n'a été lue. Signaux attendus : SpO2 en %, une valeur par seconde, NaN si absente.
 """
 
@@ -114,7 +114,7 @@ def night_error(sensor, reference) -> dict | None:
         "total_rms": float(np.sqrt(np.mean(raw[valid] ** 2))),
         "offset": offset,
         "slow_sd": slow_error_sd(error),
-        # des désaturations longues et manquées ressemblent à une erreur lente : à lire à côté de `slow_sd`
+        # lecture principale (gel du 17 décembre) : des désaturations longues et manquées gonflent `slow_sd`
         "slow_sd_out_of_desaturation": slow_error_sd(np.where(inside, np.nan, error)),
         "autocorrelation": {
             lag: autocovariance(error, lag) / variance if variance else None for lag in AUTOCORRELATION_LAGS_S
