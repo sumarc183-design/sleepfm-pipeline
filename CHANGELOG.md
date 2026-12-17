@@ -69,6 +69,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   des signaux fictifs avant toute donnée reçue.
 - Second centre pour la valeur ajoutée : HMC (La Haye, 151 nuits, CC BY 4.0). Plan proposé, préparation à l'aveugle et script
   de comparaison en trois plis par patient ; aucun score calculé.
+- Répétition exploratoire de la comparaison sur 100 nuits PhysioNet déjà lues : plan écrit avant le calcul et script.
 - J60 validé, avec deux réserves : conformité à SleepBench non vérifiable, exposition d'OSF à SHHS-1.
 
 ## [1.1.1] — 2026-12-11

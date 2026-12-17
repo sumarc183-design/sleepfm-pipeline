@@ -56,6 +56,7 @@ docstring (`python scripts/<nom>.py --help`). Le mode d'emploi pas à pas est da
 | `compare_tools_psgaudio.py` | Valeur ajoutée face à ces outils sur PSG-Audio, un seul passage après le gel du plan |
 | `prepare_hmc.py` | Prépare HMC (La Haye) pour les outils existants et OSF, sans lire les stades |
 | `compare_tools_hmc.py` | Même comparaison dans un second centre, HMC ; un seul passage, après le gel du plan |
+| `rehearse_tools_physionet2018.py` | Répétition exploratoire de la comparaison sur 100 nuits PhysioNet déjà lues, aucun verdict |
 | `predict_night.py`, `predict_raw_night.py` | Prédiction d'une nuit (annotée ou brute) avec des sondes exportées |
 | `evaluate_raw_grid.py`, `evaluate_grid_transitions.py`, `analyse_stage_boundaries.py` | Évaluation sur PSG brute |
 | `consolidate_results.py` | Tableau consolidé des métriques déjà enregistrées |
