@@ -87,3 +87,19 @@ def test_requests_outside_the_two_planned_rounds_are_refused(sites, trials, seed
 def test_the_two_planned_rounds_are_accepted():
     assert tune.check_request(["physionet2018", "dcsm"], list(tune.TRIALS), [1]) == "présélection"
     assert tune.check_request(["dcsm", "physionet2018"], ["E0", "E1", "E2"], [1, 2, 3]) == "choix"
+
+
+@pytest.mark.parametrize(
+    "content, message",
+    [
+        ("", "vide"),
+        ("0,30,W\n30,30,MOVE\n", "inconnus"),
+        ("0,60,W\n30,30,N2\n", "chevauchent"),
+        ("30,30,W\n0,30,N2\n", "chevauchent"),
+    ],
+)
+def test_dcsm_hypnogram_errors_are_refused(tmp_path, content, message):
+    path = tmp_path / "hypnogram.ids"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        tune.dcsm_labels(path, np.arange(3) * 30.0)

@@ -18,6 +18,8 @@ def window_index(onsets: np.ndarray, n_epochs: int, tolerance_s: float = 0.02) -
         raise ValueError("Fenêtres hors de la grille de 30 s")
     if index.min() < 0 or index.max() >= n_epochs:
         raise ValueError("Fenêtre en dehors de la nuit exportée")
+    if (np.diff(index) <= 0).any():  # une époque comptée deux fois, ou des fenêtres dans le désordre
+        raise ValueError("Fenêtres répétées ou non croissantes")
     return index
 
 

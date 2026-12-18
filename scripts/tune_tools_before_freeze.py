@@ -46,11 +46,22 @@ STAGES = {"W": 0, "Wake": 0, "N1": 1, "N2": 2, "N3": 3, "R": 4, "REM": 4}
 
 
 def dcsm_labels(path: Path, onsets: np.ndarray) -> np.ndarray:
-    """Stade au milieu de chaque fenêtre de 30 s, d'après `hypnogram.ids` (début, durée, stade) ; -1 si absent."""
+    """Stade au milieu de chaque fenêtre de 30 s, d'après `hypnogram.ids` (début, durée, stade) ; -1 hors annotation.
+
+    Refuse un fichier vide, un code inconnu, des intervalles non croissants ou qui se chevauchent : une erreur
+    d'annotation ne doit pas devenir un stade en silence. Les lacunes restent permises (fenêtres à -1).
+    """
     rows = [line.split(",") for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not rows:
+        raise ValueError(f"{path} : hypnogramme vide")
+    unknown = sorted({r[2].strip() for r in rows} - set(STAGES))
+    if unknown:
+        raise ValueError(f"{path} : codes de stade inconnus {unknown}")
     starts = np.array([float(r[0]) for r in rows])
     ends = starts + np.array([float(r[1]) for r in rows])
-    codes = np.array([STAGES.get(r[2].strip(), -1) for r in rows], dtype=np.int8)
+    if (ends <= starts).any() or (starts[1:] < ends[:-1]).any():
+        raise ValueError(f"{path} : intervalles vides, non croissants ou qui se chevauchent")
+    codes = np.array([STAGES[r[2].strip()] for r in rows], dtype=np.int8)
     middle = np.asarray(onsets, float) + 15.0
     row = np.searchsorted(starts, middle, side="right") - 1
     inside = (row >= 0) & (middle < ends[np.clip(row, 0, None)])

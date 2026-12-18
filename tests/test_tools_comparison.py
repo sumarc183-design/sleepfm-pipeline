@@ -149,3 +149,9 @@ def test_reader_refuses_matrices_that_are_not_probabilities(tmp_path, bad):
     np.savez(tmp_path / "sleepyland/s.npz", **models)
     with pytest.raises(ValueError, match="usleep"):
         night_probabilities(tmp_path, "s")
+
+
+@pytest.mark.parametrize("onsets", [[0, 0, 60], [0, 60, 30]])
+def test_window_grid_refuses_repeated_or_unordered_epochs(onsets):
+    with pytest.raises(ValueError, match="répétées ou non croissantes"):
+        window_index(np.array(onsets, float), 3)

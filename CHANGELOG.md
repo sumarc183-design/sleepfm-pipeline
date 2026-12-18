@@ -109,6 +109,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Réglage avant le gel : deux tours séparés (présélection à une graine, puis choix entre E0 et deux finalistes à trois
   graines), deux centres distincts exigés, décisions en nombres Python (JSON valide), progression sauvée en privé.
 - Reprise des préparations HMC et DCSM : refusée si la cohorte ou l'empreinte du modèle OSF change, nuit refaite si son EDF ou son cache a changé, refus conservés.
+- Grille des sorties d'outils : fenêtres répétées ou non croissantes refusées ; hypnogrammes DCSM vides, à code inconnu ou chevauchants refusés (les lacunes restent hors score).
 
 ## [1.1.1] — 2026-12-11
 
