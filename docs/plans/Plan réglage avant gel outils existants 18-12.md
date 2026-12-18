@@ -73,6 +73,11 @@ une amélioration réservée à notre méthode fabriquerait une supériorité.
 - **DCSM** : 100 nuits tirées (graine 42) parmi 255, signal EDF et hypnogramme seuls ; voies en µV à 256 Hz (amplitudes
   vérifiées), mêmes entrées d'OSF que HMC (sangles et débit à zéro). Script `scripts/prepare_dcsm.py`.
 - Script des essais : `scripts/tune_tools_before_freeze.py` (règle de choix codée et testée).
+- Précision après le contre-audit du 18, avant tout essai : deux tours distincts. **Présélection** : les quatre essais,
+  graine 1, sur les deux centres ; on publie les mesures et les deux finalistes (plus grand gain moyen sur E0), sans
+  choix. **Choix** : E0 et les deux finalistes, graines 1 à 3, mêmes tirages pour tous ; la règle s'applique sur ces
+  moyennes. À égalité exacte, l'ordre E1, E2, E3 départage ; si aucun finaliste ne passe la règle, E0 reste. Le script
+  refuse toute autre demande (un seul centre, centre répété, essai ou graine répétés).
 
 ## Limites
 

@@ -1,13 +1,16 @@
 """Réglage avant le gel : lecture des hypnogrammes DCSM et règle de choix du plan du 18-12."""
 
+import json
 import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import tune_tools_before_freeze as tune
+from src.data.cache_contract import write_json_atomic
 
 
 def test_dcsm_stage_is_read_at_the_middle_of_each_window(tmp_path):
@@ -40,3 +43,47 @@ def test_combination_must_also_beat_the_readapted_sleepyland():
     assert tune.choose(weak)["choix"] == "E0"  # gagne sur OSF, mais sous SLEEPYLAND réappris à PhysioNet
     strong = {"physionet2018": kappas(0.70, 0.74, "E1", 0, 0.75), "dcsm": kappas(0.60, 0.62, "E1", 0, 0.63)}
     assert tune.choose(strong)["choix"] == "E1"
+
+
+@pytest.mark.parametrize("trial", ["E1", "E2", "E3"])
+@pytest.mark.parametrize("value", [0.0, 0.9])
+def test_every_reading_goes_through_the_real_json_writer(tmp_path, trial, value):
+    kappa = {s: kappas(0.70, 0.74, trial, value, value if trial == "E1" else None) for s in ("physionet2018", "dcsm")}
+    for decision in (tune.preselect(kappa), tune.choose(kappa)):
+        write_json_atomic(tmp_path / "r.json", decision)
+        assert json.loads((tmp_path / "r.json").read_text(encoding="utf-8")) == decision
+
+
+def test_preselection_names_two_finalists_and_never_a_choice():
+    kappa = {
+        s: {
+            "E0": {"osf": [0.70], "sleepyland_readapte": [0.74]},
+            "E1": {"osf": [0.0], "sleepyland_readapte": [0.0], "combinaison": [0.75]},
+            "E2": {"osf": [0.72], "sleepyland_readapte": [0.0]},
+            "E3": {"osf": [0.69], "sleepyland_readapte": [0.0]},
+        }
+        for s in ("physionet2018", "dcsm")
+    }
+    first = tune.preselect(kappa)
+    assert first["finalistes"] == ["E1", "E2"] and "choix" not in first
+
+
+@pytest.mark.parametrize(
+    "sites, trials, seeds",
+    [
+        (["dcsm", "dcsm"], list(tune.TRIALS), [1]),
+        (["physionet2018"], list(tune.TRIALS), [1]),
+        (["physionet2018", "dcsm"], ["E0", "E1", "E1"], [1, 2, 3]),
+        (["physionet2018", "dcsm"], ["E0", "E1", "E2"], [1, 1, 2]),
+        (["physionet2018", "dcsm"], ["E0", "E1"], [1]),
+        (["physionet2018", "dcsm"], ["E1", "E2", "E3"], [1, 2, 3]),
+    ],
+)
+def test_requests_outside_the_two_planned_rounds_are_refused(sites, trials, seeds):
+    with pytest.raises(SystemExit):
+        tune.check_request(sites, trials, seeds)
+
+
+def test_the_two_planned_rounds_are_accepted():
+    assert tune.check_request(["physionet2018", "dcsm"], list(tune.TRIALS), [1]) == "présélection"
+    assert tune.check_request(["dcsm", "physionet2018"], ["E0", "E1", "E2"], [1, 2, 3]) == "choix"

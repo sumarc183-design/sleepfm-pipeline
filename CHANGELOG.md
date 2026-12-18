@@ -106,6 +106,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   comme pour PSG-Audio.
 - Comparaisons PSG-Audio et HMC : lecture secondaire « gain de l'adaptation » (chaque témoin réappris contre le même outil
   tel quel, IC 95 %), annoncée par ajout daté aux deux plans avant le gel.
+- Réglage avant le gel : deux tours séparés (présélection à une graine, puis choix entre E0 et deux finalistes à trois
+  graines), deux centres distincts exigés, décisions en nombres Python (JSON valide), progression sauvée en privé.
 
 ## [1.1.1] — 2026-12-11
 

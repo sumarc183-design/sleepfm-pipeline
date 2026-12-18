@@ -4,8 +4,9 @@ Chaque essai change la sonde BiGRU à l'identique pour OSF et pour le témoin SL
 combinaison des deux entrées. Cinq plis par patient, 50 nuits d'adaptation tirées dans les autres plis. Ni PSG-Audio
 ni HMC ne sont lus. Le choix suit la règle du plan, calculée ici et publiée avec tous les essais.
 
-    python scripts/tune_tools_before_freeze.py --seeds 1
-    python scripts/tune_tools_before_freeze.py --seeds 1 2 3 --trials E0 E1 --out results/tuning_tools_3seeds.json
+    python scripts/tune_tools_before_freeze.py                      # présélection : tous les essais, graine 1
+    python scripts/tune_tools_before_freeze.py --seeds 1 2 3 --trials E0 E1 E2 \\
+        --out results/tuning_tools_before_freeze_choix.json            # choix : E0 et les deux finalistes
 """
 
 from __future__ import annotations
@@ -31,6 +32,7 @@ from src.models.probe_export import run_environment  # noqa: E402
 
 PLAN = ROOT / "docs/plans/Plan réglage avant gel outils existants 18-12.md"
 OUT = ROOT / "results/tuning_tools_before_freeze.json"
+PROGRESS = ROOT / "prive/reglage"  # progression privée, après chaque essai : rien ne se perd si le calcul s'arrête
 SIZE, N_FOLDS = 50, 5
 TRIALS = {  # réglages de la sonde BiGRU ; E1 garde ceux de E0 et ajoute la combinaison
     "E0": {},
@@ -94,37 +96,64 @@ def cross_kappa(nights: dict, labels: dict, subjects: list[str], method: str, pa
     return float(scores(y, np.concatenate([predicted[s] for s in subjects]))["cohen_kappa"])
 
 
-def choose(kappa: dict) -> dict:
-    """Règle du plan : +0,01 de κ en moyenne sur les deux centres, pas plus de 0,005 de perte sur l'un ; sinon E0."""
+def readings(kappa: dict) -> dict:
+    """Gain de chaque essai sur E0 (OSF), par centre, en nombres Python ; E1 doit aussi battre SLEEPYLAND réappris."""
     sites, reading = list(kappa), {}
     for trial in [t for t in TRIALS if t != "E0" and all(t in kappa[s] for s in sites)]:
         method = COMBINED if trial == "E1" else ct.CANDIDATE
-        gains = {s: np.mean(kappa[s][trial][method]) - np.mean(kappa[s]["E0"][ct.CANDIDATE]) for s in sites}
-        ok = np.mean(list(gains.values())) >= MIN_GAIN and min(gains.values()) >= -MAX_LOSS
+        gains = {s: float(np.mean(kappa[s][trial][method]) - np.mean(kappa[s]["E0"][ct.CANDIDATE])) for s in sites}
+        ok = bool(np.mean(list(gains.values())) >= MIN_GAIN and min(gains.values()) >= -MAX_LOSS)
+        entry = {"gain_vs_E0_osf": gains, "mean_gain": float(np.mean(list(gains.values())))}
         if trial == "E1":  # la combinaison doit aussi battre SLEEPYLAND réappris seul, mêmes conditions
             beats = {
-                s: np.mean(kappa[s][trial][COMBINED]) - np.mean(kappa[s]["E0"]["sleepyland_readapte"]) for s in sites
+                s: float(np.mean(kappa[s][trial][COMBINED]) - np.mean(kappa[s]["E0"]["sleepyland_readapte"]))
+                for s in sites
             }
-            ok = ok and min(beats.values()) > 0
-            reading[trial] = {"gain_vs_E0_osf": gains, "gain_vs_sleepyland_readapte": beats, "retenu_possible": ok}
-        else:
-            reading[trial] = {"gain_vs_E0_osf": gains, "retenu_possible": ok}
+            ok = bool(ok and min(beats.values()) > 0)
+            entry["gain_vs_sleepyland_readapte"] = beats
+        reading[trial] = {**entry, "retenu_possible": ok}
+    return reading
+
+
+def preselect(kappa: dict) -> dict:
+    """Premier tour (un tirage) : mesures et deux finalistes, par gain moyen ; aucun choix définitif."""
+    reading = readings(kappa)
+    order = sorted(reading, key=lambda t: (-reading[t]["mean_gain"], list(TRIALS).index(t)))
+    return {"phase": "présélection", "essais": reading, "finalistes": order[:2]}
+
+
+def choose(kappa: dict) -> dict:
+    """Second tour (trois tirages, mêmes graines pour E0) : règle du plan ; à égalité, l'ordre E1, E2, E3 ; sinon E0."""
+    reading = readings(kappa)
     candidates = [t for t, r in reading.items() if r["retenu_possible"]]
-    best = max(candidates, key=lambda t: np.mean(list(reading[t]["gain_vs_E0_osf"].values())), default="E0")
-    return {"essais": reading, "choix": best}
+    best = max(candidates, key=lambda t: (reading[t]["mean_gain"], -list(TRIALS).index(t)), default="E0")
+    return {"phase": "choix", "essais": reading, "choix": best}
+
+
+def check_request(sites: list[str], trials: list[str], seeds: list[int]) -> str:
+    """Deux centres distincts. Présélection : tous les essais, graine 1. Choix : E0 et deux finalistes, graines 1-3."""
+    if sorted(sites) != ["dcsm", "physionet2018"]:
+        raise SystemExit("Les deux centres, distincts, sont nécessaires : physionet2018 et dcsm")
+    if len(set(trials)) != len(trials) or len(set(seeds)) != len(seeds):
+        raise SystemExit("Essai ou graine répété")
+    if seeds == [1] and sorted(trials) == sorted(TRIALS):
+        return "présélection"
+    if sorted(seeds) == [1, 2, 3] and "E0" in trials and len(trials) == 3:
+        return "choix"
+    raise SystemExit("Présélection : tous les essais, graine 1. Choix : E0 et les deux finalistes, graines 1 2 3")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--trials", nargs="+", default=list(TRIALS), choices=list(TRIALS))
+    parser.add_argument("--trials", nargs="+", default=list(TRIALS), choices=list(TRIALS))  # choix : E0 + finalistes
     parser.add_argument("--seeds", nargs="+", type=int, default=[1])
     parser.add_argument("--sites", nargs="+", default=["physionet2018", "dcsm"], choices=["physionet2018", "dcsm"])
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
     if args.out.exists():
         raise SystemExit("Sortie existante : aucun résultat n'est écrasé")
-    if "E0" not in args.trials:
-        raise SystemExit("E0 est la référence de chaque comparaison")
+    phase = check_request(args.sites, args.trials, args.seeds)
+    PROGRESS.mkdir(parents=True, exist_ok=True)
     plan_sha, environment = file_sha256(PLAN), run_environment(ROOT)
     sites = {
         "physionet2018": (
@@ -151,6 +180,9 @@ def main() -> None:
                 m: [cross_kappa(nights, labels, subjects, m, TRIALS[trial], seed) for seed in args.seeds]
                 for m in methods
             }
+            write_json_atomic(
+                PROGRESS / f"{args.out.stem}.json", {"plan_sha256": plan_sha, "seeds": args.seeds, "kappa": kappa}
+            )
             shown = {m: [round(k, 3) for k in v] for m, v in kappa[site][trial].items()}
             print(f"{site} {trial} : κ {shown} ({(time.perf_counter() - began) / 60:.0f} min)", flush=True)
     report = {
@@ -164,11 +196,11 @@ def main() -> None:
         "nights": {s: len(sites[s][2]) for s in args.sites},
         "kappa": kappa,
         "rule": {"min_mean_gain": MIN_GAIN, "max_loss_per_site": MAX_LOSS},
-        **(choose(kappa) if len(args.sites) == 2 else {}),
+        **(preselect(kappa) if phase == "présélection" else choose(kappa)),
         "environment": environment,
     }
     write_json_atomic(args.out, report)
-    print(f"Choix selon la règle du plan : {report.get('choix', 'non calculé (un seul centre)')}")
+    print(f"{phase} : {report.get('choix') or report.get('finalistes')}")
 
 
 if __name__ == "__main__":
