@@ -76,3 +76,18 @@ def test_full_run_on_synthetic_nights(tmp_path, monkeypatch):
     report = ch.run(args, checked)
     assert report["windows"] == 9 * 40 and args.out.exists()
     assert report["primary"]["kappa_gap"]["yasa"]["diff"] > 0.5
+
+
+def test_precheck_stops_when_yasa_features_change_order(tmp_path, monkeypatch):
+    (tmp_path / "emb").mkdir()
+    for s in ("SN001", "SN002"):
+        (tmp_path / "emb" / f"{s}.npz").write_bytes(b"")
+    names = {"SN001": ["a", "b"], "SN002": ["b", "a"]}
+    monkeypatch.setattr(ch, "N_NIGHTS", 2)
+    monkeypatch.setattr(ch, "folds", lambda subjects: {s: 0 for s in subjects})
+    monkeypatch.setattr(ch, "folds_sha256", lambda split: "x")
+    monkeypatch.setattr(ch, "read_stages", lambda path, n: np.zeros(n, dtype=np.int8))
+    monkeypatch.setattr(ch.ct, "load_night", lambda args, s: {"onset": np.zeros(3), "feature_names": names[s]})
+    args = Namespace(embeddings=tmp_path / "emb", annotations=tmp_path, tools=tmp_path, out=tmp_path / "o.json")
+    with pytest.raises(SystemExit, match="caractéristiques de YASA"):
+        ch.precheck(args)

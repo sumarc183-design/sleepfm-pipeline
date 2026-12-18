@@ -90,10 +90,13 @@ def precheck(args) -> dict:
     if len(subjects) != N_NIGHTS:
         raise SystemExit(f"{len(subjects)} nuits prêtes, {N_NIGHTS} attendues")
     split = folds(subjects)
-    sha, problems = folds_sha256(split), []
+    sha, problems, names = folds_sha256(split), [], None
     for subject in subjects:
         try:
             night = ct.load_night(args, subject)
+            names = names or night["feature_names"]
+            if names != night["feature_names"]:
+                raise ValueError("caractéristiques de YASA différentes d'une nuit à l'autre")
             if not (read_stages(args.annotations / f"{subject}_sleepscoring.txt", len(night["onset"])) >= 0).any():
                 raise ValueError("aucune fenêtre stadifiée")
         except (OSError, ValueError, KeyError) as error:

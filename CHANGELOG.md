@@ -102,6 +102,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Plan de répétition : ajout daté, PhysioNet est une cohorte de test hors domaine pour SLEEPYLAND et n'a pas été vue par OSF.
 - README et fiches partenaires : la suite de l'apnée est expliquée (deux échecs, puis seuil recalé et oxymétrie) ; OSF
   recommandé face à SleepFM seulement, comparaison aux outils existants en cours, réserve sur SHHS-1 écrite.
+- Comparaison HMC : le précontrôle vérifie que les caractéristiques de YASA sont dans le même ordre pour toutes les nuits,
+  comme pour PSG-Audio.
 
 ## [1.1.1] — 2026-12-11
 
