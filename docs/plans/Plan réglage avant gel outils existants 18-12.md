@@ -65,6 +65,15 @@ une amélioration réservée à notre méthode fabriquerait une supériorité.
   OSF (~2,5 min par nuit), SLEEPYLAND et YASA. Nuits réservées : OSF, SLEEPYLAND et YASA (~1 j).
 - Un essai à 50 nuits et un tirage : quelques heures. Fin visée : **23 décembre 2026**, à confirmer ; au-delà, E0 reste.
 
+## Ajout du 18 décembre 2026, avant tout essai
+
+- **UCDDB écarté.** Ses voies EEG, EOG et EMG ne sont pas calibrées (valeurs de 0 à 1, unité « NV », déjà relevé dans
+  `src/data/nsrr_channels.py`) et sont échantillonnées à 64 ou 128 Hz. YASA dépend de l'amplitude en µV : l'indice
+  serait faussé. Le choix repose donc sur PhysioNet et DCSM seuls, comme prévu par la règle.
+- **DCSM** : 100 nuits tirées (graine 42) parmi 255, signal EDF et hypnogramme seuls ; voies en µV à 256 Hz (amplitudes
+  vérifiées), mêmes entrées d'OSF que HMC (sangles et débit à zéro). Script `scripts/prepare_dcsm.py`.
+- Script des essais : `scripts/tune_tools_before_freeze.py` (règle de choix codée et testée).
+
 ## Limites
 
 - Choisir parmi quatre configurations favorise un peu celle retenue ; la confirmation sur les 494 nuits et le passage

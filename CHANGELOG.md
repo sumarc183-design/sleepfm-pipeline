@@ -97,6 +97,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Phase B : le précontrôle exige une section « Réception » au titre exact, avec son empreinte une seule fois ; une lecture
   secondaire n'est jamais étiquetée « verdict » (`sample_allows_verdict` et `verdict_allowed` distincts).
 - DCSM (Copenhague) : préparation à l'aveugle de 100 nuits tirées, EDF neutre et représentations OSF, sans lire les stades.
+- Script des essais de réglage (`scripts/tune_tools_before_freeze.py`), règle de choix du plan codée et testée ; ajout daté
+  au plan : UCDDB écarté, ses voies électriques n'étant pas calibrées.
 
 ## [1.1.1] — 2026-12-11
 
