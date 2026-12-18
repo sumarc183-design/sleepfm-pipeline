@@ -69,6 +69,7 @@ se fait sur ce PC. Suites à donner à ces calculs passés (section 7 de l'accor
 | UCDDB (St Vincent's University Hospital / University College Dublin) | 1.0.0 (9 octobre 2007, révisée le 1er septembre 2011) | ODC-BY 1.0 | [physionet.org/content/ucddb/1.0.0](https://physionet.org/content/ucddb/1.0.0/), DOI 10.13026/C26C7D | Citation standard de PhysioNet |
 | PSG-Audio | dépôt V3 (ScienceDB) | Article : CC BY. Dépôt : CC BY 4.0 (DataCite, lu le 23-11) | Korompili G et al. *PSG-Audio, a scored polysomnography dataset with simultaneous audio recordings for sleep apnea studies.* Scientific Data 2021;8:197. DOI 10.1038/s41597-021-00977-w ; données : DOI 10.11922/sciencedb.00345 (enregistré chez DataCite sous 10.57760/sciencedb.00345) | L'article et le dépôt |
 | DREAMT (Duke, bracelet Empatica E4 et polysomnographie) | 2.2.0 (2 juin 2026) | PhysioNet Restricted Health Data License 1.5.0 (accès restreint, accord signé) | [physionet.org/content/dreamt/2.2.0](https://physionet.org/content/dreamt/2.2.0/), DOI 10.13026/3f7y-2d80 | Wang K, Yang J, Shetty A, Dunn J. *DREAMT: Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology* (version 2.2.0). PhysioNet, 2026. DOI 10.13026/3f7y-2d80 ; Wang WK et al. Proceedings of the fifth Conference on Health, Inference, and Learning, PMLR 248:380-396, 2024 ; citation standard de PhysioNet (Pollard T et al., *PhysioNet as a global platform for biomedical research*, Nature Health, 2026, DOI 10.1038/s44360-026-00096-z) ; texte complet dans [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) |
+| HMC (Haaglanden Medisch Centrum, La Haye) | 1.1 (18 mars 2022) | CC BY 4.0 (lu le 18-12) | [physionet.org/content/hmc-sleep-staging/1.1](https://physionet.org/content/hmc-sleep-staging/1.1/), DOI 10.13026/t79q-fr32 | Alvarez-Estevez D, Rijsman R. *Haaglanden Medisch Centrum sleep staging database* (version 1.1). PhysioNet, 2022. DOI 10.13026/t79q-fr32 ; Alvarez-Estevez D, Rijsman RM. *Inter-database validation of a deep learning approach for automatic sleep scoring.* PLoS ONE 2021;16(8):e0256111. DOI 10.1371/journal.pone.0256111 ; citation standard de PhysioNet |
 | MESA, SHHS-1 (NSRR) | gem `nsrr-gem` v8.0.0 | DUA NSRR, demande individuelle n° 30917 | [sleepdata.org](https://sleepdata.org) | **À relever dans le DUA** (NSRR demande en général de citer ses subventions et l'étude source) |
 
 Citation standard de PhysioNet, demandée par les trois pages lues : Pollard T, Moody BE, Lehman L, Gow B,
@@ -105,6 +106,9 @@ accords de coopération NHLBI de SHHS ; et « NSRR R24 HL114473: NHLBI National 
 |---|---|---|
 | SleepFM | MIT, [rthapa84/sleepfm-codebase](https://github.com/rthapa84/sleepfm-codebase) | `best.pt` du même dépôt (MIT) ; aucune licence propre aux poids (lu le 23-11) |
 | OSF | MIT, [yang-ai-lab/OSF-Open-Sleep-FM](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM) | `osf_backbone.pth` : MIT, d'après la fiche Hugging Face [yang-ai-lab/OSF-Base](https://huggingface.co/yang-ai-lab/OSF-Base) (lu le 23-11) |
+| SleepFM, nouvelle version (`sleepfm-clinical`) | CC BY-NC 4.0 : usage commercial interdit | Non utilisée ici ; ne pas la mettre dans un produit |
+| YASA (outil comparé) | BSD-3 | Modèles livrés avec le paquet ; garder les mentions |
+| SLEEPYLAND / U-Sleep (outils comparés) | MIT | Aucune licence propre aux poids trouvée (relevé du 17-12) : comparaison de recherche seulement ; écrire aux auteurs avant tout usage commercial |
 
 ## Questions à trancher
 

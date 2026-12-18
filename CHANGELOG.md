@@ -72,6 +72,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Répétition exploratoire de la comparaison sur 100 nuits PhysioNet déjà lues : plan écrit avant le calcul et script.
 - J60 validé, avec deux réserves : conformité à SleepBench non vérifiable, exposition d'OSF à SHHS-1.
 
+### Ajouté (18 décembre 2026)
+- Droits sur les données (`docs/DROITS_DONNEES.md`) : HMC (version 1.1, CC BY 4.0, citations), YASA (BSD-3), SLEEPYLAND
+  et U-Sleep (code MIT, aucune licence propre aux poids trouvée) et `sleepfm-clinical` (CC BY-NC 4.0, non utilisée).
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.
