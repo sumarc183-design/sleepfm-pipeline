@@ -11,7 +11,6 @@ Les fichiers `hypnogram.ids` ne sont jamais ouverts ici.
 from __future__ import annotations
 
 import argparse
-import json
 import re
 import sys
 import time
@@ -22,7 +21,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.prepare_hmc import ABSENT_OSF, EPOCH_S, TOOL_CHANNELS, osf_epochs  # noqa: E402
+from scripts.prepare_hmc import ABSENT_OSF, EPOCH_S, TOOL_CHANNELS, osf_epochs, resume, unchanged  # noqa: E402
 from src.data.cache_contract import file_sha256, write_json_atomic  # noqa: E402
 from src.data.neutral_edf import write_neutral_edf  # noqa: E402
 from src.data.nsrr_signals import read_edf  # noqa: E402
@@ -89,11 +88,11 @@ def main() -> None:
     model = load_osf_backbone(args.osf_checkpoint).eval()
     checkpoint_sha = file_sha256(args.osf_checkpoint)
     path = args.tools / "nuits.json"
-    nights = json.loads(path.read_text(encoding="utf-8"))["nuits"] if path.exists() else {}
-    refused = {}
+    nights, refused = resume(path, "dcsm", checkpoint_sha)
     for k, subject in enumerate(subjects, 1):
         edf, cache = args.tools / "edf" / f"{subject}.edf", args.embeddings / f"{subject}.npz"
-        if subject in nights and edf.exists() and cache.exists():
+        files = {"edf_sha256": edf, "cache_sha256": cache}
+        if subject in nights and unchanged(nights[subject], files):
             continue
         began = time.perf_counter()
         try:
@@ -112,7 +111,9 @@ def main() -> None:
             "frequence": SOURCE_SAMPLE_RATE,
             "voies": TOOL_CHANNELS,
             "voies_plates": sorted(set(flat) - ABSENT_OSF),
+            **{key: file_sha256(f) for key, f in files.items()},
         }
+        refused.pop(subject, None)
         write_json_atomic(path, {"cohorte": "dcsm", "osf_sha256": checkpoint_sha, "nuits": nights, "refus": refused})
         print(f"{k}/{len(subjects)} {subject} {len(X)} fenêtres {time.perf_counter() - began:.0f}s", flush=True)
     write_json_atomic(path, {"cohorte": "dcsm", "osf_sha256": checkpoint_sha, "nuits": nights, "refus": refused})

@@ -76,6 +76,23 @@ def osf_epochs(signals: dict[str, np.ndarray]) -> np.ndarray:
     return epochs
 
 
+def resume(path: Path, cohort: str, checkpoint_sha: str) -> tuple[dict, dict]:
+    """Nuits et refus déjà enregistrés ; reprise refusée si la cohorte ou les poids d'OSF ont changé."""
+    if not path.exists():
+        return {}, {}
+    stored = json.loads(path.read_text(encoding="utf-8"))
+    if stored.get("cohorte") != cohort or stored.get("osf_sha256") != checkpoint_sha:
+        raise SystemExit(
+            f"Reprise refusée : {path} décrit d'autres poids ou une autre cohorte ; repartir d'un dossier vide"
+        )
+    return stored["nuits"], dict(stored.get("refus", {}))
+
+
+def unchanged(entry: dict, files: dict[str, Path]) -> bool:
+    """Nuit déjà faite sautée seulement si ses fichiers sont ceux enregistrés (sans empreinte : anciens runs)."""
+    return all(path.exists() and entry.get(key) in (None, file_sha256(path)) for key, path in files.items())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--source", type=Path, default=ROOT / "data/raw/hmc/recordings")
@@ -97,11 +114,11 @@ def main() -> None:
     model = load_osf_backbone(args.osf_checkpoint).eval()
     checkpoint_sha = file_sha256(args.osf_checkpoint)
     path = args.tools / "nuits.json"
-    nights = json.loads(path.read_text(encoding="utf-8"))["nuits"] if path.exists() else {}
-    refused = {}
+    nights, refused = resume(path, "hmc", checkpoint_sha)
     for k, subject in enumerate(subjects, 1):
         edf, cache = args.tools / "edf" / f"{subject}.edf", args.embeddings / f"{subject}.npz"
-        if subject in nights and edf.exists() and cache.exists():
+        files = {"edf_sha256": edf, "cache_sha256": cache}
+        if subject in nights and unchanged(nights[subject], files):
             continue
         began = time.perf_counter()
         try:
@@ -120,7 +137,9 @@ def main() -> None:
             "frequence": SOURCE_SAMPLE_RATE,
             "voies": TOOL_CHANNELS,
             "voies_plates": sorted(set(flat) - ABSENT_OSF),
+            **{key: file_sha256(f) for key, f in files.items()},
         }
+        refused.pop(subject, None)
         write_json_atomic(path, {"cohorte": "hmc", "osf_sha256": checkpoint_sha, "nuits": nights, "refus": refused})
         print(f"{k}/{len(subjects)} {subject} {len(X)} fenêtres {time.perf_counter() - began:.0f}s", flush=True)
     write_json_atomic(path, {"cohorte": "hmc", "osf_sha256": checkpoint_sha, "nuits": nights, "refus": refused})

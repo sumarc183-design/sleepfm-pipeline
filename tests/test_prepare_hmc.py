@@ -1,5 +1,7 @@
 """Préparation de HMC : signaux synthétiques, aucun fichier de stades ouvert."""
 
+import json
+
 import numpy as np
 import pytest
 
@@ -42,3 +44,27 @@ def test_scoring_files_are_not_listed(tmp_path):
     for name in ("SN001.edf", "SN001_sleepscoring.edf", "SN002.edf"):
         (tmp_path / name).touch()
     assert ph.subject_ids(tmp_path) == ["SN001", "SN002"]
+
+
+def test_resume_refuses_other_weights_and_keeps_refusals(tmp_path):
+    path = tmp_path / "nuits.json"
+    assert ph.resume(path, "hmc", "a") == ({}, {})
+    path.write_text(json.dumps({"cohorte": "hmc", "osf_sha256": "a", "nuits": {"SN001": {}}, "refus": {"SN002": "x"}}))
+    assert ph.resume(path, "hmc", "a") == ({"SN001": {}}, {"SN002": "x"})
+    with pytest.raises(SystemExit, match="Reprise refusée"):
+        ph.resume(path, "hmc", "b")  # autres poids d'OSF
+    with pytest.raises(SystemExit, match="Reprise refusée"):
+        ph.resume(path, "dcsm", "a")  # autre cohorte
+
+
+def test_a_night_is_skipped_only_if_its_files_are_unchanged(tmp_path):
+    edf, cache = tmp_path / "n.edf", tmp_path / "n.npz"
+    edf.write_bytes(b"signal")
+    cache.write_bytes(b"embeddings")
+    files = {"edf_sha256": edf, "cache_sha256": cache}
+    entry = {key: ph.file_sha256(f) for key, f in files.items()}
+    assert ph.unchanged(entry, files) and ph.unchanged({}, files)
+    cache.write_bytes(b"autres embeddings")
+    assert not ph.unchanged(entry, files)
+    cache.unlink()
+    assert not ph.unchanged({}, files)
