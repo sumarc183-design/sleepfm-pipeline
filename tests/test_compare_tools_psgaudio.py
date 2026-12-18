@@ -215,3 +215,26 @@ def test_private_output_must_stay_in_an_ignored_private_folder(tmp_path, monkeyp
     (tmp_path / "prive").mkdir()
     (tmp_path / "prive" / "deja.npz").write_bytes(b"")
     assert "déjà présente" in ct.private_output_blocker(tmp_path / "prive" / "deja.npz", [report, marker])
+
+
+def test_freeze_section_must_be_exact_and_hold_its_own_fingerprint():
+    a, b = "a" * 64, "b" * 64
+    assert ct.freeze_blocker(f"# Plan\n\n## Gel du plan\n\n{a}\n\n## Sources\n", a) is None
+    assert "absente ou en double" in ct.freeze_blocker(f"# Plan\n\n## Gel du plan prévu\n\n{a}\n", a)
+    assert "absente ou en double" in ct.freeze_blocker(f"## Gel du plan\n{a}\n## Gel du plan\n{a}\n", a)
+    assert "absente de la section" in ct.freeze_blocker(f"## Gel du plan\n\n{b}\n\n## Notes\n\n{a}\n", a)
+
+
+def test_precheck_opens_no_annotation_before_the_freeze(synthetic, monkeypatch, tmp_path):
+    args, _ = synthetic
+    monkeypatch.setattr(ct, "check_cache", lambda *a: None)
+    monkeypatch.setattr(ct, "split_subjects", lambda s: {"test": s[:8], "adaptation": s[8:]})
+    monkeypatch.setattr(ct, "PLAN", tmp_path / "plan.md")
+    monkeypatch.setattr(ct, "MARKER", tmp_path / "marker.json")
+    ct.PLAN.write_text("# Plan\n", encoding="utf-8")
+
+    def too_early(path):
+        raise AssertionError("annotation ouverte avant le gel")
+
+    monkeypatch.setattr(ct, "parse_rml", too_early)
+    assert any("non gelé" in b for b in ct.precheck(args)["blockers"])

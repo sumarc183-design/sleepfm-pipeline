@@ -91,3 +91,28 @@ def test_precheck_stops_when_yasa_features_change_order(tmp_path, monkeypatch):
     args = Namespace(embeddings=tmp_path / "emb", annotations=tmp_path, tools=tmp_path, out=tmp_path / "o.json")
     with pytest.raises(SystemExit, match="caractéristiques de YASA"):
         ch.precheck(args)
+
+
+def test_hmc_precheck_opens_no_annotation_before_the_freeze(tmp_path, monkeypatch):
+    (tmp_path / "emb").mkdir()
+    for s in ("SN001", "SN002"):
+        (tmp_path / "emb" / f"{s}.npz").write_bytes(b"")
+    monkeypatch.setattr(ch, "N_NIGHTS", 2)
+    monkeypatch.setattr(ch, "PLAN", tmp_path / "plan.md")
+    monkeypatch.setattr(ch, "MARKER", tmp_path / "m.json")
+    monkeypatch.setattr(ch, "folds", lambda subjects: {s: 0 for s in subjects})
+    monkeypatch.setattr(ch, "folds_sha256", lambda split: "x" * 64)
+    monkeypatch.setattr(ch.ct, "load_night", lambda args, s: {"onset": np.zeros(3), "feature_names": ["a"]})
+
+    def too_early(path, n):
+        raise AssertionError("annotation ouverte avant le gel")
+
+    monkeypatch.setattr(ch, "read_stages", too_early)
+    args = Namespace(
+        embeddings=tmp_path / "emb",
+        annotations=tmp_path,
+        tools=tmp_path,
+        out=tmp_path / "o.json",
+        private=tmp_path / "p.npz",
+    )
+    assert any("non gelé" in b for b in ch.precheck(args)["blockers"])

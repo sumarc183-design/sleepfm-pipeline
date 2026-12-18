@@ -85,30 +85,29 @@ def cross_predictions(nights: dict, labels: dict, split: list, method: str, size
 
 
 def precheck(args) -> dict:
-    """Vérifie tout ce qui peut l'être sans calculer un score."""
+    """Vérifie tout ce qui peut l'être sans calculer un score ; les stades ne sont lus qu'une fois le gel vérifié."""
     subjects = sorted(p.stem for p in args.embeddings.glob("SN*.npz"))
     if len(subjects) != N_NIGHTS:
         raise SystemExit(f"{len(subjects)} nuits prêtes, {N_NIGHTS} attendues")
     split = folds(subjects)
     sha, problems, names = folds_sha256(split), [], None
+    text = PLAN.read_text(encoding="utf-8") if PLAN.exists() else ""
+    frozen = ct.freeze_blocker(text, sha)
     for subject in subjects:
         try:
             night = ct.load_night(args, subject)
             names = names or night["feature_names"]
             if names != night["feature_names"]:
                 raise ValueError("caractéristiques de YASA différentes d'une nuit à l'autre")
-            if not (read_stages(args.annotations / f"{subject}_sleepscoring.txt", len(night["onset"])) >= 0).any():
-                raise ValueError("aucune fenêtre stadifiée")
+            if frozen is None:  # avant le gel, aucune annotation n'est ouverte
+                stages = read_stages(args.annotations / f"{subject}_sleepscoring.txt", len(night["onset"]))
+                if not (stages >= 0).any():
+                    raise ValueError("aucune fenêtre stadifiée")
         except (OSError, ValueError, KeyError) as error:
             problems.append(f"{subject} : {type(error).__name__} {error}")
     if problems:
         raise SystemExit(f"{len(problems)} nuit(s) inutilisable(s) :\n" + "\n".join(problems[:5]))
-    text = PLAN.read_text(encoding="utf-8") if PLAN.exists() else ""
-    blockers = []
-    if ct.FREEZE_HEADING not in text:
-        blockers.append("plan non gelé (section « Gel du plan » absente)")
-    elif sha not in text:
-        blockers.append(f"empreinte des plis absente du plan : {sha}")
+    blockers = [frozen] if frozen else []
     if uncommitted([PLAN]):
         blockers.append("plan non commité")
     environment = run_environment(ROOT)

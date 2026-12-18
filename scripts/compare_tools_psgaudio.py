@@ -227,21 +227,34 @@ def evaluate(y: np.ndarray, subjects: np.ndarray, tools: dict, fitted: dict, n_b
     }
 
 
+def freeze_blocker(text: str, sha: str) -> str | None:
+    """Section « ## Gel du plan » exacte et unique, qui contient l'empreinte une seule fois, et nulle part ailleurs."""
+    lines = text.splitlines()
+    starts = [i for i, line in enumerate(lines) if line.strip() == FREEZE_HEADING.strip()]
+    if len(starts) != 1:
+        return "plan non gelé (section « Gel du plan » absente ou en double)"
+    end = next((i for i in range(starts[0] + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    if "\n".join(lines[starts[0] : end]).count(sha) != 1 or text.count(sha) != 1:
+        return f"empreinte du découpage absente de la section « Gel du plan », ou présente ailleurs : {sha}"
+    return None
+
+
 def precheck(args) -> dict:
-    """Vérifie tout ce qui peut l'être sans calculer un score."""
+    """Vérifie tout ce qui peut l'être sans calculer un score ; les stades ne sont lus qu'une fois le gel vérifié."""
     text = PLAN.read_text(encoding="utf-8") if PLAN.exists() else ""
-    frozen = FREEZE_HEADING in text
     subjects = sorted(p.stem for p in args.embeddings.glob("*.npz"))
     split = split_subjects(subjects)
     sha = split_sha256(split)
+    frozen = freeze_blocker(text, sha)
     names, problems = None, []
     for subject in subjects:
         try:
             check_cache(args.embeddings, subject, ("sleepfm", "osf"))
             night = load_night(args, subject)
-            labels = night_labels(night["onset"], parse_rml(args.annotations / f"{subject}.rml"))
-            if not (labels >= 0).any():
-                raise ValueError("aucune fenêtre stadifiée")
+            if frozen is None:  # avant le gel, aucune annotation n'est ouverte
+                labels = night_labels(night["onset"], parse_rml(args.annotations / f"{subject}.rml"))
+                if not (labels >= 0).any():
+                    raise ValueError("aucune fenêtre stadifiée")
             names = names or night["feature_names"]
             if names != night["feature_names"]:
                 raise ValueError("caractéristiques de YASA différentes d'une nuit à l'autre")
@@ -249,11 +262,7 @@ def precheck(args) -> dict:
             problems.append(f"{subject} : {type(error).__name__} {error}")
     if problems:
         raise SystemExit(f"{len(problems)} nuit(s) inutilisable(s) :\n" + "\n".join(problems[:5]))
-    blockers = []
-    if not frozen:
-        blockers.append("plan non gelé (section « Gel du plan » absente)")
-    elif sha not in text:
-        blockers.append(f"empreinte du découpage absente du plan : {sha}")
+    blockers = [frozen] if frozen else []
     if uncommitted([PLAN]):
         blockers.append("plan non commité")
     environment = run_environment(ROOT)
