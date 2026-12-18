@@ -164,7 +164,6 @@ def test_adaptation_never_sees_a_test_label(synthetic, monkeypatch):
 
 
 def test_yasa_control_uses_the_published_settings():
-    pytest.importorskip("lightgbm")
     rng = np.random.default_rng(4)
     y = rng.choice([0, 1, 2, 4], 400)  # N3 absent : le poids de ce stade est simplement ignoré
     model = ct.fit_yasa_classifier(rng.standard_normal((400, 6)) + y[:, None], y)
@@ -187,3 +186,13 @@ def test_precheck_blocks_before_the_freeze(synthetic, monkeypatch, tmp_path):
     (args.tools / "yasa" / f"{subjects[0]}.npz").unlink()
     with pytest.raises(SystemExit):
         ct.precheck(args)
+
+
+def test_precheck_blocks_when_the_yasa_control_cannot_learn(monkeypatch):
+    assert ct.yasa_control_blocker() is None
+
+    def missing(*args, **kwargs):
+        raise ImportError("No module named 'lightgbm'")
+
+    monkeypatch.setattr(ct, "fit_yasa_classifier", missing)
+    assert "lightgbm" in ct.yasa_control_blocker()

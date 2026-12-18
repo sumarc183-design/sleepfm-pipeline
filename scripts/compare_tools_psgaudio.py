@@ -120,6 +120,17 @@ def fit_yasa_classifier(X: np.ndarray, y: np.ndarray):
     return LGBMClassifier(**YASA_CLASSIFIER, class_weight=weights, random_state=SEED, verbose=-1).fit(X, y)
 
 
+def yasa_control_blocker() -> str | None:
+    """Apprentissage fictif du témoin YASA, à faire au précontrôle : rien ne doit manquer après le marqueur."""
+    rng = np.random.default_rng(0)
+    y = np.repeat(np.arange(5), 20)
+    try:
+        fit_yasa_classifier(rng.standard_normal((y.size, 3)) + y[:, None], y).predict(np.zeros((1, 3)))
+    except Exception as error:  # noqa: BLE001 : toute erreur bloque le passage
+        return f"témoin YASA inutilisable : {type(error).__name__} {error}"
+    return None
+
+
 def fit_predict(method: str, train: tuple, test: tuple) -> np.ndarray:
     X, y, groups = train
     if method == "yasa_readapte":
@@ -224,6 +235,8 @@ def precheck(args) -> dict:
         blockers.append("code non commité")
     if MARKER.exists() or args.out.exists():
         blockers.append("passage déjà fait ou commencé")
+    if blocker := yasa_control_blocker():
+        blockers.append(blocker)
     return {"split": split, "split_sha256": sha, "environment": environment, "blockers": blockers}
 
 

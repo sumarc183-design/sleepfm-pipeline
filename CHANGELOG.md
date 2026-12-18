@@ -75,6 +75,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté (18 décembre 2026)
 - Droits sur les données (`docs/DROITS_DONNEES.md`) : HMC (version 1.1, CC BY 4.0, citations), YASA (BSD-3), SLEEPYLAND
   et U-Sleep (code MIT, aucune licence propre aux poids trouvée) et `sleepfm-clinical` (CC BY-NC 4.0, non utilisée).
+- Plans de comparaison du 17-12 : ajout daté, la licence de PSG-Audio (CC BY 4.0) était déjà connue.
+- LightGBM déclaré dans les dépendances (témoin YASA réappris) ; les précontrôles PSG-Audio et HMC font un apprentissage
+  fictif de ce témoin et bloquent le passage s'il échoue ; son test n'est plus ignoré en CI.
 
 ## [1.1.1] — 2026-12-11
 

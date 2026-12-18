@@ -11,6 +11,7 @@ mne>=1.6,<2
 h5py>=3.8,<4
 tqdm>=4.60,<5
 einops>=0.6,<1
+lightgbm>=4.0,<5  # témoin YASA réappris (comparaison aux outils existants)
 xgboost>=2.0,<4  # paramètre device (GPU) introduit en 2.0
 matplotlib>=3.8,<4  # PDF du prototype EDF
 threadpoolctl>=3,<4  # apprentissage ridge local
