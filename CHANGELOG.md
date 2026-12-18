@@ -96,6 +96,7 @@ selon [SemVer](https://semver.org/lang/fr/).
   de PSG-Audio (284) et de HMC (151) conformes.
 - Phase B : le précontrôle exige une section « Réception » au titre exact, avec son empreinte une seule fois ; une lecture
   secondaire n'est jamais étiquetée « verdict » (`sample_allows_verdict` et `verdict_allowed` distincts).
+- DCSM (Copenhague) : préparation à l'aveugle de 100 nuits tirées, EDF neutre et représentations OSF, sans lire les stades.
 
 ## [1.1.1] — 2026-12-11
 
