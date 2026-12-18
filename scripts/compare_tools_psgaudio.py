@@ -49,6 +49,7 @@ MARGIN = 0.02
 N_BOOT = 1000
 CANDIDATE = "osf"
 CONTROLS = ("yasa_readapte", "sleepyland_readapte")
+ADAPTED_FROM = {"yasa_readapte": "yasa", "sleepyland_readapte": "sleepyland_ensemble"}  # témoin -> outil d'origine
 # Réglages du classifieur publié avec YASA 0.8.1 (clf_eeg+eog+emg_lgb_0.5.0), stades W N1 N2 N3 REM.
 YASA_CLASSIFIER = {"n_estimators": 400, "max_depth": 5, "num_leaves": 90, "colsample_bytree": 0.5}
 YASA_CLASS_WEIGHT = {0: 1.0, 1: 2.2, 2: 1.0, 3: 1.2, 4: 1.4}
@@ -206,6 +207,10 @@ def evaluate(y: np.ndarray, subjects: np.ndarray, tools: dict, fitted: dict, n_b
             "methods": {method: describe(fitted[method][size]) for method in fitted},
             "osf_minus_tools": {tool: gap(draws, [p]) for tool, p in tools.items()},
             "osf_minus_controls": {c: gap(draws, fitted[c][size]) for c in fitted if c != CANDIDATE},
+            # Gain de l'adaptation seule : même outil réappris avec les nuits du centre, contre lui-même tel quel.
+            "adaptation_gain": {
+                c: gap(fitted[c][size], [tools[ADAPTED_FROM[c]]]) for c in fitted if ADAPTED_FROM.get(c) in tools
+            },
         }
     primary = {t: g["cohen_kappa"] for t, g in by_size[str(PRIMARY_SIZE)]["osf_minus_tools"].items()}
     best_gap = {

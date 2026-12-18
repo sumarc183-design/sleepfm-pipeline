@@ -104,6 +104,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   recommandé face à SleepFM seulement, comparaison aux outils existants en cours, réserve sur SHHS-1 écrite.
 - Comparaison HMC : le précontrôle vérifie que les caractéristiques de YASA sont dans le même ordre pour toutes les nuits,
   comme pour PSG-Audio.
+- Comparaisons PSG-Audio et HMC : lecture secondaire « gain de l'adaptation » (chaque témoin réappris contre le même outil
+  tel quel, IC 95 %), annoncée par ajout daté aux deux plans avant le gel.
 
 ## [1.1.1] — 2026-12-11
 

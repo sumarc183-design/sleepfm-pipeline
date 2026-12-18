@@ -58,6 +58,13 @@ Droits de PSG-Audio : la licence était déjà connue au moment d'écrire ce pla
 (relevé du 23 novembre 2026 dans [DROITS_DONNEES.md](../DROITS_DONNEES.md)). « Licence des données non trouvée » est donc
 inexact. Le reste du plan ne change pas ; seuls des agrégats sont publiés.
 
+Lecture secondaire ajoutée avant le gel et avant toute lecture des stades de ce centre : **gain de l'adaptation**, c'est-à-dire
+chaque témoin réappris avec les nuits du centre contre le même outil tel quel (SLEEPYLAND réappris contre l'ensemble
+SLEEPYLAND, YASA réappris contre YASA), à chaque taille, IC 95 % par bootstrap apparié des patients. Descriptive : elle ne
+change ni le critère principal, ni la marge, ni les conséquences. Raison : la répétition sur PhysioNet place le témoin
+SLEEPYLAND réappris au-dessus d'OSF ; si la valeur est dans l'adaptation, il faut la chiffrer. Code : `adaptation_gain`
+dans `scripts/compare_tools_psgaudio.py`, repris par la comparaison HMC.
+
 ## Sources
 
 [HMC, PhysioNet 1.1](https://physionet.org/content/hmc-sleep-staging/1.1/) · [OSF](https://arxiv.org/abs/2603.00190) ·

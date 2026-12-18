@@ -142,6 +142,9 @@ def test_whole_comparison_on_synthetic_nights(synthetic, monkeypatch):
     stored = json.loads(args.out.read_text(encoding="utf-8"))
     assert stored["test_windows"] == 8 * 60 and stored["draws"] == {"5": 2, "10": 1}
     assert len(stored["by_size"]["5"]["methods"]["osf"]["cohen_kappa"]) == 2
+    gains = stored["by_size"]["10"]["adaptation_gain"]
+    assert set(gains) == {"yasa_readapte", "sleepyland_readapte"}  # chaque témoin face à son outil d'origine
+    assert all("ci95" in g["cohen_kappa"] for g in gains.values())
     assert report["primary"]["reading"].startswith("supérieur aux outils")
     assert stored["machine_staging"]["nights"] == 8 and stored["machine_staging"]["kept"] is True
     assert not any(s in args.out.read_text(encoding="utf-8") for s in subjects)  # aucun identifiant publié
