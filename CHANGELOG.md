@@ -83,6 +83,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Phase B, contrôles d'entrée : motifs d'exclusion, groupe et peau limités à des codes prévus (aucun texte libre en
   sortie) ; identifiants simples et uniques sans tenir compte de la casse ; fichier hors de la source refusé ; une nuit
   sans signal ni cause est signalée même sans IAH.
+- Plan de réglage avant le gel de la comparaison aux outils existants, écrit avant tout essai : 400 nuits PhysioNet et
+  100 nuits DCSM pour choisir, UCDDB en indice, 494 nuits réservées pour un seul regard ; trois essais au plus, appliqués
+  aussi au témoin ; critère de choix fixé d'avance.
 
 ## [1.1.1] — 2026-12-11
 
