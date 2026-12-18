@@ -39,8 +39,9 @@ un GPU gratuit pour aller plus vite.
 ## Où tourne le calcul
 
 Les données n'ont pas besoin de quitter le centre. Le pipeline tourne sur une machine du centre, et
-seuls des résultats agrégés (κ, sensibilité, spécificité, intervalles de confiance) sont partagés. C'est
-déjà la règle appliquée aux données NSRR dans ce projet.
+seuls des résultats agrégés (κ, sensibilité, spécificité, intervalles de confiance) sont partagés. Depuis le
+2 décembre 2026, les calculs NSRR de ce projet sont faits en local ; pour le pilote, seuls des résultats agrégés
+seront partagés.
 
 ## Ce que le centre obtient
 

@@ -126,7 +126,7 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
 - **Confirmation SHHS-1 (1er décembre 2026, passage unique) : échec au critère.** Sensibilité 22 %
   [17 ; 25], spécificité 96 % [94 ; 97] sur 1 349 nuits ; AUC 0,75, au niveau de l'âge, du sexe et de
   l'IMC seuls.
-- **Seuil recalé et ODI (2 décembre 2026, 679 nuits SHHS-1 jamais vues)** : recalé dans SHHS-1, le seuil
+- **Seuil recalé et ODI (2 décembre 2026, 679 nuits SHHS-1 réservées au test de la règle)** : recalé dans SHHS-1, le seuil
   passe le critère (72 % / 68 %) ; avec l'ODI, 93 % / 92 %, contre 94 % / 90 % pour l'ODI seul :
   aucun gain démontré des embeddings sur l'oxymétrie.
 - **Limites connues** :

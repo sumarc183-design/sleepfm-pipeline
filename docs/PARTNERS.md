@@ -29,7 +29,7 @@ scored nights it would need to adapt them.
 | Once adapted, SleepFM and OSF show no demonstrated difference in sleep staging on MESA (κ 0.772 and 0.766); on SHHS-1, OSF is ahead (κ 0.798 vs 0.768, +0.030 [+0.024 ; +0.036]). | OSF is the recommended encoder: ahead on two cohorts out of three, no demonstrated difference on the third, and twice as compact. |
 | SleepFM fails for apnea when breathing is recorded at low sampling rates (8 to 32 Hz). | Sensors matter as much as the model. This is key for a wearable. |
 | For apnea (AHI ≥ 15), the rule learned on PhysioNet **fails** on MESA (sensitivity 56 %, specificity 75 %). Re-learned on MESA, it reaches an AUC of 0.83 in internal cross-validation. | On SHHS-1 (1 December, 1,349 nights), the rule re-learned on MESA **fails** too (sensitivity 22 %, specificity 96 %). The estimated AHI cannot be used for diagnosis. |
-| Recalibrated within SHHS-1 and tested on 679 unseen nights out of 800 drawn (2 December), the threshold passes (sensitivity 72 %, specificity 68 %). Adding oximetry (ODI) gives 93 % and 92 %, against 94 % and 90 % for the ODI alone. | For apnea, **no demonstrated gain from the embeddings over oximetry alone**. A recalibrated threshold holds within one cohort, not across sites. |
+| Recalibrated within SHHS-1 and tested on 679 nights held out for testing the rule, out of 800 drawn (2 December), the threshold passes (sensitivity 72 %, specificity 68 %). Adding oximetry (ODI) gives 93 % and 92 %, against 94 % and 90 % for the ODI alone. | For apnea, **no demonstrated gain from the embeddings over oximetry alone**. A recalibrated threshold holds within one cohort, not across sites. |
 
 ### Results by cohort
 
@@ -82,7 +82,8 @@ their status: confirmation (single pass, criterion fixed beforehand), explorator
 | The regulatory framework for your data (agreement, consent, hosting) | To decide where the computation runs |
 
 Your data does not need to leave your infrastructure: the pipeline can run on site, and only aggregate
-results are shared. This is already the rule for NSRR data in this project. Quantities, time and compute
+results are shared. Since 2 December 2026, NSRR computations in this project run locally; for the pilot, only
+aggregate results will be shared. Quantities, time and compute
 are detailed (in French) in [ADAPTATION_CENTRE.md](ADAPTATION_CENTRE.md): roughly 2.5 minutes of compute
 per night on a CPU-only PC, 36 minutes to train the OSF staging probe on 800 nights, and about 9 GB of
 storage.

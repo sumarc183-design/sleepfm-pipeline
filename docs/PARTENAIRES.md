@@ -29,7 +29,7 @@ enregistrements, ni combien de nuits annotées il lui faudrait pour les adapter.
 | Une fois adaptés, SleepFM et OSF ne montrent pas de différence démontrée en stadification sur MESA (κ 0,772 et 0,766) ; sur SHHS-1, OSF est au-dessus (κ 0,798 contre 0,768, +0,030 [+0,024 ; +0,036]). | OSF est l'encodeur recommandé : au-dessus sur deux cohortes sur trois, sans différence démontrée sur la troisième, et deux fois plus compact. |
 | SleepFM échoue pour l'apnée quand la respiration est enregistrée à basse fréquence (8 à 32 Hz). | Les capteurs comptent autant que le modèle. C'est un point clé pour un objet connecté. |
 | Pour l'apnée (IAH ≥ 15), la règle apprise sur PhysioNet **échoue** sur MESA (sensibilité 56 %, spécificité 75 %). Réapprise sur MESA, elle atteint une AUC de 0,83 en validation interne. | Sur SHHS-1 (1er décembre, 1 349 nuits), la règle réapprise sur MESA **échoue** aussi (sensibilité 22 %, spécificité 96 %). L'IAH estimé n'est pas utilisable comme diagnostic. |
-| Recalé dans SHHS-1 et testé sur 679 nuits jamais vues, sur 800 tirées (2 décembre), le seuil passe le critère (sensibilité 72 %, spécificité 68 %). Avec l'oxymétrie (ODI), on atteint 93 % et 92 %, contre 94 % et 90 % pour l'ODI seul. | Pour l'apnée, **aucun gain démontré des embeddings par rapport à l'oxymétrie seule**. Un seuil recalé tient dans une cohorte, pas d'un centre à l'autre. |
+| Recalé dans SHHS-1 et testé sur 679 nuits réservées au test de la règle, sur 800 tirées (2 décembre), le seuil passe le critère (sensibilité 72 %, spécificité 68 %). Avec l'oxymétrie (ODI), on atteint 93 % et 92 %, contre 94 % et 90 % pour l'ODI seul. | Pour l'apnée, **aucun gain démontré des embeddings par rapport à l'oxymétrie seule**. Un seuil recalé tient dans une cohorte, pas d'un centre à l'autre. |
 
 ### Résultats par cohorte
 
@@ -82,7 +82,8 @@ avec leur statut : confirmation (passage unique, critère fixé avant), explorat
 | Le cadre réglementaire de vos données (accord, consentement, hébergement) | Définir où tourne le calcul |
 
 Les données n'ont pas besoin de quitter votre infrastructure : le pipeline peut tourner chez vous, et
-seuls des résultats agrégés sont échangés. C'est déjà la règle appliquée aux données NSRR. Le détail
+seuls des résultats agrégés sont échangés. Depuis le 2 décembre 2026, les calculs NSRR de ce projet sont faits
+en local ; pour le pilote, seuls des résultats agrégés seront partagés. Le détail
 des quantités, du temps et du calcul est dans [ADAPTATION_CENTRE.md](ADAPTATION_CENTRE.md).
 
 ## Comment travailler ensemble
@@ -127,7 +128,7 @@ sous leurs propres conditions.
 
 **Quelle est la conclusion sur l'apnée ?** Disponible depuis le 2 décembre 2026. Les règles apprises
 sur un centre ont échoué sur le suivant (PhysioNet vers MESA, MESA vers SHHS-1). Recalé dans SHHS-1, le
-seuil passe le critère sur 679 nuits jamais vues (800 tirées), et l'oxymétrie seule atteint 94 % de sensibilité et
+seuil passe le critère sur 679 nuits réservées au test de la règle (800 tirées), et l'oxymétrie seule atteint 94 % de sensibilité et
 90 % de spécificité, sans gain démontré des embeddings. L'apnée passe désormais par l'oxymétrie et
 l'étude de faisabilité objet connecté ; le bilan J90 (30 janvier 2027) porte sur la stadification.
 

@@ -86,6 +86,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Plan de réglage avant le gel de la comparaison aux outils existants, écrit avant tout essai : 400 nuits PhysioNet et
   100 nuits DCSM pour choisir, UCDDB en indice, 494 nuits réservées pour un seul regard ; trois essais au plus, appliqués
   aussi au témoin ; critère de choix fixé d'avance.
+- Fiches partenaires, adaptation à un centre et cartes du modèle : « 679 nuits réservées au test de la règle » au lieu de
+  « jamais vues » (confusion possible avec le préentraînement d'OSF) ; calculs NSRR en local depuis le 2 décembre 2026.
 
 ## [1.1.1] — 2026-12-11
 

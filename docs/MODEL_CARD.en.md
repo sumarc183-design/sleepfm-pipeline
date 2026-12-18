@@ -110,9 +110,9 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
 |---|---|---|---|---|---|
 | MESA (24 Nov.) | 2,053 | OSF, PhysioNet rule | 56 % [54 ; 59] | 75 % [72 ; 79] | failed |
 | SHHS-1 (1 Dec.) | 1,349 | OSF, rule re-learned on MESA | 22 % [17 ; 25] | 96 % [94 ; 97] | failed |
-| SHHS-1 (2 Dec.) | 679 unseen | threshold recalibrated within SHHS-1 | 72 % [66 ; 77] | 68 % [64 ; 72] | passed |
-| SHHS-1 (2 Dec.) | 679 unseen | OSF embeddings + oximetry (ODI) | 93 % [90 ; 96] | 92 % [89 ; 94] | passed |
-| SHHS-1 (2 Dec.) | 679 unseen | ODI alone (reference) | 94 % | 90 % | — |
+| SHHS-1 (2 Dec.) | 679 held out for the rule | threshold recalibrated within SHHS-1 | 72 % [66 ; 77] | 68 % [64 ; 72] | passed |
+| SHHS-1 (2 Dec.) | 679 held out for the rule | OSF embeddings + oximetry (ODI) | 93 % [90 ; 96] | 92 % [89 ; 94] | passed |
+| SHHS-1 (2 Dec.) | 679 held out for the rule | ODI alone (reference) | 94 % | 90 % | — |
 
 - **Conclusion**: no gain of the embeddings over oximetry is demonstrated (+0.004 [−0.007 ; +0.014]).
   For apnea, the embeddings show no demonstrated gain over oximetry alone (SHHS-1); the J90 review focuses on sleep staging.
