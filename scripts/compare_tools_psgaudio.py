@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -118,6 +119,26 @@ def fit_yasa_classifier(X: np.ndarray, y: np.ndarray):
 
     weights = {c: w for c, w in YASA_CLASS_WEIGHT.items() if (y == c).any()}
     return LGBMClassifier(**YASA_CLASSIFIER, class_weight=weights, random_state=SEED, verbose=-1).fit(X, y)
+
+
+def private_output_blocker(private: Path, public: list[Path]) -> str | None:
+    """Stades, sujets et prédictions par époque : seulement dans `prive/`, ignoré par Git, jamais écrasés."""
+    path = Path(private).resolve()
+    if path.suffix != ".npz":
+        return f"sortie privée sans suffixe .npz : {private}"
+    if not path.is_relative_to((ROOT / "prive").resolve()):
+        return f"sortie privée hors de prive/ : {private}"
+    if path in {Path(p).resolve() for p in public}:
+        return "sortie privée confondue avec le rapport ou le marqueur"
+    if path.exists():
+        return f"sortie privée déjà présente : {private}"
+    try:
+        ignored = (
+            subprocess.run(["git", "check-ignore", "-q", str(path)], cwd=ROOT, capture_output=True).returncode == 0
+        )
+    except OSError:
+        ignored = False
+    return None if ignored else f"sortie privée non ignorée par Git : {private}"
 
 
 def yasa_control_blocker() -> str | None:
@@ -235,8 +256,9 @@ def precheck(args) -> dict:
         blockers.append("code non commité")
     if MARKER.exists() or args.out.exists():
         blockers.append("passage déjà fait ou commencé")
-    if blocker := yasa_control_blocker():
-        blockers.append(blocker)
+    for blocker in (yasa_control_blocker(), private_output_blocker(args.private, [args.out, MARKER])):
+        if blocker:
+            blockers.append(blocker)
     return {"split": split, "split_sha256": sha, "environment": environment, "blockers": blockers}
 
 

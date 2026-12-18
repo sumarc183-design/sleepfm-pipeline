@@ -113,8 +113,9 @@ def precheck(args) -> dict:
         blockers.append("code non commité")
     if MARKER.exists() or args.out.exists():
         blockers.append("passage déjà fait ou commencé")
-    if blocker := ct.yasa_control_blocker():
-        blockers.append(blocker)
+    for blocker in (ct.yasa_control_blocker(), ct.private_output_blocker(args.private, [args.out, MARKER])):
+        if blocker:
+            blockers.append(blocker)
     return {"subjects": subjects, "folds": split, "sha256": sha, "environment": environment, "blockers": blockers}
 
 

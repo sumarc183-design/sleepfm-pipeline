@@ -181,6 +181,8 @@ def test_precheck_blocks_before_the_freeze(synthetic, monkeypatch, tmp_path):
     ct.PLAN.write_text("# Plan\n", encoding="utf-8")
     checked = ct.precheck(args)
     assert any("non gelé" in b for b in checked["blockers"])
+    assert any("hors de prive/" in b for b in checked["blockers"])  # sortie privée du jeu fictif, sous tmp_path
+    monkeypatch.setattr(ct, "private_output_blocker", lambda private, public: None)
     ct.PLAN.write_text(f"# Plan\n\n## Gel du plan\n\n{checked['split_sha256']}\n", encoding="utf-8")
     assert ct.precheck(args)["blockers"] == []
     (args.tools / "yasa" / f"{subjects[0]}.npz").unlink()
@@ -196,3 +198,17 @@ def test_precheck_blocks_when_the_yasa_control_cannot_learn(monkeypatch):
 
     monkeypatch.setattr(ct, "fit_yasa_classifier", missing)
     assert "lightgbm" in ct.yasa_control_blocker()
+
+
+def test_private_output_must_stay_in_an_ignored_private_folder(tmp_path, monkeypatch):
+    report, marker = ct.ROOT / "results/r.json", ct.ROOT / "results/nsrr_runs/m.json"
+    assert ct.private_output_blocker(ct.ROOT / "prive/resultats/essai_audit_absent.npz", [report, marker]) is None
+    assert "hors de prive/" in ct.private_output_blocker(ct.ROOT / "results/audit_exemple.npz", [report, marker])
+    assert "hors de prive/" in ct.private_output_blocker(tmp_path / "p.npz", [report, marker])
+    assert "suffixe" in ct.private_output_blocker(ct.ROOT / "prive/resultats/sortie", [report, marker])
+    same = ct.ROOT / "prive/resultats/r.npz"
+    assert "confondue" in ct.private_output_blocker(same, [same, marker])
+    monkeypatch.setattr(ct, "ROOT", tmp_path)
+    (tmp_path / "prive").mkdir()
+    (tmp_path / "prive" / "deja.npz").write_bytes(b"")
+    assert "déjà présente" in ct.private_output_blocker(tmp_path / "prive" / "deja.npz", [report, marker])

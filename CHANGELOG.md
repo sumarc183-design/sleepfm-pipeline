@@ -90,6 +90,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   « jamais vues » (confusion possible avec le préentraînement d'OSF) ; calculs NSRR en local depuis le 2 décembre 2026.
 - Test de la commande sur nuit brute : délai du refus d'un autre checkpoint porté de 30 à 120 s (échec par simple charge
   de la machine).
+- Comparaisons PSG-Audio et HMC : la sortie privée par sujet doit être un `.npz` sous `prive/`, ignoré par Git, distinct
+  du rapport et du marqueur, et absent ; sinon le précontrôle bloque.
 
 ## [1.1.1] — 2026-12-11
 
