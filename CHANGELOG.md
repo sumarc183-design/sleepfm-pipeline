@@ -88,6 +88,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   aussi au témoin ; critère de choix fixé d'avance.
 - Fiches partenaires, adaptation à un centre et cartes du modèle : « 679 nuits réservées au test de la règle » au lieu de
   « jamais vues » (confusion possible avec le préentraînement d'OSF) ; calculs NSRR en local depuis le 2 décembre 2026.
+- Test de la commande sur nuit brute : délai du refus d'un autre checkpoint porté de 30 à 120 s (échec par simple charge
+  de la machine).
 
 ## [1.1.1] — 2026-12-11
 

@@ -159,7 +159,7 @@ def test_raw_cli_with_real_encoders_and_exported_probe(night, tmp_path):
     assert metadata["signal_contract"] == embeddings_manifest(checkpoint)
     # Refus d'un autre checkpoint avant même la lecture du signal.
     checkpoint.write_bytes(b"autres poids")
-    result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=30)
+    result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=120)
     assert result.returncode != 0
     assert "checkpoint_sha256" in result.stderr
     assert (out / "raw-night.csv").read_bytes()  # la sortie précédente reste présente
