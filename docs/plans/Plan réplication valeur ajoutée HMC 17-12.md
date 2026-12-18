@@ -52,6 +52,12 @@ HMC est calculé quel que soit le résultat sur PSG-Audio. Les deux résultats s
 3. Gel par une section datée : empreinte des plis, versions, empreinte des poids.
 4. Passage unique : `scripts/compare_tools_hmc.py`. Seuls des agrégats sont publiés.
 
+## Ajout du 18 décembre 2026
+
+Droits de PSG-Audio : la licence était déjà connue au moment d'écrire ce plan. Le dépôt ScienceDB est sous **CC BY 4.0**
+(relevé du 23 novembre 2026 dans [DROITS_DONNEES.md](../DROITS_DONNEES.md)). « Licence des données non trouvée » est donc
+inexact. Le reste du plan ne change pas ; seuls des agrégats sont publiés.
+
 ## Sources
 
 [HMC, PhysioNet 1.1](https://physionet.org/content/hmc-sleep-staging/1.1/) · [OSF](https://arxiv.org/abs/2603.00190) ·

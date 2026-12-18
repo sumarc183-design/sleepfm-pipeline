@@ -146,6 +146,12 @@ Une sonde apprise seulement sur les nuits du centre évite une partie de ces que
 2. **Le gain minimal utile** : 0,02 de κ est notre tolérance depuis novembre. Est-ce assez pour convaincre un partenaire ?
 3. **La suite si le résultat est négatif** : est-ce qu'on accepte d'arrêter l'argument de précision et de concentrer l'effort sur l'apnée ?
 
+## Ajout du 18 décembre 2026
+
+Droits de PSG-Audio : la licence était déjà connue au moment d'écrire ce plan. Le dépôt ScienceDB est sous **CC BY 4.0**
+(relevé du 23 novembre 2026 dans [DROITS_DONNEES.md](../DROITS_DONNEES.md)). « Licence des données non trouvée » est donc
+inexact. Le reste du plan ne change pas ; seuls des agrégats sont publiés.
+
 ## Sources
 
 [SLEEPYLAND, article](https://arxiv.org/abs/2506.08574) · [SLEEPYLAND, code](https://github.com/biomedical-signal-processing/sleepyland) ·
