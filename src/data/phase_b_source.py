@@ -3,8 +3,10 @@
 À la réception, seule la conversion vers ce format s'écrit ; les calculs ne changent pas. Un dossier contient :
 - `source.json` : `nom` (minuscules, chiffres, tirets), `identifiant_stable` (un même patient garde-t-il le même
   identifiant ?), `emplacements` mesurés, parmi bras, doigt et poignet ;
-- `patients.csv` : une ligne par patient, sa première nuit. Colonnes `patient`, une ou plusieurs cotations de
-  l'IAH par un humain (`iah_3`, `iah_3_eveil`, `iah_4`), et si possible `groupe`, `peau`, `cause_<emplacement>` ;
+- `patients.csv` : une ligne par patient, sa première nuit. Colonnes `patient` (lettres, chiffres, `_` et `-` ;
+  unique sans tenir compte de la casse), une ou plusieurs cotations de l'IAH par un humain (`iah_3`, `iah_3_eveil`,
+  `iah_4`), et si possible `groupe` (`patient` ou `temoin`), `peau` (Fitzpatrick `I` à `VI`, ou Monk `monk-1` à
+  `monk-10`), `cause_<emplacement>` (code de `CAUSES`). Aucun texte libre : les commentaires restent en privé ;
 - `<patient>.npz` : `psg` et `<emplacement>`, SpO2 en %, une valeur par seconde, NaN quand rien n'est mesuré ou
   que le capteur a rejeté la mesure. Une valeur donnée toutes les 5 s occupe donc une seconde sur cinq.
 Un emplacement absent du fichier d'un patient doit avoir une cause : aucune nuit ne disparaît sans raison.
@@ -26,6 +28,18 @@ from src.data.sensor_error import MAX_HOLD_S, hold_values
 
 PLACEMENTS = ("bras", "doigt", "poignet")  # ordre de priorité de la lecture principale
 REFERENCES = ("iah_3", "iah_3_eveil", "iah_4")  # première disponible dans cet ordre, pour toute la source
+CAUSES = ("signal", "batterie", "oubli", "refus", "autre")  # nuit perdue : signal, batterie, montre oubliée...
+GROUPS = ("patient", "temoin")
+SKINS = ("I", "II", "III", "IV", "V", "VI", *(f"monk-{k}" for k in range(1, 11)))
+PATIENT_ID = re.compile(r"[A-Za-z0-9_-]{1,64}")
+
+
+def _code(value: str | None, allowed: tuple[str, ...], what: str) -> str | None:
+    """Code connu ou rien : un texte libre ne doit jamais ressortir dans un résultat."""
+    value = (value or "").strip()
+    if value and value not in allowed:
+        raise ValueError(f"patients.csv : {what} hors des codes prévus {allowed}")
+    return value or None
 
 
 def in_range(signal) -> np.ndarray:
@@ -68,9 +82,11 @@ def load_source(folder: Path) -> dict:
         raise ValueError(f"Emplacements attendus parmi {PLACEMENTS}")
     with (folder / "patients.csv").open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    patients = [row["patient"].strip() for row in rows]
-    if not rows or not all(patients) or len(set(patients)) != len(patients):
-        raise ValueError("patients.csv : identifiant absent ou en double (une nuit par patient, la première)")
+    patients = [(row.get("patient") or "").strip() for row in rows]
+    if not rows or not all(PATIENT_ID.fullmatch(p) for p in patients):
+        raise ValueError("patients.csv : identifiant absent ou hors de [A-Za-z0-9_-]")
+    if len({p.casefold() for p in patients}) != len(patients):  # Windows : P001 et p001 sont le même fichier
+        raise ValueError("patients.csv : identifiant en double (une nuit par patient, la première)")
     # Une seule cotation pour toute la source : mélanger deux règles changerait le sens de « IAH ≥ 15 ».
     available = [r for r in REFERENCES if any((row.get(r) or "").strip() for row in rows)]
     if not available:
@@ -79,9 +95,9 @@ def load_source(folder: Path) -> dict:
     for patient, row in zip(patients, rows, strict=True):
         table[patient] = {
             "ahi": _number(row.get(available[0]), "IAH"),
-            "group": (row.get("groupe") or "").strip() or None,
-            "skin": (row.get("peau") or "").strip() or None,
-            "cause": {p: (row.get(f"cause_{p}") or "").strip() or None for p in placements},
+            "group": _code(row.get("groupe"), GROUPS, "groupe"),
+            "skin": _code(row.get("peau"), SKINS, "peau"),
+            "cause": {p: _code(row.get(f"cause_{p}"), CAUSES, f"cause_{p}") for p in placements},
         }
     return {
         "name": meta["nom"],
@@ -94,9 +110,13 @@ def load_source(folder: Path) -> dict:
 
 def load_signals(folder: Path, patient: str, placements: list[str]) -> dict[str, np.ndarray]:
     """SpO2 de la polysomnographie et des emplacements présents, même durée ; {} si le fichier manque."""
+    if not PATIENT_ID.fullmatch(patient):
+        raise ValueError("identifiant de patient invalide")
     path = folder / f"{patient}.npz"
     if not path.exists():
         return {}
+    if path.is_symlink() or path.resolve().parent != folder.resolve():
+        raise ValueError(f"{patient}.npz : fichier hors de la source")
     with np.load(path) as stored:
         signals = {name: np.asarray(stored[name], float) for name in ("psg", *placements) if name in stored.files}
     if "psg" not in signals:

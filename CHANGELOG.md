@@ -80,6 +80,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Plans de comparaison du 17-12 : ajout daté, la licence de PSG-Audio (CC BY 4.0) était déjà connue.
 - LightGBM déclaré dans les dépendances (témoin YASA réappris) ; les précontrôles PSG-Audio et HMC font un apprentissage
   fictif de ce témoin et bloquent le passage s'il échoue ; son test n'est plus ignoré en CI.
+- Phase B, contrôles d'entrée : motifs d'exclusion, groupe et peau limités à des codes prévus (aucun texte libre en
+  sortie) ; identifiants simples et uniques sans tenir compte de la casse ; fichier hors de la source refusé ; une nuit
+  sans signal ni cause est signalée même sans IAH.
 
 ## [1.1.1] — 2026-12-11
 

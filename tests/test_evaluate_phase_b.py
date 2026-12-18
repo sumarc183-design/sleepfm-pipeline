@@ -246,3 +246,56 @@ def test_whole_passage_publishes_no_patient(tmp_path, short_nights, monkeypatch)
     assert json.loads((tmp_path / "runs/phase_b_essai.json").read_text(encoding="utf-8"))["state"] == "completed"
     with pytest.raises(SystemExit):  # un seul passage par source
         pb.main()
+
+
+@pytest.mark.parametrize(
+    "column, value",
+    [
+        ("cause_poignet", "retenue"),
+        ("cause_poignet", "libre_test"),
+        ("peau", "plutôt claire"),
+        ("groupe", "suivi en 2025"),
+    ],
+)
+def test_free_text_columns_accept_only_defined_codes(tmp_path, column, value):
+    patients = cohort(np.random.default_rng(5), 2)
+    ahi, signals, psg, _ = patients["p001"]
+    patients["p001"] = (ahi, signals, psg, {column: value})
+    write_source(tmp_path, patients, header_extra=(column,))
+    with pytest.raises(ValueError, match="codes prévus"):
+        load_source(tmp_path)
+
+
+@pytest.mark.parametrize("names", [("P001", "p001"), ("../p001", "p002"), ("p 001", "p002")])
+def test_patient_identifiers_are_simple_and_unique_ignoring_case(tmp_path, names):
+    rng = np.random.default_rng(6)
+    folder = tmp_path / "source"
+    folder.mkdir()
+    (folder / "source.json").write_text(
+        json.dumps({"nom": "essai", "identifiant_stable": True, "emplacements": ["poignet"]}), encoding="utf-8"
+    )
+    (folder / "patients.csv").write_text("patient,iah_3\n" + "".join(f"{n},5\n" for n in names), encoding="utf-8")
+    np.savez(folder / "p002.npz", psg=spo2(2, rng), poignet=spo2(2, rng))
+    with pytest.raises(ValueError, match="identifiant"):
+        load_source(folder)
+
+
+def test_night_without_ahi_nor_signal_nor_cause_is_flagged(tmp_path, short_nights):
+    patients = cohort(np.random.default_rng(7), 2)
+    patients["p001"] = ("", {}, patients["p001"][2], {})
+    write_source(tmp_path, patients, header_extra=("cause_poignet",))
+    (tmp_path / "p001.npz").unlink()
+    checked = pb.structure(tmp_path)
+    assert checked["problems"] == ["p001 : poignet absent sans cause"]
+    assert checked["status"]["poignet"]["principale"]["p001"] == "IAH absent"
+
+
+def test_measurable_share_is_zero_without_any_signal(tmp_path, short_nights):
+    patients = {f"p{i:03d}": (30 if i % 2 else 5, {}, np.zeros(1), {"cause_poignet": "batterie"}) for i in range(4)}
+    write_source(tmp_path, patients, header_extra=("cause_poignet",))
+    for name in patients:
+        (tmp_path / f"{name}.npz").unlink()
+    checked = pb.structure(tmp_path)
+    measured = pb.counts(checked["source"], checked["status"]["poignet"]["principale"])
+    assert checked["problems"] == [] and measured["measurable_share"] == 0
+    assert all(set(c) == {"batterie"} for c in measured["by_class"].values())

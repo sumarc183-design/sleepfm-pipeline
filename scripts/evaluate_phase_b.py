@@ -85,14 +85,22 @@ def publication_level(positives: int, negatives: int) -> str:
     return "description" if smallest < MIN_NIGHTS_PER_CLASS else "verdict"
 
 
+KEPT = "retenue"  # statut interne ; les motifs d'exclusion sont des codes de CAUSES ou les deux ci-dessous
+MISSING, SHORT = "sans cause", "signal insuffisant"
+
+
+def signal_status(signals: dict, patient: dict, placement: str, sparse: bool, minimum: float) -> str:
+    """Présence et durée du signal seules, indépendamment de l'IAH."""
+    if placement not in signals:
+        return patient["cause"][placement] or MISSING
+    _, seconds = prepare_sensor(signals[placement], sparse)
+    return KEPT if seconds >= minimum else patient["cause"][placement] or SHORT
+
+
 def night_status(signals: dict, patient: dict, placement: str, sparse: bool, minimum: float) -> str:
     """« retenue », ou la raison de l'exclusion. N'utilise que la présence et la durée du signal."""
-    if not np.isfinite(patient["ahi"]):
-        return "IAH absent"
-    if placement not in signals:
-        return patient["cause"][placement] or "sans cause"
-    _, seconds = prepare_sensor(signals[placement], sparse)
-    return "retenue" if seconds >= minimum else patient["cause"][placement] or "signal insuffisant"
+    state = signal_status(signals, patient, placement, sparse, minimum)
+    return "IAH absent" if not np.isfinite(patient["ahi"]) else state
 
 
 def structure(folder: Path) -> dict:
@@ -107,7 +115,8 @@ def structure(folder: Path) -> dict:
             for reading, minimum in READINGS.items():
                 state = night_status(signals, patient, placement, placement in sparse, minimum)
                 status[placement][reading][name] = state
-                if state == "sans cause" and reading == "principale":
+                present = signal_status(signals, patient, placement, placement in sparse, minimum)
+                if present == MISSING and reading == "principale":
                     problems.append(f"{name} : {placement} absent sans cause")
     return {"source": source, "sparse": sparse, "status": status, "problems": problems}
 
@@ -119,7 +128,7 @@ def counts(source: dict, status: dict[str, str]) -> dict:
         ahi = source["patients"][name]["ahi"]
         by_class["IAH absent" if not np.isfinite(ahi) else ">=15" if ahi >= AHI_CUTOFF else "<15"][state] += 1
     usable = sum(by_class["<15"].values()) + sum(by_class[">=15"].values())
-    kept = by_class["<15"]["retenue"] + by_class[">=15"]["retenue"]
+    kept = by_class["<15"][KEPT] + by_class[">=15"][KEPT]
     return {
         "by_class": {label: dict(sorted(c.items())) for label, c in by_class.items() if sum(c.values())},
         "measurable_share": kept / usable if usable else None,
@@ -366,7 +375,7 @@ def load_nights(folder: Path, checked: dict, placement: str, reading: str) -> li
     source, sparse = checked["source"], placement in checked["sparse"]
     nights = []
     for name, state in checked["status"][placement][reading].items():
-        if state != "retenue":
+        if state != KEPT:
             continue
         signals = load_signals(folder, name, source["placements"])
         sensor, _ = prepare_sensor(signals[placement], sparse)
