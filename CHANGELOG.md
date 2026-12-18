@@ -94,6 +94,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   du rapport et du marqueur, et absent ; sinon le précontrôle bloque.
 - Lecture des sorties des outils : chaque matrice doit être (époques, 5), finie, positive et de somme 1 ; sorties réelles
   de PSG-Audio (284) et de HMC (151) conformes.
+- Phase B : le précontrôle exige une section « Réception » au titre exact, avec son empreinte une seule fois ; une lecture
+  secondaire n'est jamais étiquetée « verdict » (`sample_allows_verdict` et `verdict_allowed` distincts).
 
 ## [1.1.1] — 2026-12-11
 

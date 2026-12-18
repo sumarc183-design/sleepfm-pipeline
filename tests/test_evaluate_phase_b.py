@@ -299,3 +299,21 @@ def test_measurable_share_is_zero_without_any_signal(tmp_path, short_nights):
     measured = pb.counts(checked["source"], checked["status"]["poignet"]["principale"])
     assert checked["problems"] == [] and measured["measurable_share"] == 0
     assert all(set(c) == {"batterie"} for c in measured["by_class"].values())
+
+
+def test_reception_section_must_be_exact_and_hold_its_own_fingerprint():
+    a, b = "a" * 64, "b" * 64
+    good = f"# Plan\n\n## Réception : essai\n\n{a}\n\n## Réception : essai-2\n\n{b}\n"
+    assert pb.reception_blocker(good, "essai", a) is None and pb.reception_blocker(good, "essai-2", b) is None
+    assert "absente" in pb.reception_blocker(good, "essai", b)  # empreinte croisée entre noms proches
+    assert "absente ou en double" in pb.reception_blocker("## Réception : essai-2\n" + a, "essai", a)
+    assert "absente ou en double" in pb.reception_blocker(good + f"\n## Réception : essai\n{a}\n", "essai", a)
+
+
+def test_secondary_readings_are_never_labelled_verdict():
+    rng = np.random.default_rng(5)
+    nights = fake_nights(rng, 100, 4)
+    other = pb.screening_question(nights, folds_of(nights), "poignet", verdict_allowed=False)
+    assert other["level"] == "description" and other["sample_allows_verdict"] and not other["verdict_allowed"]
+    main = pb.screening_question(nights, folds_of(nights), "bras", verdict_allowed=True)
+    assert main["level"] == "verdict" and main["verdict_allowed"]

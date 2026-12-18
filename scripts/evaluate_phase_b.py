@@ -292,9 +292,17 @@ def screening_question(nights: list[dict], folds: dict[str, int], placement: str
     truth = ahi >= AHI_CUTOFF
     positives, negatives = int(truth.sum()), int((~truth).sum())
     level = publication_level(positives, negatives)
-    result = {"nights": len(nights), "positive_15": positives, "level": level}
+    allowed = bool(verdict_allowed and level == "verdict")
+    # Effectif suffisant n'est pas verdict autorisé (lecture secondaire, autre emplacement, identifiants instables).
+    result = {
+        "nights": len(nights),
+        "positive_15": positives,
+        "level": "description" if level == "verdict" and not allowed else level,
+        "sample_allows_verdict": level == "verdict",
+        "verdict_allowed": allowed,
+    }
     if level == "question 1 seulement":
-        return result
+        return {k: v for k, v in result.items() if k in ("nights", "positive_15", "level")}
     score = np.array([n["odi"] for n in nights], float)
     psg = np.array([n["psg_odi"] for n in nights], float)
     fold = np.array([folds[n["patient"]] for n in nights])
@@ -316,7 +324,7 @@ def screening_question(nights: list[dict], folds: dict[str, int], placement: str
     classes = np.array(["<5", "5-15", "15-30", ">=30"])[severity(ahi)]
     adapted = {
         "thresholds_by_fold": thresholds,
-        **decision(truth, predicted, verdict_allowed and level == "verdict"),
+        **decision(truth, predicted, allowed),
         "by_severity": subgroup_table(truth, predicted, classes),
     }
     if any(n["skin"] for n in nights):
@@ -430,6 +438,20 @@ def analyse(folder: Path, checked: dict) -> tuple[dict, dict]:
     return report, private
 
 
+def reception_blocker(text: str, name: str, sha: str) -> str | None:
+    """Section « ## Réception : <nom> » exacte et unique, avec l'empreinte une seule fois, dans cette section seule."""
+    lines = text.splitlines()
+    heading = f"## Réception : {name}"
+    starts = [i for i, line in enumerate(lines) if line.strip() == heading]
+    if len(starts) != 1:
+        return f"section « Réception : {name} » absente ou en double dans le plan"
+    end = next((i for i in range(starts[0] + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    section = "\n".join(lines[starts[0] : end])
+    if section.count(sha) != 1 or text.count(sha) != 1:
+        return f"empreinte {sha} absente de la section « Réception : {name} », ou présente ailleurs"
+    return None
+
+
 def precheck(folder: Path) -> dict:
     """Structure, plan et code : aucune erreur de capteur ni aucun ODI."""
     try:
@@ -442,8 +464,8 @@ def precheck(folder: Path) -> dict:
     sha = data_sha256(folder, source["patients"])
     environment, blockers = run_environment(ROOT), []
     text = PLAN.read_text(encoding="utf-8")
-    if f"\n## Réception : {source['name']}" not in text or sha not in text:
-        blockers.append(f"section « Réception : {source['name']} » absente du plan, ou sans l'empreinte {sha}")
+    if blocker := reception_blocker(text, source["name"], sha):
+        blockers.append(blocker)
     if uncommitted([*CODE, PLAN.relative_to(ROOT)]) or environment["code_modified"] is not False:
         blockers.append("code ou plan non commité")
     if any(p.exists() for p in paths.values()):
