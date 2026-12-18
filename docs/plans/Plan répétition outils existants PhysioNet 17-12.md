@@ -34,3 +34,11 @@ témoins réappris sur les mêmes nuits (YASA avec son classifieur, SLEEPYLAND a
 
 Ni le critère, ni la marge de 0,02, ni les tailles, ni les méthodes du plan PSG-Audio. Seule une erreur de programme trouvée ici
 serait corrigée, et signalée. Le résultat est publié tel quel, même défavorable.
+
+## Ajout du 18 décembre 2026, après le résultat
+
+Exposition des outils à PhysioNet, vérifiée après coup : dans l'article SLEEPYLAND (arXiv 2506.08574, tableau 1), PHYS
+(994 enregistrements) est une cohorte de **test hors domaine**, absente des dix-sept cohortes d'entraînement. Le U-Sleep
+d'origine (Perslev 2021) l'avait vue, mais nos 68,0 % de F1 macro rejoignent les 69,4 % publiés pour le modèle
+SLEEPYLAND hors domaine. OSF ne l'a pas vue (préentraînement sur NSRR seul). L'avantage du témoin SLEEPYLAND réappris
+ne s'explique donc pas par une exposition. Rien d'autre ne change.

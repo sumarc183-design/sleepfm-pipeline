@@ -99,6 +99,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - DCSM (Copenhague) : préparation à l'aveugle de 100 nuits tirées, EDF neutre et représentations OSF, sans lire les stades.
 - Script des essais de réglage (`scripts/tune_tools_before_freeze.py`), règle de choix du plan codée et testée ; ajout daté
   au plan : UCDDB écarté, ses voies électriques n'étant pas calibrées.
+- Plan de répétition : ajout daté, PhysioNet est une cohorte de test hors domaine pour SLEEPYLAND et n'a pas été vue par OSF.
 
 ## [1.1.1] — 2026-12-11
 
