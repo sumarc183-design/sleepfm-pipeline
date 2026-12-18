@@ -129,3 +129,23 @@ def test_ensemble_is_the_plain_mean_of_nine_models(tmp_path):
     np.savez(tmp_path / "sleepyland/s.npz", **models)
     p = night_probabilities(tmp_path, "s")
     assert np.allclose(p["sleepyland_ensemble"], (8 * p["usleep"] + 0.2) / 9)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        np.full((2, 4), 2.0),
+        np.full((5, 5), 2.0),
+        np.full((5, 5), np.nan),
+        np.zeros((0, 5)),
+        np.tile([1.2, -0.2, 0, 0, 0], (5, 1)),
+    ],
+)
+def test_reader_refuses_matrices_that_are_not_probabilities(tmp_path, bad):
+    write_outputs(tmp_path, "s", np.arange(5), True)
+    with np.load(tmp_path / "sleepyland/s.npz") as stored:
+        models = {k: stored[k] for k in stored.files}
+    models["usleep"] = bad
+    np.savez(tmp_path / "sleepyland/s.npz", **models)
+    with pytest.raises(ValueError, match="usleep"):
+        night_probabilities(tmp_path, "s")

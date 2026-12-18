@@ -21,12 +21,21 @@ def window_index(onsets: np.ndarray, n_epochs: int, tolerance_s: float = 0.02) -
     return index
 
 
+def check_probabilities(name: str, p: np.ndarray, tolerance: float = 1e-3) -> np.ndarray:
+    """Matrice (époques, 5) de probabilités : finies, positives, de somme 1 par époque."""
+    if p.ndim != 2 or p.shape[1] != 5 or p.shape[0] == 0:
+        raise ValueError(f"{name} : forme {p.shape}, (époques, 5) attendue")
+    if not np.isfinite(p).all() or p.min() < -tolerance or np.abs(p.sum(axis=1) - 1).max() > tolerance:
+        raise ValueError(f"{name} : probabilités invalides (négatives, manquantes ou de somme différente de 1)")
+    return p
+
+
 def night_probabilities(data: Path, subject: str) -> dict[str, np.ndarray]:
     """Probabilités (époques, W N1 N2 N3 REM) de chaque outil. Ensemble : moyenne simple des neuf modèles."""
     with np.load(data / "sleepyland" / f"{subject}.npz") as stored:
-        models = {name: stored[name].astype(np.float64) for name in SLEEPYLAND_MODELS}
+        models = {name: check_probabilities(name, stored[name].astype(np.float64)) for name in SLEEPYLAND_MODELS}
     with np.load(data / "yasa" / f"{subject}.npz") as stored:
-        yasa = stored["yasa"].astype(np.float64)
+        yasa = check_probabilities("yasa", stored["yasa"].astype(np.float64))
     result = {
         "usleep": models["usleep"],
         "sleepyland_ensemble": np.mean(list(models.values()), axis=0),

@@ -92,6 +92,8 @@ selon [SemVer](https://semver.org/lang/fr/).
   de la machine).
 - Comparaisons PSG-Audio et HMC : la sortie privée par sujet doit être un `.npz` sous `prive/`, ignoré par Git, distinct
   du rapport et du marqueur, et absent ; sinon le précontrôle bloque.
+- Lecture des sorties des outils : chaque matrice doit être (époques, 5), finie, positive et de somme 1 ; sorties réelles
+  de PSG-Audio (284) et de HMC (151) conformes.
 
 ## [1.1.1] — 2026-12-11
 
