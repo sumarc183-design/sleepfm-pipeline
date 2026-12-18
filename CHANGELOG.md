@@ -100,6 +100,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Script des essais de réglage (`scripts/tune_tools_before_freeze.py`), règle de choix du plan codée et testée ; ajout daté
   au plan : UCDDB écarté, ses voies électriques n'étant pas calibrées.
 - Plan de répétition : ajout daté, PhysioNet est une cohorte de test hors domaine pour SLEEPYLAND et n'a pas été vue par OSF.
+- README et fiches partenaires : la suite de l'apnée est expliquée (deux échecs, puis seuil recalé et oxymétrie) ; OSF
+  recommandé face à SleepFM seulement, comparaison aux outils existants en cours, réserve sur SHHS-1 écrite.
 
 ## [1.1.1] — 2026-12-11
 

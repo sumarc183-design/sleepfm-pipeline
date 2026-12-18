@@ -10,18 +10,23 @@
 d'[OSF](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM), deux modèles fondamentaux du sommeil, sur deux
 tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15).
 
-- **Stades du sommeil : on recommande OSF**, avec une sonde réapprise dans chaque centre. Il dépasse SleepFM sur
-  deux cohortes sur trois (κ 0,798 contre 0,768 sur SHHS-1).
-- **Apnée : aucun des deux modèles ne suffit.** Les règles apprises dans un centre échouent dans un autre ;
-  sur SHHS-1, ils n'apportent aucun gain démontré par rapport à l'oxymétrie seule.
+- **Stades du sommeil : entre SleepFM et OSF, on recommande OSF**, avec une sonde réapprise dans chaque centre. Il
+  est au-dessus sur PhysioNet (κ 0,717 contre 0,664) et sur SHHS-1, qu'il avait en partie vu à son préentraînement ;
+  aucune différence démontrée sur MESA. **Face aux outils existants** (U-Sleep, YASA), la comparaison est en cours :
+  une répétition exploratoire place SLEEPYLAND réappris au-dessus d'OSF ([résultat](docs/RESULTATS.md#outils-existants--répétition-sur-physionet-18-décembre-2026-exploratoire)).
+- **Apnée : l'oxymétrie est la piste.** Une règle apprise dans un centre échoue dans un autre ; recalée dans le
+  centre, elle atteint le critère (72 % / 68 % sur SHHS-1). Les embeddings avec l'oxymétrie atteignent 93 % / 92 %,
+  mais l'oxymétrie seule fait aussi bien (94 % / 90 %) : aucun gain démontré des modèles sur l'apnée.
 - **Méthode :** plan écrit avant chaque confirmation, un seul passage, échecs publiés comme les succès.
 
 **[Lire les résultats](docs/NOTE_SYNTHESE_J90.md)** · **[Démarrer](#démarrage-rapide)** ·
 **[Collaborer](docs/PARTENAIRES.md)** · **[English summary](docs/SUMMARY_J90.en.md)**
 
 > **In short.** Independent evaluation of two sleep foundation models, SleepFM and OSF, from frozen embeddings.
-> OSF is recommended for sleep staging, with a probe re-learned at each site. For sleep apnea (AHI ≥ 15), rules
-> learned at one site fail at another, and the embeddings show no gain over oximetry. Not a clinical validation.
+> Between the two, OSF is recommended for sleep staging, with a probe re-learned at each site; comparison with
+> existing tools (U-Sleep, YASA) is ongoing, and an exploratory rehearsal puts a re-learned SLEEPYLAND above OSF.
+> For sleep apnea (AHI ≥ 15), rules learned at one site fail at another; recalibrated at the site they pass, and the
+> embeddings show no gain over oximetry alone. Not a clinical validation.
 > Documentation is in French: see the [English summary](docs/SUMMARY_J90.en.md) and the [partner sheet](docs/PARTNERS.md).
 
 ```mermaid
@@ -51,7 +56,9 @@ flowchart LR
   (OSF) sur MESA. Repère : de l'ordre de 800 nuits annotées ([adapter à un centre](docs/ADAPTATION_CENTRE.md)).
 
 **Apnée (IAH ≥ 15)**, avec OSF puis avec l'oxymétrie. Critère : bornes basses des IC 95 % de la sensibilité et de
-la spécificité au-dessus de 60 % :
+la spécificité au-dessus de 60 %. Les deux premiers tests ont échoué : une règle ne se transporte pas d'un centre à
+l'autre. Le plan suivant, écrit avant le calcul, a recalé le seuil dans SHHS-1 et ajouté l'oxymétrie, puis a jugé sur
+des nuits que la règle n'avait jamais lues :
 
 | Test | Sens. / spéc. | Critère |
 |---|---|---|
@@ -59,6 +66,7 @@ la spécificité au-dessus de 60 % :
 | Règle réapprise sur MESA, testée sur SHHS-1, 1 349 nuits | 22 % / 96 % | **Échec** |
 | Seuil recalé dans SHHS-1, testé sur 679 autres nuits | 72 % / 68 % | Atteint |
 | Embeddings et oxymétrie, mêmes nuits | 93 % / 92 % | Atteint, sans gain démontré sur l'oxymétrie seule |
+| Oxymétrie seule (ODI), mêmes nuits | 94 % / 90 % | Référence, hors critère |
 | Montre simulée (oxymétrie dégradée), mêmes nuits | 85 % / 66 % | Atteint, de justesse : 88 % de 500 autres tirages du bruit |
 
 PSG-Audio est non concluant (10 nuits négatives). UCDDB et l'accéléromètre de poignet (DREAMT) sont descriptifs.
