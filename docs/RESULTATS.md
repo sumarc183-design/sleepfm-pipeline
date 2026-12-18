@@ -711,6 +711,28 @@ nuits de test avaient déjà été évaluées : c'est une description, pas une c
 - Durée : 13 h 30 sur le PC (OSF environ 3 h, SleepFM environ 10 h 30), plus que les 4 à 6 h estimées
   dans le plan ; l'apprentissage de SleepFM s'allonge nettement avec la taille.
 
+## Outils existants : répétition sur PhysioNet (18 décembre 2026, exploratoire)
+
+[Plan écrit avant le calcul](plans/Plan%20r%C3%A9p%C3%A9tition%20outils%20existants%20PhysioNet%2017-12.md),
+[résultat](../results/tools_rehearsal_physionet2018.json). **Aucun verdict** : les 100 nuits de test PhysioNet étaient
+déjà connues et les réglages de la sonde BiGRU ont été choisis sur PhysioNet. Cinq plis croisés par patient ; κ sur les
+100 nuits, écart et IC 95 % par bootstrap apparié sur les patients (1 000 tirages). Le calcul a été lancé avant le commit
+du script (`code_modified=true` dans le JSON, commit de base `598e977`) ; le script publié est celui de `52af67e`.
+
+| Nuits d'adaptation | OSF − SLEEPYLAND réappris (témoin) | OSF − YASA réappris (témoin) | OSF − ensemble SLEEPYLAND | OSF − U-Sleep | OSF − YASA |
+|---|---|---|---|---|---|
+| 10 | −0,059 [−0,078 ; −0,040] | +0,038 [+0,016 ; +0,061] | −0,025 [−0,044 ; −0,007] | −0,012 [−0,033 ; +0,009] | +0,017 [−0,003 ; +0,038] |
+| 25 | −0,046 [−0,066 ; −0,029] | +0,029 [+0,007 ; +0,052] | −0,012 [−0,033 ; +0,006] | +0,001 [−0,021 ; +0,023] | +0,030 [+0,007 ; +0,054] |
+| 50 | −0,037 [−0,050 ; −0,023] | +0,036 [+0,014 ; +0,058] | +0,009 [−0,010 ; +0,027] | +0,022 [+0,000 ; +0,043] | +0,051 [+0,030 ; +0,075] |
+| 80 | −0,036 [−0,054 ; −0,019] | +0,029 [+0,006 ; +0,056] | +0,013 [−0,008 ; +0,033] | +0,026 [+0,002 ; +0,049] | +0,055 [+0,032 ; +0,082] |
+
+Outils non adaptés : κ 0,674 (ensemble SLEEPYLAND), 0,661 (U-Sleep), 0,632 (YASA). Tirages : trois par taille, un à 80.
+
+Lecture : adapté avec 50 nuits ou plus, OSF dépasse U-Sleep et YASA tels quels, et rejoint l'ensemble SLEEPYLAND sans
+s'en distinguer. Mais **le témoin SLEEPYLAND réappris avec les mêmes nuits fait mieux qu'OSF à toutes les tailles**
+(de 0,036 à 0,059 de κ). Sur ces nuits, le gain vient de l'adaptation au centre, pas d'OSF. Le passage unique sur
+PSG-Audio et HMC dira si cela se confirme sur des nuits jamais lues ; les plans restent inchangés.
+
 ## Analyses détaillées du run à 100 sujets
 
 Les analyses ci-dessous portent sur le run à 100 sujets du

@@ -73,6 +73,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - J60 validé, avec deux réserves : conformité à SleepBench non vérifiable, exposition d'OSF à SHHS-1.
 
 ### Ajouté (18 décembre 2026)
+- Répétition exploratoire sur PhysioNet face aux outils existants (`results/tools_rehearsal_physionet2018.json`) : le témoin
+  SLEEPYLAND réappris dépasse OSF à toutes les tailles (−0,036 à −0,059 de κ) ; aucun verdict, nuits déjà lues.
 - Droits sur les données (`docs/DROITS_DONNEES.md`) : HMC (version 1.1, CC BY 4.0, citations), YASA (BSD-3), SLEEPYLAND
   et U-Sleep (code MIT, aucune licence propre aux poids trouvée) et `sleepfm-clinical` (CC BY-NC 4.0, non utilisée).
 - Plans de comparaison du 17-12 : ajout daté, la licence de PSG-Audio (CC BY 4.0) était déjà connue.
