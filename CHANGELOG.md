@@ -116,6 +116,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - README : sur les 679 nuits SHHS-1, l'ajout des embeddings n'a pas démontré de gain par rapport à l'ODI seul (au lieu de « l'oxymétrie seule fait aussi bien »).
 - Phase B : deux nuits au contenu identique sous deux identifiants sont refusées (une nuit par patient).
 - Comparaisons PSG-Audio et HMC : nuits exportées, refusées (avec motif), avec représentations et utilisées ; temps de calcul par nuit de YASA et SLEEPYLAND et par apprentissage de la sonde.
+- Réglage avant le gel : seules les nuits DCSM préparées sont lues, la nuit refusée est comptée ; reprise des essais déjà finis avec le même plan et les mêmes graines.
 
 ## [1.1.1] — 2026-12-11
 

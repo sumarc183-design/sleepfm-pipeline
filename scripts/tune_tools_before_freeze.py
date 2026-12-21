@@ -154,6 +154,16 @@ def check_request(sites: list[str], trials: list[str], seeds: list[int]) -> str:
     raise SystemExit("Présélection : tous les essais, graine 1. Choix : E0 et les deux finalistes, graines 1 2 3")
 
 
+def resume(path: Path, plan_sha: str, seeds: list[int]) -> dict:
+    """Essais déjà calculés avec le même plan et les mêmes graines ; {} sinon. Un essai fini n'est jamais refait."""
+    if not path.exists():
+        return {}
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    if saved["plan_sha256"] != plan_sha or saved["seeds"] != seeds:
+        raise SystemExit(f"Progression {path.name} faite avec un autre plan ou d'autres graines : à examiner")
+    return saved["kappa"]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--trials", nargs="+", default=list(TRIALS), choices=list(TRIALS))  # choix : E0 + finalistes
@@ -176,16 +186,19 @@ def main() -> None:
         "dcsm": (
             ROOT / "embeddings/dcsm",
             ROOT / "data/outils/dcsm",
-            json.loads((ROOT / "data/raw/dcsm/sujets.json").read_text(encoding="utf-8"))["sujets"],
+            sorted(json.loads((ROOT / "data/outils/dcsm/nuits.json").read_text(encoding="utf-8"))["nuits"]),
             ROOT / "data/raw/dcsm",
         ),
     }
-    kappa, began = {}, time.perf_counter()
+    kappa, began = resume(PROGRESS / f"{args.out.stem}.json", plan_sha, args.seeds), time.perf_counter()
+    resumed = {s: sorted(t) for s, t in kappa.items()}
     for site in args.sites:
         nights, labels = load_site(site, *sites[site][:2], sites[site][2], sites[site][3])
         subjects = sorted(nights)
-        kappa[site] = {}
+        kappa.setdefault(site, {})
         for trial in args.trials:
+            if trial in kappa[site]:
+                continue
             methods = (ct.CANDIDATE, "sleepyland_readapte", *((COMBINED,) if trial == "E1" else ()))
             kappa[site][trial] = {
                 m: [cross_kappa(nights, labels, subjects, m, TRIALS[trial], seed) for seed in args.seeds]
@@ -205,6 +218,10 @@ def main() -> None:
         "seeds": args.seeds,
         "trials": {t: TRIALS[t] for t in args.trials},
         "nights": {s: len(sites[s][2]) for s in args.sites},
+        "refused_nights": {
+            "dcsm": len(json.loads((ROOT / "data/outils/dcsm/nuits.json").read_text(encoding="utf-8"))["refus"])
+        },
+        "resumed": resumed,
         "kappa": kappa,
         "rule": {"min_mean_gain": MIN_GAIN, "max_loss_per_site": MAX_LOSS},
         **(preselect(kappa) if phase == "présélection" else choose(kappa)),

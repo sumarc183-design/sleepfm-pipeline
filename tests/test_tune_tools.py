@@ -103,3 +103,14 @@ def test_dcsm_hypnogram_errors_are_refused(tmp_path, content, message):
     path.write_text(content, encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         tune.dcsm_labels(path, np.arange(3) * 30.0)
+
+
+def test_resume_keeps_finished_trials_only_for_the_same_plan_and_seeds(tmp_path):
+    path = tmp_path / "progression.json"
+    assert tune.resume(path, "abc", [1]) == {}
+    kappa = {"physionet2018": {"E0": {"osf": [0.7]}}}
+    path.write_text(json.dumps({"plan_sha256": "abc", "seeds": [1], "kappa": kappa}), encoding="utf-8")
+    assert tune.resume(path, "abc", [1]) == kappa
+    for plan, seeds in (("autre", [1]), ("abc", [1, 2])):
+        with pytest.raises(SystemExit, match="autre plan"):
+            tune.resume(path, plan, seeds)
