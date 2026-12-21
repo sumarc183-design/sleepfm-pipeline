@@ -1,5 +1,6 @@
 """Second centre (HMC) : lecture des stades, plis, passage complet sur données synthétiques."""
 
+import json
 from argparse import Namespace
 
 import numpy as np
@@ -46,6 +47,8 @@ def test_full_run_on_synthetic_nights(tmp_path, monkeypatch):
     for folder in ("emb", "ann", "tools/sleepyland", "tools/yasa"):
         (tmp_path / folder).mkdir(parents=True)
     subjects = [f"SN{i:03d}" for i in range(9)]
+    manifest = {"nuits": {s: {} for s in subjects}, "refus": {}}
+    (tmp_path / "tools/nuits.json").write_text(json.dumps(manifest), encoding="utf-8")
     for s in subjects:
         y = np.repeat(rng.permutation(5), 8)
         hot = np.eye(5)[y]

@@ -109,6 +109,8 @@ def synthetic(tmp_path):
     for folder in (args.embeddings, args.annotations, args.tools / "sleepyland", args.tools / "yasa"):
         folder.mkdir(parents=True)
     subjects = [f"s{i:02d}" for i in range(24)]
+    manifest = {"nuits": {s: {} for s in subjects}, "refus": {}}
+    (args.tools / "nuits.json").write_text(json.dumps(manifest), encoding="utf-8")
     for s in subjects:
         y = np.repeat(rng.integers(0, 5, 12), 5)
         (args.annotations / f"{s}.rml").write_bytes(rml(y, noisy(y, 0.7, rng)))
@@ -238,3 +240,23 @@ def test_precheck_opens_no_annotation_before_the_freeze(synthetic, monkeypatch, 
 
     monkeypatch.setattr(ct, "parse_rml", too_early)
     assert any("non gelé" in b for b in ct.precheck(args)["blockers"])
+
+
+@pytest.mark.parametrize("refused", [{}, {"p3": "EDF illisible"}])
+def test_night_counts_publish_refusals_even_when_there_are_none(tmp_path, refused):
+    manifest = {"cohorte": "essai", "nuits": {"p1": {}, "p2": {}}, "refus": refused}
+    (tmp_path / "nuits.json").write_text(json.dumps(manifest), encoding="utf-8")
+    counts = ct.night_counts(tmp_path, ["p1", "p2"], ["p1"])
+    assert counts == {"exported": 2, "refused_at_export": refused, "with_representations": 2, "used": 1}
+
+
+def test_compute_report_gives_seconds_per_night_and_per_fit(tmp_path):
+    for tool, seconds in (("yasa", (10.0, 30.0)), ("sleepyland", (400.0, 500.0))):
+        (tmp_path / tool).mkdir()
+        for subject, value in zip(("p1", "p2"), seconds, strict=True):
+            np.savez(tmp_path / tool / f"{subject}.npz", seconds=value)
+    report = ct.compute_report(tmp_path, ["p1", "p2"], {"osf": {10: [2.0, 4.0]}})
+    assert report["per_night"]["yasa"] == {"median": 20.0, "min": 10.0, "max": 30.0}
+    assert report["per_night"]["sleepyland"]["median"] == 450.0
+    assert report["probe_per_fit"] == {"osf": {"10": {"median": 3.0, "min": 2.0, "max": 4.0}}}
+    assert ct.seconds_summary([]) is None

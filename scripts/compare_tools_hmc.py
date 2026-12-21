@@ -128,11 +128,14 @@ def run(args, checked: dict) -> dict:
     _, y, groups = ct.assemble(nights, labels, subjects, ct.CANDIDATE)
     tools = {t: np.concatenate([nights[s]["tools"][t][labels[s] >= 0] for s in subjects]) for t in TOOLS}
     fitted = {method: {size: [] for size in SIZES} for method in METHODS}
+    fit_seconds = {method: {size: [] for size in SIZES} for method in METHODS}
     began = time.perf_counter()
     for size, seeds in SIZES.items():
         for seed in seeds:
             for method in METHODS:
+                start = time.perf_counter()
                 predicted = cross_predictions(nights, labels, split, method, size, seed)
+                fit_seconds[method][size].append(time.perf_counter() - start)
                 fitted[method][size].append(np.concatenate([predicted[s] for s in subjects]))
         print(f"{size} nuits : terminé ({(time.perf_counter() - began) / 60:.0f} min)", flush=True)
     args.private.parent.mkdir(parents=True, exist_ok=True)
@@ -143,6 +146,8 @@ def run(args, checked: dict) -> dict:
         "plan_sha256": file_sha256(PLAN),
         "folds_sha256": checked["sha256"],
         "nights": len(subjects),
+        "night_counts": ct.night_counts(args.tools, sorted(p.stem for p in args.embeddings.glob("SN*.npz")), subjects),
+        "compute_seconds": ct.compute_report(args.tools, subjects, fit_seconds),
         "folds": N_FOLDS,
         "windows": int(len(y)),
         "draws": {str(size): len(seeds) for size, seeds in SIZES.items()},

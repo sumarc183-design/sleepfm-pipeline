@@ -227,6 +227,51 @@ def evaluate(y: np.ndarray, subjects: np.ndarray, tools: dict, fitted: dict, n_b
     }
 
 
+def seconds_summary(values) -> dict | None:
+    """Médiane et étendue en secondes ; None si rien n'a été mesuré."""
+    values = np.asarray(list(values), float)
+    if not values.size:
+        return None
+    return {
+        "median": round(float(np.median(values)), 1),
+        "min": round(float(values.min()), 1),
+        "max": round(float(values.max()), 1),
+    }
+
+
+def tool_seconds(tools_dir: Path, subjects: list[str]) -> dict:
+    """Temps de calcul par nuit de YASA et de SLEEPYLAND (9 modèles), enregistrés par leurs scripts sur ce PC."""
+    out = {}
+    for tool in ("yasa", "sleepyland"):
+        values = []
+        for subject in subjects:
+            with np.load(tools_dir / tool / f"{subject}.npz") as stored:
+                if "seconds" in stored.files:
+                    values.append(float(stored["seconds"]))
+        out[tool] = seconds_summary(values)
+    return out
+
+
+def night_counts(tools_dir: Path, embedded: list[str], used: list[str]) -> dict:
+    """Nuits à chaque étape et motifs de refus, publiés même s'il n'y en a aucun."""
+    manifest = json.loads((tools_dir / "nuits.json").read_text(encoding="utf-8"))
+    return {
+        "exported": len(manifest["nuits"]),
+        "refused_at_export": dict(sorted(manifest.get("refus", {}).items())),
+        "with_representations": len(embedded),
+        "used": len(used),
+    }
+
+
+def compute_report(tools_dir: Path, subjects: list[str], fit_seconds: dict) -> dict:
+    """Temps sur ce PC sans carte graphique : outils par nuit, sonde par apprentissage (adaptation et prédiction)."""
+    return {
+        "per_night": tool_seconds(tools_dir, subjects),
+        "probe_per_fit": {m: {str(n): seconds_summary(v) for n, v in d.items()} for m, d in fit_seconds.items()},
+        "osf_representations": "calculées avant le passage ; durée par nuit non enregistrée",
+    }
+
+
 def freeze_blocker(text: str, sha: str) -> str | None:
     """Section « ## Gel du plan » exacte et unique, qui contient l'empreinte une seule fois, et nulle part ailleurs."""
     lines = text.splitlines()
@@ -308,12 +353,15 @@ def run(args, checked: dict) -> dict:
     keep = {s: labels[s] >= 0 for s in split["test"]}
     tools = {t: np.concatenate([nights[s]["tools"][t][keep[s]] for s in split["test"]]) for t in TOOLS}
     fitted = {method: {size: [] for size in SIZES} for method in (CANDIDATE, *CONTROLS)}
+    fit_seconds = {method: {size: [] for size in SIZES} for method in fitted}
     began = time.perf_counter()
     for size, seeds in SIZES.items():
         for seed in seeds:
             drawn = draw_nights(split["adaptation"], size, seed)
             for method in fitted:
+                start = time.perf_counter()
                 fitted[method][size].append(fit_predict(method, assemble(nights, labels, drawn, method), tests[method]))
+                fit_seconds[method][size].append(time.perf_counter() - start)
         print(f"{size} nuits : terminé ({(time.perf_counter() - began) / 60:.0f} min)", flush=True)
     args.private.parent.mkdir(parents=True, exist_ok=True)
     flat = {f"{m}_{size}_{i}": p for m, d in fitted.items() for size, ps in d.items() for i, p in enumerate(ps, 1)}
@@ -323,6 +371,8 @@ def run(args, checked: dict) -> dict:
         "plan_sha256": file_sha256(PLAN),
         "split_sha256": checked["split_sha256"],
         "nights": {"adaptation": len(split["adaptation"]), "test": len(split["test"])},
+        "night_counts": night_counts(args.tools, sorted(p.stem for p in args.embeddings.glob("*.npz")), subjects),
+        "compute_seconds": compute_report(args.tools, subjects, fit_seconds),
         "test_windows": int(len(y)),
         "draws": {str(size): len(seeds) for size, seeds in SIZES.items()},
         "margin": MARGIN,
