@@ -16,7 +16,8 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
   une répétition exploratoire place SLEEPYLAND réappris au-dessus d'OSF ([résultat](docs/RESULTATS.md#outils-existants--répétition-sur-physionet-18-décembre-2026-exploratoire)).
 - **Apnée : l'oxymétrie est la piste.** Une règle apprise dans un centre échoue dans un autre ; recalée dans le
   centre, elle atteint le critère (72 % / 68 % sur SHHS-1). Les embeddings avec l'oxymétrie atteignent 93 % / 92 %,
-  mais l'oxymétrie seule fait aussi bien (94 % / 90 %) : aucun gain démontré des modèles sur l'apnée.
+  et l'ODI seul 94 % / 90 % : sur ces 679 nuits SHHS-1, l'ajout des embeddings n'a pas démontré de gain
+  par rapport à l'ODI seul.
 - **Méthode :** plan écrit avant chaque confirmation, un seul passage, échecs publiés comme les succès.
 
 **[Lire les résultats](docs/NOTE_SYNTHESE_J90.md)** · **[Démarrer](#démarrage-rapide)** ·

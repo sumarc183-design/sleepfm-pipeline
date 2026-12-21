@@ -112,6 +112,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Grille des sorties d'outils : fenêtres répétées ou non croissantes refusées ; hypnogrammes DCSM vides, à code inconnu ou chevauchants refusés (les lacunes restent hors score).
 - Prévérifications PSG-Audio et HMC : aucune annotation de stade ouverte avant le gel ; section « Gel du plan » exacte et empreinte unique exigées.
 
+### Ajouté (21 décembre 2026)
+- README : sur les 679 nuits SHHS-1, l'ajout des embeddings n'a pas démontré de gain par rapport à l'ODI seul (au lieu de « l'oxymétrie seule fait aussi bien »).
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.
