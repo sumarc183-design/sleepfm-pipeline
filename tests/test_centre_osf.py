@@ -7,6 +7,7 @@ from scipy.signal import resample_poly
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 
+from scripts import predict_centre_osf as pc
 from scripts.fit_centre_osf import BACKBONE, SPLIT, fit
 from scripts.predict_centre_osf import classify, example, export, load_weights, prepare
 from src.centre_report import render
@@ -108,3 +109,37 @@ def test_five_stages(tmp_path):
     assert (provenance["source_sha256"], provenance["accepted_warnings"]) == ("def", ["bornes_atteintes"])
     with pytest.raises(FileExistsError):
         export(out, stages, 0, True, "abc", "def")
+
+
+def test_two_channel_profiles_never_share_a_provenance(tmp_path):
+    stages = np.arange(5)
+    for name, mapping in (("a", {"EEG Fpz-Cz": "F4-M1"}), ("b", {"EEG Pz-Oz": "F4-M1"})):
+        export(tmp_path / name, stages, 0, False, "abc", "def", mapping=mapping)
+    first, second = (json.loads((tmp_path / n / "provenance.json").read_bytes())["mapping_sha256"] for n in "ab")
+    assert first != second and first == pc.mapping_sha256({"EEG Fpz-Cz": "F4-M1"})
+
+
+@pytest.mark.parametrize("changed", ["edf", "probe"])
+def test_command_refuses_a_file_changed_during_reading(tmp_path, monkeypatch, changed):
+    edf, probe = tmp_path / "nuit.edf", tmp_path / "sonde.npz"
+    edf.write_bytes(b"avant")
+    probe.write_bytes(b"sonde")
+    monkeypatch.setattr(pc, "load_weights", lambda path: np.zeros((769, 5)))
+    monkeypatch.setattr(pc, "CHECKPOINT", probe)
+    monkeypatch.setattr(pc, "BACKBONE", pc.file_sha256(probe))
+    monkeypatch.setattr(pc, "load_osf_backbone", lambda path: None)
+
+    def prepare(path, mapping, accept):
+        if changed == "edf":
+            edf.write_bytes(b"apres")
+        return np.zeros((2, 12, 1920), np.float32), 0, []
+
+    def classify(series, model, weights):
+        if changed == "probe":
+            probe.write_bytes(b"autre sonde")
+        return np.zeros(2, int)
+
+    monkeypatch.setattr(pc, "prepare", prepare)
+    monkeypatch.setattr(pc, "classify", classify)
+    with pytest.raises(pc.ControlError, match="changé pendant la lecture"):
+        pc.run(edf, {}, False, probe=probe)

@@ -1,6 +1,7 @@
 """Stadification expérimentale locale, un EDF ou une démonstration synthétique."""
 
 import argparse
+import hashlib
 import json
 import sys
 import tempfile
@@ -133,7 +134,30 @@ def example(path):
     path.write_bytes(head + (100 * waves + 20 * noise).astype("<i2").tobytes())
 
 
-def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=False):
+def mapping_sha256(mapping: dict) -> str:
+    """Empreinte du profil de voies : deux profils différents ne donnent jamais la même provenance."""
+    text = json.dumps(mapping, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def run(edf, mapping, accept_warnings, probe=None):
+    """Les mêmes vérifications que l'interface : EDF et sonde inchangés entre le contrôle et la fin de la lecture."""
+    probe = probe or PROBE
+    probe_hash = file_sha256(probe)
+    weights = load_weights(probe)
+    if file_sha256(CHECKPOINT) != BACKBONE:
+        raise ControlError("Empreinte OSF incompatible")
+    source_hash = file_sha256(edf)
+    series, tail, warnings = prepare(edf, mapping, accept_warnings)
+    if file_sha256(edf) != source_hash:
+        raise ControlError("Le fichier a changé pendant la lecture. Relancer le contrôle.")
+    stages = classify(series, load_osf_backbone(CHECKPOINT), weights)
+    if file_sha256(probe) != probe_hash:
+        raise ControlError("La sonde a changé pendant la lecture.")
+    return stages, tail, warnings, source_hash, probe_hash
+
+
+def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=False, mapping=None):
     fig = render(stages, tail, demo, local)
     out.mkdir(parents=True, exist_ok=False)
     fig.savefig(out / "rapport.pdf", metadata={"CreationDate": None})
@@ -151,6 +175,7 @@ def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=
         split=None if local else SPLIT,
         training="centre" if local else "PhysioNet 2018",
         channels=REQUIRED,
+        mapping_sha256=mapping_sha256(mapping or {}),
         excluded_seconds=tail,
         epochs=len(stages),
     )
@@ -174,21 +199,15 @@ def main():
         parser.error("Sonde absente, lancer scripts/fit_centre_osf.py")
     torch.set_num_threads(3)
     try:
-        weights = load_weights(PROBE)
-        if file_sha256(CHECKPOINT) != BACKBONE:
-            parser.error("Empreinte OSF incompatible")
         mapping = json.loads(args.mapping.read_bytes(), object_pairs_hook=unique_pairs) if args.mapping else {}
         if args.demo:
             with tempfile.TemporaryDirectory() as d:
                 path = Path(d) / "demo.edf"
                 example(path)
-                source_hash = file_sha256(path)
-                series, tail, warnings = prepare(path, {})
+                stages, tail, warnings, source_hash, probe_hash = run(path, {}, False)
         else:
-            source_hash = file_sha256(args.edf)
-            series, tail, warnings = prepare(args.edf, mapping, args.accept_warnings)
-        stages = classify(series, load_osf_backbone(CHECKPOINT), weights)
-        export(args.out, stages, tail, args.demo, file_sha256(PROBE), source_hash, warnings)
+            stages, tail, warnings, source_hash, probe_hash = run(args.edf, mapping, args.accept_warnings)
+        export(args.out, stages, tail, args.demo, probe_hash, source_hash, warnings, mapping=mapping)
     except ControlError as error:
         parser.error(str(error))
     except (OSError, ValueError, KeyError, RuntimeError):
