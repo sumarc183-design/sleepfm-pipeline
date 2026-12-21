@@ -120,6 +120,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Application EDF en ligne de commande : empreinte du profil de voies dans la provenance (aussi dans l'interface) ; EDF et sonde vérifiés inchangés jusqu'à la fin de la lecture, comme dans l'interface.
 - Réglage avant le gel, présélection publiée telle quelle (exploratoire) : aucun essai ne remplit la règle sur la graine 1 ; E1 et E2 finalistes pour le tour de choix.
 - Plans PSG-Audio et HMC, ajout daté avant le gel : nuits refusées et temps de calcul par nuit précisés (outils, sonde ; OSF chronométré à part sur PC libre).
+- Chronométrage d'OSF par nuit sur ce PC (préparation et représentations), nuits tirées d'avance, charge du PC notée ; aucun score.
 
 ## [1.1.1] — 2026-12-11
 
