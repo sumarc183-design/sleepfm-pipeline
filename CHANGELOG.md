@@ -119,6 +119,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Réglage avant le gel : seules les nuits DCSM préparées sont lues, la nuit refusée est comptée ; reprise des essais déjà finis avec le même plan et les mêmes graines.
 - Application EDF en ligne de commande : empreinte du profil de voies dans la provenance (aussi dans l'interface) ; EDF et sonde vérifiés inchangés jusqu'à la fin de la lecture, comme dans l'interface.
 - Réglage avant le gel, présélection publiée telle quelle (exploratoire) : aucun essai ne remplit la règle sur la graine 1 ; E1 et E2 finalistes pour le tour de choix.
+- Plans PSG-Audio et HMC, ajout daté avant le gel : nuits refusées et temps de calcul par nuit précisés (outils, sonde ; OSF chronométré à part sur PC libre).
 
 ## [1.1.1] — 2026-12-11
 

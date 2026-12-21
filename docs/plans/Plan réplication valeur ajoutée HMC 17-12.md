@@ -65,6 +65,18 @@ change ni le critère principal, ni la marge, ni les conséquences. Raison : la 
 SLEEPYLAND réappris au-dessus d'OSF ; si la valeur est dans l'adaptation, il faut la chiffrer. Code : `adaptation_gain`
 dans `scripts/compare_tools_psgaudio.py`, repris par la comparaison HMC.
 
+## Ajout du 21 décembre 2026
+
+Précision avant le gel sur deux mesures de coût annoncées, sans changer le critère, la marge ni les conséquences.
+
+- **Nuits refusées** : le rapport publie, même s'il n'y en a aucune, les nuits exportées, refusées avec leur motif, avec
+  représentations OSF et réellement utilisées (`night_counts`).
+- **Temps de calcul par nuit** : YASA et SLEEPYLAND, durées enregistrées par leurs scripts sur ce PC sans carte graphique
+  (médiane, minimum, maximum) ; sonde, durée de chaque apprentissage avec prédiction, par méthode et par taille
+  (`compute_seconds`). Ces durées ont été prises pendant que d'autres calculs tournaient : elles sont indicatives et
+  plutôt pessimistes. Les représentations OSF ont été calculées avant le passage sans enregistrer leur durée ; elles seront
+  chronométrées à part, sur un échantillon de nuits et sur le PC libre, avant le passage unique.
+
 ## Sources
 
 [HMC, PhysioNet 1.1](https://physionet.org/content/hmc-sleep-staging/1.1/) · [OSF](https://arxiv.org/abs/2603.00190) ·
