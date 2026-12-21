@@ -142,6 +142,14 @@ def sparse_placements(folder: Path, source: dict) -> list[str]:
 
 
 def data_sha256(folder: Path, patients) -> str:
-    """Empreinte de toute la source : noms et contenus, dans l'ordre des noms."""
+    """Empreinte de toute la source : noms et contenus, dans l'ordre des noms.
+
+    Refuse deux nuits au contenu identique sous deux identifiants : la même nuit compterait deux fois.
+    """
     files = ["source.json", "patients.csv", *sorted(f"{p}.npz" for p in patients if (folder / f"{p}.npz").exists())]
-    return hashlib.sha256("\n".join(f"{n} {file_sha256(folder / n)}" for n in files).encode("utf-8")).hexdigest()
+    digests = {n: file_sha256(folder / n) for n in files}
+    seen: dict[str, str] = {}
+    for name in files[2:]:
+        if (first := seen.setdefault(digests[name], name)) != name:
+            raise ValueError(f"{name} et {first} : même contenu (une nuit par patient)")
+    return hashlib.sha256("\n".join(f"{n} {digests[n]}" for n in files).encode("utf-8")).hexdigest()

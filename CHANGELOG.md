@@ -114,6 +114,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté (21 décembre 2026)
 - README : sur les 679 nuits SHHS-1, l'ajout des embeddings n'a pas démontré de gain par rapport à l'ODI seul (au lieu de « l'oxymétrie seule fait aussi bien »).
+- Phase B : deux nuits au contenu identique sous deux identifiants sont refusées (une nuit par patient).
 
 ## [1.1.1] — 2026-12-11
 

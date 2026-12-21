@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts import evaluate_phase_b as pb
-from src.data.phase_b_source import load_source, measure_interval, prepare_sensor
+from src.data.phase_b_source import data_sha256, load_source, measure_interval, prepare_sensor
 
 MINUTES = 30
 
@@ -41,7 +41,7 @@ def cohort(rng, per_class, placements=("poignet",), quality=None):
     patients = {}
     for i in range(2 * per_class):
         sick = i % 2 == 0
-        psg = spo2(40 if sick else 2, rng)
+        psg = spo2(40 if sick else 2, rng) + 1e-6 * i  # nuits distinctes : deux contenus identiques sont refusés
         signals = {}
         for p in placements:
             fails = rng.random() < (quality or {}).get(p, 0.0)
@@ -317,3 +317,11 @@ def test_secondary_readings_are_never_labelled_verdict():
     assert other["level"] == "description" and other["sample_allows_verdict"] and not other["verdict_allowed"]
     main = pb.screening_question(nights, folds_of(nights), "bras", verdict_allowed=True)
     assert main["level"] == "verdict" and main["verdict_allowed"]
+
+
+def test_same_night_under_two_identifiers_is_refused(tmp_path):
+    rng = np.random.default_rng(7)
+    night = spo2(2, rng)
+    write_source(tmp_path, {"p001": (5, {"poignet": night}, night, {}), "p002": (5, {"poignet": night}, night, {})})
+    with pytest.raises(ValueError, match="même contenu"):
+        data_sha256(tmp_path, load_source(tmp_path)["patients"])
