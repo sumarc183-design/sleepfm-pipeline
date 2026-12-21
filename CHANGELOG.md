@@ -118,6 +118,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Comparaisons PSG-Audio et HMC : nuits exportées, refusées (avec motif), avec représentations et utilisées ; temps de calcul par nuit de YASA et SLEEPYLAND et par apprentissage de la sonde.
 - Réglage avant le gel : seules les nuits DCSM préparées sont lues, la nuit refusée est comptée ; reprise des essais déjà finis avec le même plan et les mêmes graines.
 - Application EDF en ligne de commande : empreinte du profil de voies dans la provenance (aussi dans l'interface) ; EDF et sonde vérifiés inchangés jusqu'à la fin de la lecture, comme dans l'interface.
+- Réglage avant le gel, présélection publiée telle quelle (exploratoire) : aucun essai ne remplit la règle sur la graine 1 ; E1 et E2 finalistes pour le tour de choix.
 
 ## [1.1.1] — 2026-12-11
 

@@ -1,0 +1,165 @@
+{
+  "adaptation_nights": 50,
+  "environment": {
+    "code_commit": "144ec266fcb46fb7ee77fa5e683ef9a943a1f20d",
+    "code_modified": true,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "essais": {
+    "E1": {
+      "gain_vs_E0_osf": {
+        "dcsm": 0.027524014551760012,
+        "physionet2018": 0.04582027424204782
+      },
+      "gain_vs_sleepyland_readapte": {
+        "dcsm": -0.0105763942164262,
+        "physionet2018": -0.0044921249361841165
+      },
+      "mean_gain": 0.036672144396903916,
+      "retenu_possible": false
+    },
+    "E2": {
+      "gain_vs_E0_osf": {
+        "dcsm": -0.0022760779901207506,
+        "physionet2018": 0.00462416320402359
+      },
+      "mean_gain": 0.0011740426069514198,
+      "retenu_possible": false
+    },
+    "E3": {
+      "gain_vs_E0_osf": {
+        "dcsm": 0.0,
+        "physionet2018": 0.0
+      },
+      "mean_gain": 0.0,
+      "retenu_possible": false
+    }
+  },
+  "finalistes": [
+    "E1",
+    "E2"
+  ],
+  "folds": 5,
+  "kappa": {
+    "dcsm": {
+      "E0": {
+        "osf": [
+          0.8391425613654637
+        ],
+        "sleepyland_readapte": [
+          0.8772429701336499
+        ]
+      },
+      "E1": {
+        "combinaison": [
+          0.8666665759172237
+        ],
+        "osf": [
+          0.8391425613654637
+        ],
+        "sleepyland_readapte": [
+          0.8772429701336499
+        ]
+      },
+      "E2": {
+        "osf": [
+          0.836866483375343
+        ],
+        "sleepyland_readapte": [
+          0.8759436906712526
+        ]
+      },
+      "E3": {
+        "osf": [
+          0.8391425613654637
+        ],
+        "sleepyland_readapte": [
+          0.8772429701336499
+        ]
+      }
+    },
+    "physionet2018": {
+      "E0": {
+        "osf": [
+          0.6830252353160151
+        ],
+        "sleepyland_readapte": [
+          0.733337634494247
+        ]
+      },
+      "E1": {
+        "combinaison": [
+          0.7288455095580629
+        ],
+        "osf": [
+          0.6830252353160151
+        ],
+        "sleepyland_readapte": [
+          0.733337634494247
+        ]
+      },
+      "E2": {
+        "osf": [
+          0.6876493985200387
+        ],
+        "sleepyland_readapte": [
+          0.7328465749510491
+        ]
+      },
+      "E3": {
+        "osf": [
+          0.6830252353160151
+        ],
+        "sleepyland_readapte": [
+          0.7302350490312021
+        ]
+      }
+    }
+  },
+  "kind": "tuning_tools_before_freeze",
+  "nights": {
+    "dcsm": 99,
+    "physionet2018": 400
+  },
+  "phase": "présélection",
+  "plan_sha256": "1eb5b92fa17be99c674755b209a845b0cad41c7efdbe65003d2e7ca2c881b93e",
+  "reading": "réglage exploratoire, nuits de développement ; aucun verdict",
+  "refused_nights": {
+    "dcsm": 1
+  },
+  "resumed": {
+    "dcsm": [
+      "E0"
+    ],
+    "physionet2018": [
+      "E0",
+      "E1",
+      "E2",
+      "E3"
+    ]
+  },
+  "rule": {
+    "max_loss_per_site": 0.005,
+    "min_mean_gain": 0.01
+  },
+  "seeds": [
+    1
+  ],
+  "trials": {
+    "E0": {},
+    "E1": {},
+    "E2": {
+      "dropout": 0.5,
+      "hidden_dim": 64
+    },
+    "E3": {
+      "epochs": 50
+    }
+  }
+}

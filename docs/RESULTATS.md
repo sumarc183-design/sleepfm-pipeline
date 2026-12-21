@@ -733,6 +733,27 @@ s'en distinguer. Mais **le témoin SLEEPYLAND réappris avec les mêmes nuits fa
 (de 0,036 à 0,059 de κ). Sur ces nuits, le gain vient de l'adaptation au centre, pas d'OSF. Le passage unique sur
 PSG-Audio et HMC dira si cela se confirme sur des nuits jamais lues ; les plans restent inchangés.
 
+### Réglage avant le gel : présélection (21 décembre 2026, exploratoire)
+
+[Plan écrit avant tout essai](plans/Plan%20r%C3%A9glage%20avant%20gel%20outils%20existants%2018-12.md),
+[résultat](../results/tuning_tools_before_freeze.json). **Aucun verdict** : nuits de développement seulement,
+400 nuits d'apprentissage PhysioNet et 99 nuits DCSM (Copenhague, une nuit refusée par le contrôle d'amplitude). Ni
+PSG-Audio ni HMC ne sont lus. Cinq plis par patient, 50 nuits d'adaptation, graine 1. Chaque essai change la sonde à
+l'identique pour OSF et pour le témoin SLEEPYLAND réappris. Le calcul a été repris après une coupure du PC ; les essais
+déjà finis sont gardés (`resumed` dans le JSON), et le code de base est `144ec26` avec des modifications locales
+(`code_modified=true`) qui ne touchent pas le calcul du réglage.
+
+| Essai | κ OSF, PhysioNet | κ OSF, DCSM | κ SLEEPYLAND réappris, PhysioNet / DCSM | Combinaison, PhysioNet / DCSM |
+|---|---|---|---|---|
+| E0 référence | 0,683 | 0,839 | 0,733 / 0,877 | — |
+| E1 combinaison OSF + SLEEPYLAND | 0,683 | 0,839 | 0,733 / 0,877 | 0,729 / 0,867 |
+| E2 réseau plus petit, plus régularisé | 0,688 | 0,837 | 0,733 / 0,876 | — |
+| E3 apprentissage plus long | 0,683 | 0,839 | 0,730 / 0,877 | — |
+
+Lecture : aucun essai ne remplit la règle sur cette graine. E1 gagne nettement sur OSF seul (+0,046 et +0,028), mais
+**reste sous SLEEPYLAND réappris seul** (−0,004 et −0,011), ce que la règle exige de dépasser. E2 ne change presque rien
+(+0,001 en moyenne), E3 rien. Les deux finalistes du plan, E1 et E2, passent au tour de choix sur trois graines avec E0.
+
 ## Analyses détaillées du run à 100 sujets
 
 Les analyses ci-dessous portent sur le run à 100 sujets du
