@@ -85,11 +85,24 @@ def run_night(data: Path, subject: str, night: dict) -> str | None:
     return None
 
 
+def docker_blocker() -> str | None:
+    """Docker absent ou arrêté (par exemple après un redémarrage) : refus avant la première nuit, pas 494 échecs."""
+    try:
+        result = subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return "Docker introuvable ou sans réponse : lancer Docker Desktop, puis relancer."
+    if result.returncode != 0:
+        return "Docker arrêté ou image SLEEPYLAND absente : lancer Docker Desktop, vérifier l'image, puis relancer."
+    return None
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, required=True, help="Sortie de export_tool_signals.py")
     parser.add_argument("--workers", type=int, default=1, help="Nuits traitées en même temps")
     args = parser.parse_args()
+    if blocker := docker_blocker():
+        raise SystemExit(blocker)
     nights = json.loads((args.data / "nuits.json").read_text(encoding="utf-8"))["nuits"]
     (args.data / "sleepyland").mkdir(exist_ok=True)
     failures = {}

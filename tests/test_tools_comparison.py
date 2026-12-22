@@ -1,6 +1,7 @@
 """Outils existants : EDF neutre, lancement de SLEEPYLAND et YASA, contrôle d'installation (données synthétiques)."""
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -155,3 +156,17 @@ def test_reader_refuses_matrices_that_are_not_probabilities(tmp_path, bad):
 def test_window_grid_refuses_repeated_or_unordered_epochs(onsets):
     with pytest.raises(ValueError, match="répétées ou non croissantes"):
         window_index(np.array(onsets, float), 3)
+
+
+@pytest.mark.parametrize("outcome", ["absent", "stopped", "ready"])
+def test_sleepyland_refuses_to_start_without_docker(monkeypatch, outcome):
+    def fake_run(command, **kwargs):
+        if outcome == "absent":
+            raise FileNotFoundError("docker")
+        return subprocess.CompletedProcess(command, 1 if outcome == "stopped" else 0)
+
+    monkeypatch.setattr(run_sleepyland.subprocess, "run", fake_run)
+    blocker = run_sleepyland.docker_blocker()
+    assert (blocker is None) == (outcome == "ready")
+    if blocker:
+        assert "Docker Desktop" in blocker

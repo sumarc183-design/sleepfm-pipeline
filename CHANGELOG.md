@@ -122,6 +122,9 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Plans PSG-Audio et HMC, ajout daté avant le gel : nuits refusées et temps de calcul par nuit précisés (outils, sonde ; OSF chronométré à part sur PC libre).
 - Chronométrage d'OSF par nuit sur ce PC (préparation et représentations), nuits tirées d'avance, charge du PC notée ; aucun score.
 
+### Ajouté (22 décembre 2026)
+- SLEEPYLAND : refus avant la première nuit si Docker est arrêté ou l'image absente (après un redémarrage, toutes les nuits échouaient en silence).
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.
