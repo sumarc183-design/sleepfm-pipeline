@@ -171,6 +171,12 @@ Précision avant le gel sur deux mesures de coût annoncées, sans changer le cr
   plutôt pessimistes. Les représentations OSF ont été calculées avant le passage sans enregistrer leur durée ; elles seront
   chronométrées à part, sur un échantillon de nuits et sur le PC libre, avant le passage unique.
 
+## Ajout du 22 décembre 2026, réglage terminé
+
+Le réglage prévu avant le gel est fait ([présélection et choix](../RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste)) :
+**aucun essai ne remplit la règle, la sonde actuelle (E0) reste**. Rien ne change dans ce plan : même sonde, mêmes témoins,
+même critère et même marge. Les 494 nuits réservées PhysioNet n'ont pas été ouvertes. Ce plan est prêt à être gelé.
+
 ## Sources
 
 [SLEEPYLAND, article](https://arxiv.org/abs/2506.08574) · [SLEEPYLAND, code](https://github.com/biomedical-signal-processing/sleepyland) ·
