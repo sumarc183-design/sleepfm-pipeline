@@ -1,6 +1,6 @@
 # Droits sur les données et les modèles
 
-Relevé du 20 novembre 2026, complété le 23 novembre (licences du dépôt PSG-Audio et des poids) et le 9 décembre (DREAMT, accord NSRR). Ce n'est pas un avis juridique : ce document reprend ce que disent les
+Relevé du 20 novembre 2026, complété le 23 novembre (licences du dépôt PSG-Audio et des poids) et le 9 décembre (DREAMT, accord NSRR), puis le 22 décembre (DCSM). Ce n'est pas un avis juridique : ce document reprend ce que disent les
 pages officielles lues ce jour-là, et liste ce qui reste à vérifier. Une licence peut changer :
 vérifier à nouveau avant toute publication ou tout usage commercial.
 
@@ -18,6 +18,11 @@ vérifier à nouveau avant toute publication ou tout usage commercial.
   Data License 1.5.0* et accord d'utilisation du même numéro, signé par Marc avec son compte. Données
   gardées sur ce PC, **jamais republiées** ; seuls des agrégats sont publiés. L'accord demande de
   partager le code lié à toute publication tirée de ces données (voir le plan de faisabilité).
+- **DCSM** (ajout du 22 décembre 2026) : archive publique de l'université de Copenhague (ERDA), **aucune licence
+  indiquée** sur la page de l'archive, lue le 22-12 ; usage prévu par les auteurs : développer et comparer des
+  algorithmes de stadification. Utilisé pour le réglage avant le gel seulement ; données gardées sur ce PC,
+  **jamais republiées**, seuls des agrégats sont publiés. À citer : l'article U-Sleep. Avant tout usage commercial,
+  demander les conditions aux auteurs.
 - **Code adapté de SleepFM et d'OSF** : licence MIT, voir [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
   Poids préentraînés (lu le 23 novembre 2026) : OSF sous **MIT** (fiche Hugging Face `yang-ai-lab/OSF-Base`) ;
   `best.pt` de SleepFM est distribué dans le dépôt sous MIT, **sans licence propre aux poids**.
@@ -70,6 +75,7 @@ se fait sur ce PC. Suites à donner à ces calculs passés (section 7 de l'accor
 | PSG-Audio | dépôt V3 (ScienceDB) | Article : CC BY. Dépôt : CC BY 4.0 (DataCite, lu le 23-11) | Korompili G et al. *PSG-Audio, a scored polysomnography dataset with simultaneous audio recordings for sleep apnea studies.* Scientific Data 2021;8:197. DOI 10.1038/s41597-021-00977-w ; données : DOI 10.11922/sciencedb.00345 (enregistré chez DataCite sous 10.57760/sciencedb.00345) | L'article et le dépôt |
 | DREAMT (Duke, bracelet Empatica E4 et polysomnographie) | 2.2.0 (2 juin 2026) | PhysioNet Restricted Health Data License 1.5.0 (accès restreint, accord signé) | [physionet.org/content/dreamt/2.2.0](https://physionet.org/content/dreamt/2.2.0/), DOI 10.13026/3f7y-2d80 | Wang K, Yang J, Shetty A, Dunn J. *DREAMT: Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology* (version 2.2.0). PhysioNet, 2026. DOI 10.13026/3f7y-2d80 ; Wang WK et al. Proceedings of the fifth Conference on Health, Inference, and Learning, PMLR 248:380-396, 2024 ; citation standard de PhysioNet (Pollard T et al., *PhysioNet as a global platform for biomedical research*, Nature Health, 2026, DOI 10.1038/s44360-026-00096-z) ; texte complet dans [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) |
 | HMC (Haaglanden Medisch Centrum, La Haye) | 1.1 (18 mars 2022) | CC BY 4.0 (lu le 18-12) | [physionet.org/content/hmc-sleep-staging/1.1](https://physionet.org/content/hmc-sleep-staging/1.1/), DOI 10.13026/t79q-fr32 | Alvarez-Estevez D, Rijsman R. *Haaglanden Medisch Centrum sleep staging database* (version 1.1). PhysioNet, 2022. DOI 10.13026/t79q-fr32 ; Alvarez-Estevez D, Rijsman RM. *Inter-database validation of a deep learning approach for automatic sleep scoring.* PLoS ONE 2021;16(8):e0256111. DOI 10.1371/journal.pone.0256111 ; citation standard de PhysioNet |
+| DCSM (Danish Center for Sleep Medicine, Copenhague) | archive ERDA du 15 mars 2021 | Aucune licence indiquée (page lue le 22-12) ; usage prévu : développement et comparaison d'algorithmes de stadification | [erda.ku.dk, archive db553715…](https://erda.ku.dk/public/archives/db553715ecbe1f3ac66c1dc569826eef/published-archive.html) | Perslev M, Darkner S, Kempfner L, Nikolic M, Jennum PJ, Igel C. *U-Sleep: resilient high-frequency sleep staging.* npj Digital Medicine 2021;4:72. DOI 10.1038/s41746-021-00440-5 |
 | MESA, SHHS-1 (NSRR) | gem `nsrr-gem` v8.0.0 | DUA NSRR, demande individuelle n° 30917 | [sleepdata.org](https://sleepdata.org) | **À relever dans le DUA** (NSRR demande en général de citer ses subventions et l'étude source) |
 
 Citation standard de PhysioNet, demandée par les trois pages lues : Pollard T, Moody BE, Lehman L, Gow B,

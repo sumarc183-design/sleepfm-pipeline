@@ -130,6 +130,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Plans PSG-Audio et HMC, ajout daté : réglage terminé, la sonde actuelle (E0) reste ; plans prêts à être gelés.
 - Coût d'OSF mesuré sur ce PC sans carte graphique : 71 s par nuit en médiane (10 nuits PhysioNet, 4 fils, aucun score).
 - README réorganisé : tableau « Par où commencer », section Application Windows, état de la comparaison aux outils existants, données et documentation complétées.
+- Droits sur les données : DCSM ajouté (archive ERDA sans licence indiquée, données jamais republiées, article U-Sleep à citer).
 
 ## [1.1.1] — 2026-12-11
 
