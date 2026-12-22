@@ -12,8 +12,12 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
 
 - **Stades du sommeil : entre SleepFM et OSF, on recommande OSF**, avec une sonde réapprise dans chaque centre. Il
   est au-dessus sur PhysioNet (κ 0,717 contre 0,664) et sur SHHS-1, qu'il avait en partie vu à son préentraînement ;
-  aucune différence démontrée sur MESA. **Face aux outils existants** (U-Sleep, YASA), la comparaison est en cours :
-  une répétition exploratoire place SLEEPYLAND réappris au-dessus d'OSF ([résultat](docs/RESULTATS.md#outils-existants--répétition-sur-physionet-18-décembre-2026-exploratoire)).
+  aucune différence démontrée sur MESA.
+- **Face aux outils existants** (U-Sleep, SLEEPYLAND, YASA), avant tout passage sur des nuits jamais lues : avec
+  50 nuits annotées, SLEEPYLAND adapté au centre fait mieux qu'OSF d'environ 0,04 à 0,05 de κ, et le réglage n'a
+  trouvé aucune configuration d'OSF qui change ce constat
+  ([réglage](docs/RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste)). La comparaison
+  définitive, sur Athènes (PSG-Audio) puis La Haye (HMC), attend le gel des plans.
 - **Apnée : l'oxymétrie est la piste.** Une règle apprise dans un centre échoue dans un autre ; recalée dans le
   centre, elle atteint le critère (72 % / 68 % sur SHHS-1). Les embeddings avec l'oxymétrie atteignent 93 % / 92 %,
   et l'ODI seul 94 % / 90 % : sur ces 679 nuits SHHS-1, l'ajout des embeddings n'a pas démontré de gain
@@ -24,15 +28,16 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
 **[Collaborer](docs/PARTENAIRES.md)** · **[English summary](docs/SUMMARY_J90.en.md)**
 
 > **In short.** Independent evaluation of two sleep foundation models, SleepFM and OSF, from frozen embeddings.
-> Between the two, OSF is recommended for sleep staging, with a probe re-learned at each site; comparison with
-> existing tools (U-Sleep, YASA) is ongoing, and an exploratory rehearsal puts a re-learned SLEEPYLAND above OSF.
+> Between the two, OSF is recommended for sleep staging, with a probe re-learned at each site. Against existing
+> tools, before any single pass on unseen nights, SLEEPYLAND adapted with 50 labelled nights beats OSF by about
+> 0.04–0.05 in κ, and tuning found no OSF configuration that changes this; the final comparison is pending.
 > For sleep apnea (AHI ≥ 15), rules learned at one site fail at another; recalibrated at the site they pass, and the
 > embeddings show no gain over oximetry alone. Not a clinical validation.
 > Documentation is in French: see the [English summary](docs/SUMMARY_J90.en.md) and the [partner sheet](docs/PARTNERS.md).
 
 ```mermaid
 flowchart LR
-    A[PSG EDF<br/>PhysioNet 2018 · MESA · SHHS-1<br/>UCDDB · PSG-Audio] --> B[Époques de 30 s]
+    A[PSG EDF<br/>PhysioNet 2018 · MESA · SHHS-1<br/>UCDDB · PSG-Audio · HMC] --> B[Époques de 30 s]
     B --> C[Modèles figés<br/>SleepFM · OSF]
     C --> D[Embeddings]
     D --> E[Sondes<br/>logistique · BiGRU]
@@ -40,6 +45,16 @@ flowchart LR
     P[Plan figé<br/>avant calcul] -.-> G[Passage unique<br/>cohortes de confirmation]
     F --> G
 ```
+
+## Par où commencer
+
+| Je veux… | Aller à |
+|---|---|
+| Lire ce qui a été trouvé | [Résultats en bref](#résultats-en-bref), puis la [note J90](docs/NOTE_SYNTHESE_J90.md) |
+| Essayer l'application sur une nuit | [Application Windows](#application-windows) : bouton **Essayer la démo** |
+| Appliquer OSF aux EDF d'un centre | [Import EDF](docs/IMPORT_EDF.md), [prédiction avec rapport PDF](docs/PREDICTION_EDF.md), [adaptation locale](docs/ADAPTATION_LOCALE.md) |
+| Refaire les calculs | [Démarrage rapide](#démarrage-rapide), puis le [guide](docs/GUIDE.md) |
+| Vérifier la méthode | [plans figés](docs/plans/README.md), [protocole de confirmation](docs/PROTOCOLE_CONFIRMATION.md) |
 
 ## Résultats en bref
 
@@ -92,18 +107,21 @@ Intervalles, autres mesures et analyses exploratoires : **[résultats détaillé
 | J90, différenciation | 30 janvier 2027 | Livré le 10 décembre, version 1.0.0 ([note J90](docs/NOTE_SYNTHESE_J90.md)) : OSF recommandé pour la stadification, sonde réapprise par centre ; l'apnée passe par l'oxymétrie |
 | Faisabilité objet connecté | décembre 2026 | Version 1.1.0 ([note](docs/NOTE_FAISABILITE_1.1.md)) : phase A (SpO2 simulée) et scénario C (accéléromètre) faits ; phase B ([protocole figé le 17 décembre](docs/plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md)) en attente de vrais enregistrements |
 
+| Comparaison aux outils existants | après le gel des plans | Répétition et réglage faits sur PhysioNet et DCSM (Copenhague), exploratoires ; passages uniques sur PSG-Audio puis HMC à venir, version 1.2.0 |
+
 Détail : [ROADMAP](docs/ROADMAP.md).
 
+
+## Application Windows
+
+[Installation autonome](docs/INSTALLATION_WINDOWS.md), ou `SleepFM.cmd` depuis le dépôt, puis **Essayer la démo**.
+[Guide de l’interface et de la relecture](docs/INTERFACE.md) · [adaptation locale sur EDF annotés](docs/ADAPTATION_LOCALE.md).
+
+**Exports d’un centre** : [import EDF et contrôle qualité local](docs/IMPORT_EDF.md), sur un fichier ou un lot, et
+[prédiction OSF avec rapport PDF](docs/PREDICTION_EDF.md) (prototypes, exactitude non mesurée).
+
 Démonstration comparative d'une nuit : [demo_night_comparison.html](results/demo_night_comparison.html) (à
-télécharger et ouvrir localement). Déroulé de la confirmation NSRR, en local seulement :
-[guide](docs/GUIDE.md#cohortes-externes--iah--15-nsrr-ucddb-psg-audio).
-
-**Application Windows** · [Installation autonome](docs/INSTALLATION_WINDOWS.md) ou `SleepFM.cmd` depuis le dépôt.
-Choisir **Essayer la démo**.
-[Guide de l’interface et de la relecture](docs/INTERFACE.md) · [Adaptation locale sur EDF annotés](docs/ADAPTATION_LOCALE.md).
-
-**Exports d’un centre** · [Import EDF et contrôle qualité local](docs/IMPORT_EDF.md) sur un fichier ou un lot
-et [prédiction OSF avec rapport PDF](docs/PREDICTION_EDF.md) (prototypes, exactitude non mesurée).
+télécharger et ouvrir localement).
 
 ## Démarrage rapide
 
@@ -139,7 +157,9 @@ Prédiction après enregistrement sur une PSG PhysioNet 2018 sans annotations :
 `scripts/predict_raw_night.py`, voir le [guide](docs/GUIDE.md#prédire-sur-une-psg-brute-sans-annotations).
 
 Mode par lots pour 100 sujets et plus, détails des sondes, tests et points
-d'attention : [docs/GUIDE.md](docs/GUIDE.md).
+d'attention : [docs/GUIDE.md](docs/GUIDE.md). Déroulé de la confirmation NSRR, en local seulement :
+[guide](docs/GUIDE.md#cohortes-externes--iah--15-nsrr-ucddb-psg-audio). Comparaison aux outils existants et reprise
+après un redémarrage : [guide](docs/GUIDE.md#comparaison-aux-outils-existants--enchaînement-et-reprise).
 
 ## Données
 
@@ -147,9 +167,12 @@ d'attention : [docs/GUIDE.md](docs/GUIDE.md).
 |---|---|---|
 | PhysioNet Challenge 2018 | Public (994 sujets annotés) | Stades et apnée : développement, test, confirmation sur 494 sujets réservés |
 | UCDDB (PhysioNet) | Public (25 nuits) | Apnée : contrôle externe descriptif |
-| PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, non concluant (284 nuits, 10 négatives) |
+| PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, non concluant (284 nuits, 10 négatives) ; outils existants : comparaison prévue, plan pas encore gelé |
 | MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits) ; stadification SleepFM contre OSF (500 nuits de test) |
 | SHHS-1 (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation de la règle réapprise sur MESA, échantillon de 1 600 nuits tirées sur 5 793 |
+| DCSM (Copenhague) | Public | Outils existants : réglage avant le gel, 99 nuits sur 100 (une refusée par le contrôle d'amplitude) |
+| HMC (PhysioNet, La Haye) | Public | Outils existants : réplication prévue sur 151 nuits, plan pas encore gelé |
+| DREAMT (PhysioNet) | Accès restreint, accord signé | Accéléromètre de poignet : descriptif |
 
 Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md). Licences et citations à faire pour chaque jeu de
 données et chaque modèle : [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md). PhysioNet 2018 et UCDDB sont sous
@@ -178,7 +201,7 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 |---|---|
 | [RESULTATS.md](docs/RESULTATS.md) | Tous les résultats, comparaison à l'article, limites ; comptes rendus datés dans [docs/resultats/](docs/resultats/) |
 | [GUIDE.md](docs/GUIDE.md) | Installation, modes d'exécution, sondes, tests, pièges connus |
-| [MODEL_CARD.md](docs/MODEL_CARD.md) | Usage prévu, données, métriques, limites |
+| [MODEL_CARD.md](docs/MODEL_CARD.md) | Usage prévu, données, métriques, limites ([version anglaise](docs/MODEL_CARD.en.md)) |
 | [NOTE_J60.md](docs/NOTE_J60.md), [NOTE_SYNTHESE_J90.md](docs/NOTE_SYNTHESE_J90.md), [NOTE_FAISABILITE_1.1.md](docs/NOTE_FAISABILITE_1.1.md) | Notes de synthèse : comparaison, bilan J90 ([résumé anglais](docs/SUMMARY_J90.en.md)), objet connecté |
 | [PROTOCOLE_CONFIRMATION.md](docs/PROTOCOLE_CONFIRMATION.md) | Protocole et résultat de la confirmation sur les 494 sujets réservés |
 | [ROADMAP.md](docs/ROADMAP.md) | Jalons J30 / J60 / J90 |
@@ -190,6 +213,9 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 | [ADAPTATION_CENTRE.md](docs/ADAPTATION_CENTRE.md) | Ce qu'un centre doit fournir, et le temps et le calcul nécessaires pour adapter le pipeline |
 | [CONTEXTE.md](docs/CONTEXTE.md) | Besoin, acteurs existants, cadre réglementaire et données |
 | [GLOSSAIRE.md](docs/GLOSSAIRE.md) | Termes du sommeil, des modèles et de la méthode, pour non-spécialistes |
+| [INTERFACE.md](docs/INTERFACE.md), [INSTALLATION_WINDOWS.md](docs/INSTALLATION_WINDOWS.md) | Application Windows : installation, écrans, relecture |
+| [IMPORT_EDF.md](docs/IMPORT_EDF.md), [PREDICTION_EDF.md](docs/PREDICTION_EDF.md), [ADAPTATION_LOCALE.md](docs/ADAPTATION_LOCALE.md) | EDF d'un centre : contrôle qualité, prédiction OSF, sonde adaptée sur place |
+| [ACKNOWLEDGEMENTS.md](docs/ACKNOWLEDGEMENTS.md) | Remerciements exigés par NSRR et PhysioNet |
 | [CHANGELOG.md](CHANGELOG.md) | Historique des versions |
 
 ## Licence et attributions
