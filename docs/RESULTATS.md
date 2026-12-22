@@ -754,6 +754,27 @@ Lecture : aucun essai ne remplit la règle sur cette graine. E1 gagne nettement 
 **reste sous SLEEPYLAND réappris seul** (−0,004 et −0,011), ce que la règle exige de dépasser. E2 ne change presque rien
 (+0,001 en moyenne), E3 rien. Les deux finalistes du plan, E1 et E2, passent au tour de choix sur trois graines avec E0.
 
+### Réglage avant le gel : choix (22 décembre 2026) — E0 reste
+
+[Résultat](../results/tuning_tools_before_freeze_choix.json). Mêmes nuits et mêmes plis que la présélection ; E0, E1 et
+E2 avec les graines 1 à 3, mêmes tirages pour tous. Code de base `d928234` avec des modifications locales qui ne
+touchent pas le calcul du réglage (`code_modified=true`). Moyennes des trois tirages, κ :
+
+| | OSF, PhysioNet / DCSM | SLEEPYLAND réappris, PhysioNet / DCSM | Combinaison, PhysioNet / DCSM |
+|---|---|---|---|
+| E0 référence | 0,687 / 0,837 | 0,735 / 0,876 | — |
+| E1 combinaison | — | — | 0,730 / 0,869 |
+| E2 petite sonde | 0,684 / 0,837 | 0,729 / 0,876 | — |
+
+Lecture : **aucun essai ne remplit la règle, E0 reste**. La combinaison E1 améliore OSF seul de +0,044 (PhysioNet) et
++0,032 (DCSM), mais reste sous SLEEPYLAND réappris seul (−0,005 et −0,007) : elle n'apporte rien de plus que l'outil
+existant adapté au centre. E2 perd un peu (−0,001 en moyenne). Comme prévu dans le plan (ajout du 22 décembre), il n'y a
+rien à confirmer : **les 494 nuits réservées ne sont pas ouvertes**. Les comparaisons de PSG-Audio et de HMC gardent la
+sonde actuelle.
+
+Ce que cela dit, avant tout passage sur des nuits jamais lues : sur deux centres, avec 50 nuits annotées, l'ensemble
+SLEEPYLAND réappris fait mieux qu'OSF (environ +0,04 à +0,05 de κ), et l'associer à OSF ne le dépasse pas.
+
 ## Analyses détaillées du run à 100 sujets
 
 Les analyses ci-dessous portent sur le run à 100 sujets du
