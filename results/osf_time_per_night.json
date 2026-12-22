@@ -1,0 +1,44 @@
+{
+  "device": "cpu",
+  "environment": {
+    "code_commit": "8a2fab2a2ffbbe56b6abddb05e7d01368ff6154b",
+    "code_modified": true,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "epochs": {
+    "max": 1025.0,
+    "median": 861.0,
+    "min": 718.0
+  },
+  "kind": "osf_time_per_night",
+  "machine": {
+    "cpus": 20,
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "system": "Windows-11-10.0.26300-SP0"
+  },
+  "nights": 10,
+  "other_python_processes_at_start": 5,
+  "preparation_s": {
+    "max": 20.4,
+    "median": 18.4,
+    "min": 16.2
+  },
+  "reading": "coût de calcul, aucun score",
+  "representations_s": {
+    "max": 61.3,
+    "median": 52.4,
+    "min": 44.2
+  },
+  "threads": 4,
+  "total_s": {
+    "max": 81.7,
+    "median": 71.2,
+    "min": 60.4
+  }
+}

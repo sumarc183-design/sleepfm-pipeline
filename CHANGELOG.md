@@ -128,6 +128,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - GUIDE : enchaînement de la comparaison aux outils existants et reprise après un redémarrage du PC (Docker Desktop, réglage, téléchargements PhysioNet).
 - Réglage avant le gel, tour de choix publié tel quel : aucun essai ne remplit la règle, E0 reste ; la combinaison E1 reste sous SLEEPYLAND réappris ; les 494 nuits réservées ne sont pas ouvertes.
 - Plans PSG-Audio et HMC, ajout daté : réglage terminé, la sonde actuelle (E0) reste ; plans prêts à être gelés.
+- Coût d'OSF mesuré sur ce PC sans carte graphique : 71 s par nuit en médiane (10 nuits PhysioNet, 4 fils, aucun score).
 
 ## [1.1.1] — 2026-12-11
 

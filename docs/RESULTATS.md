@@ -775,6 +775,15 @@ sonde actuelle.
 Ce que cela dit, avant tout passage sur des nuits jamais lues : sur deux centres, avec 50 nuits annotées, l'ensemble
 SLEEPYLAND réappris fait mieux qu'OSF (environ +0,04 à +0,05 de κ), et l'associer à OSF ne le dépasse pas.
 
+### Coût d'OSF par nuit (22 décembre 2026)
+
+[Mesure](../results/osf_time_per_night.json) sur ce PC sans carte graphique, 4 fils, 10 nuits PhysioNet de test tirées
+d'avance (graine 42), sans aucun score, aucun autre calcul du projet en cours : **71 s par nuit** en médiane (60 à 82 s),
+dont 18 s de préparation des signaux et 52 s de représentations, pour 718 à 1 025 époques. À titre indicatif seulement,
+les durées enregistrées sur les 400 nuits d'apprentissage pendant que d'autres calculs tournaient : YASA 17 s et
+SLEEPYLAND (neuf modèles, quatre nuits à la fois dans Docker) 419 s en médiane. Les rapports de PSG-Audio et de HMC
+publieront les durées de chaque méthode (ajout du 21 décembre aux plans).
+
 ## Analyses détaillées du run à 100 sujets
 
 Les analyses ci-dessous portent sur le run à 100 sujets du
