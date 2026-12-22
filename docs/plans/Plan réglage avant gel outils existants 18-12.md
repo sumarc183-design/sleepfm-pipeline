@@ -79,6 +79,15 @@ une amélioration réservée à notre méthode fabriquerait une supériorité.
   moyennes. À égalité exacte, l'ordre E1, E2, E3 départage ; si aucun finaliste ne passe la règle, E0 reste. Le script
   refuse toute autre demande (un seul centre, centre répété, essai ou graine répétés).
 
+## Ajout du 22 décembre 2026, avant le résultat du choix
+
+Précision sur la confirmation, écrite pendant le tour de choix et avant toute lecture des nuits réservées :
+- **Règle** : la même qu'au choix, sur le seul jeu réservé. La configuration retenue doit gagner au moins 0,01 de κ sur
+  E0 (moyenne des trois tirages) ; si c'est E1, elle doit aussi dépasser SLEEPYLAND réappris. Sinon, E0 reste.
+- **Si le choix garde E0**, il n'y a rien à confirmer : aucune nuit réservée n'est ouverte, elles restent disponibles.
+- Script `scripts/confirm_tuning_reserved.py` : précontrôle sans score, passage unique avec marqueur, choix, plan et
+  code commités exigés.
+
 ## Limites
 
 - Choisir parmi quatre configurations favorise un peu celle retenue ; la confirmation sur les 494 nuits et le passage
