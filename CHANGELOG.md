@@ -125,6 +125,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté (22 décembre 2026)
 - SLEEPYLAND : refus avant la première nuit si Docker est arrêté ou l'image absente (après un redémarrage, toutes les nuits échouaient en silence).
 - Confirmation unique du réglage sur les 494 nuits réservées : script avec précontrôle et marqueur, règle du choix appliquée au seul jeu réservé ; rien n'est ouvert si E0 est gardé (ajout daté au plan de réglage).
+- GUIDE : enchaînement de la comparaison aux outils existants et reprise après un redémarrage du PC (Docker Desktop, réglage, téléchargements PhysioNet).
 
 ## [1.1.1] — 2026-12-11
 

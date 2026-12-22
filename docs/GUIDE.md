@@ -493,6 +493,30 @@ ceux d'un réentraînement complet), pas une erreur introduite ici.
 - **Sous-ensemble de sujets** : `--physionet-subjects N` prend les N premiers
   sujets par identifiant, pas un tirage aléatoire.
 
+## Comparaison aux outils existants : enchaînement et reprise
+
+Plans : [réglage](plans/Plan%20r%C3%A9glage%20avant%20gel%20outils%20existants%2018-12.md),
+[PSG-Audio](plans/Plan%20valeur%20ajout%C3%A9e%20stadification%20outils%20existants%2017-12.md) et
+[HMC](plans/Plan%20r%C3%A9plication%20valeur%20ajout%C3%A9e%20HMC%2017-12.md). Ordre, chaque étape reprenant là où elle
+s'est arrêtée :
+
+1. Signaux des outils : `scripts/export_tool_signals.py` (PhysioNet), `scripts/prepare_hmc.py`, `scripts/prepare_dcsm.py`.
+2. YASA, dans son environnement : `../outils-comparaison/yasa-env/Scripts/python.exe scripts/run_yasa.py --data <dossier>`.
+3. SLEEPYLAND, dans Docker : `python scripts/run_sleepyland.py --data <dossier> --workers 4`.
+4. Réglage : `python scripts/tune_tools_before_freeze.py` (présélection), puis le tour de choix ; confirmation unique :
+   `python scripts/confirm_tuning_reserved.py --precheck-only`, puis sans l'option.
+5. Après le gel : `python scripts/compare_tools_psgaudio.py --precheck-only` et `scripts/compare_tools_hmc.py`, puis le
+   passage unique. Coût d'OSF : `python scripts/time_osf_per_night.py --nights 10`, sur le PC libre.
+
+**Après un redémarrage du PC** :
+- **Relancer Docker Desktop** avant SLEEPYLAND. Le script refuse de démarrer si Docker ne répond pas ; avant ce contrôle,
+  toutes les nuits échouaient sans rien écrire.
+- Relancer chaque étape interrompue avec la même commande. Les nuits faites sont gardées. Le réglage reprend les essais
+  finis (`prive/reglage/`) seulement si le plan et les graines n'ont pas changé ; sinon il s'arrête, à examiner avant
+  toute relance.
+- `embed_osf_physionet2018.py` télécharge les nuits depuis PhysioNet : une erreur 502 l'arrête, il suffit de le relancer.
+- Garder le PC allumé, sans veille, pendant les calculs longs.
+
 ## Code adapté du dépôt officiel
 
 `src/models/effnet.py`, `src/data/extract_physionet2018.py` et
