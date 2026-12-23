@@ -197,6 +197,8 @@ docs/             résultats, guide, carte du modèle, protocole, roadmap, accè
 
 ## Documentation
 
+Tous les documents, rangés par usage : [docs/README.md](docs/README.md).
+
 | Document | Contenu |
 |---|---|
 | [RESULTATS.md](docs/RESULTATS.md) | Tous les résultats, comparaison à l'article, limites ; comptes rendus datés dans [docs/resultats/](docs/resultats/) |
