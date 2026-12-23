@@ -40,7 +40,9 @@ Vérifier manuellement la correspondance des paires EDF et CSV et l’origine te
 ## Dans l’application
 
 1. Ouvrir `SleepFM.cmd`. Choisir si nécessaire le [profil JSON](IMPORT_EDF.md) commun au lot.
-2. Cliquer sur **Adapter au centre** et sélectionner le manifeste. Toute alerte sur un EDF suspend le lot.
+2. Cliquer sur **Adapter au centre** et sélectionner le manifeste. Un motif bloquant sur un EDF suspend le lot,
+   avec la ligne du manifeste en cause. Les avertissements (bornes atteintes, unité absente…) s’affichent nuit par
+   nuit et doivent être confirmés avant le calcul ; le rapport compte les nuits acceptées avec un avertissement.
    Vérifier les effectifs par patient et par nuit. Un patient ne peut pas figurer dans les deux lots.
 3. Cliquer sur **Entraîner et comparer**. OSF reste figé. Seule la régression ridge est ajustée sur
    les nuits train. Les deux sondes sont comparées sur les mêmes fenêtres test. Le calcul peut être long.

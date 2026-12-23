@@ -29,6 +29,8 @@ class Night:
     patient: str
     split: str
     labels: np.ndarray
+    line: int = 0
+    warnings: tuple[str, ...] = ()
 
 
 def local_file(folder, name, suffix):
@@ -73,8 +75,8 @@ def preflight(manifest, config=None):
             path = local_file(folder, row[2], ".edf")
             ref = local_file(folder, row[3], ".csv")
             review = check(path, config)
-            if review.problems or review.warnings:
-                raise UserError(f"Ligne {i} • contrôle EDF à revoir avant adaptation.")
+            if review.problems:
+                raise UserError(f"Ligne {i} du manifeste • {review.problems[0]}")
             if mapping is not None and review.mapping != mapping:
                 raise UserError("Profil modifié pendant le contrôle.")
             mapping = review.mapping
@@ -83,7 +85,7 @@ def preflight(manifest, config=None):
             seen.add(review.digest)
             refs.add(ref)
             y = labels(ref, int(review.qc["duration_s"] // 30))
-            nights.append(Night(path, review.digest, patient, split, y))
+            nights.append(Night(path, review.digest, patient, split, y, i, tuple(review.warnings)))
     if set(patients.values()) != {"train", "test"}:
         raise UserError("Deux lots de patients distincts sont nécessaires.")
     if len(set(np.concatenate([n.labels for n in nights if n.split == "train"]))) != 5:
@@ -95,7 +97,7 @@ def features(night, mapping, model, seen):
     if file_sha256(night.path) != night.digest:
         raise UserError("EDF modifié depuis le contrôle.")
     try:
-        series, _, _ = prepare(night.path, mapping)
+        series, _, _ = prepare(night.path, mapping, accept_warnings=bool(night.warnings))
     except ValueError as exc:
         raise UserError("Préparation refusée. Vérifiez la qualité des fenêtres de 30 secondes.") from exc
     if len(series) != len(night.labels) or file_sha256(night.path) != night.digest:
@@ -115,8 +117,15 @@ def describe(matrix):
     return dict(kappa=kappa, agreement=observed / n, confusion=matrix.tolist())
 
 
-def adapt(batch):
+def warned(nights):
+    """Avertissements à confirmer, par ligne du manifeste : « Ligne 3 • bornes atteintes »."""
+    return [f"Ligne {n.line} • " + ", ".join(n.warnings) for n in nights if n.warnings]
+
+
+def adapt(batch, accept_warnings=False):
     nights, mapping = batch
+    if warned(nights) and not accept_warnings:
+        raise UserError("Confirmez les avertissements des nuits signalées avant le calcul.")
     if file_sha256(CHECKPOINT) != BACKBONE:
         raise UserError("Empreinte OSF incompatible.")
     torch.set_num_threads(3)
@@ -155,6 +164,8 @@ def adapt(batch):
         backbone=BACKBONE,
         train=counts(train),
         test=counts(test),
+        accepted_warnings=sorted({w for n in nights for w in n.warnings}),
+        nights_with_warnings=sum(bool(n.warnings) for n in nights),
         reference=describe(matrices[0]),
         centre=describe(matrices[1]),
     )

@@ -102,3 +102,26 @@ def test_adaptation(tmp_path, monkeypatch):
     path.write_bytes(b"changed")
     with pytest.raises(app.UserError, match="Empreinte"):
         app.local_weights(path, review, series)
+
+
+def test_warnings_are_confirmed_night_by_night(tmp_path):
+    p = synthetic(tmp_path)
+    edf = tmp_path / "b.edf"
+    raw = bytearray(edf.read_bytes())
+    raw[2304:2306] = b"\xff\x7f"  # une valeur à la borne haute : avertissement, pas refus
+    edf.write_bytes(raw)
+    nights, _ = app.preflight(p)
+    assert app.warned(nights) == ["Ligne 3 • bornes atteintes"]
+    with pytest.raises(app.UserError, match="Confirmez"):
+        app.adapt((nights, {}))
+
+
+def test_blocking_problem_names_the_line(tmp_path):
+    p = synthetic(tmp_path)
+    (tmp_path / "b.edf").write_bytes(b"short")
+    with pytest.raises(app.UserError, match="EDF refusé"):
+        app.preflight(p)
+    cfg = tmp_path / "map.json"
+    cfg.write_text('{"ECG":"absent"}')
+    with pytest.raises(app.UserError, match="Ligne 2 du manifeste • Voies absentes"):
+        app.preflight(p, cfg)

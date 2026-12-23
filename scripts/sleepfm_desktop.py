@@ -320,7 +320,7 @@ class Desktop:
             self.work("preflight", "Contrôle du lot", self.batch_ready, Path(path), self.config)
 
     def batch_ready(self, batch):
-        from src.centre_adaptation import counts
+        from src.centre_adaptation import counts, warned
 
         self.screen("ADAPTATION    /    CONTRÔLE", "Vérifier la répartition")
         for key, title in [("train", "Apprentissage"), ("test", "Évaluation")]:
@@ -332,6 +332,10 @@ class Desktop:
                 11,
                 GRAY,
             ).pack(fill="x")
+        notes = warned(batch[0])
+        if notes:
+            text = "Avertissements à confirmer\n" + "\n".join(notes[:6]) + ("\n…" if len(notes) > 6 else "")
+            label(self.panel, text, 10, AMBER, True, wraplength=490).pack(fill="x", pady=(18, 0))
         label(
             self.panel,
             "Vérifiez les autorisations, les références et le protocole du centre avant le calcul.",
@@ -339,12 +343,13 @@ class Desktop:
             AMBER,
             wraplength=490,
         ).pack(fill="x", pady=24)
-        button(
-            self.panel,
-            "Entraîner et comparer",
-            lambda: self.work("adapt", "Adaptation et comparaison", self.compared, batch),
-            True,
-        ).pack(anchor="w")
+
+        def train():
+            question = "Avez-vous vérifié ces nuits ?\n\n• " + "\n• ".join(notes)
+            if not notes or messagebox.askyesno("Avertissements du contrôle", question):
+                self.work("adapt", "Adaptation et comparaison", self.compared, batch, bool(notes))
+
+        button(self.panel, "Entraîner et comparer", train, True).pack(anchor="w")
 
     def compared(self, result):
         self.folder, report = result
