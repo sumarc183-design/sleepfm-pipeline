@@ -2,6 +2,7 @@ import csv
 
 import pytest
 
+from scripts import predict_centre_osf as pc
 from src import centre_session as app
 
 
@@ -47,14 +48,42 @@ def test_user_changes_file(tmp_path, monkeypatch):
     app.example(p)
     review = app.check(p)
     p.write_bytes(b"changed")
-    monkeypatch.setattr(app, "CHECKPOINT", p)
-    monkeypatch.setattr(app, "PROBE", p)
+    monkeypatch.setattr(pc, "CHECKPOINT", p)
+    monkeypatch.setattr(pc, "PROBE", p)
     p.with_suffix(".sha256").touch()
-    monkeypatch.setattr(app, "load_weights", lambda path: None)
-    monkeypatch.setattr(app, "BACKBONE", app.file_sha256(p))
-    monkeypatch.setattr(app.torch, "set_num_threads", lambda n: None)
-    with pytest.raises(app.UserError, match="changé"):
+    monkeypatch.setattr(pc, "load_weights", lambda path: None)
+    monkeypatch.setattr(pc, "BACKBONE", pc.file_sha256(p))
+    monkeypatch.setattr(pc.torch, "set_num_threads", lambda n: None)
+    with pytest.raises(app.UserError, match="changé depuis le contrôle"):
         app.analyze(review)
+
+
+def test_interface_and_command_share_one_reading(tmp_path, monkeypatch):
+    """L'interface passe par la même lecture que la commande, avec l'empreinte du contrôle et la sonde locale."""
+    p = tmp_path / "source.edf"
+    app.example(p)
+    review = app.check(p)
+    calls = {}
+
+    def run(edf, mapping, accept, probe, digest, local_weights):
+        calls.update(edf=edf, digest=digest, probe=probe, local=local_weights)
+        return [0, 1], 0, [], digest, "sonde"
+
+    monkeypatch.setattr(pc, "run", run)
+    monkeypatch.setattr(app, "ROOT", tmp_path)
+    for f in (pc.PROBE, pc.PROBE.with_suffix(".sha256"), pc.CHECKPOINT):
+        monkeypatch.setattr(type(f), "is_file", lambda self: True)
+    monkeypatch.setattr(pc.torch, "set_num_threads", lambda n: None)
+    monkeypatch.setattr(app, "export", lambda *a, **k: (a[0]).mkdir(parents=True))
+    out, stages = app.analyze(review)
+    assert calls == {"edf": p, "digest": review.digest, "probe": None, "local": None}
+    assert stages == ["Éveil", "N1"] and out.is_relative_to(tmp_path / "prive")
+
+
+def test_one_profile_fingerprint():
+    from src import centre_adaptation
+
+    assert centre_adaptation.mapping_sha256 is pc.mapping_sha256
 
 
 def test_versions(tmp_path):

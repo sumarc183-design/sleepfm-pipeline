@@ -138,6 +138,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Navigation : sommaire du GUIDE (28 sections) ; glossaire des outils existants, du gel du plan, de HMC et DCSM ; liste des 34 plans par thème, avec leur état.
 - Comparaison aux outils existants dans la feuille de route, les cartes du modèle (FR, EN) et le contexte ; versions exactes de l'environnement de YASA (requirements-yasa.txt, citées dans le GUIDE) ; source de l'archive DCSM notée dans son script de préparation.
 
+### Modifié (23 décembre 2026)
+
+- Application : l'interface et la commande passent par une seule lecture EDF -> stades (mêmes vérifications d'EDF, de sonde et d'OSF) ; une seule empreinte du profil de voies, la même dans la provenance et dans une sonde locale ; un seul lecteur de profil JSON. Démo identique avant et après (stades, CSV, provenance).
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.

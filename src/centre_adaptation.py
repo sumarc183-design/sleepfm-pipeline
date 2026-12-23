@@ -12,7 +12,7 @@ import torch
 from threadpoolctl import threadpool_limits
 
 from scripts.fit_centre_osf import BACKBONE, PROBE, ROOT, fit
-from scripts.predict_centre_osf import CHECKPOINT, encode, load_weights, predict, prepare
+from scripts.predict_centre_osf import CHECKPOINT, encode, load_weights, mapping_sha256, predict, prepare
 from src.centre_report import STAGES
 from src.centre_session import UserError, check
 from src.data.cache_contract import file_sha256
@@ -115,10 +115,6 @@ def describe(matrix):
     return dict(kappa=kappa, agreement=observed / n, confusion=matrix.tolist())
 
 
-def mapping_id(mapping):
-    return hashlib.sha256(json.dumps(mapping, sort_keys=True).encode()).hexdigest()
-
-
 def adapt(batch):
     nights, mapping = batch
     if file_sha256(CHECKPOINT) != BACKBONE:
@@ -146,7 +142,7 @@ def adapt(batch):
         weights=weights,
         version=1,
         backbone=BACKBONE,
-        profile=mapping_id(mapping),
+        profile=mapping_sha256(mapping),
         sources=np.array([n.digest for n in nights]),
         signals=np.array(sorted(d.hex() for d in seen)),
     )
@@ -179,7 +175,7 @@ def local_weights(path, review, series):
     if file_sha256(path) != report["probe_sha256"]:
         raise UserError("Empreinte de sonde locale incorrecte.")
     with np.load(path, allow_pickle=False) as data:
-        if data["version"] != 1 or data["backbone"] != BACKBONE or data["profile"] != mapping_id(review.mapping):
+        if data["version"] != 1 or data["backbone"] != BACKBONE or data["profile"] != mapping_sha256(review.mapping):
             raise UserError("Modèle ou profil de voies incompatible.")
         if review.digest in data["sources"] or hashlib.sha256(series).hexdigest() in data["signals"]:
             raise UserError("Cette nuit appartient déjà au lot d’adaptation.")

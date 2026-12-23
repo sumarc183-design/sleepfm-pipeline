@@ -18,6 +18,11 @@ def unique_pairs(items):
     return result
 
 
+def read_mapping(path):
+    """Profil de voies JSON (BOM accepté) ; une clé en double est refusée. Sans fichier, profil standard."""
+    return json.loads(path.read_bytes(), object_pairs_hook=unique_pairs) if path else {}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Fichier EDF ou dossier sans sous-dossiers")
@@ -32,12 +37,7 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
     try:
-        mapping = (
-            json.loads(args.mapping.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_pairs)
-            if args.mapping
-            else {}
-        )
-        profile(mapping)
+        profile(mapping := read_mapping(args.mapping))
     except (OSError, ValueError):
         parser.error("Profil absent, invalide ou ambigu.")
     try:

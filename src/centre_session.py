@@ -8,23 +8,9 @@ from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
-from scripts.check_centre_edf import unique_pairs
-from scripts.predict_centre_osf import (
-    BACKBONE,
-    CHECKPOINT,
-    PROBE,
-    REQUIRED,
-    ROOT,
-    STAGES,
-    classify,
-    example,
-    export,
-    file_sha256,
-    load_osf_backbone,
-    load_weights,
-    prepare,
-    torch,
-)
+from scripts import predict_centre_osf as pc
+from scripts.check_centre_edf import read_mapping
+from scripts.predict_centre_osf import REQUIRED, ROOT, STAGES, example, export, file_sha256
 from src.data.centre_edf import InvalidEDF, inspect_edf, profile
 
 
@@ -46,7 +32,7 @@ def check(source=None, config=None):
     if source is None and config is not None:
         raise UserError("Le profil du centre ne s’applique pas à la démo.")
     try:
-        mapping = json.loads(config.read_bytes(), object_pairs_hook=unique_pairs) if config else {}
+        mapping = read_mapping(config)
         profile(mapping)
     except (OSError, ValueError) as exc:
         raise UserError("Profil JSON illisible ou ambigu. Vérifiez les correspondances.") from exc
@@ -81,34 +67,29 @@ def analyze(review, accept_warnings=False, local=None):
         raise UserError("Corrigez les alertes avant de lancer l’analyse.")
     if review.warnings and not accept_warnings:
         raise UserError("Confirmez les avertissements avant de lancer l’analyse.")
-    if not all(p.is_file() for p in (PROBE, PROBE.with_suffix(".sha256"), CHECKPOINT)):
+    if not all(p.is_file() for p in (pc.PROBE, pc.PROBE.with_suffix(".sha256"), pc.CHECKPOINT)):
         raise UserError("Modèle absent. Consultez la section Installation du guide.")
-    torch.set_num_threads(3)
-    probe_hash = file_sha256(local or PROBE)
-    if file_sha256(CHECKPOINT) != BACKBONE:
-        raise UserError("Le modèle OSF ne correspond pas au modèle attendu.")
+    pc.torch.set_num_threads(3)
+    weights_for = None
+    if local is not None:
+        from src.centre_adaptation import local_weights
+
+        def weights_for(series):
+            return local_weights(local, review, series)
+
     demo = review.source is None
     with tempfile.TemporaryDirectory() as d:
         path = review.source or Path(d) / "demo.edf"
         if demo:
             example(path)
-        if file_sha256(path) != review.digest:
-            raise UserError("Le fichier a changé. Relancez le contrôle.")
         try:
-            series, tail, warnings = prepare(path, review.mapping, accept_warnings)
+            stages, tail, warnings, _, probe_hash = pc.run(
+                path, review.mapping, accept_warnings, local, review.digest, weights_for
+            )
+        except pc.ControlError as exc:
+            raise UserError(str(exc)) from exc
         except ValueError as exc:
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
-        if file_sha256(path) != review.digest:
-            raise UserError("Le fichier a changé pendant la lecture.")
-    if local is None:
-        weights = load_weights(PROBE)
-    else:
-        from src.centre_adaptation import local_weights
-
-        weights = local_weights(local, review, series)
-    if file_sha256(local or PROBE) != probe_hash:
-        raise UserError("La sonde a changé pendant la lecture.")
-    stages = classify(series, load_osf_backbone(CHECKPOINT), weights)
     name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
     out = ROOT / "prive" / "sessions" / name
     if not out.resolve().is_relative_to((ROOT / "prive").resolve()):

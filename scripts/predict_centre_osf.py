@@ -13,7 +13,7 @@ from scipy.signal import resample_poly
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.check_centre_edf import unique_pairs
+from scripts.check_centre_edf import read_mapping
 from scripts.fit_centre_osf import BACKBONE, PROBE, ROOT, SPLIT
 from src.centre_report import STAGES, render
 from src.data.cache_contract import file_sha256
@@ -66,13 +66,13 @@ def prepare(path, mapping, accept_warnings=False):
 
 def load_weights(path):
     if file_sha256(path) != path.with_suffix(".sha256").read_text("ascii").strip():
-        raise ValueError("Empreinte de sonde incompatible")
+        raise ControlError("Empreinte de sonde incompatible")
     with np.load(path, allow_pickle=False) as data:
         if data["split"] != SPLIT or data["backbone"] != BACKBONE or data["version"] != 1:
-            raise ValueError("Contrat de sonde incompatible")
+            raise ControlError("Contrat de sonde incompatible")
         w = data["weights"]
         if w.shape != (769, 5) or not np.isfinite(w).all():
-            raise ValueError("Sonde invalide")
+            raise ControlError("Sonde invalide")
         return w
 
 
@@ -135,22 +135,28 @@ def example(path):
 
 
 def mapping_sha256(mapping: dict) -> str:
-    """Empreinte du profil de voies : deux profils différents ne donnent jamais la même provenance."""
-    text = json.dumps(mapping, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    """Empreinte du profil de voies, la même dans la provenance et dans une sonde locale."""
+    return hashlib.sha256(json.dumps(mapping, sort_keys=True).encode()).hexdigest()
 
 
-def run(edf, mapping, accept_warnings, probe=None):
-    """Les mêmes vérifications que l'interface : EDF et sonde inchangés entre le contrôle et la fin de la lecture."""
+def run(edf, mapping, accept_warnings, probe=None, digest=None, local_weights=None):
+    """Seule lecture EDF -> stades, pour la commande et l'interface.
+
+    EDF et sonde doivent rester inchangés du contrôle (`digest`) à la fin de la lecture. `local_weights(series)`
+    remplace la sonde de référence par une sonde du centre, vérifiée sur les signaux lus."""
     probe = probe or PROBE
     probe_hash = file_sha256(probe)
-    weights = load_weights(probe)
+    weights = None if local_weights else load_weights(probe)
     if file_sha256(CHECKPOINT) != BACKBONE:
         raise ControlError("Empreinte OSF incompatible")
     source_hash = file_sha256(edf)
+    if digest is not None and source_hash != digest:
+        raise ControlError("Le fichier a changé depuis le contrôle. Relancer le contrôle.")
     series, tail, warnings = prepare(edf, mapping, accept_warnings)
     if file_sha256(edf) != source_hash:
         raise ControlError("Le fichier a changé pendant la lecture. Relancer le contrôle.")
+    if local_weights:
+        weights = local_weights(series)
     stages = classify(series, load_osf_backbone(CHECKPOINT), weights)
     if file_sha256(probe) != probe_hash:
         raise ControlError("La sonde a changé pendant la lecture.")
@@ -199,7 +205,7 @@ def main():
         parser.error("Sonde absente, lancer scripts/fit_centre_osf.py")
     torch.set_num_threads(3)
     try:
-        mapping = json.loads(args.mapping.read_bytes(), object_pairs_hook=unique_pairs) if args.mapping else {}
+        mapping = read_mapping(args.mapping)
         if args.demo:
             with tempfile.TemporaryDirectory() as d:
                 path = Path(d) / "demo.edf"
