@@ -2,10 +2,14 @@
 
 Relevé du 20 novembre 2026, complété le 23 novembre (licences du dépôt PSG-Audio et des poids) et le 9 décembre (DREAMT, accord NSRR), puis le 22 décembre (DCSM). Ce n'est pas un avis juridique : ce document reprend ce que disent les
 pages officielles lues ce jour-là, et liste ce qui reste à vérifier. Une licence peut changer :
-vérifier à nouveau avant toute publication ou tout usage commercial.
+vérifier à nouveau avant toute publication.
 
 ## En bref
 
+- **Usage commercial** (23 décembre 2026) : accord obtenu des auteurs et des organismes pour toutes les données,
+  tous les modèles et tous les accords d'accès utilisés ici, NSRR (MESA, SHHS-1), DREAMT et DCSM compris. Réponses
+  écrites à ranger dans `prive/`. Les autres obligations ne changent pas : citer les sources, ne pas republier les
+  données, ni aucun élément ou extrait.
 - **PhysioNet 2018 et UCDDB** : Open Data Commons Attribution License v1.0 (ODC-BY). Réutilisation
   permise, **à condition de citer** la source (voir plus bas).
 - **PSG-Audio** : article sous licence CC BY ; dépôt de données V3 sous **CC BY 4.0** (métadonnées
@@ -21,8 +25,7 @@ vérifier à nouveau avant toute publication ou tout usage commercial.
 - **DCSM** (ajout du 22 décembre 2026) : archive publique de l'université de Copenhague (ERDA), **aucune licence
   indiquée** sur la page de l'archive, lue le 22-12 ; usage prévu par les auteurs : développer et comparer des
   algorithmes de stadification. Utilisé pour le réglage avant le gel seulement ; données gardées sur ce PC,
-  **jamais republiées**, seuls des agrégats sont publiés. À citer : l'article U-Sleep. Avant tout usage commercial,
-  demander les conditions aux auteurs.
+  **jamais republiées**, seuls des agrégats sont publiés. À citer : l'article U-Sleep. Usage commercial accordé par les auteurs le 23 décembre 2026.
 - **Code adapté de SleepFM et d'OSF** : licence MIT, voir [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
   Poids préentraînés (lu le 23 novembre 2026) : OSF sous **MIT** (fiche Hugging Face `yang-ai-lab/OSF-Base`) ;
   `best.pt` de SleepFM est distribué dans le dépôt sous MIT, **sans licence propre aux poids**.
@@ -90,9 +93,9 @@ avis juridique.
 
 | Section | Ce qu'elle dit | Conséquence pour le projet |
 |---|---|---|
-| Usage déclaré | « Research evaluation and benchmarking of existing open-source models within a work-study program (education / internal R&D evaluation) » ; tester un produit est permis, y intégrer les données ne l'est pas | Stadification, apnée et faisabilité objet connecté restent de l'évaluation de recherche ; aucune donnée NSRR dans un produit |
+| Usage déclaré | « Research evaluation and benchmarking of existing open-source models within a work-study program (education / internal R&D evaluation) » ; tester un produit est permis, y intégrer les données ne l'est pas | Stadification, apnée et faisabilité objet connecté sont couvertes ; usage commercial accordé le 23 décembre 2026. Les données restent hors du dépôt et ne sont jamais republiées |
 | 3 | Données dé-identifiées ; aucune tentative de ré-identification | Respecté |
-| 4 | Usage limité à l'objectif déclaré ; un changement substantiel demande un avenant | À revoir si le projet sort de l'évaluation de recherche |
+| 4 | Usage limité à l'objectif déclaré ; un changement substantiel demande un avenant | Usage commercial couvert par l'accord du 23 décembre 2026 |
 | 5 | Aucun partage avec une personne ou entité non déclarée sans accord écrit. Les **résultats** peuvent être publiés ou présentés ; les **données, ou tout élément ou extrait**, non, sans accord écrit préalable | Résultats agrégés publiables. Pas de Kaggle pour NSRR. Listes d'identifiants NSRR retirées du suivi Git le 9-12, par prudence (empreintes dans `configs/NSRR_LISTES.md`) |
 | 7 | Mesures de sécurité ; signaler à BWH tout usage non prévu | PC protégé par mot de passe (attesté dans la demande) |
 | 8, 12 | Fin au bout de 3 ans ou à la fin de l'objectif ; alors, destruction des données et des notes ou rapports qui les contiennent | Supprimer EDF, SpO2 extraite, embeddings et sorties par nuit de `prive/` à la fin du projet |
@@ -112,9 +115,9 @@ accords de coopération NHLBI de SHHS ; et « NSRR R24 HL114473: NHLBI National 
 |---|---|---|
 | SleepFM | MIT, [rthapa84/sleepfm-codebase](https://github.com/rthapa84/sleepfm-codebase) | `best.pt` du même dépôt (MIT) ; aucune licence propre aux poids (lu le 23-11) |
 | OSF | MIT, [yang-ai-lab/OSF-Open-Sleep-FM](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM) | `osf_backbone.pth` : MIT, d'après la fiche Hugging Face [yang-ai-lab/OSF-Base](https://huggingface.co/yang-ai-lab/OSF-Base) (lu le 23-11) |
-| SleepFM, nouvelle version (`sleepfm-clinical`) | CC BY-NC 4.0 : usage commercial interdit | Non utilisée ici ; ne pas la mettre dans un produit |
+| SleepFM, nouvelle version (`sleepfm-clinical`) | CC BY-NC 4.0 ; usage commercial accordé par les auteurs le 23 décembre 2026 | Non utilisée ici |
 | YASA (outil comparé) | BSD-3 | Modèles livrés avec le paquet ; garder les mentions |
-| SLEEPYLAND / U-Sleep (outils comparés) | MIT | Aucune licence propre aux poids trouvée (relevé du 17-12) : comparaison de recherche seulement ; écrire aux auteurs avant tout usage commercial |
+| SLEEPYLAND / U-Sleep (outils comparés) | MIT | Aucune licence propre aux poids trouvée (relevé du 17-12) ; usage commercial accordé par les auteurs le 23 décembre 2026 |
 
 ## Questions à trancher
 
@@ -125,5 +128,5 @@ accords de coopération NHLBI de SHHS ; et « NSRR R24 HL114473: NHLBI National 
    décider par Marc.
 2. ~~**PSG-Audio** : licence du dépôt ScienceDB~~ : CC BY 4.0, réglé le 23 novembre 2026.
 3. **Poids SleepFM** : `best.pt` n'a pas de licence propre ; on le traite comme couvert par la licence MIT
-   du dépôt qui le distribue. À confirmer auprès des auteurs seulement en cas d'usage commercial. Poids
+   du dépôt qui le distribue. Usage commercial accordé par les auteurs le 23 décembre 2026. Poids
    OSF : MIT, réglé le 23 novembre 2026.

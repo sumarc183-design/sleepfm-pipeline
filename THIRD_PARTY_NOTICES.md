@@ -31,7 +31,7 @@ labels à traiter avant de comparer directement SleepFM et OSF.
 
 Encodeur réécrit après lecture de l'article et du code des auteurs, pour charger leurs poids. Sortie vérifiée contre la
 leur sur des signaux synthétiques (commit `9c57771e016141792b27bcf718b4b83885bbe6a0`). Ni le code ni les poids des auteurs ne sont
-redistribués ici. Usage de recherche seulement ; demander l'accord des auteurs avant tout autre usage.
+redistribués ici. Usage commercial accordé par les auteurs le 23 décembre 2026.
 
 ## Textes des licences
 

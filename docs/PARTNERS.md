@@ -7,7 +7,7 @@ what the project offers, what it does not claim, and what a partnership would in
 from [RESULTATS.md](RESULTATS.md) and the [J90 summary note](NOTE_SYNTHESE_J90.md), which give them with
 their confidence intervals.
 
-Status as of 7 December 2026. Research project, non-commercial.
+Status as of 7 December 2026. Research project.
 
 ## In one sentence
 

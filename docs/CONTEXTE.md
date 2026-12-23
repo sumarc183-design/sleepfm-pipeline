@@ -2,7 +2,8 @@
 
 Ce document situe le projet pour un futur collaborateur : le besoin auquel il répond, les solutions qui
 existent déjà, et le cadre réglementaire qu'un hôpital ou un industriel évoquera dès le premier échange.
-Ce n'est pas une étude de marché et le projet n'est pas commercial.
+Ce n'est pas une étude de marché. Depuis le 23 décembre 2026, l'usage commercial des données et des modèles
+utilisés est accordé (voir [DROITS_DONNEES.md](DROITS_DONNEES.md)).
 
 Sources lues le 30 novembre 2026. Les liens sont donnés pour chaque fait. Une autorisation, une loi ou
 un chiffre peuvent changer : vérifier à nouveau avant de les citer à l'extérieur. Ce n'est pas un avis

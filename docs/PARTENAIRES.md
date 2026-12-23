@@ -7,7 +7,7 @@ d'objets connectés. Il dit ce que le projet apporte, ce qu'il ne prétend pas, 
 demanderait. Les chiffres viennent de [RESULTATS.md](RESULTATS.md) et de la
 [note de synthèse J90](NOTE_SYNTHESE_J90.md), qui les détaillent avec leurs intervalles de confiance.
 
-État au 7 décembre 2026. Projet de recherche, non commercial.
+État au 7 décembre 2026. Projet de recherche.
 
 ## En une phrase
 
