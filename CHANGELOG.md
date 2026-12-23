@@ -5,6 +5,13 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.2.0] — 2026-12-23
+
+Comparaison aux outils existants sur deux centres jamais lus et pouls optique d'un vrai bracelet, passages uniques
+publiés tels quels. À Athènes et à La Haye, OSF adapté au centre bat les outils libres tels quels, mais SLEEPYLAND
+réappris fait mieux qu'OSF : l'avantage vient de l'adaptation. Sur DREAMT, le pouls optique lu par PaPaGei fait moins
+bien que l'accéléromètre. Note de valeur commerciale. Manifeste : `results/MANIFEST_v1.2.0.json`.
+
 ### Ajouté (11 décembre 2026)
 - Plan de la phase B (SpO2 d'un vrai capteur porté), proposé avant toute donnée reçue : effectifs, seuil
   appris en deux plis croisés, lecture au bras ou au doigt en priorité, erreur du capteur et conséquences
