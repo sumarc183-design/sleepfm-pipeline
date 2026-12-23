@@ -87,3 +87,14 @@ même critère et même marge. Les 494 nuits réservées PhysioNet n'ont pas ét
 
 [HMC, PhysioNet 1.1](https://physionet.org/content/hmc-sleep-staging/1.1/) · [OSF](https://arxiv.org/abs/2603.00190) ·
 [SLEEPYLAND](https://arxiv.org/abs/2506.08574) · [YASA](https://pmc.ncbi.nlm.nih.gov/articles/PMC8516415/)
+
+## Gel du plan
+
+Gelé le 23 décembre 2026, avant toute lecture des stades de ce centre. Rien d'autre ne change dans ce plan.
+
+- Empreinte des plis (SHA-256), 151 nuits en trois plis par patient, graine 42 : `022059eae21ef3277cf01dbc19f604c84f9336e82e86080b41f89afcfb8f581e`.
+- Réglage : E0, la sonde BiGRU déjà utilisée sur MESA et SHHS-1, gardée par le tour de choix du 22 décembre 2026.
+- Poids d'OSF : SHA-256 `c51190b1942556969af3c3d63c2e59430ddb1ea0377c50ea87df83712fc31857` (`third_party/osf/osf_backbone.pth`).
+- SLEEPYLAND : image `bspsupsi/sleepyland@sha256:2c2b523d1237f8ec3640535ee5a031c1c4edcb9b8b954a739745868f0a801217`.
+- YASA 0.8.1, environnement à part décrit par `requirements-yasa.txt` (SHA-256 `678025001c53f6772c579eb5d3b7e5dacec791b33a456a58abc5ebf02e52996b`).
+- Code : commit `b7d6c9304d5602d6521ed915772230ce31cd1916` ; le rapport du passage enregistre aussi le commit avec lequel il a tourné.

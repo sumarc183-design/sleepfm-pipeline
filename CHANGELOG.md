@@ -143,6 +143,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Application : l'interface et la commande passent par une seule lecture EDF -> stades (mêmes vérifications d'EDF, de sonde et d'OSF) ; une seule empreinte du profil de voies, la même dans la provenance et dans une sonde locale ; un seul lecteur de profil JSON. Démo identique avant et après (stades, CSV, provenance).
 - Adaptation locale : un avertissement n'arrête plus le lot ; il s'affiche avec sa ligne du manifeste et se confirme avant le calcul, le rapport compte les nuits acceptées ainsi ; un motif bloquant nomme sa ligne.
 
+### Gelé (23 décembre 2026)
+
+- Plans d'Athènes (PSG-Audio) et de La Haye (HMC) gelés avant toute lecture de leurs stades : empreinte du découpage, réglage E0, poids d'OSF, image SLEEPYLAND, versions de YASA, commit du code.
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.
