@@ -67,6 +67,22 @@ def split_sha256(split: dict[str, list[str]]) -> str:
     return hashlib.sha256(json.dumps(split, sort_keys=True).encode("utf-8")).hexdigest()
 
 
+def read_stages(source) -> dict:
+    """Stades des médecins ; la dernière époque, coupée par la fin de la session, est retirée (ajout du 23-12).
+
+    Seul le dernier stade, s'il finit avec la session, est raccourci à l'époque entière ; tout autre décalage
+    reste refusé par la lecture par époque.
+    """
+    parsed = parse_rml(source)
+    stages = list(parsed["stages"])
+    if stages:
+        start, duration, stage = stages[-1]
+        if abs(start + duration - parsed["recording_end_s"]) < 1e-6:
+            whole = np.floor(duration / 30.0 + 1e-6) * 30.0
+            stages[-1:] = [(start, float(whole), stage)] if whole > 0 else []
+    return parsed | {"stages": stages}
+
+
 def machine_rml(raw: bytes) -> bytes:
     """Même fichier, la notation automatique à la place de celle des médecins (description seulement)."""
     root = ET.fromstring(raw.decode("utf-8-sig").encode())
@@ -297,7 +313,7 @@ def precheck(args) -> dict:
             check_cache(args.embeddings, subject, ("sleepfm", "osf"))
             night = load_night(args, subject)
             if frozen is None:  # avant le gel, aucune annotation n'est ouverte
-                labels = night_labels(night["onset"], parse_rml(args.annotations / f"{subject}.rml"))
+                labels = night_labels(night["onset"], read_stages(args.annotations / f"{subject}.rml"))
                 if not (labels >= 0).any():
                     raise ValueError("aucune fenêtre stadifiée")
             names = names or night["feature_names"]
@@ -327,7 +343,7 @@ def machine_summary(args, subjects: list[str], nights: dict, labels: dict) -> di
     for subject in subjects:
         try:
             machine = night_labels(
-                nights[subject]["onset"], parse_rml(machine_rml((args.annotations / f"{subject}.rml").read_bytes()))
+                nights[subject]["onset"], read_stages(machine_rml((args.annotations / f"{subject}.rml").read_bytes()))
             )
         except ValueError:
             continue
@@ -347,7 +363,7 @@ def run(args, checked: dict) -> dict:
     split = checked["split"]
     subjects = split["adaptation"] + split["test"]
     nights = {s: load_night(args, s) for s in subjects}
-    labels = {s: night_labels(nights[s]["onset"], parse_rml(args.annotations / f"{s}.rml")) for s in subjects}
+    labels = {s: night_labels(nights[s]["onset"], read_stages(args.annotations / f"{s}.rml")) for s in subjects}
     tests = {method: assemble(nights, labels, split["test"], method) for method in (CANDIDATE, *CONTROLS)}
     _, y, groups = tests[CANDIDATE]
     keep = {s: labels[s] >= 0 for s in split["test"]}

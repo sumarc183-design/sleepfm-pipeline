@@ -242,6 +242,23 @@ def test_precheck_opens_no_annotation_before_the_freeze(synthetic, monkeypatch, 
     assert any("non gelé" in b for b in ct.precheck(args)["blockers"])
 
 
+@pytest.mark.parametrize(("duration", "expected"), [(90, [0, 2, 2]), (103, [0, 2, 2]), (73, [0, 2, -1])])
+def test_last_epoch_cut_by_the_end_of_the_session_is_dropped(duration, expected):
+    raw = rml([0, 2, 2], [1, 1, 4]).replace(b"<Duration>90<", f"<Duration>{duration}<".encode())
+    if duration % 30:
+        with pytest.raises(ValueError, match="grille de 30 s"):
+            ct.night_labels(np.arange(3) * 30.0, parse_rml(raw))
+    assert ct.night_labels(np.arange(3) * 30.0, ct.read_stages(raw)).tolist() == expected
+
+
+def test_a_misaligned_stage_before_the_last_one_is_still_refused():
+    raw = rml([0, 2, 2], [1, 1, 4]).replace(
+        b'Start="30"/><Stage Type="NonREM2" Start="60"', b'Start="45"/><Stage Type="NonREM2" Start="60"', 1
+    )
+    with pytest.raises(ValueError, match="grille de 30 s"):
+        ct.night_labels(np.arange(3) * 30.0, ct.read_stages(raw))
+
+
 @pytest.mark.parametrize("refused", [{}, {"p3": "EDF illisible"}])
 def test_night_counts_publish_refusals_even_when_there_are_none(tmp_path, refused):
     manifest = {"cohorte": "essai", "nuits": {"p1": {}, "p2": {}}, "refus": refused}

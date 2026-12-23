@@ -195,3 +195,11 @@ Gelé le 23 décembre 2026, avant toute lecture des stades de ce centre. Rien d'
 - SLEEPYLAND : image `bspsupsi/sleepyland@sha256:2c2b523d1237f8ec3640535ee5a031c1c4edcb9b8b954a739745868f0a801217`.
 - YASA 0.8.1, environnement à part décrit par `requirements-yasa.txt` (SHA-256 `678025001c53f6772c579eb5d3b7e5dacec791b33a456a58abc5ebf02e52996b`).
 - Code : commit `b7d6c9304d5602d6521ed915772230ce31cd1916` ; le rapport du passage enregistre aussi le commit avec lequel il a tourné.
+
+## Ajout du 23 décembre 2026, après le gel : dernière époque incomplète
+
+Le précontrôle, après le gel, refusait 270 des 284 nuits : leur dernier stade s'arrête avec la session, au milieu d'une
+époque (1 à 29 s de trop). Aucun autre stade n'est décalé. Seule la lecture du fichier change : **la dernière époque
+incomplète est retirée**, comme une époque non notée ; tout autre décalage reste refusé. Seule la structure des
+fichiers a été lue, aucun stade n'a été comparé à une prédiction. Découpage, sonde, témoins, critère et marge ne
+changent pas ; le rapport du passage enregistre le commit du code qui a tourné.
