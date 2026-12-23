@@ -540,6 +540,10 @@ s'est arrêtée :
 5. Après le gel : `python scripts/compare_tools_psgaudio.py --precheck-only` et `scripts/compare_tools_hmc.py`, puis le
    passage unique. Coût d'OSF : `python scripts/time_osf_per_night.py --nights 10`, sur le PC libre.
 
+**Copies EDF des outils** : les EDF neutres lus par YASA et SLEEPYLAND (`data/outils/<cohorte>/edf/`) ont été
+supprimés pour PhysioNet et DCSM, pour libérer de la place ; les prédictions des outils et `nuits.json` restent. Pour
+relancer un outil, on régénère ces copies depuis les données brutes avec la commande de l'étape 1.
+
 **Après un redémarrage du PC** :
 - **Relancer Docker Desktop** avant SLEEPYLAND. Le script refuse de démarrer si Docker ne répond pas ; avant ce contrôle,
   toutes les nuits échouaient sans rien écrire.
