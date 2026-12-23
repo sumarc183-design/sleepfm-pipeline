@@ -18,7 +18,7 @@ l'apprentissage automatique : un médecin, un partenaire ou un relecteur.
 | **IAH** | Indice d'apnées-hypopnées : nombre d'apnées et d'hypopnées par heure de sommeil. Un IAH ≥ 15 correspond à une apnée du sommeil au moins modérée. C'est le seuil retenu ici. |
 | **SpO2** | Saturation du sang en oxygène, mesurée au doigt par un oxymètre. |
 | **ODI** | Indice de désaturation : nombre de baisses d'oxygène par heure. Il se calcule avec la seule SpO2. |
-| **Cohorte** | Ensemble de nuits venant d'une même étude ou d'un même centre : PhysioNet 2018, MESA, SHHS-1, UCDDB, PSG-Audio. |
+| **Cohorte** | Ensemble de nuits venant d'une même étude ou d'un même centre : PhysioNet 2018, MESA, SHHS-1, UCDDB, PSG-Audio (Athènes), HMC (La Haye), DCSM (Copenhague). |
 | **NSRR** | National Sleep Research Resource : la plateforme américaine qui distribue MESA et SHHS, sous accord d'utilisation. Ses données ne sont jamais republiées ici. |
 
 ## Les modèles
@@ -32,6 +32,16 @@ l'apprentissage automatique : un médecin, un partenaire ou un relecteur.
 | **BiGRU** | Sonde qui lit la nuit entière dans les deux sens, et tient donc compte des époques voisines. Elle fait mieux que la logistique en stadification. |
 | **Règle** | Sonde figée avec son seuil de décision, appliquée telle quelle à une nouvelle cohorte pour juger si elle se transfère. |
 | **Transfert** | Appliquer à un centre une sonde apprise sur un autre. Nos résultats montrent qu'il marche mal : il faut réapprendre la sonde par centre. |
+
+## Les outils existants
+
+| Terme | Explication |
+|---|---|
+| **U-Sleep** | Réseau de stadification publié en 2021 par l'université de Copenhague, qui lit l'EEG et l'EOG. Outil ouvert de référence. |
+| **SLEEPYLAND** | Ensemble ouvert de neuf modèles (U-Sleep, DeepResNet et SleepTransformer, chacun en trois versions : EEG et EOG, EEG seule, EOG seule), distribué par ses auteurs dans une image Docker. C'est le meilleur outil ouvert que nous connaissions. |
+| **YASA** | Logiciel libre en Python qui stadifie à partir de caractéristiques de l'EEG, de l'EOG et de l'EMG, avec un classifieur LightGBM. Très léger. |
+| **Témoin réappris** | Outil existant dont la dernière étape est réapprise sur les mêmes nuits du centre que notre sonde (YASA réappris, SLEEPYLAND réappris). Il dit si un gain vient d'OSF ou seulement de l'adaptation au centre. |
+| **Réglage avant le gel** | Essais de configuration faits sur des nuits déjà lues (PhysioNet, DCSM), avant de figer le plan d'une comparaison, pour ne rien ajuster ensuite sur les nuits de test. |
 
 ## Les mesures de performance
 
@@ -54,6 +64,7 @@ l'apprentissage automatique : un médecin, un partenaire ou un relecteur.
 | Terme | Explication |
 |---|---|
 | **Plan figé** | Document qui fixe la question, les données, les mesures et le critère de succès **avant** le calcul. Il ne se réécrit pas ensuite : un ajout se fait en section datée. |
+| **Gel du plan** | Section datée ajoutée à un plan, avec l'empreinte du découpage des nuits, qui le fige avant tout score. Le précontrôle refuse de lancer un passage unique sans elle. |
 | **Passage unique** | Évaluation d'une cohorte de confirmation faite une seule fois, sans retouche possible après avoir vu le résultat. |
 | **Précontrôle** | Vérification complète des entrées (fichiers, annotations, empreintes) juste avant un passage unique, pour qu'il ne soit pas gâché par un fichier défectueux. |
 | **Marqueur** | Fichier créé au lancement d'un passage unique, qui interdit tout second passage. |

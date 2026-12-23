@@ -131,7 +131,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Coût d'OSF mesuré sur ce PC sans carte graphique : 71 s par nuit en médiane (10 nuits PhysioNet, 4 fils, aucun score).
 - README réorganisé : tableau « Par où commencer », section Application Windows, état de la comparaison aux outils existants, données et documentation complétées.
 - Droits sur les données : DCSM ajouté (archive ERDA sans licence indiquée, données jamais republiées, article U-Sleep à citer).
+
+### Ajouté (23 décembre 2026)
+
 - Index de la documentation (docs/README.md), rangé par usage, lié depuis le README.
+- Navigation : sommaire du GUIDE (28 sections) ; glossaire des outils existants, du gel du plan, de HMC et DCSM ; liste des 34 plans par thème, avec leur état.
 
 ## [1.1.1] — 2026-12-11
 

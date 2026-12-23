@@ -3,6 +3,37 @@
 Détail de tout ce que le [README](../README.md) résume : installation, modes
 d'exécution, sondes, tests et points d'attention techniques.
 
+## Sommaire
+
+- [Installation](#installation)
+- [Lancer la baseline](#lancer-la-baseline)
+  - [Mode classique (quelques dizaines de sujets)](#mode-classique-quelques-dizaines-de-sujets)
+  - [Mode par lots (100 sujets et plus)](#mode-par-lots-100-sujets-et-plus)
+  - [Notebooks](#notebooks)
+  - [Cohortes externes : IAH ≥ 15 (NSRR, UCDDB, PSG-Audio)](#cohortes-externes--iah--15-nsrr-ucddb-psg-audio)
+  - [Google Colab (GPU gratuit)](#google-colab-gpu-gratuit)
+  - [Kaggle (autre GPU gratuit)](#kaggle-autre-gpu-gratuit)
+- [Sondes et sélection de modèle](#sondes-et-sélection-de-modèle)
+  - [Prédire sur une PSG brute sans annotations](#prédire-sur-une-psg-brute-sans-annotations)
+  - [MLP ou XGBoost](#mlp-ou-xgboost)
+- [Consolider les résultats enregistrés](#consolider-les-résultats-enregistrés)
+- [Tests](#tests)
+- [Checkpoint officiel](#checkpoint-officiel)
+- [Points d'attention connus](#points-dattention-connus)
+- [Comparaison aux outils existants : enchaînement et reprise](#comparaison-aux-outils-existants--enchaînement-et-reprise)
+- [Code adapté du dépôt officiel](#code-adapté-du-dépôt-officiel)
+- [Confirmation sur les sujets réservés](#confirmation-sur-les-sujets-réservés)
+- [Baseline respiratoire et démonstration d'une nuit](#baseline-respiratoire-et-démonstration-dune-nuit)
+  - [Comparer OSF sur la même tâche respiratoire](#comparer-osf-sur-la-même-tâche-respiratoire)
+  - [Examiner les erreurs respiratoires](#examiner-les-erreurs-respiratoires)
+  - [Compléter l'évaluation de la grille brute sur les transitions](#compléter-lévaluation-de-la-grille-brute-sur-les-transitions)
+  - [Examiner les fenêtres à un échantillon minoritaire](#examiner-les-fenêtres-à-un-échantillon-minoritaire)
+  - [Comparer des seuils respiratoires choisis sur validation](#comparer-des-seuils-respiratoires-choisis-sur-validation)
+  - [Regrouper les fenêtres respiratoires dans le temps](#regrouper-les-fenêtres-respiratoires-dans-le-temps)
+  - [Estimer l'IAH ≥ 15 par nuit](#estimer-liah--15-par-nuit)
+  - [Examiner les événements sur la validation](#examiner-les-événements-sur-la-validation)
+  - [Quantifier la stabilité du choix des seuils](#quantifier-la-stabilité-du-choix-des-seuils)
+
 ## Installation
 
 ```bash
