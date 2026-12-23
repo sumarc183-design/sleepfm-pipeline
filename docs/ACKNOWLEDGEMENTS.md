@@ -58,3 +58,11 @@ PhysioNet Restricted Health Data Use Agreement 1.5.0. Only aggregate results are
 - Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., &
   Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health.
   https://doi.org/10.1038/s44360-026-00096-z
+
+## PaPaGei (Nokia Bell Labs)
+
+The PaPaGei-S encoder (official code, commit `0c537dad`, and weights) reads the wrist optical pulse of DREAMT.
+
+- Pillai, A., Spathis, D., Kawsar, F., & Malekzadeh, M. (2025). PaPaGei: Open Foundation Models for Optical
+  Physiological Signals. International Conference on Learning Representations (ICLR 2025).
+  https://arxiv.org/abs/2410.20542 · https://github.com/Nokia-Bell-Labs/papagei-foundation-model

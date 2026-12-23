@@ -1,0 +1,137 @@
+{
+  "apnea": {
+    "auc_pooled": 0.5447154471544715,
+    "bootstrap_ci95": {
+      "sensitivity": [
+        0.3665909090909091,
+        0.6944444444444444
+      ],
+      "specificity": [
+        0.3333333333333333,
+        0.6326903932304629
+      ],
+      "valid_draws": 1000
+    },
+    "clopper_pearson_ci95": {
+      "sensitivity": [
+        0.37181074720651885,
+        0.6990521969924921
+      ],
+      "specificity": [
+        0.32877903577127376,
+        0.6486576061825841
+      ]
+    },
+    "false_negative": 18,
+    "false_positive": 21,
+    "nights": 80,
+    "positive_15": 39,
+    "sensitivity": 0.5384615384615384,
+    "spearman_ahi": 0.13698685244157083,
+    "specificity": 0.4878048780487805,
+    "thresholds_by_fold": [
+      0.4188055396080017,
+      0.5202442407608032
+    ],
+    "true_negative": 20,
+    "true_positive": 21,
+    "versus_accelerest": {
+      "auc_comparator": 0.7737468671679197,
+      "auc_comparator_ci95": [
+        0.6589630325814537,
+        0.8646130952380953
+      ],
+      "auc_papagei": 0.5465538847117795,
+      "auc_papagei_ci95": [
+        0.4078164160401003,
+        0.6805529448621553
+      ],
+      "difference": -0.22719298245614028,
+      "difference_ci95": [
+        -0.3737186716791979,
+        -0.08206766917293229
+      ]
+    },
+    "versus_simple_rule": {
+      "auc_comparator": 0.7662907268170427,
+      "auc_comparator_ci95": [
+        0.6499624060150376,
+        0.8653070175438595
+      ],
+      "auc_papagei": 0.5465538847117795,
+      "auc_papagei_ci95": [
+        0.4078164160401003,
+        0.6805529448621553
+      ],
+      "difference": -0.21973684210526323,
+      "difference_ci95": [
+        -0.393875313283208,
+        -0.04930607769423557
+      ]
+    }
+  },
+  "code_commit": "a04211d2921816261e29fe6880b020a3be581f86",
+  "conclusion": "moins bien que l'accéléromètre",
+  "counts": {
+    "complete_patches": 84986,
+    "event_patches": 11367,
+    "nights": 80,
+    "patches": 84986,
+    "positive_15": 39,
+    "sleep_patches": 52796
+  },
+  "dataset": "DREAMT 2.2.0 (PhysioNet, DOI 10.13026/3f7y-2d80)",
+  "deployment_cost": {
+    "accelerest": {
+      "file_mb": 37.2,
+      "parameters": 9283980,
+      "seconds_per_night": "non enregistré le 16 décembre"
+    },
+    "hardware": "PC Windows sans carte graphique, 4 fils",
+    "papagei": {
+      "file_mb": 23.3,
+      "parameters": 5797554,
+      "seconds_per_night": {
+        "max": 20.4,
+        "median": 6.9
+      }
+    },
+    "simple_rule": {
+      "note": "filtre et seuil, sans modèle appris",
+      "parameters": 0
+    }
+  },
+  "environment": {
+    "code_commit": "a04211d2921816261e29fe6880b020a3be581f86",
+    "code_modified": false,
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "kind": "wrist_papagei_dreamt_exploratory",
+  "papagei_code_commit": "0c537dad4d2850e15b724260de820dd68d77f0b0",
+  "patch_auc_by_fold": [
+    0.5765254579866669,
+    0.5260541821612056
+  ],
+  "plan_sha256": "814a24ce1f8d99e6a7607cbd18a3cb200d4f2a37fa7155c8a6591e90d64bfd91",
+  "private_sha256": "690b8301cd4cc5e087ac07fb8d84f8f81a2b9c19904883b4569727b461cce62e",
+  "staging": {
+    "classes": [
+      "veille",
+      "léger",
+      "profond",
+      "paradoxal"
+    ],
+    "kappa_accelerest": 0.3028239733305784,
+    "kappa_papagei": 0.08750290620803503,
+    "kappa_papagei_accelerest": 0.307039894463517,
+    "patches": 64364
+  },
+  "verdict": "descriptif, moins de 80 nuits par classe, nuits déjà lues",
+  "weights_sha256": "79d68671e51bdc951fee853e5a8241099e38148ff26ed888b843849332e0b988"
+}

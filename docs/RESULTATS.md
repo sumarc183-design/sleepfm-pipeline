@@ -605,6 +605,32 @@ marqueur `results/nsrr_runs/accelerest_dreamt_16-12.json`, rapport `results/acce
 Source : DREAMT 2.2.0, PhysioNet, DOI 10.13026/3f7y-2d80 ; citations dans
 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
+#### Essai exploratoire du 23 décembre 2026 : pouls optique lu par PaPaGei, moins bien que l'accéléromètre
+
+Le pouls optique (BVP, 64 Hz) du même bracelet est lu par l'encodeur préentraîné
+[PaPaGei-S](https://github.com/Nokia-Bell-Labs/papagei-foundation-model) (5,8 millions de paramètres, figé, jamais
+entraîné sur DREAMT), sur les mêmes 80 nuits et les mêmes deux moitiés. [Plan](plans/Plan%20pouls%20optique%20PaPaGei%20DREAMT%2023-12.md)
+gelé avec son code avant le calcul, un seul passage (code `a04211d`), marqueur `results/nsrr_runs/papagei_dreamt_23-12.json`,
+rapport `results/papagei_dreamt.json`.
+
+| Méthode (80 nuits, pendant le sommeil) | Sensibilité [IC 95 %] | Spécificité [IC 95 %] | AUC, moyenne des deux moitiés [IC 95 %] |
+|---|---|---|---|
+| Pouls optique, PaPaGei | 54 % [37 ; 70] | 49 % [33 ; 65] | 0,547 [0,408 ; 0,681] |
+| Règle simple de l'accéléromètre (10 décembre) | 62 % [45 ; 76] | 59 % [44 ; 74] | 0,766 [0,650 ; 0,865] |
+| **Écart d'AUC, mesure principale** | — | — | **−0,220 [−0,394 ; −0,049]** |
+
+- **Moins bien que l'accéléromètre.** Face à AcceleRest, écart −0,227 [−0,374 ; −0,082]. Suite fixée d'avance :
+  sans oxymétrie, le poignet s'arrête sur DREAMT ; l'apnée passe par l'oxymétrie d'un vrai capteur (phase B).
+- Le détecteur reconnaît à peine les événements (AUC par tranche de 30 s : 0,58 et 0,53 selon la moitié) ; corrélation
+  avec l'IAH : Spearman 0,14.
+- Stades de sommeil à quatre classes (seconde mesure du plan) : κ 0,09 pour PaPaGei, 0,30 pour AcceleRest, 0,31 pour
+  les deux ensemble. Le pouls optique n'ajoute presque rien.
+- Coût : 6,9 s par nuit en médiane (20,4 s au plus) sur ce PC sans carte graphique ; fichier de 23,3 Mo.
+- Essai descriptif : nuits déjà lues, moins de 80 nuits par classe, aucun verdict sur le critère du projet.
+
+Source : DREAMT 2.2.0, PhysioNet, DOI 10.13026/3f7y-2d80 ; PaPaGei (Nokia Bell Labs, ICLR 2025) ; citations dans
+[ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

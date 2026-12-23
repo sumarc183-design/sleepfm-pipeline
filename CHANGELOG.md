@@ -153,6 +153,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 - Comparaison d'Athènes : la dernière époque, coupée par la fin de la session dans 270 nuits sur 284, est retirée au lieu de faire refuser la nuit ; tout autre décalage reste refusé. Ajout daté au plan, après le gel ; découpage et critère inchangés.
 
+### Résultats (23 décembre 2026)
+
+- Pouls optique du poignet (DREAMT, 80 nuits, passage unique, exploratoire) : PaPaGei fait moins bien que la règle simple de l'accéléromètre, écart d'AUC −0,22 [−0,39 ; −0,05]. Suite fixée d'avance : sans oxymétrie, le poignet s'arrête sur DREAMT. Rapport `results/papagei_dreamt.json`, citation dans ACKNOWLEDGEMENTS.
+
 ## [1.1.1] — 2026-12-11
 
 Note J60, code des évaluations regroupé et documents à jour. Aucun résultat nouveau ni modifié.
