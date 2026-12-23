@@ -137,6 +137,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Index de la documentation (docs/README.md), rangé par usage, lié depuis le README.
 - Navigation : sommaire du GUIDE (28 sections) ; glossaire des outils existants, du gel du plan, de HMC et DCSM ; liste des 34 plans par thème, avec leur état.
 - Comparaison aux outils existants dans la feuille de route, les cartes du modèle (FR, EN) et le contexte ; versions exactes de l'environnement de YASA (requirements-yasa.txt, citées dans le GUIDE) ; source de l'archive DCSM notée dans son script de préparation.
+- Note de valeur commerciale (docs/NOTE_VALEUR_COMMERCIALE.md) : nos résultats d'Athènes, de La Haye et de DREAMT face aux produits existants (Apple, Samsung, EnsoSleep, DOMINO-AI) ; l'offre porte sur l'adaptation mesurée au centre, pas sur le modèle ; ce qui manque avant de vendre.
 
 ### Modifié (23 décembre 2026)
 
