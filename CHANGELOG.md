@@ -147,6 +147,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Gelé (23 décembre 2026)
 
 - Plans d'Athènes (PSG-Audio) et de La Haye (HMC) gelés avant toute lecture de leurs stades : empreinte du découpage, réglage E0, poids d'OSF, image SLEEPYLAND, versions de YASA, commit du code.
+- Plan du pouls optique du poignet (PaPaGei sur DREAMT) gelé avec son code et ses tests, avant tout calcul de score : poids et code officiel de PaPaGei, script d'extraction, mêmes nuits et moitiés que l'accéléromètre du 16 décembre.
 
 ### Corrigé (23 décembre 2026)
 
