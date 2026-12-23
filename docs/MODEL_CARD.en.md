@@ -89,6 +89,10 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
   and 494 PhysioNet nights extracted on Kaggle cannot be checked without the raw signals. The pre-checks
   refuse any exposed night. The fix changes the cache contract, so it is postponed to a new
   preprocessing version, after J90 (30 January 2027).
+- **Against existing tools** (added 23 December 2026): before any single pass on unseen nights, with 50 labelled
+  nights per site, SLEEPYLAND adapted to the site beats OSF by about 0.04–0.05 in κ on PhysioNet and DCSM; tuning
+  found no OSF configuration that changes this ([result](RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste), in French). The final comparison on PSG-Audio and
+  HMC is pending.
 - **Variability**: with 20 to 100 test subjects, figures can move by a few hundredths depending on the
   draw, hence the bootstrap confidence intervals.
 - **PhysioNet reference results** (5 November 2026, official protocol, 500 subjects): κ 0.599

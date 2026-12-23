@@ -96,6 +96,10 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   les signaux bruts. Le précontrôle IAH refuse toute nuit exposée. La
   correction modifie le contrat des caches : elle est reportée à une nouvelle
   version du prétraitement, après J90 (décision du tuteur, 2 décembre 2026).
+- **Face aux outils existants** (ajout du 23 décembre 2026) : avant tout passage sur des nuits jamais lues, avec
+  50 nuits annotées par centre, SLEEPYLAND adapté au centre fait mieux qu'OSF d'environ 0,04 à 0,05 de κ sur
+  PhysioNet et DCSM ; le réglage n'a trouvé aucune configuration d'OSF qui change ce constat
+  ([résultat](RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste)). Comparaison définitive à venir sur PSG-Audio et HMC.
 - **Variabilité** : avec 20 à 100 sujets de test, les chiffres peuvent varier
   de quelques centièmes selon le tirage des sujets ; d'où les intervalles de
   confiance par bootstrap sur les sujets.

@@ -5,6 +5,10 @@ de 30 s. Les voies de DCSM sont en µV à 256 Hz (unité notée « unit » dans 
 Les sangles et le débit restent à zéro, comme pour HMC, pour garder les mêmes entrées d'OSF sur les deux centres.
 Les fichiers `hypnogram.ids` ne sont jamais ouverts ici.
 
+Source : archive publique « DCSM Sleep Staging Dataset » de l'université de Copenhague (ERDA, archive
+db553715ecbe1f3ac66c1dc569826eef, créée le 15 mars 2021), 255 nuits, publiée avec l'article U-Sleep (Perslev et al.,
+npj Digital Medicine 2021). Aucune licence indiquée par l'archive : voir docs/DROITS_DONNEES.md.
+
     python scripts/prepare_dcsm.py --source data/raw/dcsm
 """
 

@@ -73,3 +73,14 @@
 - [x] Faisabilité objet connecté : phase A (SpO2 simulée, 9 décembre 2026) et scénario C (accéléromètre du poignet sur DREAMT, 10 décembre 2026) ; [note 1.1](NOTE_FAISABILITE_1.1.md)
 - [ ] Phase B, vrai capteur de SpO2 : [protocole figé le 17 décembre 2026](plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md#gel-du-17-décembre-2026), avant toute donnée. Sans nouvelles données au 30 janvier 2027, la phase se termine avec la note 1.1 et reste prête à reprendre
 - [x] Note de synthèse pour décision sur la phase 2 : [note J90](NOTE_SYNTHESE_J90.md), version 1.0.0 du 10 décembre 2026
+
+## Après J90 — Valeur ajoutée face aux outils existants
+
+Objectif fixé le 17 décembre 2026 : mesurer, sur des données indépendantes, ce qu'OSF adapté au centre apporte face
+à U-Sleep, SLEEPYLAND et YASA, sans forcer une supériorité.
+
+- [x] Répétition sur PhysioNet (18 décembre 2026, exploratoire) : SLEEPYLAND réappris au-dessus d'OSF ; [résultat](RESULTATS.md#outils-existants--répétition-sur-physionet-18-décembre-2026-exploratoire)
+- [x] Réglage avant le gel sur PhysioNet et DCSM (22 décembre 2026) : aucune configuration ne remplit la règle, la sonde actuelle reste ; les 494 nuits réservées ne sont pas ouvertes ; [résultat](RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste)
+- [ ] Gel des plans d'Athènes (PSG-Audio) et de La Haye (HMC), puis un passage unique sur chacun, publié tel quel
+- [ ] Version 1.2.0
+

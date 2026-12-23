@@ -1,0 +1,43 @@
+# Environnement séparé de YASA (comparaison aux outils existants), Python 3.12.10 sous Windows.
+# Versions exactes utilisées pour la répétition et le réglage, relevées le 17 décembre 2026.
+# Création : python -m venv ../outils-comparaison/yasa-env, puis pip install -r requirements-yasa.txt
+antropy==0.2.3
+certifi==2026.11.20
+charset-normalizer==3.5.3
+cloudpickle==3.1.3
+colorama==0.4.6
+contourpy==1.4.0
+cycler==0.12.1
+decorator==5.3.2
+fonttools==4.69.1
+idna==3.22
+Jinja2==3.1.6
+joblib==1.6.0
+kiwisolver==1.5.1
+lazy-loader==0.6
+lightgbm==4.7.0
+llvmlite==0.50.0
+lspopt==1.4.0
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+mne==1.13.2
+narwhals==2.31.0
+numba==0.68.1
+numpy==2.5.5
+packaging==26.4
+pandas==3.1.2
+pillow==13.0.0
+platformdirs==4.15.1
+pooch==1.9.0
+pyarrow==26.0.1
+pyparsing==3.3.4
+python-dateutil==4.0.0
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1
+seaborn==0.13.2
+threadpoolctl==3.8.0
+tqdm==4.70.2
+tzdata==2026.6
+urllib3==2.8.1
+yasa==0.8.1

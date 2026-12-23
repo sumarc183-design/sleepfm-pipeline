@@ -533,6 +533,7 @@ s'est arrêtée :
 
 1. Signaux des outils : `scripts/export_tool_signals.py` (PhysioNet), `scripts/prepare_hmc.py`, `scripts/prepare_dcsm.py`.
 2. YASA, dans son environnement : `../outils-comparaison/yasa-env/Scripts/python.exe scripts/run_yasa.py --data <dossier>`.
+   Cet environnement à part se recrée avec les versions exactes de [requirements-yasa.txt](../requirements-yasa.txt) (YASA 0.8.1).
 3. SLEEPYLAND, dans Docker : `python scripts/run_sleepyland.py --data <dossier> --workers 4`.
 4. Réglage : `python scripts/tune_tools_before_freeze.py` (présélection), puis le tour de choix ; confirmation unique :
    `python scripts/confirm_tuning_reserved.py --precheck-only`, puis sans l'option.
