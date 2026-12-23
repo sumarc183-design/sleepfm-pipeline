@@ -810,6 +810,74 @@ les durées enregistrées sur les 400 nuits d'apprentissage pendant que d'autres
 SLEEPYLAND (neuf modèles, quatre nuits à la fois dans Docker) 419 s en médiane. Les rapports de PSG-Audio et de HMC
 publieront les durées de chaque méthode (ajout du 21 décembre aux plans).
 
+### Athènes, PSG-Audio (23 décembre 2026) : au-dessus des outils tels quels, pas des outils réappris
+
+[Plan](plans/Plan%20valeur%20ajout%C3%A9e%20stadification%20outils%20existants%2017-12.md) gelé avant toute lecture des
+stades, un seul passage (code `6138c1c`), marqueur `results/nsrr_runs/outils_psgaudio_17-12.json`, rapport
+`results/tools_comparison_psgaudio.json`. 284 nuits : 184 patients d'adaptation, 100 de test jamais lus (58 475 époques).
+Mesure principale : κ à cinq stades d'OSF adapté avec 100 nuits du centre (sonde E0, moyenne de cinq tirages), face à
+chaque outil tel quel ; marge de 0,02.
+
+| Méthode, 100 nuits de test | κ | F1 macro | Erreur sur le temps de sommeil (min) |
+|---|---|---|---|
+| OSF adapté, 100 nuits | **0,515** | 0,565 | 11 |
+| U-Sleep (SLEEPYLAND), tel quel | 0,328 | 0,466 | 70 |
+| Ensemble SLEEPYLAND, tel quel | 0,323 | 0,462 | 81 |
+| YASA, tel quel | 0,244 | 0,381 | 110 |
+| SLEEPYLAND réappris, 100 nuits (témoin) | 0,552 | 0,589 | 12 |
+| YASA réappris, 100 nuits (témoin) | 0,502 | 0,567 | 10 |
+
+- **Lecture fixée d'avance : supérieur aux outils ouverts testés, après adaptation, dans ce centre.** Écart face au
+  meilleur, U-Sleep : +0,187 [0,141 ; 0,234] ; face à YASA : +0,271 [0,228 ; 0,316]. OSF passe devant le meilleur outil
+  dès 10 nuits annotées.
+- **Les témoins disent d'où vient l'avantage : de l'adaptation, pas d'OSF.** SLEEPYLAND réappris sur les mêmes nuits
+  fait mieux qu'OSF : écart OSF − témoin −0,036 [−0,060 ; −0,011] à 100 nuits, −0,083 [−0,114 ; −0,055] à 184. YASA
+  réappris est à égalité (+0,013 [−0,017 ; 0,040] à 100 nuits). Même constat que sur PhysioNet.
+- κ moyen selon le nombre de nuits d'adaptation (OSF / SLEEPYLAND réappris / YASA réappris) : 10 nuits 0,43 / 0,42 /
+  0,38 ; 25 nuits 0,42 / 0,46 / 0,42 ; 50 nuits 0,55 / 0,57 / 0,47 ; 184 nuits 0,51 / 0,59 / 0,52.
+- Coût par nuit sur ce PC sans carte graphique : YASA 1,4 s en médiane, SLEEPYLAND 267 s ; sonde OSF 107 s par
+  apprentissage à 100 nuits, SLEEPYLAND réappris 93 s, YASA réappris 5 s.
+- Stades automatiques de l'appareil d'enregistrement, présents pour 35 nuits : κ 0,11.
+
+Source : PSG-Audio, Korompili et al., Scientific Data 2021, DOI 10.1038/s41597-021-00977-w ; citations dans [DROITS_DONNEES.md](DROITS_DONNEES.md).
+
+### La Haye, HMC (23 décembre 2026) : même lecture qu'à Athènes
+
+[Plan](plans/Plan%20r%C3%A9plication%20valeur%20ajout%C3%A9e%20HMC%2017-12.md) gelé avant toute lecture des stades, un seul
+passage (code `6138c1c`), marqueur `results/nsrr_runs/outils_hmc_17-12.json`, rapport `results/tools_comparison_hmc.json`.
+151 nuits, trois plis par patient (graine 42) : chaque patient est noté une fois par un modèle appris sur 100 nuits des
+deux autres plis. Même mesure principale et même marge qu'à Athènes.
+
+| Méthode, 151 nuits | κ | F1 macro | Erreur sur le temps de sommeil (min) |
+|---|---|---|---|
+| OSF adapté, 100 nuits | **0,726** | 0,763 | 16 |
+| Ensemble SLEEPYLAND, tel quel | 0,688 | 0,718 | 23 |
+| U-Sleep (SLEEPYLAND), tel quel | 0,685 | 0,721 | 23 |
+| YASA, tel quel | 0,650 | 0,695 | 35 |
+| SLEEPYLAND réappris, 100 nuits (témoin) | 0,777 | 0,807 | 10 |
+| YASA réappris, 100 nuits (témoin) | 0,700 | 0,750 | 18 |
+
+- **Lecture fixée d'avance : supérieur aux outils ouverts testés, après adaptation, dans ce centre.** Écart face à
+  l'ensemble SLEEPYLAND : +0,038 [0,020 ; 0,055] ; face à U-Sleep : +0,041 [0,021 ; 0,061] ; face à YASA : +0,076
+  [0,058 ; 0,093]. Ici les outils tels quels sont bien meilleurs qu'à Athènes, et l'écart est plus petit.
+- OSF passe devant le meilleur outil à partir de 25 nuits annotées ; à 10 nuits, il est en dessous de l'ensemble
+  SLEEPYLAND (−0,019 [−0,037 ; −0,001]).
+- **Témoins : même constat qu'à Athènes.** SLEEPYLAND réappris fait mieux qu'OSF à toutes les tailles (−0,051
+  [−0,065 ; −0,038] à 100 nuits) ; OSF fait mieux que YASA réappris (+0,026 [0,009 ; 0,042]).
+- κ moyen selon le nombre de nuits d'adaptation (OSF / SLEEPYLAND réappris / YASA réappris) : 10 nuits 0,67 / 0,75 /
+  0,63 ; 25 nuits 0,71 / 0,77 / 0,68 ; 50 nuits 0,72 / 0,77 / 0,69.
+- Coût par nuit sur ce PC sans carte graphique : YASA 15 s en médiane, SLEEPYLAND 509 s ; apprentissage à 100 nuits :
+  sonde OSF 472 s, SLEEPYLAND réappris 399 s, YASA réappris 20 s.
+
+**Ce que disent les deux centres ensemble.** Adapter au centre avec quelques dizaines de nuits annotées bat les outils
+libres tels quels, dans les deux centres. Mais un outil libre réappris de la même façon (SLEEPYLAND) fait mieux qu'OSF
+dans les deux : l'avantage vient de l'adaptation, pas du modèle. Conséquence fixée d'avance par le plan (« meilleur que
+les outils, pas que les témoins ») : **la valeur est dans l'adaptation locale, pas dans OSF ; le produit peut être plus
+simple et moins coûteux**.
+
+Source : HMC 1.1, Alvarez-Estevez et Rijsman, PhysioNet 2022, DOI 10.13026/t79q-fr32 ; citations dans
+[DROITS_DONNEES.md](DROITS_DONNEES.md).
+
 ## Analyses détaillées du run à 100 sujets
 
 Les analyses ci-dessous portent sur le run à 100 sujets du

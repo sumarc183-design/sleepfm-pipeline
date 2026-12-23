@@ -156,6 +156,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Résultats (23 décembre 2026)
 
 - Pouls optique du poignet (DREAMT, 80 nuits, passage unique, exploratoire) : PaPaGei fait moins bien que la règle simple de l'accéléromètre, écart d'AUC −0,22 [−0,39 ; −0,05]. Suite fixée d'avance : sans oxymétrie, le poignet s'arrête sur DREAMT. Rapport `results/papagei_dreamt.json`, citation dans ACKNOWLEDGEMENTS.
+- Comparaison aux outils existants, passages uniques d'Athènes (PSG-Audio, 100 nuits de test) et de La Haye (HMC, 151 nuits en trois plis) : OSF adapté avec 100 nuits bat les outils tels quels (κ +0,19 [0,14 ; 0,23] à Athènes, +0,04 [0,02 ; 0,06] à La Haye), mais SLEEPYLAND réappris sur les mêmes nuits fait mieux qu'OSF dans les deux centres (−0,04 et −0,05) : l'avantage vient de l'adaptation, pas du modèle. Rapports `results/tools_comparison_psgaudio.json` et `results/tools_comparison_hmc.json`.
 
 ## [1.1.1] — 2026-12-11
 
