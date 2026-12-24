@@ -1,0 +1,144 @@
+{
+  "centres": {
+    "psgaudio": {
+      "gap_learned_minus_raw": {
+        "ci95": [
+          -0.011478755241278057,
+          0.058987274117591554
+        ],
+        "gap": 0.024488470103109394,
+        "valid_draws": 2000
+      },
+      "learned": {
+        "auc_15": 0.9455445544554456,
+        "correct_class": {
+          "15-30": 0.14285714285714285,
+          "5-15": 0.42857142857142855,
+          "<5": 0.6666666666666666,
+          ">=30": 0.6149425287356322
+        },
+        "kappa_quadratic": 0.3855464759959143,
+        "median_absolute_error": 17.875087841895763,
+        "median_bias": -13.94104101842415,
+        "sensitivity_15": 0.7475247524752475,
+        "specificity_15": 0.9
+      },
+      "nights_by_severity": {
+        "15-30": 28,
+        "5-15": 7,
+        "<5": 3,
+        ">=30": 174
+      },
+      "osf_full_psg_kappa": 0.2978511809625288,
+      "raw": {
+        "auc_15": 0.9455445544554456,
+        "correct_class": {
+          "15-30": 0.10714285714285714,
+          "5-15": 0.14285714285714285,
+          "<5": 0.6666666666666666,
+          ">=30": 0.5517241379310345
+        },
+        "kappa_quadratic": 0.3610580058928049,
+        "median_absolute_error": 22.323005864856746,
+        "median_bias": -22.323005864856746,
+        "sensitivity_15": 0.693069306930693,
+        "specificity_15": 1.0
+      }
+    },
+    "ucddb": {
+      "gap_learned_minus_raw": {
+        "ci95": [
+          -0.02889173496266706,
+          0.23041211940338985
+        ],
+        "gap": 0.08175590024070989,
+        "valid_draws": 2000
+      },
+      "learned": {
+        "auc_15": 0.9090909090909091,
+        "correct_class": {
+          "15-30": 0.8333333333333334,
+          "5-15": 0.5555555555555556,
+          "<5": 1.0,
+          ">=30": 0.875
+        },
+        "kappa_quadratic": 0.8327137546468402,
+        "median_absolute_error": 5.416808943143443,
+        "median_bias": -2.1500547746368666,
+        "sensitivity_15": 0.9285714285714286,
+        "specificity_15": 0.8181818181818182
+      },
+      "nights_by_severity": {
+        "15-30": 6,
+        "5-15": 9,
+        "<5": 2,
+        ">=30": 8
+      },
+      "raw": {
+        "auc_15": 0.9090909090909091,
+        "correct_class": {
+          "15-30": 0.8333333333333334,
+          "5-15": 0.6666666666666666,
+          "<5": 1.0,
+          ">=30": 0.625
+        },
+        "kappa_quadratic": 0.7509578544061303,
+        "median_absolute_error": 6.11506342164011,
+        "median_bias": -5.758536264393474,
+        "sensitivity_15": 0.8571428571428571,
+        "specificity_15": 0.9090909090909091
+      }
+    }
+  },
+  "code_commit": "d9607510e92f970b0d9523f6bd32e64a5b147bfc",
+  "coefficients_A0": [
+    -0.11611589121481374,
+    1.1100024777343043
+  ],
+  "environment": {
+    "code_commit": "d9607510e92f970b0d9523f6bd32e64a5b147bfc",
+    "code_modified": false,
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "kind": "odi_calibration_external",
+  "nights": {
+    "psgaudio": {
+      "excluded": {
+        "moins de 4 h de SpO2 valide": 72
+      },
+      "kept": 212
+    },
+    "shhs1_train": {
+      "excluded": {
+        "moins de 4 h de SpO2 valide": 1
+      },
+      "kept": 399
+    },
+    "ucddb": {
+      "excluded": {},
+      "kept": 25
+    }
+  },
+  "nights_sha256": "20834898ff8d3060fda5bfa5e63d64e5eda67f65060c4366bb7af658eb07bf74",
+  "plan_sha256": "63ea3d33478329ae1a8932af554e776afd3dfbf85e993240e2510ee0593eff86",
+  "primary": {
+    "ci95": [
+      -0.011478755241278057,
+      0.058987274117591554
+    ],
+    "gap": 0.024488470103109394,
+    "reading": "Aucun gain démontré à Athènes",
+    "valid_draws": 2000
+  },
+  "private_sha256": "dd2a593f9d983cc0a5d879c50e262c86fc3afe56a8a96e24a64709c235dc4d6d",
+  "references_sha256": {
+    "psgaudio": "143719f44d7d96d488b713a94f28c1aacfc3413261527433fc05968296dfa9fa",
+    "ucddb": "00eaac84ae61189826d55a0d23b3d1b0f3d3270c42c6bc0fdb9867a1aae49848"
+  }
+}

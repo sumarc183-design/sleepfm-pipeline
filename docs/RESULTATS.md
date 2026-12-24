@@ -695,6 +695,38 @@ un seul passage (code `548d4fc`), marqueur `results/nsrr_runs/odi_appris_shhs1_m
 
 Source : SHHS et MESA Sleep, NSRR (Quan et al., *Sleep* 1997 ; Chen et al., *Sleep* 2015 ; Zhang et al., *JAMIA* 2018).
 
+### ODI appris sur SHHS-1, à Athènes et à Dublin (24 décembre 2026) : aucun gain démontré à Athènes
+
+Même échelle de l'ODI, apprise sur les 399 nuits SHHS-1 de l'essai précédent, appliquée telle quelle à deux centres
+hospitaliers européens : Athènes (PSG-Audio, test principal) et Dublin (UCDDB, 25 nuits, descriptif). IAH de référence
+du 26 et du 13 novembre, figés par empreinte.
+[Plan](plans/Plan%20ODI%20appris%20Ath%C3%A8nes%20Dublin%2024-12.md) gelé avec son code avant tout calcul d'ODI sur ces
+centres, un seul passage (code `d960751`), marqueur `results/nsrr_runs/odi_appris_athenes_dublin_24-12.json`, rapport
+`results/odi_appris_athenes_dublin.json`.
+
+| SpO2 telle quelle | κ pondéré, 4 classes | Sensibilité / spécificité à 15 | Erreur absolue médiane | Biais médian | Bien classées, 15-30 / ≥ 30 |
+|---|---|---|---|---|---|
+| Athènes (212 nuits), ODI brut | 0,361 | 69 % / 100 % | 22,3 | −22,3 | 11 % / 55 % |
+| Athènes, ODI appris sur SHHS-1 | 0,386 | 75 % / 90 % | 17,9 | −13,9 | 14 % / 61 % |
+| **Athènes, écart appris − brut (principal)** | **+0,024 [−0,011 ; 0,059]** | — | — | — | — |
+| Dublin (25 nuits), ODI brut | 0,751 | 86 % / 91 % | 6,1 | −5,8 | 83 % / 63 % |
+| Dublin, ODI appris sur SHHS-1 | 0,833 | 93 % / 82 % | 5,4 | −2,2 | 83 % / 88 % |
+| Dublin, écart appris − brut | +0,082 [−0,029 ; 0,230] | — | — | — | — |
+
+- **Aucun gain démontré à Athènes, lecture fixée d'avance.** L'écart va dans le sens de l'échelle apprise, mais son
+  intervalle contient zéro. À Athènes, l'ODI sous-estime fortement l'IAH (biais médian −22) : l'échelle apprise sur
+  SHHS-1 en corrige une partie (−14), pas assez. Le centre est très sévère (174 nuits sur 212 à 30 ou plus) et sa
+  cotation de l'IAH ne se déduit pas de celle de SHHS-1.
+- Dublin : même sens, intervalle trop large sur 25 nuits pour conclure, comme prévu au plan.
+- Descriptif, à Athènes : OSF sur la polysomnographie complète donne κ 0,298 sur les mêmes classes ; l'oxymètre seul
+  fait au moins autant (0,361 brut, 0,386 appris). Ce n'est pas une comparaison testée.
+- 72 nuits d'Athènes exclues, avec moins de 4 h de SpO2 valide, selon la règle du plan.
+- Avec l'essai sur MESA : l'échelle apprise se transporte d'une cohorte américaine à l'autre, pas démontré vers un
+  centre hospitalier européen sans recalage local, comme pour les outils comparés le 23 décembre.
+
+Source : PSG-Audio, Korompili et al., Scientific Data 2021, DOI 10.1038/s41597-021-00977-w ; UCDDB, PhysioNet ;
+SHHS, NSRR ; citations dans [DROITS_DONNEES.md](DROITS_DONNEES.md).
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

@@ -7,6 +7,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Résultats (24 décembre 2026)
 
+- ODI appris sur SHHS-1 appliqué tel quel à Athènes et à Dublin, passage unique : aucun gain démontré à Athènes (212 nuits), κ des classes de sévérité +0,024 [−0,011 ; 0,059] (0,386 contre 0,361) ; l'ODI y sous-estime fortement l'IAH. Dublin, 25 nuits, descriptif : +0,082 [−0,029 ; 0,230]. L'échelle se transporte entre cohortes américaines, pas démontré vers un centre européen sans recalage.
 - ODI appris sur SHHS-1 contre ODI brut des oxymètres, passage unique : sur 499 nuits MESA, κ des classes de sévérité +0,056 [0,034 ; 0,077] (0,842 contre 0,787), sensibilité à 15 de 79 % contre 69 % ; même sens sur 679 nuits SHHS-1 (+0,050 [0,028 ; 0,073]). Gain net fixé d'avance, sur une autre cohorte que l'apprentissage.
 - Montre actimètre et oxymètre de doigt sur MESA, passage unique (447 nuits) : aucun gain démontré de la montre, κ des classes de sévérité +0,007 [−0,009 ; 0,024] face à l'oxymètre seul appris. La montre compte l'éveil calme comme du sommeil (450 min contre 361). L'apprentissage de l'échelle de l'ODI pèse plus que la montre (κ 0,838 contre 0,790 pour l'ODI brut).
 

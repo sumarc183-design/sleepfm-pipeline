@@ -1,0 +1,11 @@
+{
+  "code_commit": "d9607510e92f970b0d9523f6bd32e64a5b147bfc",
+  "nights_sha256": "20834898ff8d3060fda5bfa5e63d64e5eda67f65060c4366bb7af658eb07bf74",
+  "plan_sha256": "63ea3d33478329ae1a8932af554e776afd3dfbf85e993240e2510ee0593eff86",
+  "references_sha256": {
+    "psgaudio": "143719f44d7d96d488b713a94f28c1aacfc3413261527433fc05968296dfa9fa",
+    "ucddb": "00eaac84ae61189826d55a0d23b3d1b0f3d3270c42c6bc0fdb9867a1aae49848"
+  },
+  "report_sha256": "aebe4d20a948117036c92e8a6bff223c0e52f69610eecc32f24f1d1cda98bdeb",
+  "state": "completed"
+}
