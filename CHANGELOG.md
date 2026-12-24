@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Gelé (24 décembre 2026)
+
+- Plan de la montre actimètre et de l'oxymètre de doigt sur MESA gelé avec son code et ses tests, avant tout calcul : les 499 nuits de test du 7 décembre, sommeil selon l'algorithme du fabricant, κ des classes de sévérité entre oxymètre + montre et oxymètre seul, appris en validation croisée, lecture fixée d'avance.
+
 ## [1.2.0] — 2026-12-23
 
 Comparaison aux outils existants sur deux centres jamais lus et pouls optique d'un vrai bracelet, passages uniques
