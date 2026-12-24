@@ -727,6 +727,63 @@ centres, un seul passage (code `d960751`), marqueur `results/nsrr_runs/odi_appri
 Source : PSG-Audio, Korompili et al., Scientific Data 2021, DOI 10.1038/s41597-021-00977-w ; UCDDB, PhysioNet ;
 SHHS, NSRR ; citations dans [DROITS_DONNEES.md](DROITS_DONNEES.md).
 
+### ODI recalé par centre à Athènes et oxymètre grand public sur MESA (24 décembre 2026) : 50 nuits locales suffisent, l'oxymètre grand public non concluant
+
+Deux questions posées après l'essai précédent. A : un centre peut-il recaler lui-même l'échelle de l'ODI sur quelques
+nuits notées par ses soins ? B : l'échelle tient-elle avec un oxymètre grand public, au signal lissé et arrondi ?
+[Plan](plans/Plan%20ODI%20recal%C3%A9%20par%20centre%20et%20oxym%C3%A8tre%20grand%20public%2024-12.md) gelé avec son
+code avant tout calcul, un seul passage (code `0bc48b3`), marqueur
+`results/nsrr_runs/odi_recale_grand_public_24-12.json`, rapport `results/odi_recale_grand_public.json`.
+
+**A. Recalage local à Athènes (212 nuits, test principal à 50 nuits).** Échelle réapprise sur n nuits du centre, évaluée
+sur les autres, vingt tirages en plis croisés ; comparée à l'échelle SHHS-1 telle quelle sur les mêmes nuits.
+
+| Nuits locales pour recaler | κ pondéré moyen, 4 classes | Écart avec l'échelle SHHS-1 | κ, décalage seul (descriptif) |
+|---|---|---|---|
+| Aucune (échelle SHHS-1 telle quelle) | 0,386 | — | — |
+| 10 | 0,521 | +0,135 [0,025 ; 0,225] | 0,572 |
+| 25 | 0,556 | +0,171 [0,037 ; 0,278] | 0,602 |
+| **50 (principal)** | **0,599** | **+0,214 [0,079 ; 0,323]** | 0,605 |
+| 100 | 0,617 | +0,231 [0,091 ; 0,342] | 0,613 |
+
+- **Recaler l'échelle sur 50 nuits notées du centre améliore nettement la classe de sévérité à Athènes, lecture fixée
+  d'avance.** Le gain apparaît dès 10 nuits ; la sensibilité au seuil de 15 passe de 75 % à 99 % en moyenne (spécificité
+  non rapportée par le plan pour le recalage local).
+- Un simple décalage, sans changer la pente, fait aussi bien : ce qui différait à Athènes était surtout le niveau de
+  l'IAH pour un même ODI, conforme au biais de −14 vu dans l'essai précédent.
+- Conséquence pratique : un centre qui adopte l'outil note une cinquantaine de nuits par polysomnographie, et
+  l'échelle s'ajuste à sa cotation.
+
+**B. Oxymètre grand public sur MESA (499 nuits).** SpO2 moyennée sur les 16 s précédentes puis arrondie au point, avec
+une échelle réapprise sur SHHS-1 dégradée de la même façon ; comparée à la SpO2 telle quelle. Marge de non-infériorité
+de 0,05 de κ.
+
+| SpO2 sur MESA | κ, ODI brut | κ, ODI appris | Écart appris avec la SpO2 telle quelle |
+|---|---|---|---|
+| Telle quelle | 0,787 | 0,842 | — |
+| **Grand public : lissée 16 s, arrondie (principal)** | 0,685 | 0,788 | **−0,054 [−0,078 ; −0,030]** |
+| Arrondie seulement | 0,787 | 0,790 | −0,052 [−0,076 ; −0,030] |
+| Lissée 8 s | 0,667 | 0,796 | −0,047 [−0,069 ; −0,026] |
+| Lissée 16 s | 0,542 | 0,762 | −0,080 [−0,109 ; −0,053] |
+| Un point toutes les 4 s | 0,763 | 0,842 | −0,001 [−0,009 ; 0,007] |
+
+- **Non concluant, lecture fixée d'avance : une perte de plus de 0,05 de κ n'est pas exclue avec un oxymètre grand
+  public.** La perte est réelle (intervalle entièrement sous zéro) et voisine de la marge.
+- L'échelle apprise rattrape une grande part de la perte : sans elle, l'ODI brut tombe à 0,685 (0,542 avec un lissage de
+  16 s seul), parce que le lissage efface les petites désaturations.
+- La SpO2 de MESA est déjà en points entiers : l'arrondi n'y change pas l'ODI brut (0,787). La perte de la variante
+  « arrondie seulement » vient donc de l'échelle réapprise sur la SpO2 de SHHS-1 arrondie, pas du signal de MESA ; une
+  part de la perte principale a probablement la même origine. Constat après lecture, non testé. Un point toutes les 4 s
+  ne coûte rien.
+- Le signal grand public reste simulé à partir d'un oxymètre médical ; un vrai appareil grand public porté la même nuit
+  reste à mesurer (phase B).
+
+**C. Coût.** Lecture de la SpO2, ODI et échelle : 0,10 s par nuit en médiane (au plus 0,14 s, 20 nuits MESA), sur le
+processeur d'un PC portable, sans carte graphique.
+
+Source : PSG-Audio, Korompili et al., Scientific Data 2021, DOI 10.1038/s41597-021-00977-w ; MESA et SHHS, NSRR ;
+citations dans [DROITS_DONNEES.md](DROITS_DONNEES.md).
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change
