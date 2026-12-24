@@ -663,6 +663,38 @@ moins de 4 h de SpO2 valide montre portée) ; 96, 135, 119 et 97 nuits dans les 
 
 Source : MESA Sleep, NSRR (Chen et al., *Sleep* 2015 ; Zhang et al., *JAMIA* 2018).
 
+### ODI appris sur SHHS-1 contre ODI brut des oxymètres (24 décembre 2026) : gain net sur MESA
+
+L'existant pour l'apnée sur objet porté est l'oxymètre seul, dont l'ODI est lu tel quel comme estimation de l'IAH. Ici,
+l'échelle de l'ODI est apprise une fois sur 399 nuits SHHS-1 (régression de log(1 + IAH) sur log(1 + ODI)), puis
+appliquée telle quelle à 499 nuits MESA, une autre cohorte, avec un autre oxymètre.
+[Plan](plans/Plan%20ODI%20appris%20contre%20ODI%20brut%20SHHS-1%20MESA%2024-12.md) gelé avec son code avant le calcul,
+un seul passage (code `548d4fc`), marqueur `results/nsrr_runs/odi_appris_shhs1_mesa_24-12.json`, rapport
+`results/odi_appris_shhs1_mesa.json`.
+
+| SpO2 telle quelle | κ pondéré, 4 classes | Sensibilité / spécificité à 15 | Erreur absolue médiane | Bien classées, 15-30 / ≥ 30 |
+|---|---|---|---|---|
+| MESA, ODI brut | 0,787 | 69 % / 98 % | 4,3 | 51 % / 44 % |
+| MESA, ODI appris sur SHHS-1 | 0,842 | 79 % / 95 % | 2,9 | 60 % / 70 % |
+| **MESA, écart appris − brut (principal)** | **+0,056 [0,034 ; 0,077]** | — | — | — |
+| SHHS-1 test (679 nuits), ODI brut | 0,760 | 60 % / 98 % | 3,2 | 39 % / 40 % |
+| SHHS-1 test, ODI appris | 0,811 | 76 % / 95 % | 2,7 | 54 % / 62 % |
+| SHHS-1 test, écart appris − brut | +0,050 [0,028 ; 0,073] | — | — | — |
+
+- **Gain net, fixé d'avance comme principal.** L'ODI brut sous-estime l'IAH : il manque une nuit sur trois au-dessus de
+  15 et classe moins de la moitié des nuits sévères (≥ 30) comme telles. L'échelle apprise corrige surtout ces deux
+  classes, sans changer l'ordre des nuits (AUC 0,955 dans les deux cas), au prix de 3 points de spécificité.
+- SpO2 dégradée comme une montre (scénario A2) : l'ODI brut devient inutilisable (κ 0,08 sur MESA, toutes les nuits
+  au-dessus de 15), l'ODI appris remonte à κ 0,54 (écart +0,46 [0,41 ; 0,51]) mais ne détecte que 36 % des nuits
+  au-dessus de 15. Une montre bruitée reste loin d'un oxymètre de doigt.
+- Descriptif : l'ODI du technicien de la polysomnographie, lu de la même façon, donne κ 0,70 sur MESA et 0,86 sur
+  SHHS-1.
+- Pas une validation indépendante : nuits et IAH déjà connus, et l'écart observé le matin même sur MESA a suggéré cet
+  essai. L'apprentissage reste sur une autre cohorte que le test principal. L'oxymètre est celui de la
+  polysomnographie, au doigt.
+
+Source : SHHS et MESA Sleep, NSRR (Quan et al., *Sleep* 1997 ; Chen et al., *Sleep* 2015 ; Zhang et al., *JAMIA* 2018).
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change

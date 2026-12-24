@@ -1,0 +1,233 @@
+{
+  "code_commit": "548d4fc58c8dba50d2d3202c82db06170bed6bff",
+  "coefficients": {
+    "A0": [
+      -0.11611589121481374,
+      1.1100024777343043
+    ],
+    "A2": [
+      -18.86672974229568,
+      5.949802412867597
+    ]
+  },
+  "environment": {
+    "code_commit": "548d4fc58c8dba50d2d3202c82db06170bed6bff",
+    "code_modified": false,
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "untracked_code": [],
+    "xgboost": "3.4.1"
+  },
+  "kind": "odi_calibration_cross_cohort",
+  "nights": {
+    "mesa_test": {
+      "excluded": {
+        "moins de 4 h de SpO2 valide": 1
+      },
+      "kept": 499
+    },
+    "shhs1_test": {
+      "excluded": {},
+      "kept": 679
+    },
+    "shhs1_train": {
+      "excluded": {
+        "moins de 4 h de SpO2 valide": 1
+      },
+      "kept": 399
+    }
+  },
+  "nights_sha256": "20834898ff8d3060fda5bfa5e63d64e5eda67f65060c4366bb7af658eb07bf74",
+  "plan_sha256": "1915ca3b9a913fcc6e786eab878d49d0764a856a4e2a2331b0daacb0de2f3bc9",
+  "primary": {
+    "ci95": [
+      0.03412095418108399,
+      0.07678257418325823
+    ],
+    "gap": 0.05556098535112142,
+    "reading": "L'ODI appris sur SHHS-1 classe nettement mieux la sévérité que l'ODI brut, sur MESA",
+    "valid_draws": 2000
+  },
+  "private_sha256": "12bb56a9f2f7cf11b769dfb53a815eeae2b0aae75d8aaebf66642ad9eaf1543f",
+  "tests": {
+    "mesa_test": {
+      "A0": {
+        "gap_learned_minus_raw": {
+          "ci95": [
+            0.03412095418108399,
+            0.07678257418325823
+          ],
+          "gap": 0.05556098535112142,
+          "valid_draws": 2000
+        },
+        "learned": {
+          "auc_15": 0.9548423423423423,
+          "correct_class": {
+            "15-30": 0.5970149253731343,
+            "5-15": 0.7449664429530202,
+            "<5": 0.7636363636363637,
+            ">=30": 0.6981132075471698
+          },
+          "kappa_quadratic": 0.8423738591762425,
+          "median_absolute_error": 2.8566902762230626,
+          "sensitivity_15": 0.7916666666666666,
+          "specificity_15": 0.9459459459459459
+        },
+        "raw": {
+          "auc_15": 0.9548423423423423,
+          "correct_class": {
+            "15-30": 0.5149253731343284,
+            "5-15": 0.7516778523489933,
+            "<5": 0.8181818181818182,
+            ">=30": 0.44339622641509435
+          },
+          "kappa_quadratic": 0.7868128738251211,
+          "median_absolute_error": 4.330689452503478,
+          "sensitivity_15": 0.6916666666666667,
+          "specificity_15": 0.9768339768339769
+        }
+      },
+      "A2": {
+        "gap_learned_minus_raw": {
+          "ci95": [
+            0.4051178715341629,
+            0.512875979445997
+          ],
+          "gap": 0.4600002217471706,
+          "valid_draws": 2000
+        },
+        "learned": {
+          "auc_15": 0.8731177606177606,
+          "correct_class": {
+            "15-30": 0.12686567164179105,
+            "5-15": 0.6510067114093959,
+            "<5": 0.6,
+            ">=30": 0.25471698113207547
+          },
+          "kappa_quadratic": 0.5431715558127279,
+          "median_absolute_error": 5.977325807455122,
+          "sensitivity_15": 0.35833333333333334,
+          "specificity_15": 0.9768339768339769
+        },
+        "raw": {
+          "auc_15": 0.8731177606177606,
+          "correct_class": {
+            "15-30": 0.03731343283582089,
+            "5-15": 0.0,
+            "<5": 0.0,
+            ">=30": 0.9905660377358491
+          },
+          "kappa_quadratic": 0.08317133406555732,
+          "median_absolute_error": 20.39061387001697,
+          "sensitivity_15": 1.0,
+          "specificity_15": 0.0
+        }
+      },
+      "technicien": {
+        "auc_15": 0.9549147361647362,
+        "correct_class": {
+          "15-30": 0.35074626865671643,
+          "5-15": 0.348993288590604,
+          "<5": 0.3,
+          ">=30": 0.9905660377358491
+        },
+        "kappa_quadratic": 0.7010381337694758,
+        "median_absolute_error": 9.211087420503198,
+        "nights": 499,
+        "sensitivity_15": 0.9875,
+        "specificity_15": 0.5637065637065637
+      }
+    },
+    "shhs1_test": {
+      "A0": {
+        "gap_learned_minus_raw": {
+          "ci95": [
+            0.027547389005016815,
+            0.07321266347585043
+          ],
+          "gap": 0.05035043450512655,
+          "valid_draws": 2000
+        },
+        "learned": {
+          "auc_15": 0.9530349524736172,
+          "correct_class": {
+            "15-30": 0.5405405405405406,
+            "5-15": 0.7416666666666667,
+            "<5": 0.6910994764397905,
+            ">=30": 0.62
+          },
+          "kappa_quadratic": 0.8106618044577077,
+          "median_absolute_error": 2.674704164591361,
+          "sensitivity_15": 0.7580645161290323,
+          "specificity_15": 0.951276102088167
+        },
+        "raw": {
+          "auc_15": 0.9530349524736172,
+          "correct_class": {
+            "15-30": 0.3918918918918919,
+            "5-15": 0.7375,
+            "<5": 0.7486910994764397,
+            ">=30": 0.4
+          },
+          "kappa_quadratic": 0.7603113699525812,
+          "median_absolute_error": 3.200760283266323,
+          "sensitivity_15": 0.6008064516129032,
+          "specificity_15": 0.9767981438515081
+        }
+      },
+      "A2": {
+        "gap_learned_minus_raw": {
+          "ci95": [
+            0.4938830377473284,
+            0.5877747265180469
+          ],
+          "gap": 0.5438973628481378,
+          "valid_draws": 2000
+        },
+        "learned": {
+          "auc_15": 0.8533043933837288,
+          "correct_class": {
+            "15-30": 0.22297297297297297,
+            "5-15": 0.7583333333333333,
+            "<5": 0.3298429319371728,
+            ">=30": 0.35
+          },
+          "kappa_quadratic": 0.5686812616510074,
+          "median_absolute_error": 4.88416976178759,
+          "sensitivity_15": 0.4475806451612903,
+          "specificity_15": 0.9582366589327146
+        },
+        "raw": {
+          "auc_15": 0.8533043933837288,
+          "correct_class": {
+            "15-30": 0.013513513513513514,
+            "5-15": 0.0,
+            "<5": 0.0,
+            ">=30": 1.0
+          },
+          "kappa_quadratic": 0.024783898802869575,
+          "median_absolute_error": 23.55001795449499,
+          "sensitivity_15": 1.0,
+          "specificity_15": 0.0
+        }
+      },
+      "technicien": {
+        "auc_15": 0.9721577726218097,
+        "correct_class": {
+          "15-30": 0.5878378378378378,
+          "5-15": 0.8,
+          "<5": 0.8219895287958116,
+          ">=30": 0.66
+        },
+        "kappa_quadratic": 0.864295529813476,
+        "median_absolute_error": 2.1719457014886885,
+        "nights": 679,
+        "sensitivity_15": 0.7701612903225806,
+        "specificity_15": 0.962877030162413
+      }
+    }
+  }
+}
