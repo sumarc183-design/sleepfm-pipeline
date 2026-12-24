@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé (24 décembre 2026)
+
+- Tests : le test du passage PaPaGei redirige aussi la sortie privée, et ne bute plus sur le vrai passage du 23 décembre ; essais à blanc des deux passages ODI de bout en bout, jusqu'au marqueur « completed » et à un rapport JSON strict.
+
 ### Résultats (24 décembre 2026)
 
 - ODI appris sur SHHS-1 appliqué tel quel à Athènes et à Dublin, passage unique : aucun gain démontré à Athènes (212 nuits), κ des classes de sévérité +0,024 [−0,011 ; 0,059] (0,386 contre 0,361) ; l'ODI y sous-estime fortement l'IAH. Dublin, 25 nuits, descriptif : +0,082 [−0,029 ; 0,230]. L'échelle se transporte entre cohortes américaines, pas démontré vers un centre européen sans recalage.

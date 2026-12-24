@@ -58,6 +58,7 @@ def test_staging_kappa_reads_each_night_once_with_the_other_half():
 def test_the_single_pass_refuses_an_uncommitted_plan(monkeypatch, tmp_path):
     monkeypatch.setattr(ev, "MARKER", tmp_path / "marqueur.json")
     monkeypatch.setattr(ev, "OUT", tmp_path / "sortie.json")
+    monkeypatch.setattr(ev, "PRIVATE", tmp_path / "prive.npz")
     monkeypatch.setattr(ev, "uncommitted", lambda paths: ["docs/plans/plan.md"])
     monkeypatch.setattr(ev, "ignored_by_git", lambda path: True)
     with pytest.raises(SystemExit, match="non commités"):
