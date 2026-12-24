@@ -13,6 +13,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Gelé (24 décembre 2026)
 
+- Plan de l'ODI recalé par centre et de l'oxymètre grand public gelé avec son code et ses tests, avant tout calcul : à Athènes, échelle réapprise sur 50 nuits du centre en plis croisés répétés contre l'échelle SHHS-1 telle quelle ; sur MESA, SpO2 lissée sur 16 s et arrondie au point contre la SpO2 telle quelle, marge de 0,05 de κ ; temps de calcul par nuit.
 - Plan de l'ODI appris testé à Athènes (PSG-Audio, 284 nuits) et à Dublin (UCDDB, 25 nuits) gelé avec son code et ses tests, avant tout calcul d'ODI sur ces deux centres : même échelle apprise sur SHHS-1, appliquée telle quelle ; références d'IAH du 26 et du 13 novembre figées par empreinte.
 - Plan de l'ODI appris contre l'ODI brut gelé avec son code et ses tests, avant tout calcul : échelle apprise sur 399 nuits SHHS-1, appliquée telle quelle à MESA (test principal) et à SHHS-1 ; κ des classes de sévérité, lecture fixée d'avance.
 - Plan de la montre actimètre et de l'oxymètre de doigt sur MESA gelé avec son code et ses tests, avant tout calcul : les 499 nuits de test du 7 décembre, sommeil selon l'algorithme du fabricant, κ des classes de sévérité entre oxymètre + montre et oxymètre seul, appris en validation croisée, lecture fixée d'avance.
