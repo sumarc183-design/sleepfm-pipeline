@@ -89,10 +89,14 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
   and 494 PhysioNet nights extracted on Kaggle cannot be checked without the raw signals. The pre-checks
   refuse any exposed night. The fix changes the cache contract, so it is postponed to a new
   preprocessing version, after J90 (30 January 2027).
-- **Against existing tools** (added 23 December 2026): before any single pass on unseen nights, with 50 labelled
-  nights per site, SLEEPYLAND adapted to the site beats OSF by about 0.04–0.05 in κ on PhysioNet and DCSM; tuning
-  found no OSF configuration that changes this ([result](RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste), in French). The final comparison on PSG-Audio and
-  HMC is pending.
+- **Against existing tools** (single passes of 23 December 2026, Athens and The Hague): OSF adapted with 100 local
+  nights beats U-Sleep, SLEEPYLAND and YASA used as they are (κ +0.19 in Athens, +0.04 in The Hague), but SLEEPYLAND
+  re-learned on the same nights does better than OSF (−0.04 and −0.05): the advantage comes from local adaptation,
+  not from OSF ([result](RESULTATS.md#athènes-psg-audio-23-décembre-2026--au-dessus-des-outils-tels-quels-pas-des-outils-réappris), in French).
+- **Worn sensor** (23 and 24 December 2026): for apnea, the oximeter alone with an ODI scale learned on SHHS-1
+  classifies severity better than the raw ODI on MESA (κ +0.056 [0.034; 0.077]), with no gain shown in Athens
+  without local recalibration; a wrist actigraph adds nothing to the oximeter, and a wristband's optical pulse does
+  worse than its accelerometer ([results](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa), in French).
 - **Variability**: with 20 to 100 test subjects, figures can move by a few hundredths depending on the
   draw, hence the bootstrap confidence intervals.
 - **PhysioNet reference results** (5 November 2026, official protocol, 500 subjects): κ 0.599

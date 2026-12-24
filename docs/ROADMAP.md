@@ -81,6 +81,26 @@ Objectif fixé le 17 décembre 2026 : mesurer, sur des données indépendantes, 
 
 - [x] Répétition sur PhysioNet (18 décembre 2026, exploratoire) : SLEEPYLAND réappris au-dessus d'OSF ; [résultat](RESULTATS.md#outils-existants--répétition-sur-physionet-18-décembre-2026-exploratoire)
 - [x] Réglage avant le gel sur PhysioNet et DCSM (22 décembre 2026) : aucune configuration ne remplit la règle, la sonde actuelle reste ; les 494 nuits réservées ne sont pas ouvertes ; [résultat](RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste)
-- [ ] Gel des plans d'Athènes (PSG-Audio) et de La Haye (HMC), puis un passage unique sur chacun, publié tel quel
-- [ ] Version 1.2.0
+- [x] Gel des plans d'Athènes (PSG-Audio) et de La Haye (HMC), puis un passage unique sur chacun, publié tel quel (23 décembre 2026) : OSF adapté au-dessus des outils tels quels, SLEEPYLAND réappris au-dessus d'OSF ; [résultat](RESULTATS.md#athènes-psg-audio-23-décembre-2026--au-dessus-des-outils-tels-quels-pas-des-outils-réappris)
+- [x] Version 1.2.0 (23 décembre 2026)
+
+## Capteur porté et oxymètre seul
+
+- [x] Pouls optique d'un bracelet lu par PaPaGei, DREAMT (23 décembre 2026) : moins bien que l'accéléromètre ; le poignet sans oxymétrie s'arrête
+- [x] Montre actimètre et oxymètre de doigt, MESA (24 décembre 2026) : aucun gain démontré de la montre
+- [x] ODI appris sur SHHS-1 contre ODI brut, MESA (24 décembre 2026) : gain net ; [résultat](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)
+- [x] Même échelle à Athènes et à Dublin (24 décembre 2026) : aucun gain démontré à Athènes, Dublin descriptif
+- [ ] Phase B : vrais enregistrements d'un capteur porté, protocole figé le 17 décembre
+
+## Avant J90 — finition et mise en production
+
+Décidé le 24 décembre 2026 : tout finir avant J90 (30 janvier 2027), mise en production comprise.
+
+- [ ] Note J90 finale avec les résultats du 23 et du 24 décembre
+- [ ] Estimation de l'apnée par l'ODI appris dans l'application
+- [ ] Application : installateur Windows vérifié de bout en bout
+- [ ] Code : fonctions communes dans `src/`, paquet installable, sans `sys.path.insert` (scripts des passages figés inchangés)
+- [x] Tests : le bout-en-bout réel (481 s) est déjà marqué `slow`, lancé à part en CI ; passe locale rapide avec `-m "not slow"` ([guide](GUIDE.md))
+- [ ] Application : premier clic sans attente (import en arrière-plan à l'ouverture, 10,3 s → 0,1 s mesuré le 24 décembre)
+- [ ] Version 2.0.0 avec son manifeste
 

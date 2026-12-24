@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (24 décembre 2026)
+
+- README, fiches du modèle (français et anglais) et feuille de route à jour des passages du 23 et du 24 décembre : outils existants à Athènes et à La Haye, capteur porté et ODI appris ; liste de la finition et de la mise en production avant J90.
+
 ### Corrigé (24 décembre 2026)
 
 - Tests : le test du passage PaPaGei redirige aussi la sortie privée, et ne bute plus sur le vrai passage du 23 décembre ; essais à blanc des deux passages ODI de bout en bout, jusqu'au marqueur « completed » et à un rapport JSON strict.

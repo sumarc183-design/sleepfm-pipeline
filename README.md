@@ -13,24 +13,30 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
 - **Stades du sommeil : entre SleepFM et OSF, on recommande OSF**, avec une sonde réapprise dans chaque centre. Il
   est au-dessus sur PhysioNet (κ 0,717 contre 0,664) et sur SHHS-1, qu'il avait en partie vu à son préentraînement ;
   aucune différence démontrée sur MESA.
-- **Face aux outils existants** (U-Sleep, SLEEPYLAND, YASA), avant tout passage sur des nuits jamais lues : avec
-  50 nuits annotées, SLEEPYLAND adapté au centre fait mieux qu'OSF d'environ 0,04 à 0,05 de κ, et le réglage n'a
-  trouvé aucune configuration d'OSF qui change ce constat
-  ([réglage](docs/RESULTATS.md#réglage-avant-le-gel--choix-22-décembre-2026--e0-reste)). La comparaison
-  définitive, sur Athènes (PSG-Audio) puis La Haye (HMC), attend le gel des plans.
+- **Face aux outils existants** (U-Sleep, SLEEPYLAND, YASA), sur deux centres jamais lus, Athènes (PSG-Audio) et
+  La Haye (HMC) : OSF adapté avec 100 nuits du centre bat les outils tels quels (κ +0,19 à Athènes, +0,04 à La Haye),
+  mais SLEEPYLAND réappris sur les mêmes nuits fait mieux qu'OSF (−0,04 et −0,05). **La valeur est dans l'adaptation
+  locale, pas dans OSF** ([résultats](docs/RESULTATS.md#athènes-psg-audio-23-décembre-2026--au-dessus-des-outils-tels-quels-pas-des-outils-réappris)).
 - **Apnée : l'oxymétrie est la piste.** Une règle apprise dans un centre échoue dans un autre ; recalée dans le
   centre, elle atteint le critère (72 % / 68 % sur SHHS-1). Les embeddings avec l'oxymétrie atteignent 93 % / 92 %,
   et l'ODI seul 94 % / 90 % : sur ces 679 nuits SHHS-1, l'ajout des embeddings n'a pas démontré de gain
   par rapport à l'ODI seul.
+- **Capteur porté : l'oxymètre seul, avec une échelle apprise, est l'avantage mesuré.** L'ODI appris une fois sur
+  SHHS-1 classe la sévérité mieux que l'ODI brut d'un oxymètre sur MESA, une autre cohorte (κ 0,842 contre 0,787,
+  +0,056 [0,034 ; 0,077]), mais pas de gain démontré à Athènes sans recalage local. Une vraie montre actimètre
+  n'ajoute rien à l'oxymètre (MESA), et le pouls optique d'un bracelet fait moins bien que son accéléromètre (DREAMT).
 - **Méthode :** plan écrit avant chaque confirmation, un seul passage, échecs publiés comme les succès.
 
 **[Lire les résultats](docs/NOTE_SYNTHESE_J90.md)** · **[Démarrer](#démarrage-rapide)** ·
 **[Collaborer](docs/PARTENAIRES.md)** · **[English summary](docs/SUMMARY_J90.en.md)**
 
 > **In short.** Independent evaluation of two sleep foundation models, SleepFM and OSF, from frozen embeddings.
-> Between the two, OSF is recommended for sleep staging, with a probe re-learned at each site. Against existing
-> tools, before any single pass on unseen nights, SLEEPYLAND adapted with 50 labelled nights beats OSF by about
-> 0.04–0.05 in κ, and tuning found no OSF configuration that changes this; the final comparison is pending.
+> Between the two, OSF is recommended for sleep staging, with a probe re-learned at each site. On two unseen sites
+> (Athens, The Hague), OSF adapted with 100 local nights beats existing tools used as they are, but SLEEPYLAND
+> re-learned on the same nights does better than OSF: the value lies in local adaptation, not in OSF.
+> With a worn sensor, an ODI scale learned once on SHHS-1 classifies apnea severity better than the raw oximeter ODI
+> on MESA (κ +0.056 [0.034; 0.077]), with no gain shown in Athens without local recalibration; a real wrist
+> actigraph adds nothing to the oximeter.
 > For sleep apnea (AHI ≥ 15), rules learned at one site fail at another; recalibrated at the site they pass, and the
 > embeddings show no gain over oximetry alone. Not a clinical validation.
 > Documentation is in French: see the [English summary](docs/SUMMARY_J90.en.md) and the [partner sheet](docs/PARTNERS.md).
@@ -87,6 +93,16 @@ des nuits que la règle n'avait jamais lues :
 
 PSG-Audio est non concluant (10 nuits négatives). UCDDB et l'accéléromètre de poignet (DREAMT) sont descriptifs.
 
+**Capteurs portés et oxymètre seul**, classes de sévérité (< 5, 5-15, 15-30, ≥ 30), κ pondéré, passages uniques du
+23 et du 24 décembre :
+
+| Test | Résultat | Lecture |
+|---|---|---|
+| ODI appris sur SHHS-1 contre ODI brut, MESA, 499 nuits | 0,842 contre 0,787, +0,056 [0,034 ; 0,077] | **Gain net** |
+| Même échelle, telle quelle, Athènes, 212 nuits | 0,386 contre 0,361, +0,024 [−0,011 ; 0,059] | Aucun gain démontré |
+| Montre actimètre + oxymètre contre oxymètre seul, MESA, 447 nuits | +0,007 [−0,009 ; 0,024] | Aucun gain de la montre |
+| Pouls optique (PaPaGei) contre accéléromètre, DREAMT, 80 nuits | AUC 0,547 contre 0,766 | Moins bien |
+
 **Limites**
 - **Pas une validation clinique**, et pas une reproduction stricte de l'article : sujets, découpage et sonde exacts
   restent différents ou inconnus. Sur les 100 nuits PhysioNet, 40 avaient déjà été examinées.
@@ -106,8 +122,8 @@ Intervalles, autres mesures et analyses exploratoires : **[résultats détaillé
 | J60, comparaison | 31 décembre 2026 | Livré le 10 décembre ([note J60](docs/NOTE_J60.md)) : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) et SHHS-1 (externe exposé) ; aucune différence démontrée sur MESA |
 | J90, différenciation | 30 janvier 2027 | Livré le 10 décembre, version 1.0.0 ([note J90](docs/NOTE_SYNTHESE_J90.md)) : OSF recommandé pour la stadification, sonde réapprise par centre ; l'apnée passe par l'oxymétrie |
 | Faisabilité objet connecté | décembre 2026 | Version 1.1.0 ([note](docs/NOTE_FAISABILITE_1.1.md)) : phase A (SpO2 simulée) et scénario C (accéléromètre) faits ; phase B ([protocole figé le 17 décembre](docs/plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md)) en attente de vrais enregistrements |
-
-| Comparaison aux outils existants | après le gel des plans | Répétition et réglage faits sur PhysioNet et DCSM (Copenhague), exploratoires ; passages uniques sur PSG-Audio puis HMC à venir, version 1.2.0 |
+| Comparaison aux outils existants | après le gel des plans | Version 1.2.0, 23 décembre : passages uniques sur PSG-Audio et HMC, OSF adapté au-dessus des outils tels quels, SLEEPYLAND réappris au-dessus d'OSF |
+| Capteur porté | 30 janvier 2027 | 23 et 24 décembre : pouls optique (DREAMT), montre actimètre et ODI appris (MESA, Athènes, Dublin) ; phase B toujours sans vrais enregistrements |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
 
@@ -167,12 +183,12 @@ après un redémarrage : [guide](docs/GUIDE.md#comparaison-aux-outils-existants-
 |---|---|---|
 | PhysioNet Challenge 2018 | Public (994 sujets annotés) | Stades et apnée : développement, test, confirmation sur 494 sujets réservés |
 | UCDDB (PhysioNet) | Public (25 nuits) | Apnée : contrôle externe descriptif |
-| PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, non concluant (284 nuits, 10 négatives) ; outils existants : comparaison prévue, plan pas encore gelé |
-| MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits) ; stadification SleepFM contre OSF (500 nuits de test) |
+| PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, non concluant (284 nuits, 10 négatives), puis ODI appris (212 nuits) ; outils existants : passage unique du 23 décembre (100 nuits de test) |
+| MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits), ODI appris, montre actimètre (447 nuits) ; stadification SleepFM contre OSF (500 nuits de test) |
 | SHHS-1 (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation de la règle réapprise sur MESA, échantillon de 1 600 nuits tirées sur 5 793 |
 | DCSM (Copenhague) | Public | Outils existants : réglage avant le gel, 99 nuits sur 100 (une refusée par le contrôle d'amplitude) |
-| HMC (PhysioNet, La Haye) | Public | Outils existants : réplication prévue sur 151 nuits, plan pas encore gelé |
-| DREAMT (PhysioNet) | Accès restreint, accord signé | Accéléromètre de poignet : descriptif |
+| HMC (PhysioNet, La Haye) | Public | Outils existants : réplication, passage unique du 23 décembre (151 nuits) |
+| DREAMT (PhysioNet) | Accès restreint, accord signé | Accéléromètre et pouls optique de poignet : descriptif |
 
 Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md). Licences et citations à faire pour chaque jeu de
 données et chaque modèle : [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md). PhysioNet 2018 et UCDDB sont sous
