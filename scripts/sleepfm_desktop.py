@@ -29,6 +29,11 @@ def job(operation, *args):
     return getattr(centre_session, operation)(*args)
 
 
+def warm_up():
+    """Charge torch, scipy et le modèle d'interface pendant que la fenêtre s'affiche : le premier clic n'attend plus."""
+    from src import centre_session  # noqa: F401
+
+
 def clock(seconds):
     seconds = int(seconds)
     return f"{seconds // 3600:02}:{seconds // 60 % 60:02}:{seconds % 60:02}"
@@ -74,6 +79,7 @@ class Desktop:
         root.configure(bg=BG)
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.pool = ThreadPoolExecutor(max_workers=1)
+        self.pool.submit(warm_up)
         self.busy = False
         self.dirty = False
         self.source = self.config = self.review = self.folder = None

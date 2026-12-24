@@ -101,6 +101,6 @@ Décidé le 24 décembre 2026 : tout finir avant J90 (30 janvier 2027), mise en 
 - [ ] Application : installateur Windows vérifié de bout en bout
 - [ ] Code : fonctions communes dans `src/`, paquet installable, sans `sys.path.insert` (scripts des passages figés inchangés)
 - [x] Tests : le bout-en-bout réel (481 s) est déjà marqué `slow`, lancé à part en CI ; passe locale rapide avec `-m "not slow"` ([guide](GUIDE.md))
-- [ ] Application : premier clic sans attente (import en arrière-plan à l'ouverture, 10,3 s → 0,1 s mesuré le 24 décembre)
+- [x] Application : premier clic sans attente (import en arrière-plan à l'ouverture, 10,3 s → 0,1 s mesuré le 24 décembre)
 - [ ] Version 2.0.0 avec son manifeste
 
