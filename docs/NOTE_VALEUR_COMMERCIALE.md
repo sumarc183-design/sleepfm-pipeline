@@ -12,8 +12,10 @@ des fabricants. Aucun chiffre n'a été arrangé ; les résultats défavorables 
 - **Apnée sur un objet porté.** Aucun avantage démontré aujourd'hui. Les montres du commerce publient, pour un IAH ≥ 15,
   une sensibilité de 66 % pour une spécificité de 98,5 % (Apple) et de 83 % pour 88 % (Samsung). Sur un vrai bracelet
   (DREAMT), notre meilleur score à l'accéléromètre est une AUC de 0,76 ; le pouls optique, lu par PaPaGei, fait moins
-  bien (AUC 0,55). Sans oxymétrie, le poignet s'arrête là ; l'oxymétrie d'un vrai capteur (phase B) reste la seule
-  voie ouverte pour l'apnée.
+  bien (AUC 0,55). Sans oxymétrie, le poignet s'arrête là. Avec un oxymètre de doigt (MESA, 447 nuits), la montre
+  actimètre portée la même nuit n'ajoute rien de démontré ; c'est l'apprentissage de l'échelle de l'ODI sur des nuits
+  notées qui pèse (sensibilité 85 % contre 70 % pour l'ODI brut, descriptif). L'oxymétrie d'un vrai capteur (phase B)
+  reste la seule voie ouverte pour l'apnée.
 - **Ce qui nous distingue déjà**, et qui se mesure : calcul sur un simple PC sans carte graphique, adaptation à un
   nouveau centre avec un coût mesuré, méthode indépendante du capteur et du logiciel du centre, protocole gelé avant
   chaque calcul, résultats négatifs publiés.
@@ -53,6 +55,8 @@ coût complet indicatif de 5 280 € par pilote (hypothèses internes, sans devi
 | Nous, montre simulée (SpO2 dégradée), SHHS-1 | simulation | polysomnographie | 85 % | 66 % |
 | Nous, vrai bracelet, accéléromètre, DREAMT (80 nuits) | Empatica E4 | polysomnographie | 62 % | 59 % (AUC 0,76) |
 | Nous, vrai bracelet, pouls optique lu par PaPaGei, DREAMT (80 nuits) | Empatica E4 | polysomnographie | 54 % | 49 % (AUC 0,55) |
+| Nous, oxymètre de doigt seul, ODI brut, MESA (447 nuits) | oxymètre de la polysomnographie | polysomnographie | 70 % | 97 % |
+| Nous, oxymètre de doigt + montre actimètre, appris, MESA (447 nuits) | oxymètre + Actiwatch Spectrum | polysomnographie | 87 % | 91 % |
 
 Ces chiffres viennent de patients, de capteurs et de références différents : ils situent nos résultats, ils ne les
 comparent pas. Nos résultats au poignet restent loin des montres du commerce, qui disposent de capteurs et de données
@@ -63,6 +67,12 @@ par nuit sur ce PC), lu sur le pouls optique du même bracelet, fait moins bien 
 écart d'AUC −0,22 [−0,39 ; −0,05], mesure principale fixée dans le
 [plan gelé du 23 décembre](plans/Plan%20pouls%20optique%20PaPaGei%20DREAMT%2023-12.md). Pour les stades de sommeil
 non plus (κ 0,09 contre 0,30 pour l'accéléromètre). Essai exploratoire, 80 nuits déjà lues.
+
+**La montre n'ajoute rien à l'oxymètre.** Sur MESA, une montre actimètre et un oxymètre de doigt portés la même nuit
+que la polysomnographie : avec la montre, l'accord des classes de sévérité ne change pas (écart de κ +0,007
+[−0,009 ; 0,024], mesure principale du [plan gelé du 24 décembre](plans/Plan%20montre%20et%20oxym%C3%A8tre%20MESA%2024-12.md)).
+La montre compte l'éveil calme comme du sommeil (450 min contre 361). L'ODI appris sur des nuits notées fait mieux
+que l'ODI brut des oxymètres actuels (κ 0,84 contre 0,79), sans intervalle prévu au plan : à confirmer.
 
 **Où un avantage reste possible, et comment le vérifier.**
 1. **L'oxymétrie d'un vrai capteur**, au doigt ou au bras ([phase B](plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md),
