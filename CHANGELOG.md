@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Résultats (24 décembre 2026)
+
+- Montre actimètre et oxymètre de doigt sur MESA, passage unique (447 nuits) : aucun gain démontré de la montre, κ des classes de sévérité +0,007 [−0,009 ; 0,024] face à l'oxymètre seul appris. La montre compte l'éveil calme comme du sommeil (450 min contre 361). L'apprentissage de l'échelle de l'ODI pèse plus que la montre (κ 0,838 contre 0,790 pour l'ODI brut).
+
 ### Gelé (24 décembre 2026)
 
 - Plan de la montre actimètre et de l'oxymètre de doigt sur MESA gelé avec son code et ses tests, avant tout calcul : les 499 nuits de test du 7 décembre, sommeil selon l'algorithme du fabricant, κ des classes de sévérité entre oxymètre + montre et oxymètre seul, appris en validation croisée, lecture fixée d'avance.

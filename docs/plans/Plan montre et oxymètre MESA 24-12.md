@@ -105,6 +105,11 @@ Gelé le 24 décembre 2026, avant tout calcul d'ODI ou de score avec la montre. 
 - Script : SHA-256 `0258a93ffe2fa6626ba2eb99d1488c3a9ff8c0168e21c2b2c71cc43871d0b1ca` (`scripts/evaluate_mesa_watch_oximeter.py`), tests dans `tests/test_mesa_watch_oximeter.py`.
 - Blocs de validation croisée et bootstrap : graine 42, fixés par le script.
 
+- **Ajout du 24 décembre 2026, après le passage :** l'empreinte du script ci-dessus est celle de la copie de travail
+  Windows (fins de ligne CRLF). Le fichier commité (fins de ligne LF, même contenu) a pour SHA-256
+  `0283cad1ab85f945cd2ac62a786b537a94a67dfc7bc3f8a4f4bc70334680411e` ; le code du passage est identifié par son commit, `c25b993`, inscrit dans le marqueur. Résultat
+  dans [RESULTATS.md](../RESULTATS.md).
+
 ## Sources
 
 - MESA Sleep : Chen et al., *Sleep* 2015, 38(6):877-888 ; NSRR : Zhang et al., *JAMIA* 2018, 25(10):1351-1358.

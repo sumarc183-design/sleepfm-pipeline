@@ -631,6 +631,38 @@ rapport `results/papagei_dreamt.json`.
 Source : DREAMT 2.2.0, PhysioNet, DOI 10.13026/3f7y-2d80 ; PaPaGei (Nokia Bell Labs, ICLR 2025) ; citations dans
 [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).
 
+### Montre actimètre et oxymètre de doigt sur MESA (24 décembre 2026) : aucun gain démontré de la montre
+
+Dans MESA, chaque personne a porté chez elle, la même nuit que la polysomnographie, une montre actimètre (Actiwatch
+Spectrum) et un oxymètre de doigt. Question : le sommeil vu par la montre améliore-t-il la classe de sévérité estimée
+par l'oxymètre seul ? [Plan](plans/Plan%20montre%20et%20oxym%C3%A8tre%20MESA%2024-12.md) gelé avec son code avant tout
+calcul, un seul passage (code `c25b993`), marqueur `results/nsrr_runs/montre_oxymetre_mesa_24-12.json`, rapport
+`results/montre_oxymetre_mesa.json`. 447 des 499 nuits de test du 7 décembre (51 sans montre ou sans alignement, 2 avec
+moins de 4 h de SpO2 valide montre portée) ; 96, 135, 119 et 97 nuits dans les classes < 5, 5-15, 15-30 et ≥ 30.
+
+| Méthode (447 nuits) | κ pondéré, 4 classes | AUC, IAH ≥ 15 | Sensibilité / spécificité à 15 | Erreur absolue médiane |
+|---|---|---|---|---|
+| E1, oxymètre seul, ODI brut | 0,790 | 0,954 | 70 % / 97 % | 4,3 |
+| E2, oxymètre + algorithme de la montre, brut | 0,799 | 0,959 | 69 % / 98 % | 4,4 |
+| C, oxymètre seul, appris | 0,838 | 0,953 | 85 % / 91 % | 3,1 |
+| M, oxymètre + montre, appris | 0,845 | 0,958 | 87 % / 91 % | 2,8 |
+| **Écart M − C, mesure principale** | **+0,007 [−0,009 ; 0,024]** | — | — | — |
+
+- **Aucun gain démontré de la montre.** Suite fixée d'avance : l'oxymètre seul reste la référence, et la phase B garde
+  l'oxymétrie comme voie.
+- Pourquoi : la montre voit trop de sommeil. Sommeil médian selon la montre 450 min, selon la polysomnographie 361 min :
+  l'éveil calme compte comme du sommeil, et le dénominateur de l'ODI change à peine (83 % de l'enregistrement en
+  médiane).
+- Descriptif, sans intervalle prévu au plan : l'apprentissage de l'échelle sur des nuits notées (C contre E1) pèse
+  plus que la montre (κ 0,838 contre 0,790 ; sensibilité 85 % contre 70 %).
+- SpO2 dégradée comme une montre (scénario A2 du 7 décembre) : écart M − C +0,020 [−0,003 ; 0,044], aucun gain
+  démontré non plus. L'ODI brut y devient inutilisable (κ 0,09 : presque toutes les nuits passent au-dessus de 30),
+  alors que l'ODI appris garde κ 0,65.
+- Pas une validation indépendante : nuits et IAH déjà connus, C et M appris sur ces nuits en validation croisée à
+  5 blocs. L'oxymètre est celui de la polysomnographie.
+
+Source : MESA Sleep, NSRR (Chen et al., *Sleep* 2015 ; Zhang et al., *JAMIA* 2018).
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change
