@@ -1,6 +1,6 @@
 # SleepFM — ce qui est vendable, face à l'existant
 
-23 décembre 2026 · Document de travail interne · Chiffres tirés de nos passages uniques et des documents publiés
+23 décembre 2026, mis à jour le 24 · Document de travail interne · Chiffres tirés de nos passages uniques et des documents publiés
 des fabricants. Aucun chiffre n'a été arrangé ; les résultats défavorables sont gardés.
 
 ## En bref
@@ -9,13 +9,15 @@ des fabricants. Aucun chiffre n'a été arrangé ; les résultats défavorables 
   nettement les outils libres tels quels (κ 0,51 contre 0,33 au mieux), dès 10 nuits annotées. Mais un outil libre
   réappris sur les mêmes nuits fait aussi bien ou mieux : ce qui se vend, c'est l'adaptation mesurée au centre, pas
   notre modèle. La Haye (151 nuits) donne la même lecture, avec un écart plus petit (κ 0,73 contre 0,69).
-- **Apnée sur un objet porté.** Aucun avantage démontré aujourd'hui. Les montres du commerce publient, pour un IAH ≥ 15,
+- **Apnée sur un objet porté.** Au poignet, aucun avantage démontré aujourd'hui. Les montres du commerce publient, pour un IAH ≥ 15,
   une sensibilité de 66 % pour une spécificité de 98,5 % (Apple) et de 83 % pour 88 % (Samsung). Sur un vrai bracelet
   (DREAMT), notre meilleur score à l'accéléromètre est une AUC de 0,76 ; le pouls optique, lu par PaPaGei, fait moins
   bien (AUC 0,55). Sans oxymétrie, le poignet s'arrête là. Avec un oxymètre de doigt (MESA, 447 nuits), la montre
-  actimètre portée la même nuit n'ajoute rien de démontré ; c'est l'apprentissage de l'échelle de l'ODI sur des nuits
-  notées qui pèse (sensibilité 85 % contre 70 % pour l'ODI brut, descriptif). L'oxymétrie d'un vrai capteur (phase B)
-  reste la seule voie ouverte pour l'apnée.
+  actimètre portée la même nuit n'ajoute rien de démontré.
+- **Premier avantage mesuré : l'échelle apprise de l'ODI.** Apprise une fois sur SHHS-1, elle classe la sévérité de
+  l'apnée mieux que l'ODI brut des oxymètres sur MESA, une autre cohorte (κ 0,84 contre 0,79, +0,056 [0,034 ; 0,077],
+  sensibilité 79 % contre 69 %), mesure principale d'un plan gelé. Elle ne se transporte pas telle quelle à un hôpital
+  d'Athènes (aucun gain démontré) : elle se recale dans chaque centre, comme la stadification.
 - **Ce qui nous distingue déjà**, et qui se mesure : calcul sur un simple PC sans carte graphique, adaptation à un
   nouveau centre avec un coût mesuré, méthode indépendante du capteur et du logiciel du centre, protocole gelé avant
   chaque calcul, résultats négatifs publiés.
@@ -46,7 +48,7 @@ déploiement, quel outil marche, combien de nuits annotées il faut pour l'adapt
 vraie quel que soit l'outil retenu. C'est l'offre du [plan produit](PLAN_PRODUIT_PARTENARIATS_2026-11-30.md), avec un
 coût complet indicatif de 5 280 € par pilote (hypothèses internes, sans devis).
 
-## 2. Apnée sur objet porté : pas encore d'avantage
+## 2. Apnée sur objet porté : un avantage pour l'oxymètre seul, pas encore pour le poignet
 
 | | Capteur | Référence | Sensibilité | Spécificité |
 |---|---|---|---|---|
@@ -57,6 +59,9 @@ coût complet indicatif de 5 280 € par pilote (hypothèses internes, sans devi
 | Nous, vrai bracelet, pouls optique lu par PaPaGei, DREAMT (80 nuits) | Empatica E4 | polysomnographie | 54 % | 49 % (AUC 0,55) |
 | Nous, oxymètre de doigt seul, ODI brut, MESA (447 nuits) | oxymètre de la polysomnographie | polysomnographie | 70 % | 97 % |
 | Nous, oxymètre de doigt + montre actimètre, appris, MESA (447 nuits) | oxymètre + Actiwatch Spectrum | polysomnographie | 87 % | 91 % |
+| Nous, oxymètre de doigt, ODI brut, MESA (499 nuits) | oxymètre de la polysomnographie | polysomnographie | 69 % | 98 % |
+| Nous, oxymètre de doigt, ODI appris sur SHHS-1, MESA (499 nuits) | oxymètre de la polysomnographie | polysomnographie | 79 % | 95 % |
+| Nous, oxymètre de doigt, ODI appris sur SHHS-1, Athènes (212 nuits) | oxymètre de la polysomnographie | polysomnographie | 75 % | 90 % |
 
 Ces chiffres viennent de patients, de capteurs et de références différents : ils situent nos résultats, ils ne les
 comparent pas. Nos résultats au poignet restent loin des montres du commerce, qui disposent de capteurs et de données
@@ -71,14 +76,26 @@ non plus (κ 0,09 contre 0,30 pour l'accéléromètre). Essai exploratoire, 80 n
 **La montre n'ajoute rien à l'oxymètre.** Sur MESA, une montre actimètre et un oxymètre de doigt portés la même nuit
 que la polysomnographie : avec la montre, l'accord des classes de sévérité ne change pas (écart de κ +0,007
 [−0,009 ; 0,024], mesure principale du [plan gelé du 24 décembre](plans/Plan%20montre%20et%20oxym%C3%A8tre%20MESA%2024-12.md)).
-La montre compte l'éveil calme comme du sommeil (450 min contre 361). L'ODI appris sur des nuits notées fait mieux
-que l'ODI brut des oxymètres actuels (κ 0,84 contre 0,79), sans intervalle prévu au plan : à confirmer.
+La montre compte l'éveil calme comme du sommeil (450 min contre 361).
+
+**L'échelle apprise de l'ODI : un gain net d'une cohorte à l'autre, pas encore d'un pays à l'autre.** Un oxymètre
+compte des désaturations ; lu tel quel, cet ODI sous-estime l'IAH et rate une nuit sur trois au-dessus de 15. Apprise
+une fois sur 399 nuits SHHS-1 et appliquée telle quelle à 499 nuits MESA, avec un autre oxymètre, l'échelle apprise
+classe mieux la sévérité : écart de κ +0,056 [0,034 ; 0,077], mesure principale du
+[plan gelé du 24 décembre](plans/Plan%20ODI%20appris%20contre%20ODI%20brut%20SHHS-1%20MESA%2024-12.md) ; 70 % des nuits
+sévères bien classées contre 44 %. À Athènes (212 nuits), même échelle, aucun gain démontré (+0,024 [−0,011 ; 0,059],
+[plan](plans/Plan%20ODI%20appris%20Ath%C3%A8nes%20Dublin%2024-12.md)) : l'IAH de ce centre y est bien plus haut que l'ODI,
+et l'échelle de SHHS-1 n'en corrige qu'une partie. Sur ces mêmes nuits, l'oxymètre seul classe toutefois la sévérité
+au moins aussi bien qu'OSF sur toute la polysomnographie (κ 0,36 à 0,39 contre 0,30, descriptif).
 
 **Où un avantage reste possible, et comment le vérifier.**
 1. **L'oxymétrie d'un vrai capteur**, au doigt ou au bras ([phase B](plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md),
    protocole figé le 17 décembre) : c'est le signal qui sépare le mieux les patients (indice de désaturation, AUC 0,98
    sur SHHS-1). Il faut les nuits d'une équipe partenaire.
-2. **Un logiciel indépendant du capteur** : les montres du commerce ne lisent que leur propre matériel. Une méthode qui
+2. **Une échelle d'ODI recalée par centre**, sur quelques dizaines de nuits notées : c'est la même offre d'adaptation
+   locale que pour la stadification, appliquée à l'oxymètre seul, moins cher qu'une polysomnographie. Le gain entre
+   cohortes est démontré ; le nombre de nuits nécessaire pour recaler un nouveau centre reste à mesurer.
+3. **Un logiciel indépendant du capteur** : les montres du commerce ne lisent que leur propre matériel. Une méthode qui
    lit l'oxymètre ou le bracelet déjà utilisé par un centre, avec un coût de calcul mesuré, se vend aux centres et aux
    fabricants de capteurs plutôt qu'aux particuliers.
 

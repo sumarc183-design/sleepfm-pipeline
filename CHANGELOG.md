@@ -7,6 +7,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Modifié (24 décembre 2026)
 
+- Note de valeur commerciale : l'échelle apprise de l'ODI, premier avantage net mesuré face à l'ODI brut des oxymètres (MESA), sans gain démontré à Athènes sans recalage local.
 - Application : torch et scipy se chargent en arrière-plan dès l'ouverture de la fenêtre ; le premier clic sur « Essayer la démo » passe de 10,3 s à 0,1 s (clic 8 s après l'ouverture), sorties inchangées.
 - README, fiches du modèle (français et anglais) et feuille de route à jour des passages du 23 et du 24 décembre : outils existants à Athènes et à La Haye, capteur porté et ODI appris ; liste de la finition et de la mise en production avant J90.
 
