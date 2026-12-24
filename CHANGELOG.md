@@ -11,6 +11,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Gelé (24 décembre 2026)
 
+- Plan de l'ODI appris contre l'ODI brut gelé avec son code et ses tests, avant tout calcul : échelle apprise sur 399 nuits SHHS-1, appliquée telle quelle à MESA (test principal) et à SHHS-1 ; κ des classes de sévérité, lecture fixée d'avance.
 - Plan de la montre actimètre et de l'oxymètre de doigt sur MESA gelé avec son code et ses tests, avant tout calcul : les 499 nuits de test du 7 décembre, sommeil selon l'algorithme du fabricant, κ des classes de sévérité entre oxymètre + montre et oxymètre seul, appris en validation croisée, lecture fixée d'avance.
 
 ## [1.2.0] — 2026-12-23
