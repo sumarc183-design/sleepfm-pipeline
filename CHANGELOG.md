@@ -7,6 +7,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Gelé (28 décembre 2026)
 
+- Plan des stades à l'ECG seul à La Haye (HMC), avant toute lecture d'un stade : réplique d'Athènes sur un second centre, plis du 17 décembre, durée de sommeil face au temps d'enregistrement, marge de 15 min. Représentations ECG seul calculées pour les 151 nuits, aucune refusée ; script de calcul, script d'évaluation et tests.
 - Plan des stades sans EEG à Athènes (polygraphie : ECG, sangles et débit ; ECG seul), avant toute lecture d'un stade : durée de sommeil estimée par OSF adapté sur 100 nuits du centre, face au temps d'enregistrement d'une polygraphie, marge de 15 min. Représentations à voies réduites calculées pour les 284 nuits, aucune refusée ; script de calcul, script d'évaluation (précontrôle puis passage unique) et tests.
 
 ### Modifié (28 décembre 2026)
