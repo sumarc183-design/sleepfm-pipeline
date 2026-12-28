@@ -5,6 +5,11 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (28 décembre 2026)
+
+- Oxymètre seul : IAH estimé sur un EDF (`scripts/estimate_ahi_oximeter.py`), avec les heures évaluables (SpO2 et référence présentes sur au moins 10 s) ; moins de 4 h évaluables : nuit « non interprétable », sans ODI ni classe. Une seule voie SpO2 lue, une fois ; JSON strict ; sortie en UTF-8 dans une console Windows.
+- Oxymètre seul : recalage de l'échelle de l'ODI sur les nuits notées d'un centre (`scripts/recalibrate_oximeter.py`, au moins 10 nuits, 50 recommandées), méthode du passage du 24 décembre à l'identique ; `estimate_ahi_oximeter.py --scale` applique l'échelle du centre. Le fichier d'échelle ne garde ni chemin ni valeur par nuit.
+
 ### Modifié (24 décembre 2026)
 
 - Note de valeur commerciale : l'échelle apprise de l'ODI, premier avantage net mesuré face à l'ODI brut des oxymètres (MESA), sans gain démontré à Athènes sans recalage local.

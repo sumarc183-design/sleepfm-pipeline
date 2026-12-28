@@ -1,0 +1,87 @@
+"""Recalage de l'échelle de l'oxymètre sur les nuits notées d'un centre."""
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts import estimate_ahi_oximeter as estimate_cli  # noqa: E402
+from scripts import recalibrate_oximeter as cli  # noqa: E402
+from scripts.evaluate_odi_calibration import fit  # noqa: E402
+from src import oximeter_calibration as cal  # noqa: E402
+from tests.test_oximeter_estimate import night, write_spo2_edf  # noqa: E402
+
+
+def test_the_fit_is_the_one_of_the_single_pass():
+    rng = np.random.default_rng(0)
+    odi_values = rng.gamma(2, 8, 60)
+    ahi = np.expm1(0.3 + 0.9 * np.log1p(odi_values) + rng.normal(0, 0.3, 60)).clip(0)
+    assert cal.fit_scale(odi_values, ahi) == fit(odi_values, ahi)
+
+
+def test_an_exact_relation_is_recovered():
+    odi_values = np.linspace(1, 60, 20)
+    coefficients = cal.fit_scale(odi_values, np.expm1(0.2 + 1.1 * np.log1p(odi_values)))
+    assert coefficients == pytest.approx([0.2, 1.1])
+
+
+@pytest.mark.parametrize(
+    ("odi_values", "ahi", "message"),
+    [
+        (np.arange(9.0), np.arange(9.0), "Au moins 10"),
+        (np.full(12, 5.0), np.arange(12.0), "identique"),
+        (np.arange(12.0) - 1, np.arange(12.0), "positifs"),
+        (np.arange(12.0), np.arange(11.0), "par nuit"),
+    ],
+)
+def test_unusable_tables_are_refused(odi_values, ahi, message):
+    with pytest.raises(ValueError, match=message):
+        cal.fit_scale(odi_values, ahi)
+
+
+def test_scale_file_round_trip_and_refusals(tmp_path):
+    odi_values = np.linspace(1, 40, 12)
+    record = cal.scale_record(cal.fit_scale(odi_values, 2 * odi_values), odi_values, 2 * odi_values)
+    assert record["nights"] == 12 and "moins que les 50" in record["warnings"][0]
+    path = tmp_path / "echelle.json"
+    cal.write_scale(path, record)
+    assert cal.load_scale(path) == record
+    for bad in ([], {"schema": 1, "coefficients": [1.0], "nights": 12}, {**record, "nights": 3}):
+        path.write_text(json.dumps(bad), encoding="utf-8")
+        with pytest.raises(ValueError):
+            cal.load_scale(path)
+
+
+def test_a_centre_recalibrates_then_estimates(tmp_path, capsys):
+    rows = ["edf,iah"]
+    for i, rate in enumerate((2, 4, 6, 8, 10, 14, 18, 22, 26, 30, 36, 42)):
+        write_spo2_edf(tmp_path / f"n{i}.edf", night(5, rate))
+        rows.append(f"n{i}.edf,{2 * rate}")
+    write_spo2_edf(tmp_path / "courte.edf", night(2, 10))  # moins de 4 h : écartée
+    rows.append("courte.edf,20")
+    (tmp_path / "nuits.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    out = tmp_path / "echelle.json"
+    summary = cli.main([str(tmp_path / "nuits.csv"), "--out", str(out)])
+    assert summary["nights"] == 12 and summary["excluded_not_interpretable"] == 1 and summary["unreadable"] == 0
+    assert str(tmp_path) not in out.read_text(encoding="utf-8") and "n0" not in out.read_text(encoding="utf-8")
+    capsys.readouterr()
+    write_spo2_edf(tmp_path / "nouvelle.edf", night(6, 20))
+    result = estimate_cli.main([str(tmp_path / "nouvelle.edf"), "--scale", str(out)])
+    assert result["estimated_ahi"] == pytest.approx(2 * result["odi"], rel=0.1)
+    assert result["warnings"][-1] == "Échelle recalée sur 12 nuits notées du centre."
+    with pytest.raises(SystemExit):
+        cli.main([str(tmp_path / "nuits.csv"), "--out", str(out)])  # pas d'écrasement
+
+
+def test_a_bad_table_is_refused(tmp_path):
+    (tmp_path / "nuits.csv").write_text("edf,iah\nn0.edf,abc\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="ligne 2"):
+        cli.read_nights(tmp_path / "nuits.csv")
+    (tmp_path / "nuits.csv").write_text("fichier,iah\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="Colonnes"):
+        cli.read_nights(tmp_path / "nuits.csv")

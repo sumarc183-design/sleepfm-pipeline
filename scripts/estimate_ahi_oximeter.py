@@ -1,0 +1,81 @@
+"""IAH estimé par l'oxymètre seul sur un EDF : ODI, puis échelle apprise sur SHHS-1 (outil de recherche).
+
+    python scripts/estimate_ahi_oximeter.py nuit.edf                 # voie nommée SpO2 ou SaO2
+    python scripts/estimate_ahi_oximeter.py nuit.edf --channel "Pulse Ox"
+    python scripts/estimate_ahi_oximeter.py nuit.edf --scale prive/echelle_centre.json   # échelle du centre
+
+Rien n'est écrit sur le disque ; la sortie est un JSON. Pas un diagnostic : voir `src/oximeter_estimate.py`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.data.nsrr_signals import _field, read_edf, signal_names  # noqa: E402
+from src.oximeter_calibration import load_scale  # noqa: E402
+from src.oximeter_estimate import COEFFICIENTS, estimate  # noqa: E402
+
+DEFAULT_NAMES = ("SpO2", "SaO2", "SPO2", "SAO2", "Sat", "OSAT")
+
+
+def header_names(path: Path) -> list[str]:
+    """Noms des voies lus dans l'en-tête seul : le corps de l'EDF n'est lu qu'une fois, pour la voie choisie."""
+    with path.open("rb") as handle:
+        head = handle.read(256)
+        if len(head) < 256:
+            raise SystemExit("EDF tronqué")
+        n_signals = int(head[252:256])
+        rest = handle.read(int(head[184:192]) - 256)
+    if len(rest) < 96 * n_signals:
+        raise SystemExit("En-tête EDF tronqué")
+    return signal_names(_field(rest, 0, 16, n_signals), _field(rest, 16 * n_signals, 80, n_signals))
+
+
+def spo2_index(names: list[str], channel: str | None) -> int:
+    wanted = (channel,) if channel else DEFAULT_NAMES
+    found = [i for i, name in enumerate(names) if name.strip() in wanted]
+    if len(found) != 1:
+        raise SystemExit(f"Voie SpO2 introuvable ou ambiguë (cherché : {', '.join(wanted)}) ; préciser --channel")
+    return found[0]
+
+
+def read_spo2(path: Path, channel: str | None):
+    """SpO2 en % et fréquence de la voie choisie ; seul le corps de cette voie est lu."""
+    index = spo2_index(header_names(path), channel)
+    data = read_edf(path, [index])
+    if data["units"][index].strip() not in ("%", ""):
+        raise SystemExit(f"SpO2 en % attendue (unité {data['units'][index].strip()!r})")
+    return data["signals"][index], float(data["sample_rates"][index])
+
+
+def main(argv: list[str] | None = None) -> dict:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("edf", type=Path)
+    parser.add_argument("--channel", help="nom exact de la voie SpO2 dans l'EDF")
+    parser.add_argument("--scale", type=Path, help="échelle du centre écrite par scripts/recalibrate_oximeter.py")
+    args = parser.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")  # console Windows en cp1252 : « ≥ 30 » sinon refusé
+    coefficients, nights = COEFFICIENTS, None
+    if args.scale:
+        try:
+            scale = load_scale(args.scale)
+        except ValueError as exc:
+            parser.error(str(exc))
+        coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
+    spo2, rate = read_spo2(args.edf, args.channel)
+    result = asdict(estimate(spo2, rate, coefficients, nights))
+    result = {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}
+    print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
+    return result
+
+
+if __name__ == "__main__":
+    main()

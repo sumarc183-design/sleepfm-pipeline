@@ -49,6 +49,46 @@ par fenêtre. La sonde choisit la classe de score maximal sans estimation de con
 - **rapport.pdf** contient l’hypnogramme, les durées, les proportions et la fin écartée.
 - **stades.csv** reprend les intervalles en secondes depuis le début et le stade estimé.
 - **provenance.json** précise l’empreinte de l’EDF analysé, celles des modèles, le découpage et les voies.
+- **oxymetrie.json**, si l’EDF a une voie SpO2 (ou SaO2) : l’estimation par l’oxymètre seul décrite plus bas, aussi
+  résumée dans le rapport PDF avec l’échelle utilisée (SHHS-1 ou celle du centre).
 
 Ces sorties individuelles restent confidentielles. Les annotations EDF+ ne sont pas lues.
 Le profil d’électrodes et les fichiers sources restent à conserver séparément dans le cadre autorisé.
+
+## IAH estimé par l'oxymètre seul
+
+Prototype de recherche, pas un diagnostic. Il lit la seule voie SpO2 d'un EDF, compte les désaturations de 3 points
+d'au moins 10 s par heure de signal valide (ODI), puis applique l'échelle apprise une fois sur 399 nuits SHHS-1 :
+
+```bash
+python scripts/estimate_ahi_oximeter.py nuit.edf                    # voie nommée SpO2 ou SaO2
+python scripts/estimate_ahi_oximeter.py nuit.edf --channel "Pulse Ox"
+```
+
+La sortie est un JSON (heures de SpO2 valide, heures évaluables, ODI, IAH estimé, classe de sévérité,
+avertissements) ; rien n'est écrit sur le disque. Une heure est évaluable si une désaturation peut y être vue : SpO2 et
+référence des 120 s précédentes présentes, sur au moins 10 s d'affilée. **Avec moins de 4 h évaluables, la nuit est
+« non interprétable » : ni ODI, ni IAH, ni classe** (valeurs `null`), car une nuit trouée ou fragmentée donnerait un
+ODI de 0 sans rien avoir mesuré. Seuil repris de la règle d'exclusion des passages ODI. Un EDF à plusieurs voies est
+lu une fois, pour la seule voie SpO2. Sur MESA, cette échelle classe la sévérité mieux que l'ODI brut (κ +0,056 [0,034 ; 0,077]) ; à
+Athènes, aucun gain n'est démontré sans recalage local
+([résultats](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)).
+À recaler sur les nuits notées du centre avant tout usage.
+
+### Recaler l'échelle sur les nuits notées du centre
+
+À Athènes, réapprendre l'échelle sur 50 nuits déjà notées du centre porte le κ de la classe de sévérité de 0,386 à
+0,599 (écart +0,214 [0,079 ; 0,323]) ; le gain est déjà là à 10 nuits (+0,135 [0,025 ; 0,225])
+([résultats](RESULTATS.md#odi-recalé-par-centre-à-athènes-et-oxymètre-grand-public-sur-mesa-24-décembre-2026--50-nuits-locales-suffisent-loxymètre-grand-public-non-concluant)).
+L'outil reprend exactement la méthode de ce passage :
+
+```bash
+python scripts/recalibrate_oximeter.py nuits.csv --out prive/echelle_oxymetre.json
+python scripts/estimate_ahi_oximeter.py nuit.edf --scale prive/echelle_oxymetre.json
+```
+
+`nuits.csv` a deux colonnes, `edf` (chemin, relatif au CSV ou absolu) et `iah` (IAH noté par le centre). Il faut au
+moins 10 nuits interprétables ; en dessous de 50, le fichier d'échelle le signale. Les nuits non interprétables sont
+écartées et comptées. Le fichier écrit ne garde que les deux coefficients, le nombre de nuits et l'étendue des valeurs,
+sans chemin ni valeur par nuit. L'application utilise `prive/echelle_oxymetre.json` s'il existe, sinon l'échelle de
+SHHS-1, et le rapport dit laquelle.
