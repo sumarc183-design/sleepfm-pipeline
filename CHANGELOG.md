@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Gelé (28 décembre 2026)
+
+- Plan des stades sans EEG à Athènes (polygraphie : ECG, sangles et débit ; ECG seul), avant toute lecture d'un stade : durée de sommeil estimée par OSF adapté sur 100 nuits du centre, face au temps d'enregistrement d'une polygraphie, marge de 15 min. Représentations à voies réduites calculées pour les 284 nuits, aucune refusée ; script de calcul, script d'évaluation (précontrôle puis passage unique) et tests.
+
 ### Modifié (28 décembre 2026)
 
 - Formulations : la montre actimètre « n'apporte aucun gain démontré » à l'oxymètre sur MESA, et non « n'ajoute rien », dans le README (français et anglais), les fiches du modèle, la note de valeur commerciale, la note J90 et son résumé anglais ; installation présentée comme interne à Windows.
