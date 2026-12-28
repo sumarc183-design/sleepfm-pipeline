@@ -58,13 +58,86 @@ def test_resume_refuses_other_weights_and_keeps_refusals(tmp_path):
 
 
 def test_a_night_is_skipped_only_if_its_files_are_unchanged(tmp_path):
-    edf, cache = tmp_path / "n.edf", tmp_path / "n.npz"
+    source, edf, cache = tmp_path / "s.edf", tmp_path / "n.edf", tmp_path / "n.npz"
+    source.write_bytes(b"source")
     edf.write_bytes(b"signal")
     cache.write_bytes(b"embeddings")
-    files = {"edf_sha256": edf, "cache_sha256": cache}
+    files = dict(zip(ph.FILE_KEYS, (source, edf, cache), strict=True))
     entry = {key: ph.file_sha256(f) for key, f in files.items()}
-    assert ph.unchanged(entry, files) and ph.unchanged({}, files)
+    assert ph.unchanged(entry, files)
+    assert not ph.unchanged({}, files)  # sans empreinte : rien n'est prouvé
+    assert not ph.unchanged({k: v for k, v in entry.items() if k != "source_sha256"}, files)
+    source.write_bytes(b"source remplacee sous le meme nom")
+    assert not ph.unchanged(entry, files)
+    source.write_bytes(b"source")
     cache.write_bytes(b"autres embeddings")
     assert not ph.unchanged(entry, files)
     cache.unlink()
-    assert not ph.unchanged({}, files)
+    assert not ph.unchanged(entry, files)
+
+
+def test_old_caches_without_hashes_stop_the_resume_unless_rebuild_is_asked():
+    nights = {"SN001": {key: "x" for key in ph.FILE_KEYS}, "SN002": {"edf_sha256": "x", "cache_sha256": "y"}}
+    assert ph.unverified(nights, ["SN001", "SN002", "SN003"], ph.FILE_KEYS) == ["SN002"]
+    with pytest.raises(SystemExit, match="1 nuits sans empreinte"):
+        ph.check_unverified(nights, ["SN001", "SN002"], ph.FILE_KEYS, rebuild=False)
+    ph.check_unverified(nights, ["SN001", "SN002"], ph.FILE_KEYS, rebuild=True)
+    ph.check_unverified(nights, ["SN001"], ph.FILE_KEYS, rebuild=False)
+
+
+def run_main(monkeypatch, tmp_path, fail=()):
+    """`main` sur deux nuits fictives, OSF remplacé par un calcul trivial ; rend nuits.json."""
+    import scripts.embed_osf_physionet2018 as embed
+    import src.models.osf_vit1d as osf
+
+    class Model:
+        def eval(self):
+            return self
+
+    def signals(path):
+        if path.stem in fail:
+            raise ValueError("voie absente")
+        return {name: np.full(60 * RATE, 1.0, np.float32) for name in ph.HMC.values()}
+
+    monkeypatch.setattr(osf, "load_osf_backbone", lambda path: Model())
+    monkeypatch.setattr(embed, "embed_night", lambda model, epochs, batch, device: (np.ones((len(epochs), 4)), []))
+    monkeypatch.setattr(ph, "hmc_signals", signals)
+    monkeypatch.setattr(ph, "write_neutral_edf", lambda path, data, rate: path.write_bytes(b"neutre"))
+    checkpoint = tmp_path / "osf.pth"
+    checkpoint.write_bytes(b"poids")
+    folder = tmp_path / "rec"
+    folder.mkdir(exist_ok=True)
+    for subject in ("SN001", "SN002"):
+        if not (folder / f"{subject}.edf").exists():
+            (folder / f"{subject}.edf").write_bytes(subject.encode())
+    argv = [
+        "prepare_hmc",
+        "--source",
+        str(folder),
+        "--tools",
+        str(tmp_path / "outils"),
+        "--embeddings",
+        str(tmp_path / "emb"),
+        "--osf-checkpoint",
+        str(checkpoint),
+    ]
+    monkeypatch.setattr("sys.argv", argv)
+    try:
+        ph.main()
+    except SystemExit:
+        pass
+    return json.loads((tmp_path / "outils" / "nuits.json").read_text(encoding="utf-8"))
+
+
+def test_a_failure_after_a_success_removes_the_old_success_and_a_same_resume_changes_nothing(tmp_path, monkeypatch):
+    first = run_main(monkeypatch, tmp_path)
+    assert set(first["nuits"]) == {"SN001", "SN002"} and not first["refus"]
+    assert set(first["nuits"]["SN001"]) >= set(ph.FILE_KEYS)
+    cache = tmp_path / "emb" / "SN001.npz"
+    stamp = cache.stat().st_mtime_ns
+    assert run_main(monkeypatch, tmp_path) == first  # reprise identique : rien n'est refait
+    assert cache.stat().st_mtime_ns == stamp
+    (tmp_path / "rec" / "SN002.edf").write_bytes(b"source remplacee")  # la nuit est refaite, et échoue
+    last = run_main(monkeypatch, tmp_path, fail=("SN002",))
+    assert "SN002" in last["refus"] and "SN002" not in last["nuits"]
+    assert last["nuits"]["SN001"] == first["nuits"]["SN001"]

@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé (28 décembre 2026)
+
+- Préparation de La Haye et de DCSM : une reprise ne garde une nuit que si les empreintes de la source, de l'EDF et du cache sont toutes identiques ; les nuits du manifeste sans empreinte sont refusées (« Reprise refusée »), sauf avec `--rebuild-unverified`, qui les recalcule.
+
 ### Ajouté (28 décembre 2026)
 
 - Oxymètre seul : IAH estimé sur un EDF (`scripts/estimate_ahi_oximeter.py`), avec les heures évaluables (SpO2 et référence présentes sur au moins 10 s) ; moins de 4 h évaluables : nuit « non interprétable », sans ODI ni classe. Une seule voie SpO2 lue, une fois ; JSON strict ; sortie en UTF-8 dans une console Windows.

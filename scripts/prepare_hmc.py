@@ -67,6 +67,9 @@ def hmc_signals(path: Path) -> dict[str, np.ndarray]:
     return {name: x[:length] for name, x in signals.items()}
 
 
+FILE_KEYS = ("source_sha256", "edf_sha256", "cache_sha256")
+
+
 def osf_epochs(signals: dict[str, np.ndarray]) -> np.ndarray:
     """(fenêtres, 13, 7680) dans l'ordre `ALL_CHANNELS` ; voies absentes à zéro."""
     n = next(iter(signals.values())).size // SOURCE_EPOCH_SAMPLES
@@ -89,8 +92,27 @@ def resume(path: Path, cohort: str, checkpoint_sha: str) -> tuple[dict, dict]:
 
 
 def unchanged(entry: dict, files: dict[str, Path]) -> bool:
-    """Nuit déjà faite sautée seulement si ses fichiers sont ceux enregistrés (sans empreinte : anciens runs)."""
-    return all(path.exists() and entry.get(key) in (None, file_sha256(path)) for key, path in files.items())
+    """Nuit déjà faite sautée seulement si chaque fichier (source, EDF neutre, cache) a l'empreinte enregistrée.
+
+    Une entrée sans empreinte ne prouve rien : elle n'est jamais tenue pour inchangée (voir `unverified`).
+    """
+    return all(path.exists() and entry.get(key) == file_sha256(path) for key, path in files.items())
+
+
+def unverified(nights: dict, subjects: list[str], keys) -> list[str]:
+    """Nuits enregistrées sans toutes leurs empreintes (anciens runs) : caches « non vérifiés »."""
+    return [s for s in subjects if s in nights and any(key not in nights[s] for key in keys)]
+
+
+def check_unverified(nights: dict, subjects: list[str], keys, rebuild: bool) -> None:
+    """Refuse la reprise sur des caches non vérifiés, sauf reconstruction demandée explicitement."""
+    missing = unverified(nights, subjects, keys)
+    if missing and not rebuild:
+        raise SystemExit(
+            f"Reprise refusée : {len(missing)} nuits sans empreinte de la source, de l'EDF neutre ou du cache "
+            "(caches non vérifiés). Les comparer à un manifeste de référence, ou les reconstruire avec "
+            "--rebuild-unverified si c'est autorisé : une empreinte calculée aujourd'hui ne décrit que l'état actuel."
+        )
 
 
 def main() -> None:
@@ -101,6 +123,9 @@ def main() -> None:
     parser.add_argument("--osf-checkpoint", type=Path, default=ROOT / "third_party/osf/osf_backbone.pth")
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--limit", type=int, help="Essai sur les premières nuits")
+    parser.add_argument(
+        "--rebuild-unverified", action="store_true", help="Reconstruire les nuits enregistrées sans empreintes"
+    )
     args = parser.parse_args()
 
     from scripts.embed_osf_physionet2018 import embed_night
@@ -115,18 +140,21 @@ def main() -> None:
     checkpoint_sha = file_sha256(args.osf_checkpoint)
     path = args.tools / "nuits.json"
     nights, refused = resume(path, "hmc", checkpoint_sha)
+    check_unverified(nights, subjects, FILE_KEYS, args.rebuild_unverified)
     for k, subject in enumerate(subjects, 1):
         edf, cache = args.tools / "edf" / f"{subject}.edf", args.embeddings / f"{subject}.npz"
-        files = {"edf_sha256": edf, "cache_sha256": cache}
+        files = dict(zip(FILE_KEYS, (args.source / f"{subject}.edf", edf, cache), strict=True))
         if subject in nights and unchanged(nights[subject], files):
             continue
         began = time.perf_counter()
         try:
-            signals = hmc_signals(args.source / f"{subject}.edf")
+            signals = hmc_signals(files["source_sha256"])
             write_neutral_edf(edf, {name: signals[name] for name in TOOL_CHANNELS}, SOURCE_SAMPLE_RATE)
             X, flat = embed_night(model, osf_epochs(signals), args.batch_size, "cpu")
         except (OSError, ValueError, KeyError) as error:
             refused[subject] = f"{type(error).__name__} : {error}"
+            nights.pop(subject, None)  # succès et refus exclusifs : une ancienne réussite ne reste pas comptée
+            write_json_atomic(path, {"cohorte": "hmc", "osf_sha256": checkpoint_sha, "nuits": nights, "refus": refused})
             continue
         epochs = np.arange(len(X))
         partial = cache.with_suffix(".part.npz")
