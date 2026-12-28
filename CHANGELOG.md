@@ -5,12 +5,18 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (28 décembre 2026)
+
+- Application : le pied de page affiche « Initialisation » pendant le chargement de torch, puis « Prêt » (4,2 s mesurées) ou l'échec du chargement ; un calcul demandé avant la fin l'indique.
+
 ### Corrigé (28 décembre 2026)
 
+- Installateur Windows : les modules de l'oxymètre manquaient à la liste des fichiers embarqués ; ajoutés, avec un test qui vérifie que chaque module embarqué embarque ses imports. Construction, installation silencieuse, recalage, estimation, démo et désinstallation vérifiés le 27 décembre.
 - Préparation de La Haye et de DCSM : une reprise ne garde une nuit que si les empreintes de la source, de l'EDF et du cache sont toutes identiques ; les nuits du manifeste sans empreinte sont refusées (« Reprise refusée »), sauf avec `--rebuild-unverified`, qui les recalcule.
 
 ### Ajouté (28 décembre 2026)
 
+- Application : si l'EDF a une voie SpO2, le rapport PDF ajoute l'IAH estimé par l'oxymètre seul (ODI, classe, heures évaluables, échelle utilisée) et la session écrit `oxymetrie.json` ; l'échelle du centre (`prive/echelle_oxymetre.json`) est utilisée si elle existe.
 - Oxymètre seul : IAH estimé sur un EDF (`scripts/estimate_ahi_oximeter.py`), avec les heures évaluables (SpO2 et référence présentes sur au moins 10 s) ; moins de 4 h évaluables : nuit « non interprétable », sans ODI ni classe. Une seule voie SpO2 lue, une fois ; JSON strict ; sortie en UTF-8 dans une console Windows.
 - Oxymètre seul : recalage de l'échelle de l'ODI sur les nuits notées d'un centre (`scripts/recalibrate_oximeter.py`, au moins 10 nuits, 50 recommandées), méthode du passage du 24 décembre à l'identique ; `estimate_ahi_oximeter.py --scale` applique l'échelle du centre. Le fichier d'échelle ne garde ni chemin ni valeur par nuit.
 

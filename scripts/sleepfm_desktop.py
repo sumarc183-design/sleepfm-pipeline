@@ -30,7 +30,11 @@ def job(operation, *args):
 
 
 def warm_up():
-    """Charge torch, scipy et le modèle d'interface pendant que la fenêtre s'affiche : le premier clic n'attend plus."""
+    """Charge torch, scipy et le modèle d'interface pendant que la fenêtre s'affiche.
+
+    Un calcul demandé avant la fin attend derrière ce chargement (environ 3 s mesurées le 24 décembre) : le pied de page
+    affiche « Initialisation » d'ici là, et une erreur de chargement y reste visible.
+    """
     from src import centre_session  # noqa: F401
 
 
@@ -79,7 +83,7 @@ class Desktop:
         root.configure(bg=BG)
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.pool = ThreadPoolExecutor(max_workers=1)
-        self.pool.submit(warm_up)
+        self.warming = self.pool.submit(warm_up)
         self.busy = False
         self.dirty = False
         self.source = self.config = self.review = self.folder = None
@@ -93,8 +97,9 @@ class Desktop:
         label(footer, "Prototype 1.2    /    Aucune utilisation pour le diagnostic ou les soins.", 9, GRAY).pack(
             side="left"
         )
-        self.status = label(footer, "Prêt", 9, GREEN, True)
+        self.status = label(footer, "Initialisation", 9, GRAY, True)
         self.status.pack(side="right")
+        self.root.after(200, self.warmed)
         self.progress = ttk.Progressbar(footer, mode="indeterminate", length=86)
         wrap = tk.Frame(root, bg=BG)
         wrap.pack(fill="both", expand=True, padx=22, pady=(20, 0))
@@ -222,13 +227,23 @@ class Desktop:
         self.origin.config(text="EDF local" if path else "Démo synthétique")
         self.work("check", "Contrôle des voies", self.checked, path, config)
 
+    def warmed(self):
+        if not self.warming.done():
+            self.root.after(200, self.warmed)
+        elif self.busy:
+            return
+        elif self.warming.exception() is not None:
+            self.status.config(text="Initialisation impossible : modèles ou dépendances", fg=AMBER)
+        else:
+            self.status.config(text="Prêt", fg=GREEN)
+
     def work(self, operation, title, done, *args):
         self.busy = True
         for b in self.buttons:
             b.config(state="disabled")
         self.screen("TRAITEMENT LOCAL", title + "…")
         label(self.panel, "Vous pouvez laisser cette fenêtre ouverte pendant le calcul.", 10, GRAY).pack(fill="x")
-        self.status.config(text="En cours")
+        self.status.config(text="En cours" if self.warming.done() else "Initialisation, puis calcul", fg=GREEN)
         self.progress.pack(side="right", padx=10)
         self.progress.start()
         future = self.pool.submit(job, operation, *args)

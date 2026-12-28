@@ -97,10 +97,10 @@ Objectif fixé le 17 décembre 2026 : mesurer, sur des données indépendantes, 
 Décidé le 24 décembre 2026 : tout finir avant J90 (30 janvier 2027), mise en production comprise.
 
 - [ ] Note J90 finale avec les résultats du 23 et du 24 décembre
-- [ ] Estimation de l'apnée par l'ODI appris dans l'application
+- [x] Estimation de l'apnée par l'ODI appris dans l'application : section du rapport PDF et `oxymetrie.json` si l'EDF a une voie SpO2 ; recalage sur les nuits notées du centre (`scripts/recalibrate_oximeter.py`, méthode du passage du 24 décembre), l'échelle utilisée est écrite dans le rapport ([guide](PREDICTION_EDF.md#recaler-léchelle-sur-les-nuits-notées-du-centre))
 - [ ] Application : installateur Windows vérifié de bout en bout
 - [ ] Code : fonctions communes dans `src/`, paquet installable, sans `sys.path.insert` (scripts des passages figés inchangés)
 - [x] Tests : le bout-en-bout réel (481 s) est déjà marqué `slow`, lancé à part en CI ; passe locale rapide avec `-m "not slow"` ([guide](GUIDE.md))
-- [x] Application : premier clic sans attente (import en arrière-plan à l'ouverture, 10,3 s → 0,1 s mesuré le 24 décembre)
+- [x] Application : torch chargé en arrière-plan à l'ouverture (premier clic 8 s après l'ouverture : 10,3 s → 0,1 s, mesuré le 24 décembre) ; un clic plus tôt attend la fin du chargement, affichée « Initialisation » dans le pied de page
 - [ ] Version 2.0.0 avec son manifeste
 

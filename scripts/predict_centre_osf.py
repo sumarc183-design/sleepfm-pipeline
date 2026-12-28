@@ -163,8 +163,8 @@ def run(edf, mapping, accept_warnings, probe=None, digest=None, local_weights=No
     return stages, tail, warnings, source_hash, probe_hash
 
 
-def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=False, mapping=None):
-    fig = render(stages, tail, demo, local)
+def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=False, mapping=None, oximetry=None):
+    fig = render(stages, tail, demo, local, oximetry)
     out.mkdir(parents=True, exist_ok=False)
     fig.savefig(out / "rapport.pdf", metadata={"CreationDate": None})
     rows = ["debut_s,fin_s,stade,synthetique"] + [
@@ -185,6 +185,10 @@ def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=
         excluded_seconds=tail,
         epochs=len(stages),
     )
+    if oximetry is not None:
+        nights = oximetry.get("centre_nights")
+        meta["oximetry_scale"] = f"centre, {nights} nuits" if nights else "SHHS-1"
+        (out / "oxymetrie.json").write_bytes((json.dumps(oximetry, ensure_ascii=False, indent=2) + "\n").encode())
     (out / "provenance.json").write_bytes((json.dumps(meta, indent=2) + "\n").encode())
 
 

@@ -7,7 +7,28 @@ from matplotlib.ticker import MaxNLocator
 STAGES = ("Éveil", "N1", "N2", "N3", "REM")
 
 
-def render(stages, tail, demo, local=False):
+def oximetry_lines(result):
+    """Deux lignes du rapport pour l'estimation par l'oxymètre seul, ou rien sans voie SpO2."""
+    if result is None:
+        return None
+    if "error" in result:
+        return ("Voie SpO2 trouvée mais inutilisable : " + result["error"], "")
+    scale = (
+        f"Échelle recalée sur {result['centre_nights']} nuits notées du centre"
+        if result["centre_nights"]
+        else "Échelle de SHHS-1, non recalée sur le centre"
+    )
+    coverage = f"{result['evaluable_hours']:.1f} h évaluables sur {result['valid_hours']:.1f} h"
+    if not result["interpretable"]:
+        return (f"Nuit non interprétable par l'oxymètre : {coverage}, moins de 4 h.", scale + ".")
+    return (
+        f"ODI {result['odi']:.1f} /h    •    IAH estimé {result['estimated_ahi']:.1f} /h, classe {result['severity']}"
+        f"    •    {coverage}",
+        scale + ". À confirmer par un examen noté.",
+    )
+
+
+def render(stages, tail, demo, local=False, oximetry=None):
     ink = "#132d46"
     teal = "#00766a"
     muted = "#49667c"
@@ -61,18 +82,40 @@ def render(stages, tail, demo, local=False):
         bar.barh([0], [count / len(stages)], height=1, color=teal)
         bar.set(xlim=(0, 1), ylim=(-0.5, 0.5), xticks=[], yticks=[])
         bar.spines[:].set_visible(False)
-    label(0.085, 0.185, "Limites de lecture", 12, ink, True)
+    lines = oximetry_lines(oximetry)
+    shift = 0.0
+    if lines:
+        shift = 0.06
+        label(0.085, 0.203, "Oxymétrie seule (SpO2)", 12, ink, True)
+        label(0.085, 0.181, lines[0], 9, ink)
+        label(0.085, 0.162, lines[1], 9, muted)
+    label(0.085, 0.185 - shift, "Limites de lecture", 12, ink, True)
     training = "au centre" if local else "sur PhysioNet 2018"
-    label(0.085, 0.153, f"OSF figé et classifieur linéaire entraîné {training}. Huit voies utilisées.", 9, muted)
-    label(0.085, 0.13, "Quatre voies à zéro (jambes, ronflement, second EOG). Grille fixe depuis le début.", 9, muted)
+    label(
+        0.085, 0.153 - shift, f"OSF figé et classifieur linéaire entraîné {training}. Huit voies utilisées.", 9, muted
+    )
     label(
         0.085,
-        0.107,
+        0.13 - shift,
+        "Quatre voies à zéro (jambes, ronflement, second EOG). Grille fixe depuis le début.",
+        9,
+        muted,
+    )
+    label(
+        0.085,
+        0.107 - shift,
         "Performances descriptives du lot local uniquement. Aucune validation clinique."
         if local
         else "Exactitude non mesurée : ni sur des nuits indépendantes, ni sur cet appareil.",
         9,
         muted,
     )
-    label(0.085, 0.06, "Recherche uniquement. Aucune utilisation pour le diagnostic ou les soins.", 10, "#ab480e", True)
+    label(
+        0.085,
+        0.06 - shift * 0.6,
+        "Recherche uniquement. Aucune utilisation pour le diagnostic ou les soins.",
+        10,
+        "#ab480e",
+        True,
+    )
     return fig

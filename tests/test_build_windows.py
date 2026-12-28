@@ -1,8 +1,30 @@
+import ast
 from pathlib import Path
 
 import pytest
 
 from scripts import build_windows as build
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def local_imports(path: Path) -> set[str]:
+    """Fichiers du dépôt importés par `path`, y compris dans les fonctions (imports différés)."""
+    found = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if not isinstance(node, ast.ImportFrom) or (node.module or "").split(".")[0] not in ("src", "scripts"):
+            continue
+        base = node.module.replace(".", "/")
+        for alias in node.names:
+            candidate = f"{base}/{alias.name}.py"
+            found.add(candidate if (ROOT / candidate).is_file() else f"{base}.py")
+    return found
+
+
+def test_every_shipped_module_ships_its_imports():
+    shipped = {f for f in build.FILES if f.endswith(".py")}
+    missing = {f"{f} -> {i}" for f in shipped for i in local_imports(ROOT / f) if i not in shipped}
+    assert not missing
 
 
 def test_private_allowlist():

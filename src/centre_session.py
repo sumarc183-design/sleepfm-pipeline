@@ -2,6 +2,7 @@
 
 import csv
 import json
+import math
 import tempfile
 from dataclasses import dataclass
 from datetime import datetime
@@ -12,6 +13,8 @@ from scripts import predict_centre_osf as pc
 from scripts.check_centre_edf import read_mapping
 from scripts.predict_centre_osf import REQUIRED, ROOT, STAGES, example, export, file_sha256
 from src.data.centre_edf import InvalidEDF, inspect_edf, profile
+
+OXIMETRY_SCALE = ROOT / "prive" / "echelle_oxymetre.json"  # écrite par scripts/recalibrate_oximeter.py
 
 
 class UserError(Exception):
@@ -62,6 +65,35 @@ def check(source=None, config=None):
     return Review(source, mapping, digest, qc, problems, [w.replace("_", " ") for w in qc["warnings"]])
 
 
+def oximetry(path, scale_path=OXIMETRY_SCALE):
+    """IAH estimé par l'oxymètre seul si l'EDF a une voie SpO2, avec l'échelle du centre si elle existe.
+
+    Sans voie SpO2 reconnue, rien ; une voie trouvée mais inutilisable est signalée sans arrêter l'analyse."""
+    from dataclasses import asdict
+
+    from scripts.estimate_ahi_oximeter import read_spo2
+    from src.oximeter_calibration import load_scale
+    from src.oximeter_estimate import COEFFICIENTS, estimate
+
+    coefficients, nights = COEFFICIENTS, None
+    if scale_path.is_file():
+        try:
+            scale = load_scale(scale_path)
+        except ValueError as exc:
+            raise UserError("Échelle d’oxymétrie du centre illisible : refaire le recalage.") from exc
+        coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
+    try:
+        spo2, rate = read_spo2(path, None)
+    except (SystemExit, OSError, ValueError, KeyError):
+        return None
+    try:
+        result = asdict(estimate(spo2, rate, coefficients, nights))
+    except ValueError as exc:
+        return {"error": str(exc)}
+    result["centre_nights"] = nights
+    return {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}
+
+
 def analyze(review, accept_warnings=False, local=None):
     if review.problems:
         raise UserError("Corrigez les alertes avant de lancer l’analyse.")
@@ -90,11 +122,12 @@ def analyze(review, accept_warnings=False, local=None):
             raise UserError(str(exc)) from exc
         except ValueError as exc:
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
+        oxygen = None if demo else oximetry(path)
     name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
     out = ROOT / "prive" / "sessions" / name
     if not out.resolve().is_relative_to((ROOT / "prive").resolve()):
         raise UserError("Dossier de sortie incompatible.")
-    export(out, stages, tail, demo, probe_hash, review.digest, warnings, local is not None, review.mapping)
+    export(out, stages, tail, demo, probe_hash, review.digest, warnings, local is not None, review.mapping, oxygen)
     (out / "controle.json").write_bytes((json.dumps(review.qc, indent=2) + "\n").encode())
     return out, [STAGES[i] for i in stages]
 
