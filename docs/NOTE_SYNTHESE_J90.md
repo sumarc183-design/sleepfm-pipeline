@@ -4,7 +4,8 @@
 prévu pour J90 (stadification SHHS-1) s'est terminé le 7 décembre 2026. **Version de la note :
 9 décembre 2026**, publiée dans la version 1.0.0 du 10 décembre 2026 (squelette du 25 novembre). Les chiffres sont ceux publiés
 dans [RESULTATS.md](RESULTATS.md). Un échec y figure comme les succès. L'étude de faisabilité objet
-connecté n'entre pas dans cette note : elle ira dans une version 1.1 (section 7). Résumé d'une page en
+connecté n'entre pas dans cette note : elle ira dans une version 1.1 (section 7). **Ajout du 24 décembre 2026** :
+comparaison aux outils existants et capteur porté (section 8). Résumé d'une page en
 anglais : [SUMMARY_J90.en.md](SUMMARY_J90.en.md).
 
 ## 1. Question
@@ -202,3 +203,26 @@ restant prioritaire ; la règle initiale « aucun calcul avant J90 » est levée
   DREAMT (100 patients) ; description seulement.
 - **Phase B** : aucune base publique n'associe la SpO2 d'une montre grand public à une polysomnographie
   de la même nuit. Elle attend un partenaire ou des données demandées à des auteurs.
+
+## 8. Face aux outils existants et avec un capteur porté (23 et 24 décembre 2026)
+
+Ajout du 24 décembre 2026, après la version 1.2.0. Chaque test a son plan gelé avant le calcul et un seul passage ;
+chiffres et intervalles dans [RESULTATS.md](RESULTATS.md).
+
+- **Stadification, deux centres jamais lus** (Athènes, PSG-Audio, 100 nuits de test ; La Haye, HMC, 151 nuits) : OSF
+  adapté avec 100 nuits du centre bat U-Sleep, SLEEPYLAND et YASA tels quels (κ 0,515 contre 0,328 au mieux à
+  Athènes ; 0,726 contre 0,688 à La Haye). Mais SLEEPYLAND réappris sur les mêmes nuits fait mieux qu'OSF (−0,036 et
+  −0,051). Conséquence fixée d'avance : **la valeur est dans l'adaptation locale, pas dans OSF.**
+- **Poignet sans oxymétrie** (DREAMT, 80 nuits) : le pouls optique lu par PaPaGei fait moins bien que l'accéléromètre
+  (AUC 0,547 contre 0,766). Le poignet sans oxymétrie s'arrête là.
+- **Montre actimètre et oxymètre de doigt** (MESA, 447 nuits, même nuit que la polysomnographie) : aucun gain démontré
+  de la montre sur l'oxymètre (écart de κ des classes de sévérité +0,007 [−0,009 ; 0,024]) ; elle compte l'éveil calme comme du
+  sommeil.
+- **ODI appris** : une échelle apprise une fois sur 399 nuits SHHS-1 classe la sévérité mieux que l'ODI brut des
+  oxymètres sur 499 nuits MESA (κ 0,842 contre 0,787, +0,056 [0,034 ; 0,077]). Appliquée telle quelle à Athènes
+  (212 nuits), aucun gain démontré (+0,024 [−0,011 ; 0,059]) ; Dublin (25 nuits) va dans le même sens, sans conclure.
+
+**Conclusion pour J90.** Le seul avantage net mesuré face à l'existant est le recalage local : pour la stadification
+(sonde réapprise par centre) comme pour l'apnée (échelle de l'ODI apprise sur des nuits notées). Le modèle de
+fondation seul n'en apporte pas. Pour l'apnée sur objet porté, l'oxymètre seul avec une échelle apprise est la voie
+retenue ; la validation sur un vrai capteur grand public (phase B) attend toujours des enregistrements.

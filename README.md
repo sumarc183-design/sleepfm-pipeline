@@ -24,7 +24,7 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
 - **Capteur porté : l'oxymètre seul, avec une échelle apprise, est l'avantage mesuré.** L'ODI appris une fois sur
   SHHS-1 classe la sévérité mieux que l'ODI brut d'un oxymètre sur MESA, une autre cohorte (κ 0,842 contre 0,787,
   +0,056 [0,034 ; 0,077]), mais pas de gain démontré à Athènes sans recalage local. Une vraie montre actimètre
-  n'ajoute rien à l'oxymètre (MESA), et le pouls optique d'un bracelet fait moins bien que son accéléromètre (DREAMT).
+  n'apporte aucun gain démontré à l'oxymètre sur MESA, et le pouls optique d'un bracelet fait moins bien que son accéléromètre (DREAMT).
 - **Méthode :** plan écrit avant chaque confirmation, un seul passage, échecs publiés comme les succès.
 
 **[Lire les résultats](docs/NOTE_SYNTHESE_J90.md)** · **[Démarrer](#démarrage-rapide)** ·
@@ -36,7 +36,7 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
 > re-learned on the same nights does better than OSF: the value lies in local adaptation, not in OSF.
 > With a worn sensor, an ODI scale learned once on SHHS-1 classifies apnea severity better than the raw oximeter ODI
 > on MESA (κ +0.056 [0.034; 0.077]), with no gain shown in Athens without local recalibration; a real wrist
-> actigraph adds nothing to the oximeter.
+> actigraph shows no gain over the oximeter on MESA.
 > For sleep apnea (AHI ≥ 15), rules learned at one site fail at another; recalibrated at the site they pass, and the
 > embeddings show no gain over oximetry alone. Not a clinical validation.
 > Documentation is in French: see the [English summary](docs/SUMMARY_J90.en.md) and the [partner sheet](docs/PARTNERS.md).
@@ -130,7 +130,7 @@ Détail : [ROADMAP](docs/ROADMAP.md).
 
 ## Application Windows
 
-[Installation autonome](docs/INSTALLATION_WINDOWS.md), ou `SleepFM.cmd` depuis le dépôt, puis **Essayer la démo**.
+[Installation interne Windows](docs/INSTALLATION_WINDOWS.md), ou `SleepFM.cmd` depuis le dépôt, puis **Essayer la démo**.
 [Guide de l’interface et de la relecture](docs/INTERFACE.md) · [adaptation locale sur EDF annotés](docs/ADAPTATION_LOCALE.md).
 
 **Exports d’un centre** : [import EDF et contrôle qualité local](docs/IMPORT_EDF.md), sur un fichier ou un lot, et

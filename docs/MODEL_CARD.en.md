@@ -95,7 +95,7 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
   not from OSF ([result](RESULTATS.md#athènes-psg-audio-23-décembre-2026--au-dessus-des-outils-tels-quels-pas-des-outils-réappris), in French).
 - **Worn sensor** (23 and 24 December 2026): for apnea, the oximeter alone with an ODI scale learned on SHHS-1
   classifies severity better than the raw ODI on MESA (κ +0.056 [0.034; 0.077]), with no gain shown in Athens
-  without local recalibration; a wrist actigraph adds nothing to the oximeter, and a wristband's optical pulse does
+  without local recalibration; a wrist actigraph shows no gain over the oximeter on MESA, and a wristband's optical pulse does
   worse than its accelerometer ([results](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa), in French).
 - **Variability**: with 20 to 100 test subjects, figures can move by a few hundredths depending on the
   draw, hence the bootstrap confidence intervals.

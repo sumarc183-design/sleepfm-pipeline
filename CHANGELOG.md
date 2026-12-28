@@ -7,6 +7,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Modifié (28 décembre 2026)
 
+- Formulations : la montre actimètre « n'apporte aucun gain démontré » à l'oxymètre sur MESA, et non « n'ajoute rien », dans le README (français et anglais), les fiches du modèle, la note de valeur commerciale, la note J90 et son résumé anglais ; installation présentée comme interne à Windows.
 - Application : le pied de page affiche « Initialisation » pendant le chargement de torch, puis « Prêt » (4,2 s mesurées) ou l'échec du chargement ; un calcul demandé avant la fin l'indique.
 
 ### Corrigé (28 décembre 2026)

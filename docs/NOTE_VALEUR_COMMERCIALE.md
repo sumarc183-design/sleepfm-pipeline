@@ -13,7 +13,7 @@ des fabricants. Aucun chiffre n'a été arrangé ; les résultats défavorables 
   une sensibilité de 66 % pour une spécificité de 98,5 % (Apple) et de 83 % pour 88 % (Samsung). Sur un vrai bracelet
   (DREAMT), notre meilleur score à l'accéléromètre est une AUC de 0,76 ; le pouls optique, lu par PaPaGei, fait moins
   bien (AUC 0,55). Sans oxymétrie, le poignet s'arrête là. Avec un oxymètre de doigt (MESA, 447 nuits), la montre
-  actimètre portée la même nuit n'ajoute rien de démontré.
+  actimètre portée la même nuit n'apporte aucun gain démontré.
 - **Premier avantage mesuré : l'échelle apprise de l'ODI.** Apprise une fois sur SHHS-1, elle classe la sévérité de
   l'apnée mieux que l'ODI brut des oxymètres sur MESA, une autre cohorte (κ 0,84 contre 0,79, +0,056 [0,034 ; 0,077],
   sensibilité 79 % contre 69 %), mesure principale d'un plan gelé. Elle ne se transporte pas telle quelle à un hôpital
@@ -73,7 +73,7 @@ par nuit sur ce PC), lu sur le pouls optique du même bracelet, fait moins bien 
 [plan gelé du 23 décembre](plans/Plan%20pouls%20optique%20PaPaGei%20DREAMT%2023-12.md). Pour les stades de sommeil
 non plus (κ 0,09 contre 0,30 pour l'accéléromètre). Essai exploratoire, 80 nuits déjà lues.
 
-**La montre n'ajoute rien à l'oxymètre.** Sur MESA, une montre actimètre et un oxymètre de doigt portés la même nuit
+**Aucun gain démontré de la montre sur MESA.** Sur MESA, une montre actimètre et un oxymètre de doigt portés la même nuit
 que la polysomnographie : avec la montre, l'accord des classes de sévérité ne change pas (écart de κ +0,007
 [−0,009 ; 0,024], mesure principale du [plan gelé du 24 décembre](plans/Plan%20montre%20et%20oxym%C3%A8tre%20MESA%2024-12.md)).
 La montre compte l'éveil calme comme du sommeil (450 min contre 361).

@@ -102,7 +102,7 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   locale, pas d'OSF ([résultat](RESULTATS.md#athènes-psg-audio-23-décembre-2026--au-dessus-des-outils-tels-quels-pas-des-outils-réappris)).
 - **Capteur porté** (23 et 24 décembre 2026) : pour l'apnée, l'oxymètre seul avec une échelle d'ODI apprise sur
   SHHS-1 classe la sévérité mieux que l'ODI brut sur MESA (κ +0,056 [0,034 ; 0,077]), sans gain démontré à Athènes
-  sans recalage local ; une montre actimètre n'ajoute rien à l'oxymètre, et le pouls optique d'un bracelet fait
+  sans recalage local ; une montre actimètre n'apporte aucun gain démontré à l'oxymètre sur MESA, et le pouls optique d'un bracelet fait
   moins bien que son accéléromètre ([résultats](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)).
 - **Variabilité** : avec 20 à 100 sujets de test, les chiffres peuvent varier
   de quelques centièmes selon le tirage des sujets ; d'où les intervalles de

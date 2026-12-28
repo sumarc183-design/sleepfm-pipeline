@@ -3,7 +3,7 @@
 English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). **J90
 results completed ahead of schedule**: the J90 deadline remains 30 January 2027, and the last planned
 J90 computation finished on 7 December 2026. Version of this summary: 9 December 2026, published in
-release 1.0.0 of 10 December 2026; last section updated on 11 December 2026. Detailed figures: [RESULTATS.md](RESULTATS.md).
+release 1.0.0 of 10 December 2026; last section updated on 11 December 2026; section on existing tools and worn sensors added on 24 December 2026. Detailed figures: [RESULTATS.md](RESULTATS.md).
 
 ## Question
 
@@ -71,3 +71,22 @@ per night. A wrist accelerometer alone (DREAMT,
 80 nights, no SpO2) gives a weak, descriptive signal (62 %, 59 %, AUC 0.76). No
 public dataset pairs consumer-watch SpO2 with same-night polysomnography: real-device validation needs
 a partner.
+
+## Against existing tools and with a worn sensor (23 and 24 December 2026)
+
+Added on 24 December 2026, after release 1.2.0; each test has a plan frozen before computing and a single pass.
+
+- **Sleep staging, two unseen sites** (Athens, PSG-Audio, 100 test nights; The Hague, HMC, 151 nights): OSF adapted
+  with 100 local nights beats U-Sleep, SLEEPYLAND and YASA used as they are (κ 0.515 against 0.328 at best in Athens;
+  0.726 against 0.688 in The Hague), but SLEEPYLAND re-learned on the same nights beats OSF (−0.036 and −0.051): the
+  value lies in local adaptation, not in OSF.
+- **Wrist without oximetry** (DREAMT, 80 nights): the optical pulse read by PaPaGei does worse than the accelerometer
+  (AUC 0.547 against 0.766).
+- **Wrist actigraph and finger oximeter** (MESA, 447 nights): no gain shown from the watch over the oximeter (κ gap of the
+  severity classes +0.007 [−0.009; 0.024]).
+- **Learned ODI**: a scale learned once on 399 SHHS-1 nights classifies severity better than the raw oximeter ODI on
+  499 MESA nights (κ 0.842 against 0.787, +0.056 [0.034; 0.077]); applied as it is in Athens (212 nights), no gain is
+  shown (+0.024 [−0.011; 0.059]).
+
+The only net advantage measured against existing solutions is local recalibration, for staging and for the oximeter
+ODI; real consumer-sensor validation (phase B) still awaits recordings.
