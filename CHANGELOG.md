@@ -15,6 +15,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Test `tests/test_results_json.py` : tout rapport de `results/` doit se lire en JSON strict (sans `NaN` ni infini), sauf les trois anciens rapports déjà dotés d'une copie stricte.
 - `docs/CONFIDENTIALITE.md` : données écrites sur le poste et leur contenu (ni nom ni chemin d'EDF), accès par le profil Windows, conservation et effacement (la désinstallation garde `app\prive\`), responsabilités du centre et de l'éditeur, contenu fermé du paquet distribué. Constat de l'audit du 28 décembre.
 
+### Modifié (29 décembre 2026)
+
+- Index des plans (`docs/plans/README.md`) à jour au 29 décembre : états des plans passés depuis le 23 (outils existants, relecture des hypopnées), sections « Oxymètre seul » et « Stades sans EEG », plans du 23 au 28 décembre ajoutés.
+
 ### Corrigé (29 décembre 2026)
 
 - Test MESA des stades sans EEG : le contrôle du manifeste local des représentations est sauté quand elles sont absentes (CI), au lieu d'échouer.

@@ -11,7 +11,7 @@ actuel ; la version exacte utilisée au second passage n'a pas été retrouvée.
 
 ## Liste des plans
 
-État au 23 décembre 2026. Les résultats sont dans [RESULTATS.md](../RESULTATS.md) ; chaque plan cite les siens.
+État au 29 décembre 2026. Les résultats sont dans [RESULTATS.md](../RESULTATS.md) ; chaque plan cite les siens.
 
 ### Comparaison aux outils existants
 
@@ -19,8 +19,8 @@ actuel ; la version exacte utilisée au second passage n'a pas été retrouvée.
 |---|---|
 | [répétition outils existants PhysioNet 17-12](Plan%20r%C3%A9p%C3%A9tition%20outils%20existants%20PhysioNet%2017-12.md) | Passé, exploratoire |
 | [réglage avant gel outils existants 18-12](Plan%20r%C3%A9glage%20avant%20gel%20outils%20existants%2018-12.md) | Passé : E0 gardé, réservées non ouvertes |
-| [valeur ajoutée stadification outils existants 17-12](Plan%20valeur%20ajout%C3%A9e%20stadification%20outils%20existants%2017-12.md) | **En attente de gel** (Athènes, PSG-Audio) |
-| [réplication valeur ajoutée HMC 17-12](Plan%20r%C3%A9plication%20valeur%20ajout%C3%A9e%20HMC%2017-12.md) | **En attente de gel** (La Haye, HMC) |
+| [valeur ajoutée stadification outils existants 17-12](Plan%20valeur%20ajout%C3%A9e%20stadification%20outils%20existants%2017-12.md) | Passé : au-dessus des outils tels quels, pas des outils réappris (Athènes) |
+| [réplication valeur ajoutée HMC 17-12](Plan%20r%C3%A9plication%20valeur%20ajout%C3%A9e%20HMC%2017-12.md) | Passé : même lecture qu'à Athènes (La Haye) |
 
 ### Stadification : SleepFM contre OSF
 
@@ -54,7 +54,24 @@ actuel ; la version exacte utilisée au second passage n'a pas été retrouvée.
 | [confirmation IAH NSRR SleepFM OSF 13-11](Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md) | Passé : échec au critère |
 | [recalibration IAH MESA confirmation SHHS-1 24-11](Plan%20recalibration%20IAH%20MESA%20confirmation%20SHHS-1%2024-11.md) | Passé : échec au critère |
 | [seuil recalibré et ODI IAH SHHS-1 01-12](Plan%20seuil%20recalibr%C3%A9%20et%20ODI%20IAH%20SHHS-1%2001-12.md) | Passé : critère atteint |
-| [examen hypopnées médecin 17-11](Plan%20examen%20hypopn%C3%A9es%20m%C3%A9decin%2017-11.md) | **En attente** d'un médecin |
+| [examen hypopnées médecin 17-11](Plan%20examen%20hypopn%C3%A9es%20m%C3%A9decin%2017-11.md) | Relecture faite le 25 novembre (40 fenêtres, à l'aveugle), descriptif |
+
+### Oxymètre seul
+
+| Plan | État |
+|---|---|
+| [ODI appris contre ODI brut SHHS-1 MESA 24-12](Plan%20ODI%20appris%20contre%20ODI%20brut%20SHHS-1%20MESA%2024-12.md) | Passé : gain net sur MESA |
+| [ODI appris Athènes Dublin 24-12](Plan%20ODI%20appris%20Ath%C3%A8nes%20Dublin%2024-12.md) | Passé : aucun gain démontré à Athènes sans recalage |
+| [ODI recalé par centre et oxymètre grand public 24-12](Plan%20ODI%20recal%C3%A9%20par%20centre%20et%20oxym%C3%A8tre%20grand%20public%2024-12.md) | Passé : 50 nuits locales suffisent ; oxymètre grand public non concluant |
+| IAH oxymètre seul polygraphe domicile HomePAP 28-12 (pas encore dans le dépôt) | Rédigé, non figé : accès HomePAP à demander |
+
+### Stades sans EEG
+
+| Plan | État |
+|---|---|
+| [stades sans EEG polygraphie Athènes 26-12](Plan%20stades%20sans%20EEG%20polygraphie%20Ath%C3%A8nes%2026-12.md) | Passé : plus juste que le temps d'enregistrement, gain sous la marge |
+| [stades ECG seul La Haye 26-12](Plan%20stades%20ECG%20seul%20La%20Haye%2026-12.md) | Passé : nettement plus juste que le temps d'enregistrement |
+| stades sans EEG polygraphie MESA 28-12 (pas encore dans le dépôt) | Rédigé, gel après le calcul des représentations |
 
 ### Objet connecté
 
@@ -64,6 +81,8 @@ actuel ; la version exacte utilisée au second passage n'a pas été retrouvée.
 | [montre simulée plusieurs tirages 16-12](Plan%20montre%20simul%C3%A9e%20plusieurs%20tirages%2016-12.md) | Passé |
 | [accéléromètre AcceleRest DREAMT 16-12](Plan%20acc%C3%A9l%C3%A9rom%C3%A8tre%20AcceleRest%20DREAMT%2016-12.md) | Passé, descriptif |
 | [phase B capteur réel apnée 11-12](Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md) | **Figé le 17-12**, en attente d'enregistrements |
+| [pouls optique PaPaGei DREAMT 23-12](Plan%20pouls%20optique%20PaPaGei%20DREAMT%2023-12.md) | Passé, exploratoire : moins bien que l'accéléromètre |
+| [montre et oxymètre MESA 24-12](Plan%20montre%20et%20oxym%C3%A8tre%20MESA%2024-12.md) | Passé : aucun gain démontré de la montre |
 
 ### Application et EDF d'un centre
 
