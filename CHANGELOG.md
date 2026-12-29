@@ -27,6 +27,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Corrigé (29 décembre 2026)
 
 - Test MESA des stades sans EEG : le contrôle du manifeste local des représentations est sauté quand elles sont absentes (CI), au lieu d'échouer.
+- Documentation : `docs/ERREURS.md`, les messages d'erreur du contrôle, de l'analyse, de l'oxymétrie et du recalage, avec leur cause et quoi faire.
 - Tests de l'application : voie requise plate ou à moitié perdue aux bornes, voie requise en double, disque plein et dossier en lecture seule (rien n'est publié, l'analyse suivante aboutit), quatre analyses simultanées (quatre dossiers distincts et complets).
 - Application : journal technique local `prive/journal/sleepfm.log` (3 × 1 Mo au plus). Il note la version, le début, la fin et la durée du contrôle et de l'analyse, et, en cas d'échec, le type d'erreur et les lignes de code en cause. Il n'écrit jamais de chemin, de nom de voie, de valeur de signal ni de message d'erreur. S'il ne peut pas être écrit, l'application continue sans.
 - Erreurs : un seul type, `InputError` (`src/errors.py`), pour une entrée refusée (EDF, voie SpO2, tableau de recalage). Les fonctions de lecture ne quittent plus le programme (`SystemExit`) ; seules les commandes le font. L'interface reconnaît ses erreurs par leur type, et non plus par leur nom.

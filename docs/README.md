@@ -39,6 +39,7 @@ Tous les documents du dossier, rangés par usage. Le [README du dépôt](../READ
 |---|---|
 | [DATA_ACCESS.md](DATA_ACCESS.md) | Accès NSRR (MESA, SHHS) |
 | [DROITS_DONNEES.md](DROITS_DONNEES.md) | Licences des données et des modèles, citations |
+| [ERREURS.md](ERREURS.md) | Messages d'erreur de l'application et des commandes, et quoi faire |
 | [CONFIDENTIALITE.md](CONFIDENTIALITE.md) | Données sur le poste, accès, conservation et effacement, responsabilités |
 | [REGLEMENTAIRE.md](REGLEMENTAIRE.md) | Destination, analyse des risques, cycle de développement, incidents (préparation, sans qualification) |
 | [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) | Remerciements exigés par NSRR et PhysioNet |
