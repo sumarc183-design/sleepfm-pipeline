@@ -6,7 +6,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le paquet suffit
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.data.centre_edf import TARGETS, InvalidEDF, inspect_edf, profile
 

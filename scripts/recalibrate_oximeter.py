@@ -21,7 +21,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le paquet suffit
+    sys.path.insert(0, str(ROOT))
 
 from scripts.estimate_ahi_oximeter import read_spo2  # noqa: E402
 from src.oximeter_calibration import centre_name, fingerprint, fit_scale, scale_record, write_scale  # noqa: E402

@@ -11,7 +11,8 @@ import numpy as np
 import torch
 from scipy.signal import resample_poly
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le paquet suffit
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.fit_centre_osf import BACKBONE, PROBE, ROOT, SPLIT
 from src.centre_report import STAGES, render, version_line

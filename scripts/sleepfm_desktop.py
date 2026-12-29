@@ -8,7 +8,8 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le paquet suffit
+    sys.path.insert(0, str(ROOT))
 NAVY = "#10293e"
 INK = "#142e43"
 GREEN = "#007567"

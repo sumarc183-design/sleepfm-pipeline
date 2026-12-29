@@ -17,7 +17,8 @@ from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le paquet suffit
+    sys.path.insert(0, str(ROOT))
 
 from src.data.nsrr_signals import _field, read_edf, signal_names  # noqa: E402
 from src.oximeter_calibration import load_scale  # noqa: E402
