@@ -90,17 +90,27 @@ Objectif fixé le 17 décembre 2026 : mesurer, sur des données indépendantes, 
 - [x] Montre actimètre et oxymètre de doigt, MESA (24 décembre 2026) : aucun gain démontré de la montre
 - [x] ODI appris sur SHHS-1 contre ODI brut, MESA (24 décembre 2026) : gain net ; [résultat](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)
 - [x] Même échelle à Athènes et à Dublin (24 décembre 2026) : aucun gain démontré à Athènes, Dublin descriptif
+- [x] ODI recalé par centre à Athènes et oxymètre grand public simulé sur MESA (24 décembre 2026) : 50 nuits locales suffisent ; grand public non concluant ; [résultat](RESULTATS.md#odi-recalé-par-centre-à-athènes-et-oxymètre-grand-public-sur-mesa-24-décembre-2026--50-nuits-locales-suffisent-loxymètre-grand-public-non-concluant)
 - [ ] Phase B : vrais enregistrements d'un capteur porté, protocole figé le 17 décembre
+- [ ] Vrai capteur porté sur données publiques : accès NSRR à demander pour HCHS/SOL (enregistreur ARES à domicile), HomePAP (Embletta) et STAGES ; plan HomePAP rédigé, à geler après l'accès
+
+## Stades avec moins de voies qu'une polysomnographie
+
+- [x] Athènes, polygraphie (ECG, sangles, débit) et ECG seul (28 décembre 2026) : durée de sommeil plus juste que le temps d'enregistrement, gain sous la marge de 15 min ; [résultat](RESULTATS.md#stades-sans-eeg--polygraphie-et-ecg-seul-28-décembre-2026)
+- [x] La Haye, ECG seul (28 décembre 2026) : nettement plus juste que le temps d'enregistrement
+- [ ] MESA, polygraphie et ECG seul (300 nuits) : représentations en calcul, puis gel, précontrôle et passage unique
 
 ## Avant J90 — finition et mise en production
 
 Décidé le 24 décembre 2026 : tout finir avant J90 (30 janvier 2027), mise en production comprise.
 
-- [ ] Note J90 finale avec les résultats du 23 et du 24 décembre
+- [x] Note J90 avec les résultats du 23 au 28 décembre (sections 8 et 9) ; la version finale suivra MESA
 - [x] Estimation de l'apnée par l'ODI appris dans l'application : section du rapport PDF et `oxymetrie.json` si l'EDF a une voie SpO2 ; recalage sur les nuits notées du centre (`scripts/recalibrate_oximeter.py`, méthode du passage du 24 décembre), l'échelle utilisée est écrite dans le rapport ([guide](PREDICTION_EDF.md#recaler-léchelle-sur-les-nuits-notées-du-centre))
 - [ ] Application : installateur Windows vérifié de bout en bout
-- [ ] Code : fonctions communes dans `src/`, paquet installable, sans `sys.path.insert` (scripts des passages figés inchangés)
+- [x] Paquet Python installable : espaces de noms, dépendances et commandes déclarées, roue testée hors du dépôt (29 décembre 2026)
+- [ ] Code : fonctions communes dans `src/`, sans `sys.path.insert` dans le code de l'application (scripts des passages figés inchangés)
 - [x] Tests : le bout-en-bout réel (481 s) est déjà marqué `slow`, lancé à part en CI ; passe locale rapide avec `-m "not slow"` ([guide](GUIDE.md))
 - [x] Application : torch chargé en arrière-plan à l'ouverture (premier clic 8 s après l'ouverture : 10,3 s → 0,1 s, mesuré le 24 décembre) ; un clic plus tôt attend la fin du chargement, affichée « Initialisation » dans le pied de page
+- [x] Défauts bloquants de l'audit du 28 décembre corrigés (29 décembre 2026) : oxymétrie sur voie refusée, rapports de deux EDF, recalage avec doublons ou pente inversée, couverture partielle ; commande et application sur une seule chaîne ; [confidentialité](CONFIDENTIALITE.md)
 - [ ] Version 2.0.0 avec son manifeste
 

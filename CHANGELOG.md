@@ -17,6 +17,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Modifié (29 décembre 2026)
 
+- Feuille de route : recalage par centre, stades sans EEG (Athènes, La Haye, MESA en cours), vrai capteur porté sur données publiques (accès NSRR à demander), paquet installable et défauts bloquants de l'audit cochés.
 - Note J90 (section 9) et résumé anglais : recalage de l'oxymètre par centre, oxymètre grand public simulé, stades sans EEG à Athènes (polygraphie) et à La Haye (ECG seul) ; MESA en calcul.
 - Index des plans (`docs/plans/README.md`) à jour au 29 décembre : états des plans passés depuis le 23 (outils existants, relecture des hypopnées), sections « Oxymètre seul » et « Stades sans EEG », plans du 23 au 28 décembre ajoutés.
 
