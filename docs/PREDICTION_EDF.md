@@ -68,6 +68,15 @@ dossier présent contient toujours le PDF, le CSV, la provenance et les JSON d'u
 Ces sorties individuelles restent confidentielles. Les annotations EDF+ ne sont pas lues.
 Le profil d’électrodes et les fichiers sources restent à conserver séparément dans le cadre autorisé.
 
+## Paquet Python
+
+Le dépôt s'installe aussi comme paquet (`pip install .`, Python 3.11 ou plus) : il garde les espaces de noms `src`
+et `scripts` et déclare les dépendances de l'application, les mêmes que le paquet Windows. Il installe les
+commandes `sleepfm-check`, `sleepfm-predict`, `sleepfm-oximeter`, `sleepfm-recalibrate` et `sleepfm-desktop`. Les
+poids d'OSF et la sonde ne sont pas dans la roue : la prédiction des stades les lit dans le dépôt
+(`third_party/osf/`, `prive/centre_osf_v1/`) ou dans l'application Windows ; l'oxymètre seul n'en a pas besoin.
+`tests/test_packaging.py` construit la roue et l'importe depuis un autre dossier.
+
 ## IAH estimé par l'oxymètre seul
 
 Prototype de recherche, pas un diagnostic. Il lit la seule voie SpO2 d'un EDF, compte les désaturations de 3 points

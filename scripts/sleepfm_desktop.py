@@ -509,7 +509,11 @@ class Desktop:
         self.status.config(text="CSV enregistré")
 
 
-if __name__ == "__main__":
+def main():
     window = tk.Tk()
     Desktop(window)
     window.mainloop()
+
+
+if __name__ == "__main__":
+    main()

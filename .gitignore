@@ -32,3 +32,6 @@ __pycache__/
 /configs/nsrr_shhs1_eval800.json
 /configs/faisabilite_spo2_nights.json
 /configs/mesa_staging_reduced.json
+# Construction du paquet Python (pip wheel)
+/build/
+/*.egg-info/
