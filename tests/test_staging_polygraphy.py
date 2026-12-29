@@ -75,6 +75,15 @@ def test_a_manifest_is_refused_if_incomplete_or_from_other_code(tmp_path, monkey
     assert any("autre code" in p for p in ev.manifest_problems(tmp_path, "ecg", ["A"]))
 
 
+# Nuits fictives : l'IAH estimé et l'IAH de référence n'ont parfois qu'une classe de sévérité en commun, et le κ y est
+# indéfini (NaN, voulu). Sur les vraies nuits d'Athènes, plusieurs classes : κ 0,905
+# (results/staging_polygraphy_psgaudio.json).
+SINGLE_CLASS = pytest.mark.filterwarnings(
+    "ignore:.*cohen_kappa_score. is undefined:sklearn.exceptions.UndefinedMetricWarning"
+)
+
+
+@SINGLE_CLASS
 def test_the_evaluation_compares_sleep_time_with_recording_time():
     rng = np.random.default_rng(3)
     subjects = np.repeat([f"S{i:02}" for i in range(12)], 100)
@@ -107,6 +116,7 @@ def test_the_paired_interval_is_reproducible_and_centred():
     assert first["diff"] == pytest.approx(-10) and first["ci95"] == pytest.approx([-10, -10])
 
 
+@SINGLE_CLASS
 def test_a_dry_run_of_the_single_pass_on_fictitious_nights(tmp_path, monkeypatch):
     """Toute la chaîne de `main`, sonde remplacée, 12 nuits fictives : rapport, marqueur, sortie privée."""
     rng = np.random.default_rng(5)
