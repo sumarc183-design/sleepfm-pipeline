@@ -90,3 +90,24 @@ Added on 24 December 2026, after release 1.2.0; each test has a plan frozen befo
 
 The only net advantage measured against existing solutions is local recalibration, for staging and for the oximeter
 ODI; real consumer-sensor validation (phase B) still awaits recordings.
+
+## Local oximeter recalibration and staging without EEG (24 to 28 December 2026)
+
+Added on 29 December 2026; same rule, plan frozen with its code before computing, single pass.
+
+- **ODI recalibrated per site** (Athens, 212 nights): re-learning the scale on 50 scored local nights raises the κ of
+  the severity classes from 0.386 (SHHS-1 scale as it is) to 0.599, +0.214 [0.079; 0.323]; the gain appears from
+  10 nights. One site only.
+- **Simulated consumer oximeter** (MESA, 499 nights): inconclusive, a loss of more than 0.05 κ is not excluded
+  (−0.054 [−0.078; −0.030]).
+- **Staging without EEG, polygraphy** (Athens, 100 test nights; ECG, belts, airflow): sleep duration error 11.3 min
+  on average, against 23.3 min for the recording time used by polygraphs, −12.0 min [−15.0; −8.6]: more accurate,
+  but below the 15-min margin fixed in advance.
+- **ECG only** (The Hague, 151 nights): 52.9 min against 78.4 min, −25.5 min [−38.2; −10.1]: clearly more accurate,
+  as read in advance; the lower end of the interval stays below the margin.
+- **Fine stages degrade without EEG**: κ 0.334 (polygraphy) and 0.083 (ECG only) in Athens against 0.515 with full
+  polysomnography; 0.317 against 0.726 in The Hague. MESA (300 nights) is being computed.
+
+With fewer channels than a polysomnography, two uses stand out: estimating sleep duration better than recording time,
+and recalibrating the oximeter scale on a site's nights. Channels were removed from polysomnographies: a real worn
+polygraph remains to be measured.

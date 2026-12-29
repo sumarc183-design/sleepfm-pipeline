@@ -5,7 +5,8 @@ prévu pour J90 (stadification SHHS-1) s'est terminé le 7 décembre 2026. **Ver
 9 décembre 2026**, publiée dans la version 1.0.0 du 10 décembre 2026 (squelette du 25 novembre). Les chiffres sont ceux publiés
 dans [RESULTATS.md](RESULTATS.md). Un échec y figure comme les succès. L'étude de faisabilité objet
 connecté n'entre pas dans cette note : elle ira dans une version 1.1 (section 7). **Ajout du 24 décembre 2026** :
-comparaison aux outils existants et capteur porté (section 8). Résumé d'une page en
+comparaison aux outils existants et capteur porté (section 8). **Ajout du 29 décembre 2026** : recalage de l'oxymètre
+par centre et stades sans EEG (section 9). Résumé d'une page en
 anglais : [SUMMARY_J90.en.md](SUMMARY_J90.en.md).
 
 ## 1. Question
@@ -226,3 +227,29 @@ chiffres et intervalles dans [RESULTATS.md](RESULTATS.md).
 (sonde réapprise par centre) comme pour l'apnée (échelle de l'ODI apprise sur des nuits notées). Le modèle de
 fondation seul n'en apporte pas. Pour l'apnée sur objet porté, l'oxymètre seul avec une échelle apprise est la voie
 retenue ; la validation sur un vrai capteur grand public (phase B) attend toujours des enregistrements.
+
+## 9. Recalage de l'oxymètre par centre et stades sans EEG (24 au 28 décembre 2026)
+
+Ajout du 29 décembre 2026. Même règle : plan gelé avec son code avant le calcul, un seul passage ; chiffres et
+intervalles dans [RESULTATS.md](RESULTATS.md).
+
+- **ODI recalé par centre** (Athènes, 212 nuits) : réapprendre l'échelle sur 50 nuits notées du centre porte le κ des
+  classes de sévérité de 0,386 (échelle SHHS-1 telle quelle) à 0,599, +0,214 [0,079 ; 0,323] ; le gain apparaît dès
+  10 nuits (+0,135 [0,025 ; 0,225]). Résultat d'un seul centre, sans garantie ailleurs.
+- **Oxymètre grand public simulé** (MESA, 499 nuits, SpO2 lissée sur 16 s et arrondie) : non concluant, une perte de
+  plus de 0,05 de κ n'est pas exclue (−0,054 [−0,078 ; −0,030]). Le signal reste simulé à partir d'un oxymètre
+  médical.
+- **Stades sans EEG, polygraphie** (Athènes, 100 nuits de test ; ECG, sangles et débit) : la durée de sommeil estimée
+  se trompe de 11,3 min en moyenne, contre 23,3 min pour le temps d'enregistrement qu'utilisent les polygraphes,
+  −12,0 min [−15,0 ; −8,6]. Plus juste, mais sous la marge de 15 min fixée d'avance. L'IAH divisé par ce sommeil
+  estimé tombe dans la bonne classe pour 97 % des nuits, contre 95 % (descriptif).
+- **Stades à l'ECG seul** (La Haye, 151 nuits) : 52,9 min d'erreur contre 78,4 min pour le temps d'enregistrement,
+  −25,5 min [−38,2 ; −10,1] : nettement plus juste, lecture fixée d'avance ; le bas de l'intervalle reste sous la
+  marge.
+- **Les stades fins se dégradent sans EEG** : κ 0,334 en polygraphie et 0,083 à l'ECG seul à Athènes, contre 0,515
+  avec la polysomnographie complète ; 0,317 contre 0,726 à La Haye.
+- **MESA** (300 nuits, polygraphie et ECG seul) : représentations en calcul le 29 décembre, plan à geler ensuite.
+
+**Lecture.** Avec moins de voies qu'une polysomnographie, deux usages ressortent : estimer la durée de sommeil mieux
+que le temps d'enregistrement, et recaler l'échelle de l'oxymètre sur les nuits d'un centre. Les stades fins, eux,
+demandent l'EEG. Les voies retirées l'ont été sur des polysomnographies : un vrai polygraphe porté reste à mesurer.
