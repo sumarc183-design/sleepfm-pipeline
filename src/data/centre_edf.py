@@ -1,5 +1,7 @@
 """Import local de signaux EDF continus à leurs fréquences natives, hors caches de recherche."""
 
+import hashlib
+import json
 import math
 import os
 from dataclasses import dataclass
@@ -157,6 +159,11 @@ def valid_source(value) -> bool:
     if isinstance(value, str):
         return value.strip() not in ("", "EDF Annotations")
     return type(value) is int and value >= 1
+
+
+def mapping_sha256(mapping: dict) -> str:
+    """Empreinte du profil de voies, la même dans la provenance, une sonde locale et une échelle d'oxymètre."""
+    return hashlib.sha256(json.dumps(mapping, sort_keys=True).encode()).hexdigest()
 
 
 def profile(mapping) -> dict[str | int, str]:

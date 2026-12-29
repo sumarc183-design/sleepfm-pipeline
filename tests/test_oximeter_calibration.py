@@ -59,6 +59,8 @@ def test_scale_file_round_trip_and_refusals(tmp_path):
         {"schema": 2, "coefficients": [1.0], "nights": 12},
         {**record, "nights": 3},
         {**record, "schema": 1},
+        {**record, "schema": 2},  # sans profil de voies
+        {**record, "profile_sha256": "profil"},
         {**record, "coefficients": [0.0, -1.87]},
         {**record, "coefficients": [0.0, float("nan")]},
         {**record, "centre": "../autre"},
@@ -197,3 +199,22 @@ def test_nights_refused_by_the_application_are_refused_by_the_recalibration_and_
     assert not (tmp_path / "e.json").exists()
     with pytest.raises(SystemExit, match="valeurs aux bornes"):
         estimate_cli.main([str(tmp_path / "n0.edf")])
+
+
+def test_the_scale_keeps_the_channel_profile_of_the_recalibration(tmp_path):
+    from src.data.centre_edf import mapping_sha256
+
+    rows = []
+    for i, rate in enumerate((2, 4, 6, 8, 10, 14, 18, 22, 26, 30, 36, 42)):
+        write_spo2_edf(tmp_path / f"n{i}.edf", night(5, rate), label="Pulse Ox")
+        rows.append(f"n{i}.edf,{2 * rate}")
+    (tmp_path / "profil.json").write_text('{"SpO2": "Pulse Ox"}', encoding="utf-8")
+    nights = table(tmp_path, rows)
+    out = tmp_path / "echelle.json"
+    summary = cli.main([str(nights), "--centre", "A", "--profil", str(tmp_path / "profil.json"), "--out", str(out)])
+    assert summary["nights"] == 12 and summary["profile_sha256"] == mapping_sha256({"SpO2": "Pulse Ox"})
+    assert cal.load_scale(out)["profile_sha256"] == mapping_sha256({"SpO2": "Pulse Ox"})
+    by_channel = cli.main([str(nights), "--centre", "A", "--channel", "Pulse Ox", "--out", str(tmp_path / "b.json")])
+    assert by_channel["profile_sha256"] == summary["profile_sha256"]  # --channel vaut le profil {"SpO2": voie}
+    with pytest.raises(SystemExit):
+        cli.main([str(nights), "--centre", "A", "--profil", "p.json", "--channel", "X", "--out", str(tmp_path / "c")])

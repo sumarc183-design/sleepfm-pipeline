@@ -51,6 +51,7 @@ l'oxymètre ; les stades restent calculés », suivi du motif.
 | moins de 4 h où une désaturation peut être vue | nuit trop courte ou trop perturbée : pas d'estimation possible |
 | SpO2 trop hachée : N % des secondes valides exploitables | trop de coupures du signal ; vérifier le capteur |
 | en-tête EDF illisible pour la SpO2, voie SpO2 illisible | réexporter l'EDF |
+| Échelle de SHHS-1 (« Centre » : autre profil de voies) | l'échelle du centre a été apprise avec un autre profil de voies que celui de l'examen : analyser avec ce profil, ou refaire le recalage avec `--profil` |
 | Échelle d'oxymétrie du centre refusée (…) : refaire le recalage. | échelle modifiée, sans sceau, d'une version antérieure ou incomplète : relancer `recalibrate_oximeter.py` |
 
 ## Recalage de l'oxymètre
@@ -62,5 +63,8 @@ l'oxymètre ; les stades restent calculés », suivi du motif.
 | EDF cité deux fois, Même EDF sous deux noms | retirer le doublon : une nuit ne compte qu'une fois |
 | Au moins 10 nuits notées interprétables, Au moins 10 patients distincts | ajouter des nuits notées (voir [PREDICTION_EDF.md](PREDICTION_EDF.md)) |
 | ODI identique sur toutes les nuits | les nuits ne varient pas assez ; en ajouter d'autres sévérités |
+| IAH noté identique sur toutes les nuits, Pente … : l'IAH noté baisse ou ne varie pas | vérifier la colonne `iah` : il faut des nuits de sévérités différentes |
+| N refusées au contrôle | ces nuits ont une SpO2 que l'application refuserait aussi (voir Oxymétrie ci-dessus) ; les corriger ou en ajouter d'autres |
+| Profil JSON illisible ou ambigu (recalage) | donner le même profil que pour les analyses, et pas à la fois `--profil` et `--channel` |
 | Le fichier d'échelle existe déjà | choisir un nouveau nom : une échelle n'est jamais écrasée |
 | Nom du centre attendu : 1 à 60 lettres, chiffres, espaces, tirets ou points | raccourcir le nom, sans chemin ni caractère spécial |

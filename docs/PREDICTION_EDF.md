@@ -112,7 +112,7 @@ Athènes, aucun gain n'est démontré sans recalage local
 L'outil reprend exactement la méthode de ce passage :
 
 ```bash
-python scripts/recalibrate_oximeter.py nuits.csv --centre "Centre A" --out prive/echelle_oxymetre.json
+python scripts/recalibrate_oximeter.py nuits.csv --centre "Centre A" --profil profil.json --out prive/echelle_oxymetre.json
 python scripts/estimate_ahi_oximeter.py nuit.edf --scale prive/echelle_oxymetre.json
 ```
 
@@ -123,16 +123,23 @@ colonne `patient` facultative (identifiant interne). Garde-fous :
   nuits, ou sans patients indiqués, le fichier d'échelle le signale ;
 - un EDF cité deux fois, par le même chemin ou sous deux noms avec un contenu identique, refuse tout le tableau : deux
   nuits copiées dix fois restent deux nuits ;
-- une pente nulle ou négative (IAH noté qui baisse quand l'ODI monte, signe d'un tableau inversé) ou un coefficient non
-  fini est refusé, à l'écriture comme à la lecture ;
-- les nuits non interprétables ou illisibles sont écartées et comptées.
+- des IAH notés tous identiques sont refusés avant la régression ; une pente nulle (aux arrondis près) ou négative (IAH
+  noté qui baisse quand l'ODI monte, signe d'un tableau inversé) ou un coefficient non fini est refusé, à l'écriture
+  comme à la lecture ;
+- chaque nuit passe par le même contrôle de la SpO2 que l'application (`src/oximetry_check.py`) : une voie refusée par
+  l'application (signal constant, valeurs aux bornes, unité) l'est aussi au recalage ; ces nuits, les nuits non
+  interprétables et les illisibles sont écartées et comptées à part.
 
 Le recalage écrit à côté de l'échelle un sceau (`<échelle>.sha256`, son empreinte). Une échelle sans sceau, copiée
 d'ailleurs ou modifiée à la main n'est jamais utilisée en silence : l'analyse s'arrête et demande de refaire le
-recalage. Le fichier écrit (schéma 2) garde le nom du centre, les deux coefficients, le nombre de nuits et de patients et
-l'étendue des valeurs, sans chemin ni valeur par nuit ; une échelle du schéma 1, sans nom de centre, est à refaire.
-L'application utilise `prive/echelle_oxymetre.json` s'il existe, sinon l'échelle de SHHS-1. Le rapport PDF donne le
+recalage. Le fichier écrit (schéma 3) garde le nom du centre, l'empreinte du profil de voies, les deux coefficients, le
+nombre de nuits et de patients et l'étendue des valeurs, sans chemin ni valeur par nuit ; une échelle des schémas 1 ou
+2, sans nom de centre ou sans profil, est à refaire. Le profil est celui de `--profil` (le même fichier que pour les
+analyses), ou `--channel` qui vaut le profil `{"SpO2": voie}`, ou le profil standard. L'application utilise
+`prive/echelle_oxymetre.json` s'il existe et si l'examen est lu avec ce même profil ; sinon elle garde l'échelle de
+SHHS-1, et le rapport l'écrit (« Échelle de SHHS-1 (« Centre A » : autre profil de voies) »). Le rapport PDF donne le
 centre, le nombre de nuits et le début de l'empreinte SHA-256 de l'échelle, `provenance.json` son empreinte entière.
-Un ODI hors de l'étendue des nuits du recalage est signalé comme une extrapolation. Domaine d'utilisation : nuits du
+Un ODI hors de l'étendue des nuits du recalage est signalé comme une extrapolation, en évidence dans le PDF et à
+l'écran. Domaine d'utilisation : nuits du
 même centre, même type d'oxymètre et même règle de cotation que les nuits du recalage ; ailleurs, l'échelle n'est pas
 validée.

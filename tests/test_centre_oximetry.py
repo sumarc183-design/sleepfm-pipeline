@@ -195,3 +195,32 @@ def test_an_odi_outside_the_recalibration_range_is_shown_in_the_pdf_and_the_summ
         page = render(np.zeros(900, int), 0, False, oximetry=oxygen, versions=version_line("a" * 64, "b" * 64))
         FigureCanvasAgg(page)
         assert overlapping(page) == []
+
+
+def test_a_scale_learned_with_another_channel_profile_is_not_applied(tmp_path):
+    from src import centre_session
+    from src.centre_report import render
+    from src.data.centre_edf import mapping_sha256
+
+    write_spo2_edf(tmp_path / "nuit.edf", night(6, 20), label="Pulse Ox")
+    odi_values = np.linspace(1, 40, 12)
+    other = mapping_sha256({"SpO2": "SaO2"})  # échelle d'un autre profil de voies
+    cal.write_scale(
+        tmp_path / "echelle.json", cal.scale_record([0.0, 1.0], odi_values, odi_values, "Centre B", None, other)
+    )
+    result = centre_session.oximetry(
+        tmp_path / "nuit.edf", review(tmp_path / "nuit.edf", {"SpO2": "Pulse Ox"}), tmp_path / "echelle.json"
+    )
+    assert result["status"] == "ok" and result["centre_nights"] is None and result["scale_skipped"] == "Centre B"
+    assert result["scale_sha256"] is None and any("SHHS-1" in w for w in result["warnings"])
+    texts = [t.get_text() for t in render(np.zeros(20, int), 0, False, oximetry=result).texts]
+    assert any("Échelle de SHHS-1 (« Centre B » : autre profil de voies)" in t for t in texts)
+    same = mapping_sha256({"SpO2": "Pulse Ox"})
+    (tmp_path / "echelle.json").unlink()
+    cal.write_scale(
+        tmp_path / "echelle.json", cal.scale_record([0.0, 1.0], odi_values, odi_values, "Centre B", None, same)
+    )
+    applied = centre_session.oximetry(
+        tmp_path / "nuit.edf", review(tmp_path / "nuit.edf", {"SpO2": "Pulse Ox"}), tmp_path / "echelle.json"
+    )
+    assert applied["centre_nights"] == 12 and applied["scale_centre"] == "Centre B" and applied["scale_skipped"] is None

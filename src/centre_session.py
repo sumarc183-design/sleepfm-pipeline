@@ -10,7 +10,7 @@ from uuid import uuid4
 from scripts import predict_centre_osf as pc
 from scripts.check_centre_edf import read_mapping
 from scripts.predict_centre_osf import REQUIRED, ROOT, STAGES, example, export, file_sha256
-from src.data.centre_edf import InvalidEDF, inspect_edf, profile
+from src.data.centre_edf import InvalidEDF, inspect_edf, mapping_sha256, profile
 from src.oximetry_check import QC_REASONS, refusal  # noqa: F401  (réexportés pour l'interface et les tests)
 
 OXIMETRY_SCALE = ROOT / "prive" / "echelle_oxymetre.json"  # écrite par scripts/recalibrate_oximeter.py
@@ -89,7 +89,7 @@ def oximetry(path, review, scale_path=None):
     from src.oximeter_estimate import COEFFICIENTS
     from src.oximetry_check import MEASURED, measure
 
-    coefficients, nights, odi_range, centre, digest = COEFFICIENTS, None, None, None, None
+    coefficients, nights, odi_range, centre, digest, skipped = COEFFICIENTS, None, None, None, None, None
     scale_path = OXIMETRY_SCALE if scale_path is None else scale_path
     if scale_path.is_file():
         try:
@@ -97,12 +97,16 @@ def oximetry(path, review, scale_path=None):
             digest = fingerprint(scale_path)
         except (OSError, ValueError) as exc:
             raise UserError(f"Échelle d’oxymétrie du centre refusée ({exc}) : refaire le recalage.") from exc
-        coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
-        odi_range, centre = scale["odi_range"], scale["centre"]
+        if scale["profile_sha256"] == mapping_sha256(review.mapping):
+            coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
+            odi_range, centre = scale["odi_range"], scale["centre"]
+        else:  # apprise sur des EDF lus avec un autre profil de voies : pas pour cet examen
+            skipped, digest = scale["centre"], None
     result = measure(path, review.mapping, review.qc, coefficients, nights, odi_range)
     if result["status"] in MEASURED:
         result["centre_nights"] = nights
         result["scale_centre"], result["scale_sha256"] = centre, digest
+        result["scale_skipped"] = skipped
         if not result["interpretable"]:
             result["severity"] = None  # aucune classe dans le rapport d'une nuit non interprétable
     return result

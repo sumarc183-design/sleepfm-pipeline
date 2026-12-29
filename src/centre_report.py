@@ -7,6 +7,12 @@ from matplotlib.ticker import MaxNLocator
 STAGES = ("Éveil", "N1", "N2", "N3", "REM")
 
 
+def shorten(centre):
+    """Nom du centre tenu en 16 caractères dans le rapport."""
+    centre = centre or ""
+    return centre if len(centre) <= 16 else centre[:15] + "…"
+
+
 def oximetry_lines(result):
     """Lignes du rapport pour l'estimation par l'oxymètre seul : deux, plus une troisième si l'ODI sort de l'étendue
     du recalage (extrapolation) ; aucun chiffre ni classe sans nuit exploitable."""
@@ -17,11 +23,12 @@ def oximetry_lines(result):
     if result.get("status") not in ("ok", "non_interpretable"):
         reason = result["reason"]
         return ("Pas d'estimation par l'oxymètre ; les stades restent calculés.", reason[0].upper() + reason[1:] + ".")
-    centre = result.get("scale_centre") or ""
-    centre = centre if len(centre) <= 16 else centre[:15] + "…"
+    centre = shorten(result.get("scale_centre"))
     scale = (
         f"Échelle « {centre} » ({result['centre_nights']} nuits, {(result.get('scale_sha256') or '')[:8]})"
         if result["centre_nights"]
+        else f"Échelle de SHHS-1 (« {skipped} » : autre profil de voies)"
+        if (skipped := shorten(result.get("scale_skipped")))
         else "Échelle de SHHS-1, non recalée sur le centre"
     )
     coverage = f"{duration_text(result['evaluable_hours'])} évaluables sur {duration_text(result['valid_hours'])}"

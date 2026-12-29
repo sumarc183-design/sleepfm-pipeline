@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-SCHEMA = 2  # 2 : nom du centre et patients (29 décembre 2026) ; une échelle du schéma 1 est à refaire
+SCHEMA = 3  # 2 : nom du centre et patients ; 3 : profil de voies (29 décembre 2026) ; schémas 1 et 2 à refaire
 MIN_NIGHTS = 10  # plus petit effectif validé à Athènes (gain positif, intervalle au-dessus de 0)
 RECOMMENDED_NIGHTS = 50  # effectif du critère principal du 24 décembre
 METHOD = "moindres carrés de log(1 + IAH) sur log(1 + ODI), plan du 24 décembre 2026"
@@ -70,8 +70,15 @@ def fingerprint(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def scale_record(coefficients, odi_values, ahi, centre: str, patients: int | None = None) -> dict:
-    """`patients` : nombre de patients distincts s'il est connu ; il doit aussi atteindre `MIN_NIGHTS`."""
+def scale_record(
+    coefficients, odi_values, ahi, centre: str, patients: int | None = None, profile_sha256: str | None = None
+) -> dict:
+    """`patients` : nombre de patients distincts s'il est connu ; il doit aussi atteindre `MIN_NIGHTS`.
+
+    `profile_sha256` : empreinte du profil de voies des EDF du recalage (`mapping_sha256`), profil standard par défaut ;
+    l'application n'applique l'échelle qu'aux examens lus avec ce même profil."""
+    from src.data.centre_edf import mapping_sha256
+
     check_coefficients(list(coefficients))
     nights = len(odi_values)
     if patients is not None and not MIN_NIGHTS <= patients <= nights:
@@ -87,6 +94,7 @@ def scale_record(coefficients, odi_values, ahi, centre: str, patients: int | Non
         "schema": SCHEMA,
         "method": METHOD,
         "centre": centre_name(centre),
+        "profile_sha256": mapping_sha256({}) if profile_sha256 is None else profile_sha256,
         "coefficients": [float(c) for c in coefficients],
         "nights": nights,
         "patients": patients,
@@ -124,14 +132,17 @@ def load_scale(path: Path) -> dict:
         raise ValueError("Fichier d'échelle illisible") from exc
     if not isinstance(record, dict):
         raise ValueError("Fichier d'échelle incomplet ou d'un autre format")
-    if record.get("schema") == 1:
-        raise ValueError("Échelle d'une version antérieure, sans nom de centre : refaire le recalage")
+    if record.get("schema") in (1, 2):
+        raise ValueError(
+            "Échelle d'une version antérieure, sans nom de centre ou sans profil de voies : refaire le recalage"
+        )
     odi_range = record.get("odi_range")
     if (
         record.get("schema") != SCHEMA
         or not isinstance(record.get("nights"), int)
         or record["nights"] < MIN_NIGHTS
         or not isinstance(record.get("centre"), str)
+        or not re.fullmatch(r"[0-9a-f]{64}", str(record.get("profile_sha256")))
         or not isinstance(odi_range, list)
         or len(odi_range) != 2
         or not all(isinstance(v, float | int) and np.isfinite(v) for v in odi_range)

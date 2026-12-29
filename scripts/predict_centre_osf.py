@@ -1,7 +1,6 @@
 """Stadification expérimentale locale, un EDF ou une démonstration synthétique."""
 
 import argparse
-import hashlib
 import json
 import shutil
 import sys
@@ -17,7 +16,7 @@ if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le
 from scripts.fit_centre_osf import BACKBONE, PROBE, ROOT, SPLIT
 from src.centre_report import STAGES, render, version_line
 from src.data.cache_contract import file_sha256
-from src.data.centre_edf import inspect_edf, physical_blocks, read_header
+from src.data.centre_edf import inspect_edf, mapping_sha256, physical_blocks, read_header
 from src.data.osf_input import OSF_CHANNELS
 from src.data.osf_physionet2018 import PHYSIONET_TO_OSF
 from src.models.osf_vit1d import load_osf_backbone
@@ -133,11 +132,6 @@ def example(path):
     t = np.arange(duration * 128).reshape(duration, 1, 128) / 128
     waves = np.sin(2 * np.pi * t * np.array([1, 18, 0.2, 0.2, 0.2, 1, 8, 10])[None, :, None])
     path.write_bytes(head + (100 * waves + 20 * noise).astype("<i2").tobytes())
-
-
-def mapping_sha256(mapping: dict) -> str:
-    """Empreinte du profil de voies, la même dans la provenance et dans une sonde locale."""
-    return hashlib.sha256(json.dumps(mapping, sort_keys=True).encode()).hexdigest()
 
 
 def run(edf, mapping, accept_warnings, probe=None, digest=None, local_weights=None):
