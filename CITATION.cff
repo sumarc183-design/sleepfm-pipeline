@@ -38,7 +38,11 @@ references:
   - type: dataset
     title: "St. Vincent's University Hospital / University College Dublin Sleep Apnea Database"
     authors:
-      - name: "PhysioNet"
+      - family-names: McNicholas
+        given-names: "W."
+      - name: "et al."
+    publisher:
+      name: "PhysioNet"
     doi: "10.13026/C26C7D"
     license: ODC-By-1.0
   - type: article
