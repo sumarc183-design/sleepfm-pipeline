@@ -27,6 +27,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Corrigé (29 décembre 2026)
 
 - Test MESA des stades sans EEG : le contrôle du manifeste local des représentations est sauté quand elles sont absentes (CI), au lieu d'échouer.
+- Note de valeur commerciale : ce qui a été mesuré dans les passages de recherche est séparé de ce que l'application 1.2.0 a montré telle que livrée (tests techniques seulement, huit voies de PSG requises, pas de stades sans EEG).
 - Cohérence des chiffres : les chiffres de synthèse du README, des notes J90 (FR, EN), des fiches du modèle, de la note commerciale et du guide de prédiction ont été recomptés depuis les rapports de `results/` et depuis le rapport privé SHHS-1 ; aucun écart. `tests/test_doc_figures.py` (40 contrôles) les recalcule depuis les rapports et échoue si un document s'en écarte.
 - Guides de l'interface, de l'import EDF et de l'adaptation locale : version 1.2.0 publiée (plus « prévue ») ; l'adaptation locale renvoie aux mesures d'Athènes et de La Haye.
 - README : résultats sans EEG du 28 décembre, recalage de l'oxymètre à Athènes, jalon « Stades sans EEG », installation en paquet et liens vers les pages d'erreurs, de confidentialité et de statut réglementaire.
