@@ -64,7 +64,7 @@ l'oxymètre ; les stades restent calculés », suivi du motif.
 | Au moins 10 nuits notées interprétables, Au moins 10 patients distincts | ajouter des nuits notées (voir [PREDICTION_EDF.md](PREDICTION_EDF.md)) |
 | ODI identique sur toutes les nuits | les nuits ne varient pas assez ; en ajouter d'autres sévérités |
 | IAH noté identique sur toutes les nuits, Pente … : l'IAH noté baisse ou ne varie pas | vérifier la colonne `iah` : il faut des nuits de sévérités différentes |
-| N refusées au contrôle | ces nuits ont une SpO2 que l'application refuserait aussi (voir Oxymétrie ci-dessus) ; les corriger ou en ajouter d'autres |
+| N refusées au contrôle ; k × motif | ces nuits ont une SpO2 que l'application refuserait aussi (voir Oxymétrie ci-dessus) ; le nombre de nuits par motif suit, et figure aussi dans le résumé d'un recalage réussi (`refused_reasons`) | les corriger ou en ajouter d'autres |
 | Profil JSON illisible ou ambigu (recalage) | donner le même profil que pour les analyses, et pas à la fois `--profil` et `--channel` |
 | Le fichier d'échelle existe déjà | choisir un nouveau nom : une échelle n'est jamais écrasée |
 | Nom du centre attendu : 1 à 60 lettres, chiffres, espaces, tirets ou points | raccourcir le nom, sans chemin ni caractère spécial |

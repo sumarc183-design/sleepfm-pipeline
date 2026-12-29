@@ -92,10 +92,13 @@ def test_a_centre_recalibrates_then_estimates(tmp_path, capsys):
         rows.append(f"n{i}.edf,{2 * rate}")
     write_spo2_edf(tmp_path / "courte.edf", night(2, 10))  # moins de 4 h : écartée
     rows.append("courte.edf,20")
+    write_spo2_edf(tmp_path / "plate.edf", np.full(5 * 3600, 96.0))  # capteur figé : refusée au contrôle
+    rows.append("plate.edf,10")
     (tmp_path / "nuits.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     out = tmp_path / "echelle.json"
     summary = cli.main([str(tmp_path / "nuits.csv"), "--centre", "Centre A", "--out", str(out)])
     assert summary["nights"] == 12 and summary["excluded_not_interpretable"] == 1 and summary["unreadable"] == 0
+    assert summary["refused_reasons"] == {"voie SpO2 refusée : signal constant": 1}
     assert str(tmp_path) not in out.read_text(encoding="utf-8") and "n0" not in out.read_text(encoding="utf-8")
     capsys.readouterr()
     write_spo2_edf(tmp_path / "nouvelle.edf", night(6, 20))
@@ -195,7 +198,8 @@ def test_nights_refused_by_the_application_are_refused_by_the_recalibration_and_
     assert measure(tmp_path / "n0.edf")["reason"] == "voie SpO2 refusée : valeurs aux bornes"
     with pytest.raises(SystemExit):
         cli.main([str(table(tmp_path, rows)), "--centre", "A", "--out", str(tmp_path / "e.json")])
-    assert "10 refusées au contrôle" in capsys.readouterr().err
+    err = capsys.readouterr().err
+    assert "10 refusées au contrôle" in err and "10 × voie SpO2 refusée : valeurs aux bornes" in err
     assert not (tmp_path / "e.json").exists()
     with pytest.raises(SystemExit, match="valeurs aux bornes"):
         estimate_cli.main([str(tmp_path / "n0.edf")])

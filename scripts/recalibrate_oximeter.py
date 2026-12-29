@@ -22,6 +22,7 @@ import argparse
 import csv
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,7 @@ def main(argv: list[str] | None = None) -> dict:
     except (OSError, ValueError) as exc:
         parser.error(f"Profil JSON illisible ou ambigu ({exc})")
     odi_values, ahi, patients, excluded, unreadable, refused = [], [], set(), 0, 0, 0
+    reasons = Counter()  # motifs fixes du contrôle, jamais un chemin ni un nom de patient
     try:
         nights = read_nights(args.table)
     except InputError as exc:
@@ -108,6 +110,7 @@ def main(argv: list[str] | None = None) -> dict:
             continue
         if result["status"] not in MEASURED:
             refused += 1
+            reasons[result["reason"]] += 1
             continue
         if not result["interpretable"]:
             excluded += 1
@@ -121,12 +124,16 @@ def main(argv: list[str] | None = None) -> dict:
             coefficients, odi_values, ahi, centre, len(patients) if with_patient else None, mapping_sha256(mapping)
         )
     except ValueError as exc:
-        parser.error(f"{exc} ; {refused} refusées au contrôle, {excluded} non interprétables, {unreadable} illisibles")
+        detail = "".join(f" ; {n} × {reason}" for reason, n in reasons.most_common())
+        parser.error(
+            f"{exc} ; {refused} refusées au contrôle, {excluded} non interprétables, {unreadable} illisibles{detail}"
+        )
     write_scale(args.out, record)
     summary = {
         **record,
         "shhs1_coefficients": list(COEFFICIENTS),
         "refused_quality": refused,
+        "refused_reasons": dict(reasons.most_common()),
         "excluded_not_interpretable": excluded,
         "unreadable": unreadable,
     }
