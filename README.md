@@ -140,6 +140,13 @@ Détail : [ROADMAP](docs/ROADMAP.md).
 [Installation interne Windows](docs/INSTALLATION_WINDOWS.md), ou `SleepFM.cmd` depuis le dépôt, puis **Essayer la démo**.
 [Guide de l’interface et de la relecture](docs/INTERFACE.md) · [adaptation locale sur EDF annotés](docs/ADAPTATION_LOCALE.md).
 
+| Contrôle des voies | Relecture de l'hypnogramme |
+|---|---|
+| ![Contrôle des voies de la démo](docs/images/interface_controle.png) | ![Relecture de la démo](docs/images/interface_relecture.png) |
+
+*Démo synthétique, 10 minutes de signal artificiel : l'hypnogramme y est plat, ce qui est attendu ; il ne mesure
+aucune performance.*
+
 **Exports d’un centre** : [import EDF et contrôle qualité local](docs/IMPORT_EDF.md), sur un fichier ou un lot, et
 [prédiction OSF avec rapport PDF](docs/PREDICTION_EDF.md) (prototypes, exactitude non mesurée).
 

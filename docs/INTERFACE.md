@@ -5,6 +5,10 @@ Les essais de l’interface utilisent des EDF synthétiques.
 
 ## Premier essai
 
+![Contrôle des voies sur la démo](images/interface_controle.png)
+
+![Relecture de l'hypnogramme sur la démo (signal artificiel : hypnogramme plat, attendu)](images/interface_relecture.png)
+
 1. Ouvrir **SleepFM Recherche** dans le menu Démarrer ou **SleepFM.cmd** depuis le dépôt.
 2. Choisir **Essayer la démo**. Le contrôle génère dix minutes de signaux synthétiques.
 3. Vérifier les huit voies puis sélectionner **Analyser avec PhysioNet**.
