@@ -27,6 +27,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Corrigé (29 décembre 2026)
 
 - Test MESA des stades sans EEG : le contrôle du manifeste local des représentations est sauté quand elles sont absentes (CI), au lieu d'échouer.
+- Fiches du modèle (FR, EN) : section « Modèle de l'application (version 1.2.0) » (OSF figé et sonde ridge, adaptation locale, oxymétrie et abstentions, sorties) et résultats sans EEG du 28 décembre.
 - `CITATION.cff` : références des jeux de données utilisés qui manquaient (HMC 1.1 de La Haye, DREAMT 2.2.0, MESA, SHHS).
 - Documentation : `docs/ERREURS.md`, les messages d'erreur du contrôle, de l'analyse, de l'oxymétrie et du recalage, avec leur cause et quoi faire.
 - Tests de l'application : voie requise plate ou à moitié perdue aux bornes, voie requise en double, disque plein et dossier en lecture seule (rien n'est publié, l'analyse suivante aboutit), quatre analyses simultanées (quatre dossiers distincts et complets).

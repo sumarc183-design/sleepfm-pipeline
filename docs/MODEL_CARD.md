@@ -104,6 +104,12 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   SHHS-1 classe la sévérité mieux que l'ODI brut sur MESA (κ +0,056 [0,034 ; 0,077]), sans gain démontré à Athènes
   sans recalage local ; une montre actimètre n'apporte aucun gain démontré à l'oxymètre sur MESA, et le pouls optique d'un bracelet fait
   moins bien que son accéléromètre ([résultats](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)).
+- **Sans EEG** (passages uniques du 28 décembre 2026) : avec seulement les voies d'un polygraphe (ECG, sangles,
+  débit) ou l'ECG seul, la sonde d'OSF réapprise sur 100 nuits du centre estime la durée de sommeil mieux que le
+  temps d'enregistrement : −12,0 min [−15,0 ; −8,6] d'erreur à Athènes (sous la marge de 15 min fixée d'avance),
+  −25,5 min [−38,2 ; −10,1] à l'ECG seul à La Haye. Les stades fins se dégradent nettement (κ 0,334 en polygraphie
+  contre 0,515 en PSG complète à Athènes, 0,317 contre 0,726 à l'ECG seul à La Haye). Voies retirées d'une PSG, pas
+  un vrai polygraphe porté ([résultats](RESULTATS.md#stades-sans-eeg--polygraphie-et-ecg-seul-28-décembre-2026)).
 - **Variabilité** : avec 20 à 100 sujets de test, les chiffres peuvent varier
   de quelques centièmes selon le tirage des sujets ; d'où les intervalles de
   confiance par bootstrap sur les sujets.
@@ -153,6 +159,20 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
     signal faible, descriptif). Aucune n'est un essai d'appareil.
   - Aucune règle n'est confirmée d'une cohorte à l'autre ; le seuil recalé ne vaut que dans SHHS-1. Pas
     d'usage clinique.
+
+## Modèle de l'application (version 1.2.0)
+
+- **Chaîne** : encodeur OSF-Base figé ([yang-ai-lab](https://huggingface.co/yang-ai-lab/OSF-Base), MIT) et sonde
+  linéaire ridge entraînée sur les 400 nuits d'apprentissage de PhysioNet 2018 ; stades par fenêtre de 30 s sur les
+  huit voies requises d'une PSG. Ce n'est pas le BiGRU sur SleepFM des sections précédentes : leurs scores ne
+  s'appliquent pas à cette chaîne, dont l'exactitude sur des nuits indépendantes n'est pas mesurée telle quelle.
+- **Adaptation locale** : la sonde peut être réapprise sur des nuits notées du centre ; c'est sous cette forme que
+  les comparaisons d'Athènes et de La Haye ont été faites (voir Limites connues).
+- **Oxymétrie** : IAH estimé par l'ODI (désaturations de 3 points d'au moins 10 s) avec une échelle apprise sur
+  SHHS-1, à recaler sur au moins 10 nuits notées du centre (`scripts/recalibrate_oximeter.py`) ; abstention motivée
+  quand la SpO2 est absente, ambiguë, constante, trop hachée ou dans une autre unité.
+- **Sorties** : rapport PDF, stades CSV, provenance (empreintes de l'EDF et des modèles, versions), contrôle des voies.
+  Version et modèles écrits dans chaque rapport ; erreurs et marche à suivre dans [ERREURS.md](ERREURS.md).
 
 ## Ressources de calcul
 

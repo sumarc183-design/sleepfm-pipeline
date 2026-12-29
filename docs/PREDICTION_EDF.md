@@ -1,6 +1,6 @@
 # Stades du sommeil et rapport PDF sur EDF
 
-Prototype de recherche prévu pour la version 1.2. L’exactitude de cette sonde n’a pas été mesurée sur des nuits
+Prototype de recherche de la version 1.2.0. L’exactitude de cette sonde n’a pas été mesurée sur des nuits
 indépendantes, et les performances sur les exports d’un centre sont inconnues.
 Aucun usage clinique. La sonde linéaire ridge diffère du BiGRU de la note J90.
 Les scores publiés ne s’appliquent pas à cette chaîne.

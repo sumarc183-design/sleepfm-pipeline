@@ -1,6 +1,6 @@
 # Model card — SleepFM Pipeline
 
-*English version of [MODEL_CARD.md](MODEL_CARD.md), as of 11 December 2026. The linked documents are in
+*English version of [MODEL_CARD.md](MODEL_CARD.md), as of 29 December 2026. The linked documents are in
 French.* Format inspired by *Model Cards* (Mitchell et al., 2019).
 
 ## Description
@@ -97,6 +97,12 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
   classifies severity better than the raw ODI on MESA (κ +0.056 [0.034; 0.077]), with no gain shown in Athens
   without local recalibration; a wrist actigraph shows no gain over the oximeter on MESA, and a wristband's optical pulse does
   worse than its accelerometer ([results](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa), in French).
+- **Without EEG** (single passes of 28 December 2026): with only a polygraph's channels (ECG, belts, airflow) or
+  ECG alone, the OSF probe re-learned on 100 local nights estimates sleep time better than recording time:
+  −12.0 min [−15.0; −8.6] of error in Athens (under the 15-min margin set in advance), −25.5 min [−38.2; −10.1] with
+  ECG alone in The Hague. Fine stages degrade markedly (κ 0.334 with polygraphy against 0.515 with full PSG in Athens,
+  0.317 against 0.726 with ECG alone in The Hague). Channels removed from a PSG, not a real worn polygraph
+  ([results](RESULTATS.md#stades-sans-eeg--polygraphie-et-ecg-seul-28-décembre-2026), in French).
 - **Variability**: with 20 to 100 test subjects, figures can move by a few hundredths depending on the
   draw, hence the bootstrap confidence intervals.
 - **PhysioNet reference results** (5 November 2026, official protocol, 500 subjects): κ 0.599
@@ -139,6 +145,20 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
     descriptive signal). Neither is a device test.
   - No rule is confirmed from one cohort to another; the recalibrated threshold only holds within
     SHHS-1. No clinical use.
+
+## Application model (version 1.2.0)
+
+- **Chain**: frozen OSF-Base encoder ([yang-ai-lab](https://huggingface.co/yang-ai-lab/OSF-Base), MIT) and a linear
+  ridge probe trained on the 400 PhysioNet 2018 training nights; stages per 30-s window from the eight required PSG
+  channels. This is not the SleepFM BiGRU of the previous sections: their scores do not apply to this chain, whose
+  accuracy on independent nights is not measured as shipped.
+- **Local adaptation**: the probe can be re-learned on scored nights of the centre; the Athens and The Hague
+  comparisons used this form (see Known limitations).
+- **Oximetry**: AHI estimated from the ODI (3-point desaturations of at least 10 s) with a scale learned on SHHS-1,
+  to be recalibrated on at least 10 scored local nights (`scripts/recalibrate_oximeter.py`); a stated abstention
+  when SpO2 is missing, ambiguous, constant, too fragmented or in another unit.
+- **Outputs**: PDF report, stage CSV, provenance (hashes of the EDF and models, versions), channel check. Version and
+  models are written in every report; errors and what to do in [ERREURS.md](ERREURS.md) (in French).
 
 ## Compute resources
 
