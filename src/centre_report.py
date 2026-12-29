@@ -36,7 +36,8 @@ def oximetry_lines(result):
     )
 
 
-def render(stages, tail, demo, local=False, oximetry=None):
+def render(stages, tail, demo, local=False, oximetry=None, versions=None):
+    """`versions` : ligne de pied de page (logiciel, empreintes d'OSF et de la sonde), voir `version_line`."""
     ink = "#132d46"
     teal = "#00766a"
     muted = "#49667c"
@@ -126,4 +127,13 @@ def render(stages, tail, demo, local=False, oximetry=None):
         "#ab480e",
         True,
     )
+    if versions:
+        label(0.085, 0.03, versions, 7, muted)
     return fig
+
+
+def version_line(backbone, probe):
+    """« SleepFM-Recherche 1.2.0 • OSF c51190b1 • sonde 280376d3 » : version et début des empreintes."""
+    from src.version import PRODUCT, VERSION
+
+    return f"{PRODUCT} {VERSION}    •    OSF {backbone[:8]}    •    sonde {probe[:8]}"

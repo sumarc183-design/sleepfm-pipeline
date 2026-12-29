@@ -14,12 +14,13 @@ from scipy.signal import resample_poly
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from scripts.fit_centre_osf import BACKBONE, PROBE, ROOT, SPLIT
-from src.centre_report import STAGES, render
+from src.centre_report import STAGES, render, version_line
 from src.data.cache_contract import file_sha256
 from src.data.centre_edf import inspect_edf, physical_blocks, read_header
 from src.data.osf_input import OSF_CHANNELS
 from src.data.osf_physionet2018 import PHYSIONET_TO_OSF
 from src.models.osf_vit1d import load_osf_backbone
+from src.version import PRODUCT, VERSION
 
 REQUIRED = list(PHYSIONET_TO_OSF)
 CHECKPOINT = ROOT / "third_party/osf/osf_backbone.pth"
@@ -194,7 +195,7 @@ def export(
 
     `verify()` est appelé juste avant la publication (voir `unchanged`) : une erreur l'arrête et efface le partiel.
     Un dossier final contient donc toujours PDF, CSV, provenance et JSON d'une même lecture."""
-    fig = render(stages, tail, demo, local, oximetry)
+    fig = render(stages, tail, demo, local, oximetry, version_line(BACKBONE, probe_hash))
     if out.exists():
         raise FileExistsError(out)
     partial = out.with_name(out.name + ".partiel")
@@ -207,6 +208,7 @@ def export(
         (partial / "stades.csv").write_bytes(("\n".join(rows) + "\n").encode())
         meta = dict(
             schema=1,
+            software=f"{PRODUCT} {VERSION}",
             synthetic=demo,
             backbone=BACKBONE,
             probe=probe_hash,
