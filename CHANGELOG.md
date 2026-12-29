@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Résultats (28 décembre 2026)
+
+- Stades sans EEG, passages uniques : à Athènes, la durée de sommeil estimée en polygraphie (ECG, sangles, débit) se trompe de 11,3 min contre 23,3 min pour le temps d'enregistrement, −12,0 min [−15,0 ; −8,6] : plus juste, gain sous la marge de 15 min. À La Haye, l'ECG seul se trompe de 52,9 min contre 78,4 min, −25,5 min [−38,2 ; −10,1] : nettement plus juste. Stades fins nettement dégradés sans EEG (κ 0,334 en polygraphie et 0,083 à l'ECG seul à Athènes, contre 0,515 ; 0,317 contre 0,726 à La Haye).
+
 ### Gelé (28 décembre 2026)
 
 - Plan des stades à l'ECG seul à La Haye (HMC), avant toute lecture d'un stade : réplique d'Athènes sur un second centre, plis du 17 décembre, durée de sommeil face au temps d'enregistrement, marge de 15 min. Représentations ECG seul calculées pour les 151 nuits, aucune refusée ; script de calcul, script d'évaluation et tests.

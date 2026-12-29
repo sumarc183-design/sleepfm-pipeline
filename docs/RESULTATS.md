@@ -784,6 +784,71 @@ processeur d'un PC portable, sans carte graphique.
 Source : PSG-Audio, Korompili et al., Scientific Data 2021, DOI 10.1038/s41597-021-00977-w ; MESA et SHHS, NSRR ;
 citations dans [DROITS_DONNEES.md](DROITS_DONNEES.md).
 
+## Stades sans EEG : polygraphie et ECG seul (28 décembre 2026)
+
+Question : un polygraphe ou un capteur d'ECG, sans EEG, peut-il estimer la durée de sommeil mieux que le temps
+d'enregistrement, que les polygraphes utilisent à la place ? OSF reçoit les mêmes nuits avec seulement les voies
+gardées (les autres mises à zéro), puis sa sonde est réapprise sur des nuits notées du centre. Plans gelés avec leur
+code avant toute lecture d'un stade, un seul passage chacun (code `b77c579`), marge de 15 min sur l'erreur de durée de
+sommeil.
+
+### Athènes, PSG-Audio : plus juste, gain sous la marge
+
+[Plan](plans/Plan%20stades%20sans%20EEG%20polygraphie%20Ath%C3%A8nes%2026-12.md), marqueur
+`results/nsrr_runs/stades_polygraphie_athenes_26-12.json`, rapport `results/staging_polygraphy_psgaudio.json`.
+184 patients pour réapprendre la sonde, 100 pour le test ; polygraphie = ECG, sangles abdominale et thoracique, débit.
+
+| Durée de sommeil, 100 nuits de test | Erreur absolue moyenne |
+|---|---|
+| Temps d'enregistrement | 23,3 min |
+| **Polygraphie, sonde réapprise sur 100 nuits (principal)** | **11,3 min** |
+| Écart | **−12,0 min [−15,0 ; −8,6]** |
+
+- **Plus juste, mais gain trop faible pour compter en pratique, lecture fixée d'avance** : l'intervalle est entièrement
+  du côté du gain, le gain moyen reste sous 15 min.
+- Effet sur l'IAH (descriptif) : divisé par le sommeil estimé plutôt que par le temps d'enregistrement, la bonne classe
+  de sévérité passe de 95 % à 97 % des nuits, le κ pondéré de 0,854 à 0,905, le biais médian de −3,7 à −0,2.
+
+| Stades, κ moyen | 25 nuits | 100 nuits | 184 nuits |
+|---|---|---|---|
+| PSG complète | 0,415 | 0,515 | 0,509 |
+| Polygraphie | 0,241 | 0,334 | 0,379 |
+| ECG seul | 0,045 | 0,083 | 0,217 |
+
+- Sans EEG, les stades fins se dégradent nettement : à 100 nuits, −0,18 [−0,21 ; −0,15] de κ en polygraphie, −0,43
+  [−0,47 ; −0,39] à l'ECG seul. L'ECG seul ne suffit pas à Athènes (erreur de durée de sommeil 17,7 min, descriptif).
+
+### La Haye, HMC : l'ECG seul nettement plus juste
+
+[Plan](plans/Plan%20stades%20ECG%20seul%20La%20Haye%2026-12.md), marqueur
+`results/nsrr_runs/stades_ecg_la_haye_26-12.json`, rapport `results/staging_ecg_hmc.json`. 151 nuits en plis croisés
+(plis du 17 décembre).
+
+| Durée de sommeil, 151 nuits | Erreur absolue moyenne |
+|---|---|
+| Temps d'enregistrement | 78,4 min |
+| **ECG seul, sonde réapprise sur 100 nuits (principal)** | **52,9 min** |
+| Écart | **−25,5 min [−38,2 ; −10,1]** |
+
+- **La durée de sommeil estimée avec l'ECG seul est nettement plus juste que le temps d'enregistrement, lecture fixée
+  d'avance** : intervalle entièrement du côté du gain, gain moyen au-dessus de 15 min. Le bas de l'intervalle (10 min)
+  reste sous la marge : le gain est sûr, sa taille imprécise.
+
+| Stades, κ moyen | 25 nuits | 50 nuits | 100 nuits |
+|---|---|---|---|
+| PSG complète | 0,708 | 0,717 | 0,726 |
+| ECG seul | 0,191 | 0,266 | 0,317 |
+
+### Lecture d'ensemble
+
+Sans EEG, les stades fins restent faibles. La durée de sommeil, elle, est plus juste que le temps d'enregistrement dans
+les deux centres ; le gain dépasse la marge de 15 min à La Haye, où les enregistrements débordent largement le sommeil,
+pas à Athènes. Les représentations restent calculées sur une PSG dont on a retiré des voies : un vrai polygraphe porté
+reste à mesurer.
+
+Source : PSG-Audio, Korompili et al., Scientific Data 2021, DOI 10.1038/s41597-021-00977-w ; HMC, Alvarez-Estevez et
+Rijsman, PhysioNet ; citations dans [DROITS_DONNEES.md](DROITS_DONNEES.md).
+
 ## Comparaison exploratoire avec OSF
 
 Mêmes 100 nuits de test, mêmes fenêtres et mêmes sondes ; seule la représentation change
