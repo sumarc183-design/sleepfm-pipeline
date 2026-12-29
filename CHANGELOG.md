@@ -27,6 +27,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Corrigé (29 décembre 2026)
 
 - Test MESA des stades sans EEG : le contrôle du manifeste local des représentations est sauté quand elles sont absentes (CI), au lieu d'échouer.
+- README : résultats sans EEG du 28 décembre, recalage de l'oxymètre à Athènes, jalon « Stades sans EEG », installation en paquet et liens vers les pages d'erreurs, de confidentialité et de statut réglementaire.
+- Paquet Python : la prédiction des stades demande l'installation modifiable (`pip install -e .`), qui lit les modèles du dépôt (vérifiée dans un environnement neuf) ; une roue installée ailleurs n'a pas les modèles et s'arrête sur « Modèle absent ». La documentation disait à tort que la roue les lisait dans le dépôt.
 - Fiches du modèle (FR, EN) : section « Modèle de l'application (version 1.2.0) » (OSF figé et sonde ridge, adaptation locale, oxymétrie et abstentions, sorties) et résultats sans EEG du 28 décembre.
 - `CITATION.cff` : références des jeux de données utilisés qui manquaient (HMC 1.1 de La Haye, DREAMT 2.2.0, MESA, SHHS).
 - Documentation : `docs/ERREURS.md`, les messages d'erreur du contrôle, de l'analyse, de l'oxymétrie et du recalage, avec leur cause et quoi faire.

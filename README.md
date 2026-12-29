@@ -23,8 +23,13 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
   par rapport à l'ODI seul.
 - **Capteur porté : l'oxymètre seul, avec une échelle apprise, est l'avantage mesuré.** L'ODI appris une fois sur
   SHHS-1 classe la sévérité mieux que l'ODI brut d'un oxymètre sur MESA, une autre cohorte (κ 0,842 contre 0,787,
-  +0,056 [0,034 ; 0,077]), mais pas de gain démontré à Athènes sans recalage local. Une vraie montre actimètre
+  +0,056 [0,034 ; 0,077]). À Athènes, aucun gain sans recalage, mais recalée sur 50 nuits notées du centre,
+  l'échelle porte le κ de 0,386 à 0,599 (+0,214 [0,079 ; 0,323]). Une vraie montre actimètre
   n'apporte aucun gain démontré à l'oxymètre sur MESA, et le pouls optique d'un bracelet fait moins bien que son accéléromètre (DREAMT).
+- **Sans EEG, la durée de sommeil est plus juste que le temps d'enregistrement**, avec une sonde réapprise sur
+  100 nuits du centre : −12,0 min d'erreur en polygraphie à Athènes (sous la marge de 15 min), −25,5 min
+  [−38,2 ; −10,1] à l'ECG seul à La Haye. Les stades fins, eux, se dégradent nettement
+  ([résultats](docs/RESULTATS.md#stades-sans-eeg--polygraphie-et-ecg-seul-28-décembre-2026)).
 - **Méthode :** plan écrit avant chaque confirmation, un seul passage, échecs publiés comme les succès.
 
 **[Lire les résultats](docs/NOTE_SYNTHESE_J90.md)** · **[Démarrer](#démarrage-rapide)** ·
@@ -36,7 +41,8 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
 > re-learned on the same nights does better than OSF: the value lies in local adaptation, not in OSF.
 > With a worn sensor, an ODI scale learned once on SHHS-1 classifies apnea severity better than the raw oximeter ODI
 > on MESA (κ +0.056 [0.034; 0.077]), with no gain shown in Athens without local recalibration; a real wrist
-> actigraph shows no gain over the oximeter on MESA.
+> actigraph shows no gain over the oximeter on MESA. Without EEG, sleep time estimated with a re-learned probe is
+> closer than recording time (−12.0 min with polygraphy in Athens, −25.5 min with ECG alone in The Hague).
 > For sleep apnea (AHI ≥ 15), rules learned at one site fail at another; recalibrated at the site they pass, and the
 > embeddings show no gain over oximetry alone. Not a clinical validation.
 > Documentation is in French: see the [English summary](docs/SUMMARY_J90.en.md) and the [partner sheet](docs/PARTNERS.md).
@@ -123,6 +129,7 @@ Intervalles, autres mesures et analyses exploratoires : **[résultats détaillé
 | J90, différenciation | 30 janvier 2027 | Livré le 10 décembre, version 1.0.0 ([note J90](docs/NOTE_SYNTHESE_J90.md)) : OSF recommandé pour la stadification, sonde réapprise par centre ; l'apnée passe par l'oxymétrie |
 | Faisabilité objet connecté | décembre 2026 | Version 1.1.0 ([note](docs/NOTE_FAISABILITE_1.1.md)) : phase A (SpO2 simulée) et scénario C (accéléromètre) faits ; phase B ([protocole figé le 17 décembre](docs/plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md)) en attente de vrais enregistrements |
 | Comparaison aux outils existants | après le gel des plans | Version 1.2.0, 23 décembre : passages uniques sur PSG-Audio et HMC, OSF adapté au-dessus des outils tels quels, SLEEPYLAND réappris au-dessus d'OSF |
+| Stades sans EEG | 30 janvier 2027 | 28 décembre : passages uniques en polygraphie (Athènes) et à l'ECG seul (La Haye) ; MESA en calcul |
 | Capteur porté | 30 janvier 2027 | 23 et 24 décembre : pouls optique (DREAMT), montre actimètre et ODI appris (MESA, Athènes, Dublin) ; phase B toujours sans vrais enregistrements |
 
 Détail : [ROADMAP](docs/ROADMAP.md).
@@ -135,6 +142,12 @@ Détail : [ROADMAP](docs/ROADMAP.md).
 
 **Exports d’un centre** : [import EDF et contrôle qualité local](docs/IMPORT_EDF.md), sur un fichier ou un lot, et
 [prédiction OSF avec rapport PDF](docs/PREDICTION_EDF.md) (prototypes, exactitude non mesurée).
+
+**Depuis le dépôt, en paquet Python** : `python -m pip install -e .` installe les commandes `sleepfm-desktop`
+(interface), `sleepfm-check`, `sleepfm-predict`, `sleepfm-oximeter` et `sleepfm-recalibrate`, qui lisent les modèles
+du dépôt.
+Messages d'erreur et quoi faire : [ERREURS.md](docs/ERREURS.md) · données sur le poste :
+[CONFIDENTIALITE.md](docs/CONFIDENTIALITE.md) · statut réglementaire : [REGLEMENTAIRE.md](docs/REGLEMENTAIRE.md).
 
 Démonstration comparative d'une nuit : [demo_night_comparison.html](results/demo_night_comparison.html) (à
 télécharger et ouvrir localement).

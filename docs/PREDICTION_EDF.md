@@ -73,8 +73,11 @@ Le profil d’électrodes et les fichiers sources restent à conserver séparém
 Le dépôt s'installe aussi comme paquet (`pip install .`, Python 3.11 ou plus) : il garde les espaces de noms `src`
 et `scripts` et déclare les dépendances de l'application, les mêmes que le paquet Windows. Il installe les
 commandes `sleepfm-check`, `sleepfm-predict`, `sleepfm-oximeter`, `sleepfm-recalibrate` et `sleepfm-desktop`. Les
-poids d'OSF et la sonde ne sont pas dans la roue : la prédiction des stades les lit dans le dépôt
-(`third_party/osf/`, `prive/centre_osf_v1/`) ou dans l'application Windows ; l'oxymètre seul n'en a pas besoin.
+poids d'OSF et la sonde ne sont pas dans la roue : la prédiction des stades les lit à côté du code
+(`third_party/osf/`, `prive/centre_osf_v1/`). Pour s'en servir depuis le dépôt, installer en mode modifiable
+(`pip install -e .`) : le code reste celui du dépôt, avec ses modèles. Une roue installée ailleurs (`pip install .`)
+sert à l'oxymètre seul, au contrôle EDF et au recalage, qui n'ont pas besoin des modèles ; sans eux, la prédiction des
+stades s'arrête sur « Modèle absent ».
 `tests/test_packaging.py` construit la roue et l'importe depuis un autre dossier.
 
 ## IAH estimé par l'oxymètre seul
