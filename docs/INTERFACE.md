@@ -1,6 +1,6 @@
 # SleepFM pour Windows
 
-Prototype prévu pour la version 1.2, réservé à la recherche. Les résultats n’ont pas été validés pour les soins.
+Prototype de la version 1.2.0, réservé à la recherche. Les résultats n’ont pas été validés pour les soins.
 Les essais de l’interface utilisent des EDF synthétiques.
 
 ## Premier essai

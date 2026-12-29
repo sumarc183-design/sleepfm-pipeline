@@ -1,6 +1,6 @@
 # Contrôler les exports EDF d’un centre
 
-Fonction expérimentale prévue pour la version 1.2. Contrôle technique de recherche en local.
+Fonction expérimentale de la version 1.2.0. Contrôle technique de recherche en local.
 Le script lit les signaux sans les modifier. Il ne lance aucun modèle et ne donne aucun avis médical.
 
 ## Premier essai
