@@ -62,7 +62,7 @@ flowchart LR
 
 | Je veux… | Aller à |
 |---|---|
-| Lire ce qui a été trouvé | [Résultats en bref](#résultats-en-bref), puis la [note J90](docs/NOTE_SYNTHESE_J90.md) |
+| Lire ce qui a été trouvé | [Résultats en bref](#résultats-en-bref), puis la [note de synthèse](docs/NOTE_SYNTHESE_J90.md) |
 | Essayer l'application sur une nuit | [Application Windows](#application-windows) : bouton **Essayer la démo** |
 | Appliquer OSF aux EDF d'un centre | [Import EDF](docs/IMPORT_EDF.md), [prédiction avec rapport PDF](docs/PREDICTION_EDF.md), [adaptation locale](docs/ADAPTATION_LOCALE.md) |
 | Refaire les calculs | [Démarrage rapide](#démarrage-rapide), puis le [guide](docs/GUIDE.md) |
@@ -120,24 +120,20 @@ PSG-Audio est non concluant (10 nuits négatives). UCDDB et l'accéléromètre d
 Intervalles, autres mesures et analyses exploratoires : **[résultats détaillés](docs/RESULTATS.md)** ·
 [objet connecté](docs/NOTE_FAISABILITE_1.1.md) · [plans](docs/plans/README.md).
 
-## État du projet
+## Versions
 
-| Jalon | Échéance | État |
+| Version | Date | Contenu |
 |---|---|---|
-| J30, reproduction | 1er décembre 2026 | Atteint le 9 novembre : pipeline, mesures et confirmation sur 494 sujets réservés |
-| J60, comparaison | 31 décembre 2026 | Livré le 10 décembre ([note J60](docs/NOTE_J60.md)) : OSF au-dessus sur PhysioNet 2018 (4 canaux absents) et SHHS-1 (externe exposé) ; aucune différence démontrée sur MESA |
-| J90, différenciation | 30 janvier 2027 | Livré le 10 décembre, version 1.0.0 ([note J90](docs/NOTE_SYNTHESE_J90.md)) : OSF recommandé pour la stadification, sonde réapprise par centre ; l'apnée passe par l'oxymétrie |
-| Faisabilité objet connecté | décembre 2026 | Version 1.1.0 ([note](docs/NOTE_FAISABILITE_1.1.md)) : phase A (SpO2 simulée) et scénario C (accéléromètre) faits ; phase B ([protocole figé le 17 décembre](docs/plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md)) en attente de vrais enregistrements |
-| Comparaison aux outils existants | après le gel des plans | Version 1.2.0, 23 décembre : passages uniques sur PSG-Audio et HMC, OSF adapté au-dessus des outils tels quels, SLEEPYLAND réappris au-dessus d'OSF |
-| Stades sans EEG | 30 janvier 2027 | 28 décembre : passages uniques en polygraphie (Athènes) et à l'ECG seul (La Haye) ; MESA en calcul |
-| Capteur porté | 30 janvier 2027 | 23 et 24 décembre : pouls optique (DREAMT), montre actimètre et ODI appris (MESA, Athènes, Dublin) ; phase B toujours sans vrais enregistrements |
+| 1.0.0 | 10 décembre 2026 | Comparaison SleepFM et OSF : OSF recommandé pour la stadification, avec une sonde réapprise par centre ; l'apnée passe par l'oxymétrie ([note de synthèse](docs/NOTE_SYNTHESE_J90.md)) |
+| 1.1.0 | 10 décembre 2026 | Faisabilité d'un objet connecté : SpO2 de montre et de bague simulées, accéléromètre du poignet ([note](docs/NOTE_FAISABILITE_1.1.md)) |
+| 1.2.0 | 23 décembre 2026 | Comparaison aux outils existants à Athènes et à La Haye ; application Windows de contrôle, de stadification et de relecture |
+| En cours | — | Stades sans EEG (polygraphie, ECG seul) et oxymètre seul avec échelle recalée dans le centre ; essai sur un vrai capteur porté ([protocole](docs/plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md)) en attente d'enregistrements |
 
-Détail : [ROADMAP](docs/ROADMAP.md).
-
+Historique complet : [CHANGELOG.md](CHANGELOG.md) · feuille de route : [ROADMAP.md](docs/ROADMAP.md).
 
 ## Application Windows
 
-[Installation interne Windows](docs/INSTALLATION_WINDOWS.md), ou `SleepFM.cmd` depuis le dépôt, puis **Essayer la démo**.
+[Installation Windows](docs/INSTALLATION_WINDOWS.md), ou `SleepFM.cmd` depuis le dépôt, puis **Essayer la démo**.
 [Guide de l’interface et de la relecture](docs/INTERFACE.md) · [adaptation locale sur EDF annotés](docs/ADAPTATION_LOCALE.md).
 
 | Contrôle des voies | Relecture de l'hypnogramme |
@@ -161,19 +157,13 @@ télécharger et ouvrir localement).
 
 ## Démarrage rapide
 
-**Dépôt privé depuis le 26 novembre 2026** : les boutons Colab et Kaggle ne s'ouvrent qu'avec un compte
-GitHub autorisé ; sinon, importer le fichier du notebook. Chaque notebook clone le dépôt avec un jeton
-GitHub en lecture seule (*fine-grained*, permission *Contents : Read-only* sur ce dépôt), rangé dans les
-secrets Kaggle ou Colab sous le nom `GITHUB_TOKEN`, jamais affiché. Sans ce secret, ou si le clonage
-échoue, la cellule d'installation s'arrête.
-
 **Sans installation** : bouton *Open in Colab* ci-dessus, `GPU T4`, `Tout exécuter`. Quota Colab épuisé : bouton *Open in Kaggle*, même notebook ([détails](docs/GUIDE.md#kaggle-autre-gpu-gratuit)).
 
-**En local** : cloner avec un compte GitHub autorisé (`gh auth login` ou jeton). Essai sur données synthétiques,
-sans GPU ni base à télécharger (vérifie que le pipeline tourne, les scores n'ont pas de sens ;
-quelques minutes) :
+**En local**, essai sur données synthétiques, sans GPU ni base à télécharger (vérifie que le pipeline tourne,
+les scores n'ont pas de sens ; quelques minutes) :
 
 ```bash
+git clone https://github.com/sumarc183-design/sleepfm-pipeline.git && cd sleepfm-pipeline
 python -m venv .venv && source .venv/bin/activate   # Windows (Git Bash) : source .venv/Scripts/activate
 python -m pip install -r requirements-dev.txt
 python run_baseline.py
@@ -204,11 +194,11 @@ après un redémarrage : [guide](docs/GUIDE.md#comparaison-aux-outils-existants-
 | PhysioNet Challenge 2018 | Public (994 sujets annotés) | Stades et apnée : développement, test, confirmation sur 494 sujets réservés |
 | UCDDB (PhysioNet) | Public (25 nuits) | Apnée : contrôle externe descriptif |
 | PSG-Audio (Sci Data 2021) | Public (287 patients) | Apnée : contrôle externe, non concluant (284 nuits, 10 négatives), puis ODI appris (212 nuits) ; outils existants : passage unique du 23 décembre (100 nuits de test) |
-| MESA (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation externe (2 056 nuits), ODI appris, montre actimètre (447 nuits) ; stadification SleepFM contre OSF (500 nuits de test) |
-| SHHS-1 (NSRR) | Sur demande (DUA), accès ouvert le 20-11 | Apnée : confirmation de la règle réapprise sur MESA, échantillon de 1 600 nuits tirées sur 5 793 |
+| MESA (NSRR) | Sur demande (accord d'utilisation NSRR) | Apnée : confirmation externe (2 056 nuits), ODI appris, montre actimètre (447 nuits) ; stadification SleepFM contre OSF (500 nuits de test) |
+| SHHS-1 (NSRR) | Sur demande (accord d'utilisation NSRR) | Apnée : confirmation de la règle réapprise sur MESA, échantillon de 1 600 nuits tirées sur 5 793 |
 | DCSM (Copenhague) | Public | Outils existants : réglage avant le gel, 99 nuits sur 100 (une refusée par le contrôle d'amplitude) |
 | HMC (PhysioNet, La Haye) | Public | Outils existants : réplication, passage unique du 23 décembre (151 nuits) |
-| DREAMT (PhysioNet) | Accès restreint, accord signé | Accéléromètre et pouls optique de poignet : descriptif |
+| DREAMT (PhysioNet) | Accès restreint (accord d'utilisation PhysioNet) | Accéléromètre et pouls optique de poignet : descriptif |
 
 Procédure NSRR : [docs/DATA_ACCESS.md](docs/DATA_ACCESS.md). Licences et citations à faire pour chaque jeu de
 données et chaque modèle : [docs/DROITS_DONNEES.md](docs/DROITS_DONNEES.md). PhysioNet 2018 et UCDDB sont sous
@@ -240,9 +230,9 @@ Tous les documents, rangés par usage : [docs/README.md](docs/README.md).
 | [RESULTATS.md](docs/RESULTATS.md) | Tous les résultats, comparaison à l'article, limites ; comptes rendus datés dans [docs/resultats/](docs/resultats/) |
 | [GUIDE.md](docs/GUIDE.md) | Installation, modes d'exécution, sondes, tests, pièges connus |
 | [MODEL_CARD.md](docs/MODEL_CARD.md) | Usage prévu, données, métriques, limites ([version anglaise](docs/MODEL_CARD.en.md)) |
-| [NOTE_J60.md](docs/NOTE_J60.md), [NOTE_SYNTHESE_J90.md](docs/NOTE_SYNTHESE_J90.md), [NOTE_FAISABILITE_1.1.md](docs/NOTE_FAISABILITE_1.1.md) | Notes de synthèse : comparaison, bilan J90 ([résumé anglais](docs/SUMMARY_J90.en.md)), objet connecté |
+| [NOTE_J60.md](docs/NOTE_J60.md), [NOTE_SYNTHESE_J90.md](docs/NOTE_SYNTHESE_J90.md), [NOTE_FAISABILITE_1.1.md](docs/NOTE_FAISABILITE_1.1.md) | Notes de synthèse : comparaison des deux modèles, bilan ([résumé anglais](docs/SUMMARY_J90.en.md)), objet connecté |
 | [PROTOCOLE_CONFIRMATION.md](docs/PROTOCOLE_CONFIRMATION.md) | Protocole et résultat de la confirmation sur les 494 sujets réservés |
-| [ROADMAP.md](docs/ROADMAP.md) | Jalons J30 / J60 / J90 |
+| [ROADMAP.md](docs/ROADMAP.md) | Feuille de route et étapes franchies |
 | [DATA_ACCESS.md](docs/DATA_ACCESS.md) | Accès NSRR (MESA, SHHS) |
 | [DROITS_DONNEES.md](docs/DROITS_DONNEES.md) | Licences des données et des modèles, citations |
 | [docs/plans/](docs/plans/README.md) | Plans d'expérience, fixés avant chaque calcul |

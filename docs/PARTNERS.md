@@ -118,8 +118,8 @@ what signal quality) comes before any model. Our results show that SpO2 carries 
 and that the breathing sampling rate matters. Note that our oximetry results use an ODI scored by a
 technician, which is more reliable than a wrist-worn sensor: they are an upper bound for a product.
 
-**Can I reuse the code?** Not without written permission for now: the repository is private and "all
-rights reserved" (see [LICENSE](../LICENSE)). The framework for a collaboration is still to be defined.
+**Can I reuse the code?** Not without written permission for now: the repository is "all rights
+reserved" (see [LICENSE](../LICENSE)). The framework for a collaboration is still to be defined.
 Third-party code (SleepFM, OSF) is under the MIT licence, see [DROITS_DONNEES.md](DROITS_DONNEES.md).
 
 **Can I get the data?** No. The NSRR cohorts (MESA, SHHS) are obtained directly from the NSRR under a
