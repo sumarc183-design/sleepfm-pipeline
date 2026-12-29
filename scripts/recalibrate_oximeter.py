@@ -25,6 +25,7 @@ if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le
     sys.path.insert(0, str(ROOT))
 
 from scripts.estimate_ahi_oximeter import read_spo2  # noqa: E402
+from src.errors import InputError  # noqa: E402
 from src.oximeter_calibration import centre_name, fingerprint, fit_scale, scale_record, write_scale  # noqa: E402
 from src.oximeter_estimate import COEFFICIENTS, estimate  # noqa: E402
 
@@ -34,24 +35,24 @@ def read_nights(table: Path) -> list[tuple[Path, float, str | None]]:
     with table.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames is None or not {"edf", "iah"} <= set(reader.fieldnames):
-            raise SystemExit("Colonnes attendues : edf, iah (et patient, facultative)")
+            raise InputError("Colonnes attendues : edf, iah (et patient, facultative)")
         with_patient = "patient" in reader.fieldnames
         rows, seen_paths, seen_contents = [], {}, {}
         for line, row in enumerate(reader, start=2):
             try:
                 ahi = float(row["iah"].replace(",", "."))
             except (AttributeError, ValueError):
-                raise SystemExit(f"IAH illisible à la ligne {line}") from None
+                raise InputError(f"IAH illisible à la ligne {line}") from None
             if not 0 <= ahi < 200:
-                raise SystemExit(f"IAH hors plage à la ligne {line}")
+                raise InputError(f"IAH hors plage à la ligne {line}")
             path = Path(row["edf"].strip())
             path = path if path.is_absolute() else table.parent / path
             patient = (row.get("patient") or "").strip() if with_patient else None
             if with_patient and not patient:
-                raise SystemExit(f"Patient manquant à la ligne {line}")
+                raise InputError(f"Patient manquant à la ligne {line}")
             key = str(path.resolve()).casefold()
             if key in seen_paths:
-                raise SystemExit(f"EDF cité deux fois (lignes {seen_paths[key]} et {line})")
+                raise InputError(f"EDF cité deux fois (lignes {seen_paths[key]} et {line})")
             seen_paths[key] = line
             try:
                 content = fingerprint(path)
@@ -59,11 +60,11 @@ def read_nights(table: Path) -> list[tuple[Path, float, str | None]]:
                 content = None  # illisible : compté plus loin
             if content is not None:
                 if content in seen_contents:
-                    raise SystemExit(f"Même EDF sous deux noms (lignes {seen_contents[content]} et {line})")
+                    raise InputError(f"Même EDF sous deux noms (lignes {seen_contents[content]} et {line})")
                 seen_contents[content] = line
             rows.append((path, ahi, patient))
     if not rows:
-        raise SystemExit("Aucune nuit dans le tableau")
+        raise InputError("Aucune nuit dans le tableau")
     return rows
 
 
@@ -82,12 +83,15 @@ def main(argv: list[str] | None = None) -> dict:
     except ValueError as exc:
         parser.error(str(exc))
     odi_values, ahi, patients, excluded, unreadable = [], [], set(), 0, 0
-    nights = read_nights(args.table)
+    try:
+        nights = read_nights(args.table)
+    except InputError as exc:
+        parser.error(str(exc))
     with_patient = nights[0][2] is not None
     for path, scored, patient in nights:
         try:
             result = estimate(*read_spo2(path, args.channel))
-        except (OSError, ValueError, SystemExit):
+        except (OSError, ValueError):
             unreadable += 1
             continue
         if not result.interpretable:

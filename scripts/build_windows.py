@@ -26,6 +26,8 @@ FILES = (
     "src/centre_adaptation.py",
     "src/centre_report.py",
     "src/version.py",
+    "src/app_log.py",
+    "src/errors.py",
     "src/data/centre_edf.py",
     "src/data/osf_input.py",
     "src/data/osf_physionet2018.py",

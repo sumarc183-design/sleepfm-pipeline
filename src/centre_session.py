@@ -31,6 +31,14 @@ class Review:
 
 
 def check(source=None, config=None):
+    """Voir `_check` ; consigne l'étape dans le journal technique."""
+    from src.app_log import step
+
+    with step("contrôle", demo=source is None, profil=config is not None):
+        return _check(source, config)
+
+
+def _check(source=None, config=None):
     if source is None and config is not None:
         raise UserError("Le profil du centre ne s’applique pas à la démo.")
     try:
@@ -119,7 +127,7 @@ def oximetry(path, review, scale_path=None):
         odi_range, centre = scale["odi_range"], scale["centre"]
     try:
         index, refused = spo2_channel(path, review)
-    except (SystemExit, OSError, ValueError):
+    except (OSError, ValueError):
         return refusal("illisible", "en-tête EDF illisible pour la SpO2")
     if refused:
         return refused
@@ -132,7 +140,7 @@ def oximetry(path, review, scale_path=None):
         spo2, rate = read_spo2_at(path, index)
     except UnitError as exc:
         return refusal("unite", str(exc))
-    except (SystemExit, OSError, KeyError, ValueError):
+    except (OSError, KeyError, ValueError):
         return refusal("illisible", "voie SpO2 illisible")
     try:
         result = asdict(estimate(spo2, rate, coefficients, nights, odi_range))
@@ -147,6 +155,16 @@ def oximetry(path, review, scale_path=None):
 
 
 def analyze(review, accept_warnings=False, local=None, out=None):
+    """Voir `_analyze` ; consigne l'étape dans le journal technique (durée, type d'erreur, sans donnée de patient)."""
+    from src.app_log import step
+
+    with step(
+        "analyse", demo=review.source is None, adaptation=local is not None, avertissements=bool(review.warnings)
+    ):
+        return _analyze(review, accept_warnings, local, out)
+
+
+def _analyze(review, accept_warnings=False, local=None, out=None):
     """Seule chaîne d'analyse, pour l'interface et la commande : lecture OSF, oxymétrie, publication en une fois.
 
     `out` : dossier de sortie, nouveau et sous `prive/` ; par défaut une nouvelle session datée."""

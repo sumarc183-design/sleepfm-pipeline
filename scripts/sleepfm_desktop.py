@@ -265,12 +265,12 @@ class Desktop:
             try:
                 result = future.result()
             except Exception as exc:
+                from src.centre_session import UserError
+
                 self.status.config(text="Interrompu")
                 self.screen("VÉRIFICATION", "Traitement interrompu")
                 msg = (
-                    str(exc)
-                    if type(exc).__name__ == "UserError"
-                    else "Vérifiez le fichier, les modèles et les droits locaux."
+                    str(exc) if isinstance(exc, UserError) else "Vérifiez le fichier, les modèles et les droits locaux."
                 )
                 label(self.panel, msg, 11, AMBER, wraplength=490).pack(fill="x")
                 return

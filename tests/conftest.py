@@ -1,9 +1,14 @@
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+# Journal technique de l'application (src/app_log.py) : hors du dépôt pendant les tests.
+os.environ.setdefault("SLEEPFM_JOURNAL", str(Path(tempfile.gettempdir()) / "sleepfm-tests" / "sleepfm.log"))
 
 # Sur Mac, XGBoost et torch chargent chacun leur OpenMP : XGBoost plante ou se
 # bloque dès que torch a calculé dans le même processus (ce que font d'autres

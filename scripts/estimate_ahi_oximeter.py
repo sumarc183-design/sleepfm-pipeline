@@ -21,6 +21,7 @@ if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le
     sys.path.insert(0, str(ROOT))
 
 from src.data.nsrr_signals import _field, read_edf, signal_names  # noqa: E402
+from src.errors import InputError  # noqa: E402
 from src.oximeter_calibration import load_scale  # noqa: E402
 from src.oximeter_estimate import COEFFICIENTS, estimate  # noqa: E402
 
@@ -32,11 +33,11 @@ def header_names(path: Path) -> list[str]:
     with path.open("rb") as handle:
         head = handle.read(256)
         if len(head) < 256:
-            raise SystemExit("EDF tronqué")
+            raise InputError("EDF tronqué")
         n_signals = int(head[252:256])
         rest = handle.read(int(head[184:192]) - 256)
     if len(rest) < 96 * n_signals:
-        raise SystemExit("En-tête EDF tronqué")
+        raise InputError("En-tête EDF tronqué")
     return signal_names(_field(rest, 0, 16, n_signals), _field(rest, 16 * n_signals, 80, n_signals))
 
 
@@ -44,11 +45,11 @@ def spo2_index(names: list[str], channel: str | None) -> int:
     wanted = (channel,) if channel else DEFAULT_NAMES
     found = [i for i, name in enumerate(names) if name.strip() in wanted]
     if len(found) != 1:
-        raise SystemExit(f"Voie SpO2 introuvable ou ambiguë (cherché : {', '.join(wanted)}) ; préciser --channel")
+        raise InputError(f"Voie SpO2 introuvable ou ambiguë (cherché : {', '.join(wanted)}) ; préciser --channel")
     return found[0]
 
 
-class UnitError(ValueError):
+class UnitError(InputError):
     """Voie SpO2 dans une unité autre que %."""
 
 
@@ -63,10 +64,7 @@ def read_spo2_at(path: Path, index: int):
 
 def read_spo2(path: Path, channel: str | None):
     """SpO2 en % et fréquence de la voie choisie ; seul le corps de cette voie est lu."""
-    try:
-        return read_spo2_at(path, spo2_index(header_names(path), channel))
-    except UnitError as exc:
-        raise SystemExit(str(exc)) from exc
+    return read_spo2_at(path, spo2_index(header_names(path), channel))
 
 
 def main(argv: list[str] | None = None) -> dict:
@@ -83,7 +81,10 @@ def main(argv: list[str] | None = None) -> dict:
         except ValueError as exc:
             parser.error(str(exc))
         coefficients, nights, odi_range = tuple(scale["coefficients"]), scale["nights"], scale["odi_range"]
-    spo2, rate = read_spo2(args.edf, args.channel)
+    try:
+        spo2, rate = read_spo2(args.edf, args.channel)
+    except InputError as exc:
+        raise SystemExit(str(exc)) from exc
     try:
         result = asdict(estimate(spo2, rate, coefficients, nights, odi_range))
     except ValueError as exc:

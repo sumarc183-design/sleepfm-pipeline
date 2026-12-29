@@ -27,6 +27,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Corrigé (29 décembre 2026)
 
 - Test MESA des stades sans EEG : le contrôle du manifeste local des représentations est sauté quand elles sont absentes (CI), au lieu d'échouer.
+- Application : journal technique local `prive/journal/sleepfm.log` (3 × 1 Mo au plus). Il note la version, le début, la fin et la durée du contrôle et de l'analyse, et, en cas d'échec, le type d'erreur et les lignes de code en cause. Il n'écrit jamais de chemin, de nom de voie, de valeur de signal ni de message d'erreur. S'il ne peut pas être écrit, l'application continue sans.
+- Erreurs : un seul type, `InputError` (`src/errors.py`), pour une entrée refusée (EDF, voie SpO2, tableau de recalage). Les fonctions de lecture ne quittent plus le programme (`SystemExit`) ; seules les commandes le font. L'interface reconnaît ses erreurs par leur type, et non plus par leur nom.
 - Application (vérification, analyse, oxymètre, recalage, interface) : le chemin du dépôt n'est plus ajouté à `sys.path` quand elle est installée comme paquet ; seulement quand un script est lancé comme fichier, ce que fait le lanceur Windows. Les scripts des passages figés ne changent pas.
 - Tests d'Athènes sans EEG : les trois avertissements de κ indéfini viennent de nuits fictives à une seule classe de sévérité commune ; ils sont attendus et marqués comme tels, le code figé du passage n'est pas modifié.
 - Échelle de l'oxymètre scellée : le recalage écrit son empreinte à côté (`<échelle>.sha256`) ; une échelle sans sceau, copiée ou modifiée hors de l'outil arrête l'analyse avec un message, au lieu d'être utilisée en silence. Constat de l'audit du 28 décembre.

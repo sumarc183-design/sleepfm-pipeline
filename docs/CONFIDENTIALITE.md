@@ -12,6 +12,7 @@ l'application ne se connecte à aucun service. Les données d'un centre sont éc
 |---|---|---|
 | `prive\sessions\<date>-<code>\` | rapport PDF, stades CSV, `provenance.json`, `controle.json`, `oxymetrie.json`, relectures CSV | chaque analyse |
 | `prive\adaptations\` | sondes réapprises sur les nuits du centre | adaptation locale |
+| `prive\journal\sleepfm.log` | journal technique : version, étapes, durées, type d'erreur et lignes de code en cause ; ni chemin, ni nom de voie, ni valeur de signal, ni message d'erreur ; 3 × 1 Mo au plus, les plus anciens remplacés | chaque contrôle et chaque analyse |
 | `prive\echelle_oxymetre.json` | échelle de l'oxymètre recalée (coefficients, nom du centre, nombre de nuits, étendue des valeurs) | `scripts/recalibrate_oximeter.py` |
 
 Aucun de ces fichiers ne contient le nom du fichier EDF ni son chemin. `provenance.json` garde l'empreinte SHA-256 de

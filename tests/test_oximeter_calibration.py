@@ -14,6 +14,7 @@ from scripts import estimate_ahi_oximeter as estimate_cli  # noqa: E402
 from scripts import recalibrate_oximeter as cli  # noqa: E402
 from scripts.evaluate_odi_calibration import fit  # noqa: E402
 from src import oximeter_calibration as cal  # noqa: E402
+from src.errors import InputError
 from tests.test_oximeter_estimate import night, write_spo2_edf  # noqa: E402
 
 
@@ -104,10 +105,10 @@ def test_a_centre_recalibrates_then_estimates(tmp_path, capsys):
 
 def test_a_bad_table_is_refused(tmp_path):
     (tmp_path / "nuits.csv").write_text("edf,iah\nn0.edf,abc\n", encoding="utf-8")
-    with pytest.raises(SystemExit, match="ligne 2"):
+    with pytest.raises(InputError, match="ligne 2"):
         cli.read_nights(tmp_path / "nuits.csv")
     (tmp_path / "nuits.csv").write_text("fichier,iah\n", encoding="utf-8")
-    with pytest.raises(SystemExit, match="Colonnes"):
+    with pytest.raises(InputError, match="Colonnes"):
         cli.read_nights(tmp_path / "nuits.csv")
 
 
@@ -128,12 +129,12 @@ def test_two_nights_copied_ten_times_stay_two_nights(tmp_path):
     """Cas de l'audit du 28 : deux EDF répétés cinq fois chacun, IAH inversés."""
     write_spo2_edf(tmp_path / "a.edf", night(5, 10))
     write_spo2_edf(tmp_path / "b.edf", night(5, 30))
-    with pytest.raises(SystemExit, match="cité deux fois"):
+    with pytest.raises(InputError, match="cité deux fois"):
         cli.read_nights(table(tmp_path, ["a.edf,40", "b.edf,5", "a.edf,40"]))
-    with pytest.raises(SystemExit, match="cité deux fois"):
+    with pytest.raises(InputError, match="cité deux fois"):
         cli.read_nights(table(tmp_path, ["a.edf,40", "./a.edf,40"]))
     (tmp_path / "copie.edf").write_bytes((tmp_path / "a.edf").read_bytes())
-    with pytest.raises(SystemExit, match="Même EDF sous deux noms"):
+    with pytest.raises(InputError, match="Même EDF sous deux noms"):
         cli.read_nights(table(tmp_path, ["a.edf,40", "copie.edf,40"]))
 
 
@@ -149,7 +150,7 @@ def test_distinct_patients_are_counted_when_given(tmp_path):
         [str(table(tmp_path, rows, "edf,iah,patient")), "--centre", "A", "--out", str(tmp_path / "e.json")]
     )
     assert summary["patients"] == 12 and summary["nights"] == 12
-    with pytest.raises(SystemExit, match="Patient manquant"):
+    with pytest.raises(InputError, match="Patient manquant"):
         cli.read_nights(table(tmp_path, ["n0.edf,4,"], "edf,iah,patient"))
 
 
@@ -167,3 +168,10 @@ def test_an_odi_outside_the_calibrated_range_is_flagged():
     assert any("hors de l'étendue du recalage" in w for w in result.warnings)
     inside = ox.estimate(night(6, 10), 1.0, (0.0, 1.0), 12, (1.0, 20.0))
     assert not any("hors de l'étendue" in w for w in inside.warnings)
+
+
+def test_a_bad_table_stops_the_command_with_its_message(tmp_path, capsys):
+    (tmp_path / "nuits.csv").write_text("fichier,iah\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        cli.main([str(tmp_path / "nuits.csv"), "--centre", "A", "--out", str(tmp_path / "e.json")])
+    assert "Colonnes attendues" in capsys.readouterr().err
