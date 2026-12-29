@@ -86,6 +86,21 @@ def dependencies():
     return found
 
 
+def lock_differences(inventory, lock_text):
+    """Écarts entre les versions embarquées et `requirements-lock-windows.txt` : absente du verrou ou autre version."""
+    pinned = {}
+    for line in lock_text.splitlines():
+        line = line.split("#")[0].strip()
+        if "==" in line:
+            name, version = line.split("==", 1)
+            pinned[canonicalize_name(name)] = version.strip()
+    return [
+        f"{name} {version} (verrou : {pinned.get(name, 'absent')})"
+        for name, version in sorted(inventory.items())
+        if pinned.get(name) != version
+    ]
+
+
 def include(path):
     return not set(path.parts).intersection(
         {"tests", "__pycache__", "test", "idlelib", "ensurepip"}
@@ -144,6 +159,9 @@ def stage(dest):
                     copy(src, py / "Lib/site-packages" / rel)
     (py / "python312._pth").write_bytes(b"Lib\nDLLs\n.\nLib/site-packages\n..\n")
     inventory = {k: v.version for k, v in sorted(pkgs.items())}
+    gaps = lock_differences(inventory, (ROOT / "requirements-lock-windows.txt").read_text(encoding="utf-8"))
+    if gaps:
+        raise RuntimeError("Versions embarquées différentes du verrou Windows : " + " ; ".join(gaps))
     (dest / "versions.json").write_bytes((json.dumps(inventory, indent=2) + "\n").encode())
     copy(ROOT / "docs/INTERFACE.md", dest / "docs/INTERFACE.txt")
 

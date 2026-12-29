@@ -1,4 +1,6 @@
 import ast
+import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -99,3 +101,21 @@ def test_shipped_scripts_touch_sys_path_only_when_run_as_a_file():
         for node in ast.walk(tree):
             if isinstance(node, ast.Call) and ast.unparse(node.func) == "sys.path.insert":
                 assert id(node) in guarded, f"{name} : sys.path modifié sans condition (ligne {node.lineno})"
+
+
+def test_shipped_versions_must_match_the_windows_lock():
+    lock = "# commentaire\nNumPy==2.3.4\ntorch==2.9.0  # CPU\n"
+    assert build.lock_differences({"numpy": "2.3.4", "torch": "2.9.0"}, lock) == []
+    assert build.lock_differences({"numpy": "2.3.5", "scipy": "1.16.0"}, lock) == [
+        "numpy 2.3.5 (verrou : 2.3.4)",
+        "scipy 1.16.0 (verrou : absent)",
+    ]
+
+
+def test_the_local_environment_matches_the_windows_lock():
+    """Sur le PC de construction, les 37 bibliothèques embarquées sont celles du verrou."""
+    if sys.platform != "win32" or os.environ.get("CI"):
+        pytest.skip("verrou propre au PC de construction (la CI installe requirements-dev.txt)")
+    inventory = {key: pkg.version for key, pkg in build.dependencies().items()}
+    lock = (build.ROOT / "requirements-lock-windows.txt").read_text(encoding="utf-8")
+    assert build.lock_differences(inventory, lock) == []
