@@ -11,8 +11,10 @@ from scripts import evaluate_staging_polygraphy_mesa as ev
 
 def test_the_variants_and_preparation_are_those_of_athens_and_of_the_november_run():
     assert emb.VARIANTS["polygraphie"] == ("ECG", "ABD", "CHEST", "AIRFLOW") and emb.VARIANTS["ecg"] == ("ECG",)
-    manifest = json.loads((ev.ROOT / "embeddings/nsrr_mesa/manifest.json").read_text(encoding="utf-8"))
-    assert manifest["respiratory_rule"] == emb.RULE
+    path = ev.ROOT / "embeddings/nsrr_mesa/manifest.json"
+    if not path.is_file():
+        pytest.skip("représentations MESA locales absentes (données NSRR, jamais dans le dépôt ni la CI)")
+    assert json.loads(path.read_text(encoding="utf-8"))["respiratory_rule"] == emb.RULE
 
 
 def test_the_reading_follows_the_plan():
