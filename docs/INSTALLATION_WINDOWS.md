@@ -9,8 +9,8 @@ Les sessions et les modèles adaptés restent confidentiels dans app\prive\sessi
 La désinstallation par les paramètres Windows les conserve. Ne pas déplacer ni supprimer le répertoire
 sans examiner ces données. Fermer l’application avant la désinstallation ou la mise à jour.
 Si l’EDF a une voie SpO2, le rapport ajoute l’IAH estimé par l’oxymètre seul. Pour le recaler sur les nuits
-notées du centre, depuis le dossier app : `runtime\python.exe -I scripts\recalibrate_oximeter.py nuits.csv --out
-prive\echelle_oxymetre.json` (voir PREDICTION_EDF.md) ; l’application l’utilise ensuite et le rapport l’indique.
+notées du centre, depuis le dossier app : `runtime\python.exe -I scripts\recalibrate_oximeter.py nuits.csv --centre
+"Centre A" --out prive\echelle_oxymetre.json` (voir PREDICTION_EDF.md) ; l’application l’utilise ensuite et le rapport l’indique.
 Désinstaller la version précédente avant de réinstaller. Le mode silencieux est destiné au test isolé
 et ne crée ni raccourci ni inscription dans les paramètres Windows.
 

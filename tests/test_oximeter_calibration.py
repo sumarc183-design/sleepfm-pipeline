@@ -46,12 +46,21 @@ def test_unusable_tables_are_refused(odi_values, ahi, message):
 
 def test_scale_file_round_trip_and_refusals(tmp_path):
     odi_values = np.linspace(1, 40, 12)
-    record = cal.scale_record(cal.fit_scale(odi_values, 2 * odi_values), odi_values, 2 * odi_values)
+    record = cal.scale_record(cal.fit_scale(odi_values, 2 * odi_values), odi_values, 2 * odi_values, "Centre A")
     assert record["nights"] == 12 and "moins que les 50" in record["warnings"][0]
+    assert record["centre"] == "Centre A" and record["patients"] is None and "Patients" in record["warnings"][1]
     path = tmp_path / "echelle.json"
     cal.write_scale(path, record)
     assert cal.load_scale(path) == record
-    for bad in ([], {"schema": 1, "coefficients": [1.0], "nights": 12}, {**record, "nights": 3}):
+    for bad in (
+        [],
+        {"schema": 2, "coefficients": [1.0], "nights": 12},
+        {**record, "nights": 3},
+        {**record, "schema": 1},
+        {**record, "coefficients": [0.0, -1.87]},
+        {**record, "coefficients": [0.0, float("nan")]},
+        {**record, "centre": "../autre"},
+    ):
         path.write_text(json.dumps(bad), encoding="utf-8")
         with pytest.raises(ValueError):
             cal.load_scale(path)
@@ -66,16 +75,16 @@ def test_a_centre_recalibrates_then_estimates(tmp_path, capsys):
     rows.append("courte.edf,20")
     (tmp_path / "nuits.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
     out = tmp_path / "echelle.json"
-    summary = cli.main([str(tmp_path / "nuits.csv"), "--out", str(out)])
+    summary = cli.main([str(tmp_path / "nuits.csv"), "--centre", "Centre A", "--out", str(out)])
     assert summary["nights"] == 12 and summary["excluded_not_interpretable"] == 1 and summary["unreadable"] == 0
     assert str(tmp_path) not in out.read_text(encoding="utf-8") and "n0" not in out.read_text(encoding="utf-8")
     capsys.readouterr()
     write_spo2_edf(tmp_path / "nouvelle.edf", night(6, 20))
     result = estimate_cli.main([str(tmp_path / "nouvelle.edf"), "--scale", str(out)])
     assert result["estimated_ahi"] == pytest.approx(2 * result["odi"], rel=0.1)
-    assert result["warnings"][-1] == "Échelle recalée sur 12 nuits notées du centre."
+    assert "Échelle recalée sur 12 nuits notées du centre." in result["warnings"]
     with pytest.raises(SystemExit):
-        cli.main([str(tmp_path / "nuits.csv"), "--out", str(out)])  # pas d'écrasement
+        cli.main([str(tmp_path / "nuits.csv"), "--centre", "Centre A", "--out", str(out)])  # pas d'écrasement
 
 
 def test_a_bad_table_is_refused(tmp_path):
@@ -85,3 +94,61 @@ def test_a_bad_table_is_refused(tmp_path):
     (tmp_path / "nuits.csv").write_text("fichier,iah\n", encoding="utf-8")
     with pytest.raises(SystemExit, match="Colonnes"):
         cli.read_nights(tmp_path / "nuits.csv")
+
+
+def table(tmp_path, rows, header="edf,iah"):
+    (tmp_path / "nuits.csv").write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
+    return tmp_path / "nuits.csv"
+
+
+def test_an_inverted_relation_is_refused():
+    odi_values = np.linspace(1, 40, 12)
+    with pytest.raises(ValueError, match="Pente"):
+        cal.fit_scale(odi_values, 50 - odi_values)
+    with pytest.raises(ValueError, match="Pente"):
+        cal.scale_record([0.0, -1.87], odi_values, odi_values, "Centre A")
+
+
+def test_two_nights_copied_ten_times_stay_two_nights(tmp_path):
+    """Cas de l'audit du 28 : deux EDF répétés cinq fois chacun, IAH inversés."""
+    write_spo2_edf(tmp_path / "a.edf", night(5, 10))
+    write_spo2_edf(tmp_path / "b.edf", night(5, 30))
+    with pytest.raises(SystemExit, match="cité deux fois"):
+        cli.read_nights(table(tmp_path, ["a.edf,40", "b.edf,5", "a.edf,40"]))
+    with pytest.raises(SystemExit, match="cité deux fois"):
+        cli.read_nights(table(tmp_path, ["a.edf,40", "./a.edf,40"]))
+    (tmp_path / "copie.edf").write_bytes((tmp_path / "a.edf").read_bytes())
+    with pytest.raises(SystemExit, match="Même EDF sous deux noms"):
+        cli.read_nights(table(tmp_path, ["a.edf,40", "copie.edf,40"]))
+
+
+def test_distinct_patients_are_counted_when_given(tmp_path):
+    rows = []
+    for i, rate in enumerate((2, 4, 6, 8, 10, 14, 18, 22, 26, 30, 36, 42)):
+        write_spo2_edf(tmp_path / f"n{i}.edf", night(5, rate))
+        rows.append(f"n{i}.edf,{2 * rate},P{i % 6}")
+    with pytest.raises(SystemExit):
+        cli.main([str(table(tmp_path, rows, "edf,iah,patient")), "--centre", "A", "--out", str(tmp_path / "e.json")])
+    rows = [f"n{i}.edf,{r.split(',')[1]},P{i}" for i, r in enumerate(rows)]
+    summary = cli.main(
+        [str(table(tmp_path, rows, "edf,iah,patient")), "--centre", "A", "--out", str(tmp_path / "e.json")]
+    )
+    assert summary["patients"] == 12 and summary["nights"] == 12
+    with pytest.raises(SystemExit, match="Patient manquant"):
+        cli.read_nights(table(tmp_path, ["n0.edf,4,"], "edf,iah,patient"))
+
+
+def test_a_centre_name_is_required_and_has_no_path(tmp_path):
+    with pytest.raises(SystemExit):
+        cli.main([str(table(tmp_path, [])), "--out", str(tmp_path / "e.json")])
+    with pytest.raises(ValueError):
+        cal.centre_name("C:/prive/centre")
+
+
+def test_an_odi_outside_the_calibrated_range_is_flagged():
+    from src import oximeter_estimate as ox
+
+    result = ox.estimate(night(6, 40), 1.0, (0.0, 1.0), 12, (1.0, 20.0))
+    assert any("hors de l'étendue du recalage" in w for w in result.warnings)
+    inside = ox.estimate(night(6, 10), 1.0, (0.0, 1.0), 12, (1.0, 20.0))
+    assert not any("hors de l'étendue" in w for w in inside.warnings)

@@ -16,8 +16,10 @@ def oximetry_lines(result):
     if result.get("status") not in ("ok", "non_interpretable"):
         reason = result["reason"]
         return ("Pas d'estimation par l'oxymètre ; les stades restent calculés.", reason[0].upper() + reason[1:] + ".")
+    centre = result.get("scale_centre") or ""
+    centre = centre if len(centre) <= 16 else centre[:15] + "…"
     scale = (
-        f"Échelle recalée sur {result['centre_nights']} nuits notées du centre"
+        f"Échelle « {centre} » ({result['centre_nights']} nuits, {(result.get('scale_sha256') or '')[:8]})"
         if result["centre_nights"]
         else "Échelle de SHHS-1, non recalée sur le centre"
     )

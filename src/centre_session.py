@@ -104,16 +104,18 @@ def oximetry(path, review, scale_path=OXIMETRY_SCALE):
     from dataclasses import asdict
 
     from scripts.estimate_ahi_oximeter import UnitError, read_spo2_at
-    from src.oximeter_calibration import load_scale
+    from src.oximeter_calibration import fingerprint, load_scale
     from src.oximeter_estimate import COEFFICIENTS, estimate
 
-    coefficients, nights = COEFFICIENTS, None
+    coefficients, nights, odi_range, centre, digest = COEFFICIENTS, None, None, None, None
     if scale_path.is_file():
         try:
             scale = load_scale(scale_path)
-        except ValueError as exc:
-            raise UserError("Échelle d’oxymétrie du centre illisible : refaire le recalage.") from exc
+            digest = fingerprint(scale_path)
+        except (OSError, ValueError) as exc:
+            raise UserError(f"Échelle d’oxymétrie du centre refusée ({exc}) : refaire le recalage.") from exc
         coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
+        odi_range, centre = scale["odi_range"], scale["centre"]
     try:
         index, refused = spo2_channel(path, review)
     except (SystemExit, OSError, ValueError):
@@ -132,11 +134,12 @@ def oximetry(path, review, scale_path=OXIMETRY_SCALE):
     except (SystemExit, OSError, KeyError, ValueError):
         return refusal("illisible", "voie SpO2 illisible")
     try:
-        result = asdict(estimate(spo2, rate, coefficients, nights))
+        result = asdict(estimate(spo2, rate, coefficients, nights, odi_range))
     except ValueError as exc:
         return refusal("refusee", str(exc))
     result["status"] = "ok" if result["interpretable"] else "non_interpretable"
     result["centre_nights"] = nights
+    result["scale_centre"], result["scale_sha256"] = centre, digest
     if not result["interpretable"]:
         result["severity"] = None
     return {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}

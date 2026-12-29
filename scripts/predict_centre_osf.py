@@ -224,7 +224,9 @@ def export(
         if oximetry is not None:
             if oximetry.get("status") in ("ok", "non_interpretable"):
                 nights = oximetry.get("centre_nights")
-                meta["oximetry_scale"] = f"centre, {nights} nuits" if nights else "SHHS-1"
+                centre = oximetry.get("scale_centre")
+                meta["oximetry_scale"] = f"centre {centre}, {nights} nuits" if nights else "SHHS-1"
+                meta["oximetry_scale_sha256"] = oximetry.get("scale_sha256")
             text = json.dumps(oximetry, ensure_ascii=False, indent=2) + "\n"
             (partial / "oxymetrie.json").write_bytes(text.encode())
         if qc is not None:

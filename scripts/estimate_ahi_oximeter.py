@@ -75,16 +75,16 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--scale", type=Path, help="échelle du centre écrite par scripts/recalibrate_oximeter.py")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")  # console Windows en cp1252 : « ≥ 30 » sinon refusé
-    coefficients, nights = COEFFICIENTS, None
+    coefficients, nights, odi_range = COEFFICIENTS, None, None
     if args.scale:
         try:
             scale = load_scale(args.scale)
         except ValueError as exc:
             parser.error(str(exc))
-        coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
+        coefficients, nights, odi_range = tuple(scale["coefficients"]), scale["nights"], scale["odi_range"]
     spo2, rate = read_spo2(args.edf, args.channel)
     try:
-        result = asdict(estimate(spo2, rate, coefficients, nights))
+        result = asdict(estimate(spo2, rate, coefficients, nights, odi_range))
     except ValueError as exc:
         raise SystemExit(f"Pas d'estimation : {exc}") from exc
     result = {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}

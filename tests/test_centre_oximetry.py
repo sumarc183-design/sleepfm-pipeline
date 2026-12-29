@@ -59,11 +59,12 @@ def test_the_app_adds_the_oximeter_estimate_when_spo2_is_present(tmp_path):
     default = centre_session.oximetry(tmp_path / "avec.edf", with_spo2, missing)
     assert default["status"] == "ok" and default["interpretable"] and default["centre_nights"] is None
     odi_values = np.linspace(1, 40, 12)
-    cal.write_scale(tmp_path / "echelle.json", cal.scale_record([0.0, 1.0], odi_values, odi_values))
+    cal.write_scale(tmp_path / "echelle.json", cal.scale_record([0.0, 1.0], odi_values, odi_values, "Centre A"))
     local = centre_session.oximetry(tmp_path / "avec.edf", with_spo2, tmp_path / "echelle.json")
     assert local["centre_nights"] == 12 and local["estimated_ahi"] == pytest.approx(local["odi"])
+    assert local["scale_centre"] == "Centre A" and local["scale_sha256"] == cal.fingerprint(tmp_path / "echelle.json")
     texts = [t.get_text() for t in render(np.zeros(20, int), 0, False, oximetry=local).texts]
-    assert any("Échelle recalée sur 12 nuits" in t for t in texts)
+    assert any("Échelle « Centre A » (12 nuits, " + local["scale_sha256"][:8] + ")" in t for t in texts)
     assert any(f"ODI {local['odi']:.1f}" in t for t in texts)
     (tmp_path / "echelle.json").write_text("{}", encoding="utf-8")
     with pytest.raises(centre_session.UserError):
@@ -136,6 +137,29 @@ def test_the_longest_refusal_fits_in_the_page():
 
     reason = "voie SpO2 refusée : " + ", ".join(centre_session.QC_REASONS.values())
     figure = render(np.zeros(20, int), 0, False, oximetry=centre_session.refusal("refusee", reason))
+    FigureCanvasAgg(figure)
+    renderer = figure.canvas.get_renderer()
+    assert max(t.get_window_extent(renderer).x1 for t in figure.texts) < 0.95 * figure.bbox.width
+
+
+def test_a_long_centre_name_fits_in_the_page():
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    from src.centre_report import render
+
+    result = {
+        "status": "ok",
+        "interpretable": True,
+        "centre_nights": 120,
+        "scale_centre": "W" * 60,
+        "scale_sha256": "a" * 64,
+        "odi": 35.2,
+        "estimated_ahi": 41.3,
+        "severity": "≥ 30",
+        "evaluable_hours": 7.9,
+        "valid_hours": 8.0,
+    }
+    figure = render(np.zeros(20, int), 0, False, oximetry=result)
     FigureCanvasAgg(figure)
     renderer = figure.canvas.get_renderer()
     assert max(t.get_window_extent(renderer).x1 for t in figure.texts) < 0.95 * figure.bbox.width

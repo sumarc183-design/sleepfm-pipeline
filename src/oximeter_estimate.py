@@ -64,11 +64,14 @@ def evaluable_seconds(per_second: np.ndarray) -> np.ndarray:
     return keep
 
 
-def estimate(spo2, rate: float, coefficients=COEFFICIENTS, centre_nights: int | None = None) -> OximeterEstimate:
+def estimate(
+    spo2, rate: float, coefficients=COEFFICIENTS, centre_nights: int | None = None, odi_range=None
+) -> OximeterEstimate:
     """ODI et IAH estimé d'une nuit, à partir de la SpO2 en % (une seule voie) et de sa fréquence.
 
     `centre_nights` : nombre de nuits du centre sur lesquelles `coefficients` a été recalé
-    (`src/oximeter_calibration.py`) ; sans lui, l'échelle est celle de SHHS-1."""
+    (`src/oximeter_calibration.py`) ; sans lui, l'échelle est celle de SHHS-1. `odi_range` : étendue des ODI de ce
+    recalage ; un ODI en dehors est signalé (extrapolation)."""
     signal = np.asarray(spo2, float)
     if signal.ndim != 1:
         raise ValueError(f"Une seule voie de SpO2 attendue (tableau à {signal.ndim} dimensions)")
@@ -101,5 +104,9 @@ def estimate(spo2, rate: float, coefficients=COEFFICIENTS, centre_nights: int | 
         warnings.append("Échelle apprise sur SHHS-1 : à recaler sur les nuits notées du centre avant tout usage.")
     else:
         warnings.append(f"Échelle recalée sur {centre_nights} nuits notées du centre.")
+        if odi_range is not None and not odi_range[0] <= value <= odi_range[1]:
+            warnings.append(
+                f"ODI {value:.1f} hors de l'étendue du recalage ({odi_range[0]:g} à {odi_range[1]:g}) : extrapolation."
+            )
     grade = CLASSES[int(severity([ahi])[0])]
     return OximeterEstimate(hours, evaluable, True, float(value), ahi, grade, tuple(warnings))

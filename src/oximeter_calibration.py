@@ -5,18 +5,21 @@ porte le κ de la classe de sévérité de 0,386 (échelle SHHS-1) à 0,599, éc
 déjà positif à 10 nuits (+0,135 [0,025 ; 0,225]). La méthode reste celle de ce passage : moindres carrés de
 log(1 + IAH) sur log(1 + ODI), sans autre réglage.
 
-Le fichier d'échelle ne contient que les deux coefficients, le nombre de nuits et l'étendue des valeurs :
-ni chemin, ni nom de fichier, ni valeur par nuit.
+Le fichier d'échelle ne contient que les deux coefficients, le nom du centre, le nombre de nuits (et de patients
+s'il est fourni) et l'étendue des valeurs : ni chemin, ni nom de fichier, ni valeur par nuit. Une pente nulle ou
+négative (IAH qui baisse quand l'ODI monte) est refusée à l'écriture comme à la lecture.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 
-SCHEMA = 1
+SCHEMA = 2  # 2 : nom du centre et patients (29 décembre 2026) ; une échelle du schéma 1 est à refaire
 MIN_NIGHTS = 10  # plus petit effectif validé à Athènes (gain positif, intervalle au-dessus de 0)
 RECOMMENDED_NIGHTS = 50  # effectif du critère principal du 24 décembre
 METHOD = "moindres carrés de log(1 + IAH) sur log(1 + ODI), plan du 24 décembre 2026"
@@ -34,19 +37,57 @@ def fit_scale(odi_values, ahi) -> list[float]:
     if np.ptp(odi_values) == 0:
         raise ValueError("ODI identique sur toutes les nuits : pente impossible à estimer")
     x = np.column_stack([np.ones(odi_values.size), np.log1p(odi_values)])
-    return [float(c) for c in np.linalg.lstsq(x, np.log1p(ahi), rcond=None)[0]]
+    coefficients = [float(c) for c in np.linalg.lstsq(x, np.log1p(ahi), rcond=None)[0]]
+    check_coefficients(coefficients)
+    return coefficients
 
 
-def scale_record(coefficients, odi_values, ahi) -> dict:
+def check_coefficients(coefficients) -> None:
+    """Deux nombres finis, pente strictement positive : l'IAH estimé doit monter avec l'ODI."""
+    if (
+        not isinstance(coefficients, list | tuple)
+        or len(coefficients) != 2
+        or not all(isinstance(c, float | int) and not isinstance(c, bool) and np.isfinite(c) for c in coefficients)
+    ):
+        raise ValueError("Coefficients de l'échelle absents ou non finis")
+    if coefficients[1] <= 0:
+        raise ValueError(
+            f"Pente {coefficients[1]:.2f} : l'IAH noté baisse ou ne varie pas avec l'ODI ; vérifier les IAH du tableau"
+        )
+
+
+def centre_name(value: str) -> str:
+    """Nom court du centre, sans chemin : lettres, chiffres, espaces, tirets, points ; 1 à 60 caractères."""
+    name = (value or "").strip()
+    if not re.fullmatch(r"[\w .'-]{1,60}", name):
+        raise ValueError("Nom du centre attendu : 1 à 60 lettres, chiffres, espaces, tirets ou points")
+    return name
+
+
+def fingerprint(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def scale_record(coefficients, odi_values, ahi, centre: str, patients: int | None = None) -> dict:
+    """`patients` : nombre de patients distincts s'il est connu ; il doit aussi atteindre `MIN_NIGHTS`."""
+    check_coefficients(list(coefficients))
     nights = len(odi_values)
+    if patients is not None and not MIN_NIGHTS <= patients <= nights:
+        raise ValueError(f"Au moins {MIN_NIGHTS} patients distincts ({patients} fournis)")
     warnings = []
     if nights < RECOMMENDED_NIGHTS:
         warnings.append(f"{nights} nuits : moins que les {RECOMMENDED_NIGHTS} du critère principal validé à Athènes.")
+    if patients is None:
+        warnings.append(
+            "Patients non indiqués : plusieurs nuits d'un même patient comptent comme des nuits distinctes."
+        )
     return {
         "schema": SCHEMA,
         "method": METHOD,
+        "centre": centre_name(centre),
         "coefficients": [float(c) for c in coefficients],
         "nights": nights,
+        "patients": patients,
         "odi_range": [round(float(np.min(odi_values)), 1), round(float(np.max(odi_values)), 1)],
         "ahi_range": [round(float(np.min(ahi)), 1), round(float(np.max(ahi)), 1)],
         "warnings": warnings,
@@ -66,14 +107,19 @@ def load_scale(path: Path) -> dict:
         raise ValueError("Fichier d'échelle illisible") from exc
     if not isinstance(record, dict):
         raise ValueError("Fichier d'échelle incomplet ou d'un autre format")
-    coefficients = record.get("coefficients")
+    if record.get("schema") == 1:
+        raise ValueError("Échelle d'une version antérieure, sans nom de centre : refaire le recalage")
+    odi_range = record.get("odi_range")
     if (
         record.get("schema") != SCHEMA
-        or not isinstance(coefficients, list)
-        or len(coefficients) != 2
-        or not all(isinstance(c, float | int) and np.isfinite(c) for c in coefficients)
         or not isinstance(record.get("nights"), int)
         or record["nights"] < MIN_NIGHTS
+        or not isinstance(record.get("centre"), str)
+        or not isinstance(odi_range, list)
+        or len(odi_range) != 2
+        or not all(isinstance(v, float | int) and np.isfinite(v) for v in odi_range)
     ):
         raise ValueError("Fichier d'échelle incomplet ou d'un autre format")
+    check_coefficients(record.get("coefficients"))
+    centre_name(record["centre"])
     return record
