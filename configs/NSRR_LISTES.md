@@ -16,6 +16,7 @@ utilisée par les plans et les passages uniques (mêmes empreintes que dans les 
 | `configs/nsrr_shhs1_sample1600.json` | `869822fd7566b04a67f910d9036eef5e78183c715e3fc6ec684c12dab2cc5aa4` |
 | `configs/nsrr_shhs1_eval800.json` | `b2338711ff609c14df0aeb00698dd3c1b3f8732fb085e51fd63d8d39b94abcbf` |
 | `configs/faisabilite_spo2_nights.json` | `20834898ff8d3060fda5bfa5e63d64e5eda67f65060c4366bb7af658eb07bf74` |
+| `configs/mesa_staging_reduced.json` | `9d3ed5d78665b3bfb36dfc1b69ff125bce11d005038c7ba42e91923e6d8ef9de` |
 
 Ces listes ont été produites depuis l'index des fichiers NSRR (`scripts/freeze_nsrr_subjects.py`, graine 42
 pour les tirages) : quiconque a un accès NSRR peut les régénérer et comparer l'empreinte.
