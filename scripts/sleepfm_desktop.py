@@ -94,7 +94,9 @@ class Desktop:
         label(top, "●   Local      •      Recherche uniquement", 10, MINT, True).pack(side="right")
         footer = tk.Frame(root, bg=BG, padx=26, pady=9)
         footer.pack(side="bottom", fill="x")
-        label(footer, "Prototype 1.2    /    Aucune utilisation pour le diagnostic ou les soins.", 9, GRAY).pack(
+        from src.version import PRODUCT, VERSION
+
+        label(footer, f"{PRODUCT} {VERSION}    /    Aucune utilisation pour le diagnostic ou les soins.", 9, GRAY).pack(
             side="left"
         )
         self.status = label(footer, "Initialisation", 9, GRAY, True)
@@ -117,6 +119,7 @@ class Desktop:
             ("Essayer la démo", self.demo, False),
             ("Profil JSON…", self.profile, False),
             ("Adapter au centre", self.adaptation, False),
+            ("Sessions précédentes", self.sessions, False),
             ("Réinitialiser", self.reset, False),
         ]:
             b = button(col, text, cmd, primary)
@@ -398,6 +401,11 @@ class Desktop:
         ).pack(fill="x", pady=22)
         button(self.panel, "Ouvrir le dossier du modèle", lambda: self.open(self.folder), True).pack(anchor="w")
 
+    def sessions(self):
+        from src.centre_session import sessions_folder
+
+        self.open(sessions_folder())
+
     def choose_probe(self):
         path = filedialog.askopenfilename(title="Sonde du centre", filetypes=[("Sonde locale", "*.npz")])
         if path:
@@ -416,6 +424,8 @@ class Desktop:
         self.edited = self.original.copy()
         self.saved = self.original.copy()
         self.index = 0
+        from src.centre_session import session_summary
+
         self.screen("03    /    RELECTURE", "Hypnogramme")
         label(
             self.panel,
@@ -424,6 +434,8 @@ class Desktop:
             GRAY,
             wraplength=500,
         ).pack(fill="x")
+        for i, line in enumerate(session_summary(self.folder)):
+            label(self.panel, line, 9, INK if i == 1 else GRAY, i == 1, wraplength=560).pack(fill="x")
         actions = tk.Frame(self.panel, bg=WHITE)
         actions.pack(side="bottom", fill="x", pady=6)
         for text, cmd, primary in [

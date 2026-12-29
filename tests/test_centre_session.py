@@ -187,3 +187,18 @@ def test_the_command_writes_the_same_outputs_as_the_interface(tmp_path, monkeypa
     assert {"controle.json", "oxymetrie.json", "provenance.json", "rapport.pdf", "stades.csv"} <= set(names)
     with pytest.raises(SystemExit):
         pc.main(["--edf", str(p), "--out", str(out)])  # dossier existant
+
+
+def test_the_summary_shows_the_model_and_the_oximetry_reason(tmp_path, monkeypatch):
+    import json
+
+    refused = app.refusal("ambigue", "plusieurs voies SpO2 possibles, préciser son numéro dans le profil")
+    review = stub_session(tmp_path, monkeypatch, lambda path: None)
+    monkeypatch.setattr(app, "oximetry", lambda path, review: refused)
+    out, _ = app.analyze(review)
+    lines = app.session_summary(out)
+    meta = json.loads((out / "provenance.json").read_text(encoding="utf-8"))
+    assert lines[0].startswith(meta["software"]) and "PhysioNet 2018" in lines[0]
+    assert lines[1].startswith("Pas d'estimation par l'oxymètre") and "Plusieurs voies SpO2" in lines[2]
+    monkeypatch.setattr(app, "ROOT", tmp_path)
+    assert app.sessions_folder() == tmp_path / "prive" / "sessions" and app.sessions_folder().is_dir()

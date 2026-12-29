@@ -208,6 +208,30 @@ def analyze(review, accept_warnings=False, local=None, out=None):
     return out, [STAGES[i] for i in stages]
 
 
+def session_summary(folder):
+    """Lignes affichées après l'analyse : version et modèle utilisés, puis oxymétrie (chiffres ou motif d'abstention).
+
+    Lues dans les fichiers publiés de la session, pour montrer exactement ce que contient le rapport."""
+    import json as _json
+
+    from src.centre_report import oximetry_lines
+
+    meta = _json.loads((folder / "provenance.json").read_text(encoding="utf-8"))
+    model = "sonde réapprise au centre" if meta.get("training") == "centre" else "sonde de référence (PhysioNet 2018)"
+    lines = [f"{meta.get('software', 'version inconnue')}    •    {model} {meta['probe'][:8]}"]
+    oxygen = folder / "oxymetrie.json"
+    if oxygen.is_file():
+        lines.extend(line for line in oximetry_lines(_json.loads(oxygen.read_text(encoding="utf-8"))) if line)
+    return lines
+
+
+def sessions_folder():
+    """Dossier des sessions précédentes, créé au besoin pour pouvoir l'ouvrir."""
+    folder = ROOT / "prive" / "sessions"
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder
+
+
 def save_review(folder, original, edited, demo):
     if len(original) != len(edited) or not set(edited) <= set(STAGES):
         raise UserError("Relecture incohérente.")

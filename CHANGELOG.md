@@ -8,6 +8,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Ajouté (29 décembre 2026)
 
 - MESA, stades sans EEG : script des représentations à voies réduites (polygraphie, ECG seul) pour les 300 nuits tirées le 28 décembre, script d'évaluation (précontrôle puis passage unique) et tests, avant le gel du plan. Liste des nuits privée (`configs/mesa_staging_reduced.json`, empreinte dans `configs/NSRR_LISTES.md`).
+- Interface : l'écran de relecture affiche la version, la sonde utilisée et l'oxymétrie (chiffres ou motif d'abstention), lus dans les fichiers publiés de la session ; bouton « Sessions précédentes » ; pied de page avec le numéro de version exact.
 - Version : `src/version.py`, seule source du numéro, vérifiée contre `pyproject.toml` et `CITATION.cff` ; le rapport PDF donne en pied de page la version et le début des empreintes d'OSF et de la sonde, `provenance.json` la version (`software`).
 - Test `tests/test_results_json.py` : tout rapport de `results/` doit se lire en JSON strict (sans `NaN` ni infini), sauf les trois anciens rapports déjà dotés d'une copie stricte.
 - `docs/CONFIDENTIALITE.md` : données écrites sur le poste et leur contenu (ni nom ni chemin d'EDF), accès par le profil Windows, conservation et effacement (la désinstallation garde `app\prive\`), responsabilités du centre et de l'éditeur, contenu fermé du paquet distribué. Constat de l'audit du 28 décembre.

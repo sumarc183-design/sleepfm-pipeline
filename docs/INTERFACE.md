@@ -32,7 +32,11 @@ et les capteurs. Le contrôle automatique ne les certifie pas.
 
 **Dossier** ouvre le répertoire de la session sous `prive/sessions/`. Il contient le contrôle,
 le rapport PDF, les stades, la provenance et les relectures enregistrées. Conserver ces sorties
-individuelles sur le poste autorisé. Les sessions passées se consultent par leurs fichiers.
+individuelles sur le poste autorisé. **Sessions précédentes** ouvre `prive/sessions/`, où chaque
+session passée garde ses fichiers. Au-dessus de l'hypnogramme, l'écran rappelle la version du logiciel, la sonde
+utilisée (référence PhysioNet 2018 ou sonde du centre, avec le début de son empreinte) et le résultat de l'oxymètre
+seul : ses chiffres, ou le motif pour lequel il n'en donne pas (voie absente, ambiguë, refusée, nuit trop courte ou
+trop hachée).
 Le graphique montre les stades estimés, sans tracés physiologiques bruts.
 
 ## Adaptation au centre
