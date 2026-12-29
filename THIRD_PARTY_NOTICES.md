@@ -33,9 +33,58 @@ Encodeur réécrit après lecture de l'article et du code des auteurs, pour char
 leur sur des signaux synthétiques (commit `9c57771e016141792b27bcf718b4b83885bbe6a0`). Ni le code ni les poids des auteurs ne sont
 redistribués ici. Usage commercial accordé par les auteurs le 23 décembre 2026.
 
+## Application Windows : composants embarqués
+
+L'installateur (`scripts/build_windows.py`) embarque Python 3.12 (licence PSF, fichier `LICENSE.txt` copié), la
+bibliothèque d'exécution Visual C++ 2022 de Microsoft (redistribuable, fournie avec Visual Studio Build Tools) et les
+37 bibliothèques ci-dessous, aux versions de `requirements-lock-windows.txt`. Leur texte de licence est copié tel
+quel avec chacune, dans son dossier `*.dist-info` sous `runtime/Lib/site-packages`. Aucune n'est modifiée ; les
+licences MPL-2.0 (certifi, tqdm) ne demandent alors que la mise à disposition des fichiers d'origine, déjà livrés
+tels quels. Inventaire du 29 décembre 2026, version 1.2.0 (métadonnées des paquets) :
+
+| Bibliothèque | Version | Licence déclarée |
+|---|---|---|
+| certifi | 2026.10.23 | Mozilla Public License 2.0 (MPL 2.0) |
+| charset-normalizer | 3.5.2 |  |
+| colorama | 0.4.6 | BSD License |
+| contourpy | 1.4.0 | BSD-3-Clause |
+| cycler | 0.12.1 | BSD License |
+| decorator | 5.3.1 |  |
+| einops | 0.8.2 | MIT License |
+| filelock | 4.5.0 | MIT |
+| fonttools | 4.68.0 |  |
+| fsspec | 2026.9.0 | BSD-3-Clause |
+| h5py | 3.16.0 | BSD-3-Clause |
+| idna | 3.20 | BSD-3-Clause |
+| jinja2 | 3.1.6 | BSD License |
+| kiwisolver | 1.5.1 | BSD License |
+| lazy-loader | 0.6 | BSD-3-Clause |
+| markupsafe | 3.0.4 | BSD-3-Clause |
+| matplotlib | 3.11.2 | Python Software Foundation License |
+| mne | 1.13.2 | BSD-3-Clause |
+| mpmath | 1.3.0 | BSD License |
+| networkx | 3.7 | BSD-3-Clause |
+| numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
+| packaging | 26.3 | Apache-2.0 OR BSD-2-Clause |
+| pillow | 13.0.0 | MIT-CMU |
+| platformdirs | 4.14.5 | MIT |
+| pooch | 1.9.0 | BSD-3-Clause |
+| pyparsing | 3.3.3 | MIT |
+| python-dateutil | 4.0.0 | BSD-3-Clause |
+| requests | 2.34.2 | Apache Software License |
+| scipy | 1.18.1 | BSD License |
+| setuptools | 84.2.1 | MIT |
+| sympy | 1.14.0 | BSD License |
+| threadpoolctl | 3.8.0 | BSD-3-Clause |
+| torch | 2.15.0 | Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib |
+| tqdm | 4.70.1 |  |
+| typing-extensions | 4.16.0 | PSF-2.0 |
+| tzdata | 2026.6 |  |
+| urllib3 | 2.8.0 | MIT |
+
 ## Textes des licences
 
-Ces licences couvrent seulement les parties adaptées citées ci-dessus. Le reste du dépôt suit le fichier [LICENSE](LICENSE).
+Ces licences couvrent seulement le code adapté de SleepFM et d'OSF cité plus haut ; celles des bibliothèques embarquées sont livrées avec elles. Le reste du dépôt suit le fichier [LICENSE](LICENSE).
 
 ### SleepFM
 
