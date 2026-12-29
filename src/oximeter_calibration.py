@@ -36,6 +36,8 @@ def fit_scale(odi_values, ahi) -> list[float]:
         raise ValueError(f"Au moins {MIN_NIGHTS} nuits notées interprétables ({odi_values.size} fournies)")
     if np.ptp(odi_values) == 0:
         raise ValueError("ODI identique sur toutes les nuits : pente impossible à estimer")
+    if np.ptp(ahi) == 0:
+        raise ValueError("IAH noté identique sur toutes les nuits : aucune variation à relier à l'ODI")
     x = np.column_stack([np.ones(odi_values.size), np.log1p(odi_values)])
     coefficients = [float(c) for c in np.linalg.lstsq(x, np.log1p(ahi), rcond=None)[0]]
     check_coefficients(coefficients)
@@ -50,7 +52,7 @@ def check_coefficients(coefficients) -> None:
         or not all(isinstance(c, float | int) and not isinstance(c, bool) and np.isfinite(c) for c in coefficients)
     ):
         raise ValueError("Coefficients de l'échelle absents ou non finis")
-    if coefficients[1] <= 0:
+    if coefficients[1] <= 1e-6:  # nulle aux arrondis près : l'ODI ne prédit rien
         raise ValueError(
             f"Pente {coefficients[1]:.2f} : l'IAH noté baisse ou ne varie pas avec l'ODI ; vérifier les IAH du tableau"
         )

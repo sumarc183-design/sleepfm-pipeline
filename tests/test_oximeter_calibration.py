@@ -36,6 +36,7 @@ def test_an_exact_relation_is_recovered():
     [
         (np.arange(9.0), np.arange(9.0), "Au moins 10"),
         (np.full(12, 5.0), np.arange(12.0), "identique"),
+        (np.arange(12.0), np.full(12, 15.0), "IAH noté identique"),  # dix IAH de référence à 15 : pente nulle
         (np.arange(12.0) - 1, np.arange(12.0), "positifs"),
         (np.arange(12.0), np.arange(11.0), "par nuit"),
     ],
@@ -123,6 +124,8 @@ def test_an_inverted_relation_is_refused():
         cal.fit_scale(odi_values, 50 - odi_values)
     with pytest.raises(ValueError, match="Pente"):
         cal.scale_record([0.0, -1.87], odi_values, odi_values, "Centre A")
+    with pytest.raises(ValueError, match="Pente"):
+        cal.scale_record([2.77, 2.7e-15], odi_values, odi_values, "Centre A")  # nulle aux arrondis près
 
 
 def test_two_nights_copied_ten_times_stay_two_nights(tmp_path):
