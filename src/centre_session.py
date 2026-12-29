@@ -196,10 +196,12 @@ def _analyze(review, accept_warnings=False, local=None, out=None):
         except ValueError as exc:
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
         oxygen = None if demo else oximetry(path, review)
-    if out is None:
+    if out is None:  # construit ici, donc toujours sous prive/ ; un nom unique même pour des analyses simultanées
         name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
         out = ROOT / "prive" / "sessions" / name
-    if out.exists() or not out.resolve().is_relative_to((ROOT / "prive").resolve()):
+    elif not out.resolve().is_relative_to((ROOT / "prive").resolve()):
+        raise UserError("Dossier de sortie incompatible.")
+    if out.exists():
         raise UserError("Dossier de sortie incompatible.")
     verify = None if demo else pc.unchanged(review.source, review.digest)
     try:

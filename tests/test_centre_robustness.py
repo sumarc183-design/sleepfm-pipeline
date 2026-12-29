@@ -171,3 +171,14 @@ def test_simultaneous_analyses_publish_separate_folders(tmp_path, monkeypatch):
         sorted(q.name for q in o.iterdir()) == ["controle.json", "provenance.json", "rapport.pdf", "stades.csv"]
         for o in outs
     )
+
+
+@pytest.mark.parametrize("where", ["hors_prive", "existant"])
+def test_a_chosen_output_folder_outside_prive_or_existing_is_refused(tmp_path, monkeypatch, where):
+    review = stub_session(tmp_path, monkeypatch, lambda path: None)
+    out = tmp_path / "ailleurs" if where == "hors_prive" else tmp_path / "prive" / "deja"
+    if where == "existant":
+        out.mkdir(parents=True)
+    with pytest.raises(app.UserError, match="Dossier de sortie incompatible"):
+        app.analyze(review, out=out)
+    assert published(tmp_path) == []
