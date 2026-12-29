@@ -36,8 +36,10 @@ et les capteurs. Le contrôle automatique ne les certifie pas.
 
 **Dossier** ouvre le répertoire de la session sous `prive/sessions/`. Il contient le contrôle,
 le rapport PDF, les stades, la provenance et les relectures enregistrées. Conserver ces sorties
-individuelles sur le poste autorisé. **Sessions précédentes** ouvre `prive/sessions/`, où chaque
-session passée garde ses fichiers. Au-dessus de l'hypnogramme, l'écran rappelle la version du logiciel, la sonde
+individuelles sur le poste autorisé. **Sessions précédentes** demande le dossier d'une session
+passée, dans `prive/sessions/`, et rouvre sa relecture : les prédictions d'origine et la dernière relecture
+enregistrée, que l'on peut poursuivre puis enregistrer à nouveau (un nouveau CSV, les précédents restent). Un dossier
+incomplet, ou dont la relecture ne reprend plus les prédictions, est refusé. Au-dessus de l'hypnogramme, l'écran rappelle la version du logiciel, la sonde
 utilisée (référence PhysioNet 2018 ou sonde du centre, avec le début de son empreinte) et le résultat de l'oxymètre
 seul : ses chiffres, ou le motif pour lequel il n'en donne pas (voie absente, ambiguë, refusée, nuit trop courte ou
 trop hachée).

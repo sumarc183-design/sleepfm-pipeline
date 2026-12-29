@@ -1,4 +1,5 @@
 import csv
+import os
 from pathlib import Path
 
 import pytest
@@ -99,6 +100,24 @@ def test_versions(tmp_path):
     assert rows[1:] == [["0", "30", "Éveil", "N3", "1", "1"], ["30", "60", "N1", "N1", "0", "1"]]
     with pytest.raises(app.UserError):
         app.save_review(tmp_path, before, ["bad"], False)
+
+
+def test_load_session_resumes_the_last_saved_review(tmp_path):
+    (tmp_path / "provenance.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "stades.csv").write_text("debut_s,fin_s,stade,synthetique\n0,30,Éveil,0\n30,60,N2,0\n", "utf-8")
+    assert app.load_session(tmp_path) == (["Éveil", "N2"], ["Éveil", "N2"], False)
+    first = app.save_review(tmp_path, ["Éveil", "N2"], ["N1", "N2"], False)
+    last = app.save_review(tmp_path, ["Éveil", "N2"], ["N1", "N3"], False)
+    os.utime(first, (1, 1))  # la plus récente gagne, quel que soit son nom
+    assert app.load_session(tmp_path)[1] == ["N1", "N3"]
+    last.write_text(last.read_text("utf-8-sig").replace(",Éveil,", ",REM,"), "utf-8")
+    with pytest.raises(app.UserError, match="ne correspond pas"):
+        app.load_session(tmp_path)
+    (tmp_path / "stades.csv").write_text("debut_s,fin_s,stade\n0,30,Inconnu\n", "utf-8")
+    with pytest.raises(app.UserError, match="illisible"):
+        app.load_session(tmp_path)
+    with pytest.raises(app.UserError, match="pas une session"):
+        app.load_session(tmp_path / "ailleurs")
 
 
 def stub_session(tmp_path, monkeypatch, during_oximetry):

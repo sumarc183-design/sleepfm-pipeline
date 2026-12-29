@@ -109,3 +109,36 @@ def test_an_unexpected_error_gives_a_generic_message(desktop, monkeypatch):
     shown = texts(desktop.panel)
     assert "Vérifiez le fichier, les modèles et les droits locaux." in shown
     assert not any("patients" in t for t in shown)  # le détail technique ne s'affiche pas
+
+
+def test_a_saved_review_is_resumed_from_previous_sessions(desktop, monkeypatch):
+    from scripts import sleepfm_desktop as ui
+
+    pump(desktop, lambda: desktop.warming.done())
+    desktop.demo()
+    pump(desktop, lambda: desktop.review is not None and not desktop.busy)
+    desktop.run()
+    pump(desktop, lambda: desktop.folder is not None and not desktop.busy)
+    desktop.select(2)
+    desktop.change("N1")
+    desktop.save()
+    folder = desktop.folder
+    desktop.reset()
+    monkeypatch.setattr(ui.filedialog, "askdirectory", lambda **kw: str(folder))
+    desktop.sessions()
+    assert desktop.folder == folder and desktop.original == ["Éveil", "N2", "N2", "REM"]
+    assert desktop.edited == ["Éveil", "N2", "N1", "REM"] and not desktop.dirty
+    desktop.select(3)
+    desktop.change("N2")
+    desktop.save()
+    assert app.load_session(folder)[1] == ["Éveil", "N2", "N1", "N2"]
+
+
+def test_a_folder_that_is_not_a_session_is_refused(desktop, monkeypatch, tmp_path):
+    from scripts import sleepfm_desktop as ui
+
+    shown = []
+    monkeypatch.setattr(ui.filedialog, "askdirectory", lambda **kw: str(tmp_path))
+    monkeypatch.setattr(ui.messagebox, "showerror", lambda title, message: shown.append(message))
+    desktop.sessions()
+    assert shown == ["Ce dossier n'est pas une session publiée par l'application."] and desktop.folder is None

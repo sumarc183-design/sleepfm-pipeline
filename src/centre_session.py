@@ -219,6 +219,34 @@ def sessions_folder():
     return folder
 
 
+def load_session(folder):
+    """Reprise d'une session publiée : (prédictions, dernière relecture enregistrée, démo ?).
+
+    Relit `stades.csv` ; la relecture est celle du CSV `relecture-*.csv` le plus récent, s'il en existe un, et doit
+    reprendre les mêmes prédictions. Un dossier incomplet ou modifié est refusé sans rien corriger."""
+    folder = Path(folder)
+    if not (folder / "provenance.json").is_file() or not (folder / "stades.csv").is_file():
+        raise UserError("Ce dossier n'est pas une session publiée par l'application.")
+    try:
+        with (folder / "stades.csv").open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        original = [row["stade"] for row in rows]
+        demo = {row["synthetique"] for row in rows} == {"1"}
+        edited = original.copy()
+        reviews = sorted(folder.glob("relecture-*.csv"), key=lambda p: p.stat().st_mtime)
+        if reviews:
+            with reviews[-1].open(encoding="utf-8-sig", newline="") as stream:
+                saved = list(csv.DictReader(stream))
+            if [row["prediction"] for row in saved] != original:
+                raise UserError("La dernière relecture ne correspond pas aux prédictions de la session.")
+            edited = [row["relecture"] for row in saved]
+    except (OSError, KeyError, csv.Error, UnicodeDecodeError) as exc:
+        raise UserError("Session illisible : fichiers incomplets ou modifiés.") from exc
+    if not original or not set(original) | set(edited) <= set(STAGES):
+        raise UserError("Session illisible : fichiers incomplets ou modifiés.")
+    return original, edited, demo
+
+
 def save_review(folder, original, edited, demo):
     if len(original) != len(edited) or not set(edited) <= set(STAGES):
         raise UserError("Relecture incohérente.")

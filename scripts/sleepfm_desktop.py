@@ -403,9 +403,20 @@ class Desktop:
         button(self.panel, "Ouvrir le dossier du modèle", lambda: self.open(self.folder), True).pack(anchor="w")
 
     def sessions(self):
-        from src.centre_session import sessions_folder
+        """Reprend une session publiée : ses prédictions et la dernière relecture enregistrée."""
+        from src.centre_session import UserError, load_session, sessions_folder
 
-        self.open(sessions_folder())
+        path = filedialog.askdirectory(title="Session à reprendre", initialdir=sessions_folder(), mustexist=True)
+        if not path or not self.discard():
+            return
+        try:
+            original, edited, demo = load_session(Path(path))
+        except UserError as exc:
+            messagebox.showerror("Session", str(exc))
+            return
+        self.review = None
+        self.origin.config(text="Session reprise")
+        self.results((Path(path), original), edited, demo)
 
     def choose_probe(self):
         path = filedialog.askopenfilename(title="Sonde du centre", filetypes=[("Sonde locale", "*.npz")])
@@ -418,12 +429,14 @@ class Desktop:
         if not warnings or messagebox.askyesno("Avertissements du contrôle", question):
             self.work("analyze", "Estimation des stades", self.results, self.review, bool(warnings), local)
 
-    def results(self, result):
+    def results(self, result, edited=None, demo=None):
         from src.centre_session import STAGES
 
         self.folder, self.original = result
-        self.edited = self.original.copy()
-        self.saved = self.original.copy()
+        self.demo = self.review.source is None if demo is None else demo
+        self.edited = list(edited or self.original)
+        self.saved = self.edited.copy()
+        self.dirty = False
         self.index = 0
         from src.centre_session import session_summary
 
@@ -501,7 +514,7 @@ class Desktop:
 
     def save(self):
         try:
-            job("save_review", self.folder, self.original, self.edited, self.review.source is None)
+            job("save_review", self.folder, self.original, self.edited, self.demo)
         except OSError:
             messagebox.showerror("Relecture", "Écriture impossible. Vérifiez le dossier de sortie.")
             return
