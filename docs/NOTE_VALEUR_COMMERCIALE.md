@@ -1,6 +1,6 @@
 # SleepFM — ce qui est vendable, face à l'existant
 
-23 décembre 2026, mis à jour le 24 · Document de travail interne · Chiffres tirés de nos passages uniques et des documents publiés
+23 décembre 2026, mis à jour le 24 et le 29 · Document de travail interne · Chiffres tirés de nos passages uniques et des documents publiés
 des fabricants. Aucun chiffre n'a été arrangé ; les résultats défavorables sont gardés.
 
 ## En bref
@@ -18,6 +18,11 @@ des fabricants. Aucun chiffre n'a été arrangé ; les résultats défavorables 
   l'apnée mieux que l'ODI brut des oxymètres sur MESA, une autre cohorte (κ 0,84 contre 0,79, +0,056 [0,034 ; 0,077],
   sensibilité 79 % contre 69 %), mesure principale d'un plan gelé. Elle ne se transporte pas telle quelle à un hôpital
   d'Athènes (aucun gain démontré) : elle se recale dans chaque centre, comme la stadification.
+- **Deuxième avantage mesuré : le recalage de l'oxymètre par centre.** À Athènes, l'échelle réapprise sur 50 nuits
+  notées du centre porte le κ des classes de sévérité de 0,39 à 0,60 (+0,21 [0,08 ; 0,32]), avec un gain dès 10 nuits.
+- **Pour les polygraphes, la durée de sommeil.** Sans EEG, nos stades estiment la durée de sommeil mieux que le temps
+  d'enregistrement qu'utilisent les polygraphes : 11 min d'erreur contre 23 à Athènes (gain sous la marge de 15 min
+  fixée d'avance), 53 contre 78 à La Haye à l'ECG seul (gain net). Les stades fins, eux, demandent l'EEG.
 - **Ce qui nous distingue déjà**, et qui se mesure : calcul sur un simple PC sans carte graphique, adaptation à un
   nouveau centre avec un coût mesuré, méthode indépendante du capteur et du logiciel du centre, protocole gelé avant
   chaque calcul, résultats négatifs publiés.
@@ -93,19 +98,56 @@ au moins aussi bien qu'OSF sur toute la polysomnographie (κ 0,36 à 0,39 contre
    protocole figé le 17 décembre) : c'est le signal qui sépare le mieux les patients (indice de désaturation, AUC 0,98
    sur SHHS-1). Il faut les nuits d'une équipe partenaire.
 2. **Une échelle d'ODI recalée par centre**, sur quelques dizaines de nuits notées : c'est la même offre d'adaptation
-   locale que pour la stadification, appliquée à l'oxymètre seul, moins cher qu'une polysomnographie. Le gain entre
-   cohortes est démontré ; le nombre de nuits nécessaire pour recaler un nouveau centre reste à mesurer.
+   locale que pour la stadification, appliquée à l'oxymètre seul, moins cher qu'une polysomnographie. Mesuré depuis à
+   Athènes ([plan gelé du 24 décembre](plans/Plan%20ODI%20recal%C3%A9%20par%20centre%20et%20oxym%C3%A8tre%20grand%20public%2024-12.md)) :
+   50 nuits notées du centre portent le κ de 0,386 à 0,599, +0,214 [0,079 ; 0,323], gain dès 10 nuits. Un seul centre :
+   le résultat ne vaut pas garantie ailleurs. L'application fait ce recalage (`scripts/recalibrate_oximeter.py`).
+   Avec un oxymètre grand public simulé, une perte de plus de 0,05 de κ n'est pas exclue (non concluant).
 3. **Un logiciel indépendant du capteur** : les montres du commerce ne lisent que leur propre matériel. Une méthode qui
    lit l'oxymètre ou le bracelet déjà utilisé par un centre, avec un coût de calcul mesuré, se vend aux centres et aux
    fabricants de capteurs plutôt qu'aux particuliers.
 
-## 3. Ce qui manque avant de vendre
+## 3. Polygraphie : estimer le sommeil plutôt que le temps d'enregistrement
+
+Un polygraphe de dépistage n'a pas d'EEG : il divise les événements respiratoires par le temps d'enregistrement, qui
+compte aussi l'éveil. Avec les seules voies d'une polygraphie, sur des polysomnographies dont on a retiré les autres
+voies ([résultats](RESULTATS.md#stades-sans-eeg--polygraphie-et-ecg-seul-28-décembre-2026)) :
+
+| Centre et voies | Erreur sur la durée de sommeil | Temps d'enregistrement | Lecture fixée d'avance |
+|---|---|---|---|
+| Athènes, ECG, sangles et débit (100 nuits) | 11,3 min | 23,3 min | plus juste, gain sous la marge de 15 min |
+| La Haye, ECG seul (151 nuits) | 52,9 min | 78,4 min | nettement plus juste |
+
+À Athènes, l'IAH divisé par ce sommeil estimé tombe dans la bonne classe pour 97 % des nuits, contre 95 % (descriptif).
+C'est un argument pour les fabricants et les utilisateurs de polygraphes, à vérifier sur un vrai polygraphe porté ;
+MESA (300 nuits) est en calcul.
+
+## 4. Ce qui manque avant de vendre
 
 - **Des données indépendantes d'un vrai capteur**, avec un partenaire clinique : rien n'est reçu à ce jour.
 - **Le statut réglementaire** : un logiciel qui aide au dépistage de l'apnée est un dispositif médical ; la classe se
   décide selon la règle 11 du règlement (UE) 2017/745, à confirmer avec un spécialiste. L'offre d'audit de la
   section 1 reste une étude de recherche, hors parcours de soin.
-- **L'avis d'un médecin** sur la cotation des hypopnées, qui change l'IAH de référence.
+- **L'avis d'un médecin sur la règle de cotation** à retenir pour un centre : la relecture à l'aveugle de 40 fenêtres
+  est faite (25 novembre) ; la règle des hypopnées, qui change l'IAH de référence, reste à fixer avec le centre.
+
+## 5. L'offre retenue
+
+| | Choix, et pourquoi |
+|---|---|
+| Produit principal | **Audit et adaptation par centre** : sur les nuits notées d'un centre, mesurer quel outil marche, combien de nuits il faut pour l'adapter, puis livrer l'outil adapté (stades, échelle de l'oxymètre) sur un PC du centre. C'est le seul avantage mesuré face à l'existant (sections 1 et 2). |
+| Clients | Centres du sommeil et services hospitaliers qui ont des archives notées ; fabricants d'oxymètres et de polygraphes qui veulent une lecture indépendante de leur matériel. |
+| Utilisateurs | Techniciens et médecins du sommeil, équipes de recherche du centre. |
+| Inclus | Contrôle des EDF, stades par OSF adapté, IAH estimé par l'oxymètre recalé, rapport PDF et provenance, relecture des stades, application Windows locale sur processeur, sans envoi de données ([confidentialité](CONFIDENTIALITE.md)). |
+| Exclu | Diagnostic, décision de soin, montre ou bracelet sans oxymétrie (aucun avantage démontré), stades fins sans EEG. |
+| Arguments démontrés | Adaptation locale au-dessus des outils tels quels ; ODI appris au-dessus de l'ODI brut entre cohortes ; recalage local de l'oxymètre (un centre) ; durée de sommeil sans EEG plus juste que le temps d'enregistrement ; calcul sur un PC sans carte graphique (71 s par nuit). |
+| Arguments à ne pas avancer | Supériorité d'OSF sur les outils réappris (fausse) ; validation clinique ; performance au poignet ; oxymètre grand public (non concluant). |
+| Pilote | Coût complet indicatif de 5 280 € (hypothèses internes, sans devis, [plan produit](PLAN_PRODUIT_PARTENARIATS_2026-11-30.md)) ; prix à fixer après un entretien de cadrage, aucun prix de marché n'étant connu. |
+| Indicateurs de réussite d'un pilote | Part des EDF acceptés et causes de refus ; κ et classes de sévérité face à la cotation du centre ; nuits annotées nécessaires ; temps de calcul et de relecture par nuit ; aucun dossier incohérent ni donnée sortie du poste. |
+| Support et mises à jour | Version et empreintes des modèles dans chaque rapport ; sessions et échelles du centre conservées sur le poste à la désinstallation (mise à jour sur place encore à vérifier) ; correctifs livrés avec leur journal (`CHANGELOG.md`). |
+
+Statut : outil de recherche. Avant toute offre de dépistage, la qualification réglementaire (section 4) est un
+préalable, pas une formalité.
 
 ## Sources
 
