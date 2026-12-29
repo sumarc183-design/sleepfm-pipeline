@@ -248,3 +248,30 @@ def test_the_installed_commands_exit_with_zero_after_a_successful_run(tmp_path, 
         code = f"import sys; from {module} import {function}; sys.exit({function}(sys.argv[1:]))"
         done = subprocess.run([sys.executable, "-c", code, *args], cwd=ROOT, capture_output=True)
         assert done.returncode == 0, done.stderr.decode(errors="replace")[-400:]
+
+
+def test_quadratic_kappa_matches_scikit_learn():
+    from sklearn.metrics import cohen_kappa_score
+
+    from src.data.ahi import severity
+
+    rng = np.random.default_rng(0)
+    ahi, estimate = rng.uniform(0, 60, 80), rng.uniform(0, 60, 80)
+    expected = cohen_kappa_score(severity(ahi), severity(estimate), labels=[0, 1, 2, 3], weights="quadratic")
+    assert cal.quadratic_kappa(ahi, estimate) == pytest.approx(expected)
+    assert cal.quadratic_kappa([1, 2, 3], [1, 2, 3]) is None  # une seule classe
+
+
+def test_cross_validation_says_when_the_centre_scale_does_not_beat_shhs1():
+    from src.oximeter_estimate import COEFFICIENTS, learned_ahi
+
+    odi_values = np.linspace(1, 40, 30)
+    doubled = 2.5 * odi_values  # centre qui note bien plus d'événements que SHHS-1
+    record = cal.scale_record(cal.fit_scale(odi_values, doubled), odi_values, doubled, "A", 30)
+    check = record["cross_validation"]
+    assert check["gap"] > 0 and not any("validation croisée" in w for w in record["warnings"])
+    same = np.array([learned_ahi(v) for v in odi_values])  # centre noté exactement comme SHHS-1
+    record = cal.scale_record(cal.fit_scale(odi_values, same), odi_values, same, "A", 30)
+    assert record["cross_validation"]["kappa_shhs1_scale"] == pytest.approx(1)
+    assert any("ne fait pas mieux que celle de SHHS-1" in w for w in record["warnings"])
+    assert cal.cross_validation(odi_values, same, COEFFICIENTS)["gap"] <= 0

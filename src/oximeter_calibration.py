@@ -58,6 +58,43 @@ def check_coefficients(coefficients) -> None:
         )
 
 
+def quadratic_kappa(ahi, estimate) -> float | None:
+    """κ pondéré quadratique des classes de sévérité (< 5, 5-15, 15-30, ≥ 30), comme au passage du 24 décembre ;
+    `None` si une seule classe rend le κ indéfini."""
+    from src.data.ahi import severity
+
+    truth, predicted = severity(ahi), severity(estimate)
+    observed = np.zeros((4, 4))
+    np.add.at(observed, (truth, predicted), 1)
+    expected = np.outer(observed.sum(1), observed.sum(0)) / observed.sum()
+    grid = np.arange(4)
+    weights = (grid[:, None] - grid[None, :]) ** 2 / 9
+    denominator = (weights * expected).sum()
+    return float(1 - (weights * observed).sum() / denominator) if denominator else None
+
+
+def cross_validation(odi_values, ahi, shhs1_coefficients) -> dict:
+    """Sur les nuits du recalage, en laissant chaque nuit de côté : κ de l'échelle réapprise sans elle, contre celui de
+    l'échelle de SHHS-1 sur les mêmes nuits. Descriptif : mêmes nuits, aucun intervalle, pas une validation."""
+    odi_values, ahi = np.asarray(odi_values, float), np.asarray(ahi, float)
+    x = np.column_stack([np.ones(odi_values.size), np.log1p(odi_values)])
+    centre = np.empty(odi_values.size)
+    for i in range(odi_values.size):
+        keep = np.arange(odi_values.size) != i
+        intercept, slope = np.linalg.lstsq(x[keep], np.log1p(ahi[keep]), rcond=None)[0]
+        centre[i] = max(np.expm1(intercept + slope * np.log1p(odi_values[i])), 0.0)
+    intercept, slope = shhs1_coefficients
+    shhs1 = np.maximum(np.expm1(intercept + slope * np.log1p(odi_values)), 0.0)
+    kappa_centre, kappa_shhs1 = quadratic_kappa(ahi, centre), quadratic_kappa(ahi, shhs1)
+    gap = None if kappa_centre is None or kappa_shhs1 is None else kappa_centre - kappa_shhs1
+    return {
+        "method": "une nuit laissée de côté à la fois, κ quadratique des classes de sévérité",
+        "kappa_centre_scale": kappa_centre,
+        "kappa_shhs1_scale": kappa_shhs1,
+        "gap": gap,
+    }
+
+
 def centre_name(value: str) -> str:
     """Nom court du centre, sans chemin : lettres, chiffres, espaces, tirets, points ; 1 à 60 caractères."""
     name = (value or "").strip()
@@ -90,6 +127,16 @@ def scale_record(
         warnings.append(
             "Patients non indiqués : plusieurs nuits d'un même patient comptent comme des nuits distinctes."
         )
+    from src.oximeter_estimate import COEFFICIENTS
+
+    check = cross_validation(odi_values, ahi, COEFFICIENTS)
+    if check["gap"] is None:
+        warnings.append("Validation croisée impossible : une seule classe de sévérité parmi les nuits notées.")
+    elif check["gap"] <= 0:
+        warnings.append(
+            f"Sur ces nuits, en validation croisée, l'échelle recalée ne fait pas mieux que celle de SHHS-1 "
+            f"(κ {check['kappa_centre_scale']:.2f} contre {check['kappa_shhs1_scale']:.2f}) : à vérifier avant usage."
+        )
     return {
         "schema": SCHEMA,
         "method": METHOD,
@@ -100,6 +147,7 @@ def scale_record(
         "patients": patients,
         "odi_range": [round(float(np.min(odi_values)), 1), round(float(np.max(odi_values)), 1)],
         "ahi_range": [round(float(np.min(ahi)), 1), round(float(np.max(ahi)), 1)],
+        "cross_validation": check,
         "warnings": warnings,
     }
 
