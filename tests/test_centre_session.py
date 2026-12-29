@@ -1,4 +1,5 @@
 import csv
+from pathlib import Path
 
 import pytest
 
@@ -98,3 +99,70 @@ def test_versions(tmp_path):
     assert rows[1:] == [["0", "30", "Éveil", "N3", "1", "1"], ["30", "60", "N1", "N1", "0", "1"]]
     with pytest.raises(app.UserError):
         app.save_review(tmp_path, before, ["bad"], False)
+
+
+def stub_session(tmp_path, monkeypatch, during_oximetry):
+    """Analyse réelle jusqu'à l'export, lecture OSF remplacée ; `during_oximetry` agit après la dernière lecture."""
+    p = tmp_path / "source.edf"
+    app.example(p)
+    review = app.check(p)
+    monkeypatch.setattr(pc, "run", lambda edf, mapping, accept, probe, digest, local: ([0, 1], 0, [], digest, "sonde"))
+    monkeypatch.setattr(app, "ROOT", tmp_path)
+    for f in (pc.PROBE, pc.PROBE.with_suffix(".sha256"), pc.CHECKPOINT):
+        monkeypatch.setattr(type(f), "is_file", lambda self: True)
+    monkeypatch.setattr(pc.torch, "set_num_threads", lambda n: None)
+    monkeypatch.setattr(app, "oximetry", lambda path, review: during_oximetry(path) and None)
+    return review
+
+
+def published(tmp_path):
+    sessions = tmp_path / "prive" / "sessions"
+    return sorted(q.name for q in sessions.iterdir()) if sessions.exists() else []
+
+
+def test_a_complete_session_holds_every_output_of_one_reading(tmp_path, monkeypatch):
+    review = stub_session(tmp_path, monkeypatch, lambda path: None)
+    out, _ = app.analyze(review)
+    assert sorted(q.name for q in out.iterdir()) == ["controle.json", "provenance.json", "rapport.pdf", "stades.csv"]
+    assert published(tmp_path) == [out.name]
+
+
+@pytest.mark.parametrize(
+    ("action", "message"),
+    [(lambda path: path.write_bytes(path.read_bytes()[:-2] + b"\x00\x01"), "changé pendant"), (Path.unlink, "disparu")],
+    ids=["remplace", "supprime"],
+)
+def test_a_file_changed_after_the_last_reading_publishes_nothing(tmp_path, monkeypatch, action, message):
+    review = stub_session(tmp_path, monkeypatch, action)
+    with pytest.raises(app.UserError, match=message):
+        app.analyze(review)
+    assert published(tmp_path) == []
+
+
+def test_a_write_error_leaves_no_partial_report(tmp_path, monkeypatch):
+    review = stub_session(tmp_path, monkeypatch, lambda path: None)
+    original = Path.write_bytes
+
+    def fail_on_provenance(self, data):
+        if self.name == "provenance.json":
+            raise OSError("disque plein")
+        return original(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", fail_on_provenance)
+    with pytest.raises(app.UserError, match="aucun dossier publié"):
+        app.analyze(review)
+    assert published(tmp_path) == []
+
+
+def test_the_command_checks_the_file_after_its_last_reading(tmp_path):
+    p = tmp_path / "source.edf"
+    app.example(p)
+    digest = pc.file_sha256(p)
+    pc.unchanged(p, digest)()
+    p.write_bytes(b"autre")
+    with pytest.raises(pc.ControlError, match="changé pendant"):
+        pc.unchanged(p, digest)()
+    out = tmp_path / "sortie"
+    with pytest.raises(pc.ControlError):
+        pc.export(out, [0, 1], 0, False, "sonde", digest, verify=pc.unchanged(p, digest))
+    assert not out.exists() and not out.with_name("sortie.partiel").exists()

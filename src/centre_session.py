@@ -1,7 +1,6 @@
 """Travail local de l'interface, indépendant de Tk."""
 
 import csv
-import json
 import math
 import tempfile
 from dataclasses import dataclass
@@ -176,8 +175,28 @@ def analyze(review, accept_warnings=False, local=None):
     out = ROOT / "prive" / "sessions" / name
     if not out.resolve().is_relative_to((ROOT / "prive").resolve()):
         raise UserError("Dossier de sortie incompatible.")
-    export(out, stages, tail, demo, probe_hash, review.digest, warnings, local is not None, review.mapping, oxygen)
-    (out / "controle.json").write_bytes((json.dumps(review.qc, indent=2) + "\n").encode())
+    verify = None if demo else pc.unchanged(review.source, review.digest)
+    try:
+        export(
+            out,
+            stages,
+            tail,
+            demo,
+            probe_hash,
+            review.digest,
+            warnings,
+            local is not None,
+            review.mapping,
+            oxygen,
+            qc=review.qc,
+            verify=verify,
+        )
+    except pc.ControlError as exc:
+        raise UserError(str(exc)) from exc
+    except OSError as exc:
+        raise UserError(
+            "Écriture du rapport impossible : aucun dossier publié. Vérifiez la place et les droits."
+        ) from exc
     return out, [STAGES[i] for i in stages]
 
 

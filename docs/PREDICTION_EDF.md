@@ -56,6 +56,11 @@ par fenêtre. La sonde choisit la classe de score maximal sans estimation de con
   par exemple signal constant) ou `illisible`. Un refus donne son motif, sans aucun chiffre ni classe ; les stades
   restent calculés.
 
+Le dossier est publié en une fois : tout est d'abord écrit dans `<dossier>.partiel`, puis l'empreinte de l'EDF est
+vérifiée une dernière fois, après sa dernière lecture (oxymétrie comprise), et le dossier est renommé. Si l'EDF a
+changé ou disparu pendant l'analyse, ou si une écriture échoue, rien n'est publié et le partiel est effacé : un
+dossier présent contient toujours le PDF, le CSV, la provenance et les JSON d'une même lecture.
+
 Ces sorties individuelles restent confidentielles. Les annotations EDF+ ne sont pas lues.
 Le profil d’électrodes et les fichiers sources restent à conserver séparément dans le cadre autorisé.
 

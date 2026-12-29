@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -163,34 +164,78 @@ def run(edf, mapping, accept_warnings, probe=None, digest=None, local_weights=No
     return stages, tail, warnings, source_hash, probe_hash
 
 
-def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=False, mapping=None, oximetry=None):
+def unchanged(edf, digest):
+    """Contrôle à appeler après la dernière lecture de l'EDF : même empreinte que celle écrite en provenance."""
+
+    def check():
+        try:
+            same = file_sha256(edf) == digest
+        except OSError as exc:
+            raise ControlError("Le fichier a disparu pendant l'analyse. Relancer le contrôle.") from exc
+        if not same:
+            raise ControlError("Le fichier a changé pendant l'analyse. Relancer le contrôle.")
+
+    return check
+
+
+def export(
+    out,
+    stages,
+    tail,
+    demo,
+    probe_hash,
+    source_hash,
+    warnings=(),
+    local=False,
+    mapping=None,
+    oximetry=None,
+    qc=None,
+    verify=None,
+):
+    """Écrit le dossier complet ou rien : tout va d'abord dans `<out>.partiel`, renommé à la fin.
+
+    `verify()` est appelé juste avant la publication (voir `unchanged`) : une erreur l'arrête et efface le partiel.
+    Un dossier final contient donc toujours PDF, CSV, provenance et JSON d'une même lecture."""
     fig = render(stages, tail, demo, local, oximetry)
-    out.mkdir(parents=True, exist_ok=False)
-    fig.savefig(out / "rapport.pdf", metadata={"CreationDate": None})
-    rows = ["debut_s,fin_s,stade,synthetique"] + [
-        f"{30 * i},{30 * (i + 1)},{STAGES[s]},{int(demo)}" for i, s in enumerate(stages)
-    ]
-    (out / "stades.csv").write_bytes(("\n".join(rows) + "\n").encode())
-    meta = dict(
-        schema=1,
-        synthetic=demo,
-        backbone=BACKBONE,
-        probe=probe_hash,
-        source_sha256=source_hash,
-        accepted_warnings=list(warnings),
-        split=None if local else SPLIT,
-        training="centre" if local else "PhysioNet 2018",
-        channels=REQUIRED,
-        mapping_sha256=mapping_sha256(mapping or {}),
-        excluded_seconds=tail,
-        epochs=len(stages),
-    )
-    if oximetry is not None:
-        if oximetry.get("status") in ("ok", "non_interpretable"):
-            nights = oximetry.get("centre_nights")
-            meta["oximetry_scale"] = f"centre, {nights} nuits" if nights else "SHHS-1"
-        (out / "oxymetrie.json").write_bytes((json.dumps(oximetry, ensure_ascii=False, indent=2) + "\n").encode())
-    (out / "provenance.json").write_bytes((json.dumps(meta, indent=2) + "\n").encode())
+    if out.exists():
+        raise FileExistsError(out)
+    partial = out.with_name(out.name + ".partiel")
+    partial.mkdir(parents=True, exist_ok=False)
+    try:
+        fig.savefig(partial / "rapport.pdf", metadata={"CreationDate": None})
+        rows = ["debut_s,fin_s,stade,synthetique"] + [
+            f"{30 * i},{30 * (i + 1)},{STAGES[s]},{int(demo)}" for i, s in enumerate(stages)
+        ]
+        (partial / "stades.csv").write_bytes(("\n".join(rows) + "\n").encode())
+        meta = dict(
+            schema=1,
+            synthetic=demo,
+            backbone=BACKBONE,
+            probe=probe_hash,
+            source_sha256=source_hash,
+            accepted_warnings=list(warnings),
+            split=None if local else SPLIT,
+            training="centre" if local else "PhysioNet 2018",
+            channels=REQUIRED,
+            mapping_sha256=mapping_sha256(mapping or {}),
+            excluded_seconds=tail,
+            epochs=len(stages),
+        )
+        if oximetry is not None:
+            if oximetry.get("status") in ("ok", "non_interpretable"):
+                nights = oximetry.get("centre_nights")
+                meta["oximetry_scale"] = f"centre, {nights} nuits" if nights else "SHHS-1"
+            text = json.dumps(oximetry, ensure_ascii=False, indent=2) + "\n"
+            (partial / "oxymetrie.json").write_bytes(text.encode())
+        if qc is not None:
+            (partial / "controle.json").write_bytes((json.dumps(qc, indent=2) + "\n").encode())
+        (partial / "provenance.json").write_bytes((json.dumps(meta, indent=2) + "\n").encode())
+        if verify is not None:
+            verify()
+        partial.rename(out)
+    except BaseException:
+        shutil.rmtree(partial, ignore_errors=True)
+        raise
 
 
 def main():
@@ -218,7 +263,8 @@ def main():
                 stages, tail, warnings, source_hash, probe_hash = run(path, {}, False)
         else:
             stages, tail, warnings, source_hash, probe_hash = run(args.edf, mapping, args.accept_warnings)
-        export(args.out, stages, tail, args.demo, probe_hash, source_hash, warnings, mapping=mapping)
+        verify = None if args.demo else unchanged(args.edf, source_hash)
+        export(args.out, stages, tail, args.demo, probe_hash, source_hash, warnings, mapping=mapping, verify=verify)
     except ControlError as error:
         parser.error(str(error))
     except (OSError, ValueError, KeyError, RuntimeError):

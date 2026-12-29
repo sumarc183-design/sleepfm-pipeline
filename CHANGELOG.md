@@ -8,6 +8,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Corrigé (29 décembre 2026)
 
 - Oxymètre seul dans l'application : la voie SpO2 est celle du profil du centre (libellé ou numéro), et son contrôle est repris ; une voie absente, ambiguë, d'unité autre que %, refusée (signal constant, valeurs aux bornes) ou illisible donne un motif dans le PDF et `oxymetrie.json` (`status`), sans aucun chiffre ni classe, les stades restant calculés. Une SpO2 constante est refusée par l'estimateur et la commande ; une nuit dont moins de 90 % de la SpO2 valide est évaluable n'est plus interprétée (l'ODI y était dilué) ; durées en heures et minutes arrondies par défaut (une nuit refusée à 3 h 59 n'affiche plus « 4,0 h »). Constats de l'audit du 28 décembre ; tests pour chaque cas.
+- Rapports de l'application et de la commande : publiés en une fois (dossier `.partiel` renommé à la fin), après une dernière vérification de l'empreinte de l'EDF qui suit sa dernière lecture, oxymétrie comprise. Un EDF remplacé ou supprimé pendant l'analyse, ou une écriture qui échoue, ne publie rien et efface le partiel ; PDF, CSV, provenance et JSON viennent toujours d'une même lecture. Constat de l'audit du 28 décembre ; tests de remplacement, suppression et erreur d'écriture.
 
 ### Résultats (28 décembre 2026)
 
