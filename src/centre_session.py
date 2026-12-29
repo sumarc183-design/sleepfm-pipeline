@@ -62,6 +62,11 @@ def _check(source=None, config=None):
         except InvalidEDF as exc:
             raise UserError("EDF refusé • " + str(exc).replace("_", " ")) from exc
     problems = []
+    doubled = [row["index"] for row in qc["channels"] if "libelle_absent_ou_ambigu" in row["flags"]]
+    if doubled:  # cause première : la voie qui porte le bon libellé n'est pas identifiable
+        problems.append(
+            "Libellé absent ou en double • voies " + ", ".join(map(str, doubled)) + " : désignez-les par leur numéro."
+        )
     missing = [k for k in REQUIRED if k in qc["missing"]]
     if missing:
         problems.append("Voies absentes • " + ", ".join(missing))

@@ -131,7 +131,7 @@ def test_a_duplicated_required_channel_blocks(tmp_path):
         raw[256 + 16 : 256 + 32] = raw[256:272]  # voie 2 nommée comme la voie 1
 
     review = app.check(edited_example(tmp_path, duplicate))
-    assert review.problems
+    assert review.problems[0].startswith("Libellé absent ou en double • voies 1, 2")
     with pytest.raises(app.UserError, match="Corrigez"):
         app.analyze(review)
 

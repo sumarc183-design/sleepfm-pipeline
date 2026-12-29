@@ -14,7 +14,7 @@ version et le type d'erreur, sans donnée de patient : le joindre à un signalem
 | Voies absentes • … | une voie requise n'est pas trouvée par son libellé | indiquer le numéro ou le libellé de la voie dans le profil JSON du centre |
 | Voies refusées • … (signal constant) | voie plate : électrode débranchée ou voie vide | vérifier l'enregistrement ; une voie plate ne peut pas être analysée |
 | Voies refusées • … (valeurs aux bornes) | une grande part des valeurs est à la limite numérique : signal saturé ou perdu | revoir le gain à l'export, ou exclure cette nuit |
-| Voies refusées • … (libellé ambigu) | deux voies portent le même libellé | désigner la bonne voie par son numéro dans le profil |
+| Libellé absent ou en double • voies … : désignez-les par leur numéro. | deux voies portent le même libellé, ou une voie n'a pas de libellé ; la voie attendue peut alors aussi apparaître comme absente | désigner la bonne voie par son numéro dans le profil |
 | Voies refusées • … (unité) | unité incompatible avec la voie | corriger l'unité à l'export ; une unité absente ne fait qu'avertir |
 | Fréquence incompatible sur la voie N. | fréquence d'échantillonnage non entière | réexporter avec une durée d'enregistrement entière (1 s par exemple) |
 | Durée attendue entre 30 secondes et 24 heures. | enregistrement trop court ou trop long | vérifier l'export |
