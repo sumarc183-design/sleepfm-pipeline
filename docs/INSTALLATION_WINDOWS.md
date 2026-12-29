@@ -5,7 +5,8 @@ Lancer SleepFM-Setup-x64.exe avec un compte standard. L’application et Python 
 sous %LOCALAPPDATA%\Programs\SleepFM-Recherche\app. Les calculs CPU et les deux modèles sont locaux.
 Utiliser le raccourci SleepFM Recherche du menu Démarrer. Pour le premier essai, choisir Essayer la démo.
 
-Les sessions et les modèles adaptés restent confidentiels dans app\prive\sessions et app\prive\adaptations.
+Les sessions et les modèles adaptés restent confidentiels dans app\prive\sessions et app\prive\adaptations. La désinstallation
+les conserve ; voir [CONFIDENTIALITE.md](CONFIDENTIALITE.md) pour les effacer.
 La désinstallation par les paramètres Windows les conserve. Ne pas déplacer ni supprimer le répertoire
 sans examiner ces données. Fermer l’application avant la désinstallation ou la mise à jour.
 Si l’EDF a une voie SpO2, le rapport ajoute l’IAH estimé par l’oxymètre seul. Pour le recaler sur les nuits
