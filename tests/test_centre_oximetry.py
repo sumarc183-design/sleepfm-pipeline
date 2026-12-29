@@ -163,3 +163,35 @@ def test_a_long_centre_name_fits_in_the_page():
     FigureCanvasAgg(figure)
     renderer = figure.canvas.get_renderer()
     assert max(t.get_window_extent(renderer).x1 for t in figure.texts) < 0.95 * figure.bbox.width
+
+
+def overlapping(figure):
+    """Paires de textes du rapport qui se chevauchent."""
+    renderer = figure.canvas.get_renderer()
+    boxes = [(t.get_text(), t.get_window_extent(renderer)) for t in figure.texts if t.get_text().strip()]
+    return [(a, b) for i, (a, x) in enumerate(boxes) for b, y in boxes[i + 1 :] if x.overlaps(y)]
+
+
+def test_an_odi_outside_the_recalibration_range_is_shown_in_the_pdf_and_the_summary(tmp_path):
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    from src import centre_session
+    from src.centre_report import oximetry_lines, render, version_line
+
+    write_spo2_edf(tmp_path / "nuit.edf", night(6, 40))
+    odi_values = np.linspace(1, 10, 12)  # recalage sur des ODI de 1 à 10 seulement
+    cal.write_scale(tmp_path / "echelle.json", cal.scale_record([0.0, 1.0], odi_values, odi_values, "Centre A"))
+    result = centre_session.oximetry(tmp_path / "nuit.edf", review(tmp_path / "nuit.edf"), tmp_path / "echelle.json")
+    assert result["status"] == "ok" and result["odi"] > 10
+    lines = oximetry_lines(result)
+    assert len(lines) == 3 and "hors de l'étendue du recalage (1 à 10) : extrapolation" in lines[2]
+    figure = render(np.zeros(900, int), 0, False, oximetry=result, versions=version_line("a" * 64, "b" * 64))
+    FigureCanvasAgg(figure)
+    assert any("extrapolation" in t.get_text() for t in figure.texts)
+    assert overlapping(figure) == []
+    inside = dict(result, warnings=[w for w in result["warnings"] if "extrapolation" not in w])
+    assert len(oximetry_lines(inside)) == 2
+    for oxygen in (None, inside):
+        page = render(np.zeros(900, int), 0, False, oximetry=oxygen, versions=version_line("a" * 64, "b" * 64))
+        FigureCanvasAgg(page)
+        assert overlapping(page) == []

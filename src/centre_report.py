@@ -8,7 +8,8 @@ STAGES = ("Éveil", "N1", "N2", "N3", "REM")
 
 
 def oximetry_lines(result):
-    """Deux lignes du rapport pour l'estimation par l'oxymètre seul ; aucun chiffre ni classe sans nuit exploitable."""
+    """Lignes du rapport pour l'estimation par l'oxymètre seul : deux, plus une troisième si l'ODI sort de l'étendue
+    du recalage (extrapolation) ; aucun chiffre ni classe sans nuit exploitable."""
     from src.oximeter_estimate import duration_text
 
     if result is None:
@@ -29,11 +30,13 @@ def oximetry_lines(result):
             f"Nuit non interprétable par l'oxymètre : {coverage}.",
             result["reason"][0].upper() + result["reason"][1:] + ".",
         )
-    return (
+    lines = (
         f"ODI {result['odi']:.1f} /h    •    IAH estimé {result['estimated_ahi']:.1f} /h, classe {result['severity']}"
         f"    •    {coverage}",
         scale + ". À confirmer par un examen noté.",
     )
+    outside = [w for w in result.get("warnings", ()) if "extrapolation" in w]  # ODI hors de l'étendue du recalage
+    return lines + tuple(outside[:1])
 
 
 def render(stages, tail, demo, local=False, oximetry=None, versions=None):
@@ -95,9 +98,12 @@ def render(stages, tail, demo, local=False, oximetry=None, versions=None):
     shift = 0.0
     if lines:
         shift = 0.06
-        label(0.085, 0.203, "Oxymétrie seule (SpO2)", 12, ink, True)
-        label(0.085, 0.181, lines[0], 9, ink)
-        label(0.085, 0.162, lines[1], 9, muted)
+        up = 0.019 * (len(lines) - 2)  # troisième ligne : le bloc remonte, le bas de page ne bouge pas
+        label(0.085, 0.203 + up, "Oxymétrie seule (SpO2)", 12, ink, True)
+        label(0.085, 0.181 + up, lines[0], 9, ink)
+        label(0.085, 0.162 + up, lines[1], 9, muted)
+        if len(lines) > 2:
+            label(0.085, 0.143 + up, lines[2], 9, "#ab480e", True)  # extrapolation : en évidence
     label(0.085, 0.185 - shift, "Limites de lecture", 12, ink, True)
     training = "au centre" if local else "sur PhysioNet 2018"
     label(
@@ -128,7 +134,7 @@ def render(stages, tail, demo, local=False, oximetry=None, versions=None):
         True,
     )
     if versions:
-        label(0.085, 0.03, versions, 7, muted)
+        label(0.085, 0.008, versions, 7, muted)  # sous la mention rouge, même avec l'oxymétrie
     return fig
 
 
