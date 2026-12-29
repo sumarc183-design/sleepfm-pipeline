@@ -7,6 +7,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté (29 décembre 2026)
 
+- Test `tests/test_results_json.py` : tout rapport de `results/` doit se lire en JSON strict (sans `NaN` ni infini), sauf les trois anciens rapports déjà dotés d'une copie stricte.
 - `docs/CONFIDENTIALITE.md` : données écrites sur le poste et leur contenu (ni nom ni chemin d'EDF), accès par le profil Windows, conservation et effacement (la désinstallation garde `app\prive\`), responsabilités du centre et de l'éditeur, contenu fermé du paquet distribué. Constat de l'audit du 28 décembre.
 
 ### Corrigé (29 décembre 2026)
