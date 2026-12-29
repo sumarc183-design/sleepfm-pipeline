@@ -13,6 +13,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Interface : l'écran de relecture affiche la version, la sonde utilisée et l'oxymétrie (chiffres ou motif d'abstention), lus dans les fichiers publiés de la session ; bouton « Sessions précédentes » ; pied de page avec le numéro de version exact.
 - Version : `src/version.py`, seule source du numéro, vérifiée contre `pyproject.toml` et `CITATION.cff` ; le rapport PDF donne en pied de page la version et le début des empreintes d'OSF et de la sonde, `provenance.json` la version (`software`).
 - Test `tests/test_results_json.py` : tout rapport de `results/` doit se lire en JSON strict (sans `NaN` ni infini), sauf les trois anciens rapports déjà dotés d'une copie stricte.
+- `docs/REGLEMENTAIRE.md` : destination actuelle (recherche) et destination possible à qualifier, première analyse des risques reliée aux protections et aux tests, cycle de développement, besoins d'évaluation clinique, procédure d'incident ; ne tranche aucune classe. Constat de l'audit du 28 décembre.
 - `docs/CONFIDENTIALITE.md` : données écrites sur le poste et leur contenu (ni nom ni chemin d'EDF), accès par le profil Windows, conservation et effacement (la désinstallation garde `app\prive\`), responsabilités du centre et de l'éditeur, contenu fermé du paquet distribué. Constat de l'audit du 28 décembre.
 
 ### Modifié (29 décembre 2026)
