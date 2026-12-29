@@ -14,6 +14,10 @@ from src.data.centre_edf import InvalidEDF, inspect_edf, mapping_sha256, profile
 from src.oximetry_check import QC_REASONS, refusal  # noqa: F401  (réexportés pour l'interface et les tests)
 
 OXIMETRY_SCALE = ROOT / "prive" / "echelle_oxymetre.json"  # écrite par scripts/recalibrate_oximeter.py
+# Limites techniques du prototype, reprises dans PREDICTION_EDF.md et ERREURS.md (test : tests/test_doc_parameters.py).
+MAX_FILE_BYTES = 1_500_000_000
+MIN_DURATION_S, MAX_DURATION_S = 30, 24 * 3600
+MIN_RATE_HZ, MAX_RATE_HZ = 1, 1024
 
 
 class UserError(Exception):
@@ -50,7 +54,7 @@ def _check(source=None, config=None):
         path = source or Path(d) / "demo.edf"
         if source is None:
             example(path)
-        if path.stat().st_size > 1_500_000_000:
+        if path.stat().st_size > MAX_FILE_BYTES:
             raise UserError("Le fichier dépasse la limite de 1,5 Go.")
         try:
             digest = file_sha256(path)
@@ -61,11 +65,11 @@ def _check(source=None, config=None):
     missing = [k for k in REQUIRED if k in qc["missing"]]
     if missing:
         problems.append("Voies absentes • " + ", ".join(missing))
-    if not 30 <= qc["duration_s"] <= 86400:
+    if not MIN_DURATION_S <= qc["duration_s"] <= MAX_DURATION_S:
         problems.append("Durée attendue entre 30 secondes et 24 heures.")
     for row in qc["channels"]:
         hz = row["hz"]
-        if row["channel"] in REQUIRED and (not 1 <= hz <= 1024 or not hz.is_integer()):
+        if row["channel"] in REQUIRED and (not MIN_RATE_HZ <= hz <= MAX_RATE_HZ or not hz.is_integer()):
             problems.append(f"Fréquence incompatible sur la voie {row['index']}.")
     if qc["blocking"] and not problems:
         problems.append("Voies refusées • " + ", ".join(qc["blocking"]).replace("_", " "))
