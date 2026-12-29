@@ -8,19 +8,25 @@ STAGES = ("Éveil", "N1", "N2", "N3", "REM")
 
 
 def oximetry_lines(result):
-    """Deux lignes du rapport pour l'estimation par l'oxymètre seul, ou rien sans voie SpO2."""
+    """Deux lignes du rapport pour l'estimation par l'oxymètre seul ; aucun chiffre ni classe sans nuit exploitable."""
+    from src.oximeter_estimate import duration_text
+
     if result is None:
         return None
-    if "error" in result:
-        return ("Voie SpO2 trouvée mais inutilisable : " + result["error"], "")
+    if result.get("status") not in ("ok", "non_interpretable"):
+        reason = result["reason"]
+        return ("Pas d'estimation par l'oxymètre ; les stades restent calculés.", reason[0].upper() + reason[1:] + ".")
     scale = (
         f"Échelle recalée sur {result['centre_nights']} nuits notées du centre"
         if result["centre_nights"]
         else "Échelle de SHHS-1, non recalée sur le centre"
     )
-    coverage = f"{result['evaluable_hours']:.1f} h évaluables sur {result['valid_hours']:.1f} h"
+    coverage = f"{duration_text(result['evaluable_hours'])} évaluables sur {duration_text(result['valid_hours'])}"
     if not result["interpretable"]:
-        return (f"Nuit non interprétable par l'oxymètre : {coverage}, moins de 4 h.", scale + ".")
+        return (
+            f"Nuit non interprétable par l'oxymètre : {coverage}.",
+            result["reason"][0].upper() + result["reason"][1:] + ".",
+        )
     return (
         f"ODI {result['odi']:.1f} /h    •    IAH estimé {result['estimated_ahi']:.1f} /h, classe {result['severity']}"
         f"    •    {coverage}",

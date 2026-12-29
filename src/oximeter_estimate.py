@@ -18,6 +18,11 @@ from src.data.oximetry import MIN_EVENT_S, baseline, odi, to_one_hertz
 SOURCE = "results/odi_appris_shhs1_mesa.json"
 COEFFICIENTS = (-0.11611589121481374, 1.1100024777343043)  # [constante, pente], A0, appris sur SHHS-1
 MIN_VALID_HOURS = 4.0  # même seuil que la règle d'exclusion des passages ODI, appliqué ici aux heures évaluables
+# Part minimale de la SpO2 valide où une désaturation peut être vue. L'ODI divise par toutes les heures valides :
+# une nuit hachée (secondes valides isolées) le dilue sans rien mesurer. Règle du produit, fixée le 29 décembre 2026
+# sur 50 nuits MESA (au moins 97,2 % évaluables), non validée sur un critère clinique ; les passages figés ne
+# l'appliquent pas.
+MIN_EVALUABLE_SHARE = 0.9
 CLASSES = ("< 5", "5-15", "15-30", "≥ 30")
 NOT_INTERPRETABLE = "non interprétable"
 
@@ -31,6 +36,13 @@ class OximeterEstimate:
     estimated_ahi: float
     severity: str
     warnings: tuple[str, ...]
+    reason: str | None = None  # motif court d'une nuit non interprétable, pour le rapport
+
+
+def duration_text(hours: float) -> str:
+    """« 3 h 59 min » : minutes arrondies par défaut, pour ne jamais afficher 4 h une nuit refusée à 3 h 59."""
+    minutes = int(np.floor(hours * 60 + 1e-9))
+    return f"{minutes // 60} h {minutes % 60:02d} min"
 
 
 def learned_ahi(odi_value: float, coefficients=COEFFICIENTS) -> float:
@@ -66,14 +78,23 @@ def estimate(spo2, rate: float, coefficients=COEFFICIENTS, centre_nights: int | 
     hours = float(np.isfinite(per_second).sum() / 3600)
     if hours == 0:
         raise ValueError("Aucune seconde de SpO2 valide")
+    if np.nanmax(per_second) == np.nanmin(per_second):
+        raise ValueError("SpO2 constante sur toute la nuit : capteur à vérifier")
     evaluable = float(evaluable_seconds(per_second).sum() / 3600)
-    warnings = [f"Couverture : {evaluable:.1f} h évaluables sur {hours:.1f} h de SpO2 valide."]
+    warnings = [f"Couverture : {duration_text(evaluable)} évaluables sur {duration_text(hours)} de SpO2 valide."]
+    reason = None
     if evaluable < MIN_VALID_HOURS:
-        warnings.append(
-            f"Moins de {MIN_VALID_HOURS:g} h où une désaturation peut être détectée : nuit non interprétable, "
-            "aucune classe donnée."
+        reason = f"moins de {MIN_VALID_HOURS:g} h où une désaturation peut être vue"
+    elif evaluable < MIN_EVALUABLE_SHARE * hours:
+        reason = (
+            f"SpO2 trop hachée : {100 * evaluable / hours:.0f} % des secondes valides exploitables, "
+            f"{100 * MIN_EVALUABLE_SHARE:.0f} % demandés"
         )
-        return OximeterEstimate(hours, evaluable, False, float("nan"), float("nan"), NOT_INTERPRETABLE, tuple(warnings))
+    if reason:
+        warnings.append(reason[0].upper() + reason[1:] + " : nuit non interprétable, aucune classe donnée.")
+        return OximeterEstimate(
+            hours, evaluable, False, float("nan"), float("nan"), NOT_INTERPRETABLE, tuple(warnings), reason
+        )
     value = odi(per_second)
     ahi = learned_ahi(value, coefficients)
     if centre_nights is None:

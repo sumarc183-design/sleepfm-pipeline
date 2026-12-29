@@ -75,7 +75,7 @@ def test_interface_and_command_share_one_reading(tmp_path, monkeypatch):
         monkeypatch.setattr(type(f), "is_file", lambda self: True)
     monkeypatch.setattr(pc.torch, "set_num_threads", lambda n: None)
     monkeypatch.setattr(app, "export", lambda *a, **k: (a[0]).mkdir(parents=True))
-    monkeypatch.setattr(app, "oximetry", lambda path: calls.update(oximetry=path))
+    monkeypatch.setattr(app, "oximetry", lambda path, review: calls.update(oximetry=path))
     out, stages = app.analyze(review)
     assert calls == {"edf": p, "digest": review.digest, "probe": None, "local": None, "oximetry": p}
     assert stages == ["Éveil", "N1"] and out.is_relative_to(tmp_path / "prive")

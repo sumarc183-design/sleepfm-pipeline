@@ -49,8 +49,12 @@ par fenêtre. La sonde choisit la classe de score maximal sans estimation de con
 - **rapport.pdf** contient l’hypnogramme, les durées, les proportions et la fin écartée.
 - **stades.csv** reprend les intervalles en secondes depuis le début et le stade estimé.
 - **provenance.json** précise l’empreinte de l’EDF analysé, celles des modèles, le découpage et les voies.
-- **oxymetrie.json**, si l’EDF a une voie SpO2 (ou SaO2) : l’estimation par l’oxymètre seul décrite plus bas, aussi
-  résumée dans le rapport PDF avec l’échelle utilisée (SHHS-1 ou celle du centre).
+- **oxymetrie.json** : l’estimation par l’oxymètre seul décrite plus bas, aussi résumée dans le rapport PDF avec
+  l’échelle utilisée (SHHS-1 ou celle du centre). La voie SpO2 est celle du profil du centre (clé `SpO2`, libellé ou
+  numéro de voie), sinon la voie nommée SpO2 ou SaO2. Le champ `status` vaut `ok`, `non_interpretable` ou un refus :
+  `absente`, `ambigue` (plusieurs voies possibles), `unite` (unité autre que %), `refusee` (voie refusée au contrôle,
+  par exemple signal constant) ou `illisible`. Un refus donne son motif, sans aucun chiffre ni classe ; les stades
+  restent calculés.
 
 Ces sorties individuelles restent confidentielles. Les annotations EDF+ ne sont pas lues.
 Le profil d’électrodes et les fichiers sources restent à conserver séparément dans le cadre autorisé.
@@ -69,7 +73,11 @@ La sortie est un JSON (heures de SpO2 valide, heures évaluables, ODI, IAH estim
 avertissements) ; rien n'est écrit sur le disque. Une heure est évaluable si une désaturation peut y être vue : SpO2 et
 référence des 120 s précédentes présentes, sur au moins 10 s d'affilée. **Avec moins de 4 h évaluables, la nuit est
 « non interprétable » : ni ODI, ni IAH, ni classe** (valeurs `null`), car une nuit trouée ou fragmentée donnerait un
-ODI de 0 sans rien avoir mesuré. Seuil repris de la règle d'exclusion des passages ODI. Un EDF à plusieurs voies est
+ODI de 0 sans rien avoir mesuré. Seuil repris de la règle d'exclusion des passages ODI. La nuit est aussi non
+interprétable si moins de 90 % de la SpO2 valide est évaluable : l'ODI divise par toutes les heures valides, et des
+secondes isolées le dilueraient. Règle du produit fixée le 29 décembre sur 50 nuits MESA (au moins 97,2 % évaluables),
+non validée sur un critère clinique ; les passages figés ne l'appliquent pas. Une SpO2 constante sur toute la nuit est
+refusée (capteur à vérifier). Les durées sont données en heures et minutes, arrondies par défaut. Un EDF à plusieurs voies est
 lu une fois, pour la seule voie SpO2. Sur MESA, cette échelle classe la sévérité mieux que l'ODI brut (κ +0,056 [0,034 ; 0,077]) ; à
 Athènes, aucun gain n'est démontré sans recalage local
 ([résultats](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)).

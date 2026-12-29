@@ -47,13 +47,25 @@ def spo2_index(names: list[str], channel: str | None) -> int:
     return found[0]
 
 
+class UnitError(ValueError):
+    """Voie SpO2 dans une unité autre que %."""
+
+
+def read_spo2_at(path: Path, index: int):
+    """SpO2 en % et fréquence de la voie `index` (à partir de 0) ; seul le corps de cette voie est lu."""
+    data = read_edf(path, [index])
+    unit = data["units"][index].strip()
+    if unit not in ("%", ""):
+        raise UnitError(f"SpO2 en % attendue (unité {unit!r})")
+    return data["signals"][index], float(data["sample_rates"][index])
+
+
 def read_spo2(path: Path, channel: str | None):
     """SpO2 en % et fréquence de la voie choisie ; seul le corps de cette voie est lu."""
-    index = spo2_index(header_names(path), channel)
-    data = read_edf(path, [index])
-    if data["units"][index].strip() not in ("%", ""):
-        raise SystemExit(f"SpO2 en % attendue (unité {data['units'][index].strip()!r})")
-    return data["signals"][index], float(data["sample_rates"][index])
+    try:
+        return read_spo2_at(path, spo2_index(header_names(path), channel))
+    except UnitError as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 def main(argv: list[str] | None = None) -> dict:
@@ -71,7 +83,10 @@ def main(argv: list[str] | None = None) -> dict:
             parser.error(str(exc))
         coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
     spo2, rate = read_spo2(args.edf, args.channel)
-    result = asdict(estimate(spo2, rate, coefficients, nights))
+    try:
+        result = asdict(estimate(spo2, rate, coefficients, nights))
+    except ValueError as exc:
+        raise SystemExit(f"Pas d'estimation : {exc}") from exc
     result = {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return result

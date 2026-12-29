@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé (29 décembre 2026)
+
+- Oxymètre seul dans l'application : la voie SpO2 est celle du profil du centre (libellé ou numéro), et son contrôle est repris ; une voie absente, ambiguë, d'unité autre que %, refusée (signal constant, valeurs aux bornes) ou illisible donne un motif dans le PDF et `oxymetrie.json` (`status`), sans aucun chiffre ni classe, les stades restant calculés. Une SpO2 constante est refusée par l'estimateur et la commande ; une nuit dont moins de 90 % de la SpO2 valide est évaluable n'est plus interprétée (l'ODI y était dilué) ; durées en heures et minutes arrondies par défaut (une nuit refusée à 3 h 59 n'affiche plus « 4,0 h »). Constats de l'audit du 28 décembre ; tests pour chaque cas.
+
 ### Résultats (28 décembre 2026)
 
 - Stades sans EEG, passages uniques : à Athènes, la durée de sommeil estimée en polygraphie (ECG, sangles, débit) se trompe de 11,3 min contre 23,3 min pour le temps d'enregistrement, −12,0 min [−15,0 ; −8,6] : plus juste, gain sous la marge de 15 min. À La Haye, l'ECG seul se trompe de 52,9 min contre 78,4 min, −25,5 min [−38,2 ; −10,1] : nettement plus juste. Stades fins nettement dégradés sans EEG (κ 0,334 en polygraphie et 0,083 à l'ECG seul à Athènes, contre 0,515 ; 0,317 contre 0,726 à La Haye).

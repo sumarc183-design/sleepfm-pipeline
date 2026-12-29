@@ -50,7 +50,7 @@ def test_a_night_with_twenty_desaturations_per_hour_is_moderate_to_severe():
     assert result.interpretable and result.evaluable_hours == pytest.approx(6.0, abs=0.05)
     assert 18 <= result.odi <= 21
     assert result.severity in ("15-30", "≥ 30")
-    assert "Couverture : 6.0 h évaluables" in result.warnings[0]
+    assert "évaluables sur 6 h 00 min de SpO2 valide" in result.warnings[0]
 
 
 def cycles(hours: float, pattern: list[tuple[int, float]]) -> np.ndarray:
@@ -68,7 +68,7 @@ def test_a_regular_night_of_thirty_desaturations_per_hour_is_counted():
     "spo2",
     [
         cycles(320 * 120 / 3600, [(30, 97.0), (15, 89.0), (75, np.nan)]),  # aucune référence sur 120 s
-        cycles(8, [(1, 96.0), (1, np.nan)]),  # jamais dix secondes d'affilée
+        cycles(8, [(1, 96.0), (1, np.nan), (1, 95.0), (1, np.nan)]),  # jamais dix secondes d'affilée
     ],
     ids=["trouee", "alternee"],
 )
@@ -117,3 +117,32 @@ def ox_read(*args):
     from src.data.nsrr_signals import read_edf
 
     return read_edf(*args)
+
+
+def test_a_constant_spo2_is_refused_not_read_as_a_night_without_apnoea():
+    with pytest.raises(ValueError, match="constante"):
+        ox.estimate(np.full(5 * 3600, 96.0), 1.0)
+
+
+def test_isolated_valid_seconds_cannot_dilute_the_odi():
+    """Cas de l'audit du 28 : 4,1 h à 20 chutes par heure, puis 4 h où une seconde sur deux manque."""
+    clean = night(4.1, 20)
+    assert ox.estimate(clean, 1.0).interpretable
+    hashed = np.concatenate([clean, cycles(4, [(1, 96.0), (1, np.nan), (1, 95.0), (1, np.nan)])])
+    result = ox.estimate(hashed, 1.0)
+    assert result.evaluable_hours >= 4 and not result.interpretable
+    assert result.severity == ox.NOT_INTERPRETABLE and np.isnan(result.estimated_ahi)
+    assert "trop hachée" in result.warnings[-1]
+
+
+def test_durations_near_the_limit_are_shown_in_exact_minutes():
+    assert ox.duration_text(3 + 59.9 / 60) == "3 h 59 min"
+    assert ox.duration_text(4.0) == "4 h 00 min"
+    result = ox.estimate(night(3 + 59 / 60, 20), 1.0)
+    assert not result.interpretable and "3 h 5" in result.warnings[0]
+
+
+def test_the_command_refuses_a_constant_spo2_with_a_message(tmp_path):
+    write_spo2_edf(tmp_path / "plate.edf", np.full(5 * 3600, 96.0))
+    with pytest.raises(SystemExit, match="constante"):
+        cli.main([str(tmp_path / "plate.edf")])

@@ -65,13 +65,46 @@ def check(source=None, config=None):
     return Review(source, mapping, digest, qc, problems, [w.replace("_", " ") for w in qc["warnings"]])
 
 
-def oximetry(path, scale_path=OXIMETRY_SCALE):
-    """IAH estimé par l'oxymètre seul si l'EDF a une voie SpO2, avec l'échelle du centre si elle existe.
+QC_REASONS = {
+    "signal_constant": "signal constant",
+    "trop_de_valeurs_aux_bornes": "valeurs aux bornes",
+    "libelle_absent_ou_ambigu": "libellé ambigu",
+    "unite_incompatible": "unité autre que %",
+}
 
-    Sans voie SpO2 reconnue, rien ; une voie trouvée mais inutilisable est signalée sans arrêter l'analyse."""
+
+def refusal(status, reason):
+    """Résultat d'oxymétrie sans chiffre ni classe : `status` stable pour le JSON, `reason` pour le rapport."""
+    return {"status": status, "reason": reason, "interpretable": False, "severity": None}
+
+
+def spo2_channel(path, review):
+    """Indice EDF (à partir de 0) de la voie SpO2 : celle du profil si elle y est, sinon les noms usuels."""
+    from scripts.estimate_ahi_oximeter import DEFAULT_NAMES, header_names
+
+    names = [name.strip() for name in header_names(path)]
+    source = review.mapping.get("SpO2")
+    if isinstance(source, int):
+        found = [source - 1] if 1 <= source <= len(names) else []
+    else:
+        wanted = (source.strip(),) if isinstance(source, str) else DEFAULT_NAMES
+        found = [i for i, name in enumerate(names) if name in wanted]
+    if not found:
+        return None, refusal("absente", "aucune voie SpO2 reconnue (préciser la voie dans le profil si elle existe)")
+    if len(found) > 1:
+        return None, refusal("ambigue", "plusieurs voies SpO2 possibles : préciser le numéro de voie dans le profil")
+    return found[0], None
+
+
+def oximetry(path, review, scale_path=OXIMETRY_SCALE):
+    """IAH estimé par l'oxymètre seul, avec l'échelle du centre si elle existe.
+
+    Toujours un dictionnaire avec `status` : `ok`, `non_interpretable`, ou un refus (`absente`, `ambigue`, `refusee`,
+    `unite`, `illisible`) sans aucun chiffre ni classe. La voie est celle du profil et son contrôle est celui de
+    `review.qc` ; une voie refusée n'est jamais calculée. Les stades ne dépendent pas de ce résultat."""
     from dataclasses import asdict
 
-    from scripts.estimate_ahi_oximeter import read_spo2
+    from scripts.estimate_ahi_oximeter import UnitError, read_spo2_at
     from src.oximeter_calibration import load_scale
     from src.oximeter_estimate import COEFFICIENTS, estimate
 
@@ -83,14 +116,30 @@ def oximetry(path, scale_path=OXIMETRY_SCALE):
             raise UserError("Échelle d’oxymétrie du centre illisible : refaire le recalage.") from exc
         coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
     try:
-        spo2, rate = read_spo2(path, None)
-    except (SystemExit, OSError, ValueError, KeyError):
-        return None
+        index, refused = spo2_channel(path, review)
+    except (SystemExit, OSError, ValueError):
+        return refusal("illisible", "en-tête EDF illisible pour la SpO2")
+    if refused:
+        return refused
+    row = next((r for r in review.qc.get("channels", []) if r["index"] == index + 1), None)
+    flags = [QC_REASONS[f] for f in (row or {}).get("flags", []) if f in QC_REASONS]
+    if flags:
+        status = "unite" if flags == [QC_REASONS["unite_incompatible"]] else "refusee"
+        return refusal(status, "voie SpO2 refusée : " + ", ".join(flags))
+    try:
+        spo2, rate = read_spo2_at(path, index)
+    except UnitError as exc:
+        return refusal("unite", str(exc))
+    except (SystemExit, OSError, KeyError, ValueError):
+        return refusal("illisible", "voie SpO2 illisible")
     try:
         result = asdict(estimate(spo2, rate, coefficients, nights))
     except ValueError as exc:
-        return {"error": str(exc)}
+        return refusal("refusee", str(exc))
+    result["status"] = "ok" if result["interpretable"] else "non_interpretable"
     result["centre_nights"] = nights
+    if not result["interpretable"]:
+        result["severity"] = None
     return {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}
 
 
@@ -122,7 +171,7 @@ def analyze(review, accept_warnings=False, local=None):
             raise UserError(str(exc)) from exc
         except ValueError as exc:
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
-        oxygen = None if demo else oximetry(path)
+        oxygen = None if demo else oximetry(path, review)
     name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
     out = ROOT / "prive" / "sessions" / name
     if not out.resolve().is_relative_to((ROOT / "prive").resolve()):

@@ -186,8 +186,9 @@ def export(out, stages, tail, demo, probe_hash, source_hash, warnings=(), local=
         epochs=len(stages),
     )
     if oximetry is not None:
-        nights = oximetry.get("centre_nights")
-        meta["oximetry_scale"] = f"centre, {nights} nuits" if nights else "SHHS-1"
+        if oximetry.get("status") in ("ok", "non_interpretable"):
+            nights = oximetry.get("centre_nights")
+            meta["oximetry_scale"] = f"centre, {nights} nuits" if nights else "SHHS-1"
         (out / "oxymetrie.json").write_bytes((json.dumps(oximetry, ensure_ascii=False, indent=2) + "\n").encode())
     (out / "provenance.json").write_bytes((json.dumps(meta, indent=2) + "\n").encode())
 

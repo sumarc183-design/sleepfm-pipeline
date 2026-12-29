@@ -10,7 +10,40 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import oximeter_calibration as cal  # noqa: E402
-from tests.test_oximeter_estimate import night, write_spo2_edf  # noqa: E402
+from tests.test_oximeter_estimate import cycles, night, write_spo2_edf  # noqa: E402
+
+
+def write_edf(path: Path, channels: list[tuple[str, str, np.ndarray]]) -> None:
+    """EDF à 1 Hz, enregistrements de 1 s, plusieurs voies (libellé, unité, valeurs entre 0 et 100)."""
+    n, k = channels[0][2].size, len(channels)
+    head = b"0".ljust(8) + b"".ljust(160) + b"01.01.01".ljust(8) + b"00.00.00".ljust(8)
+    head += str(256 * (k + 1)).encode().ljust(8) + b"".ljust(44) + str(n).encode().ljust(8) + b"1".ljust(8)
+    head += str(k).encode().ljust(4)
+    fields = [
+        [c[0].encode().ljust(16) for c in channels],
+        [b"".ljust(80)] * k,
+        [c[1].encode().ljust(8) for c in channels],
+        [b"0".ljust(8)] * k,
+        [b"100".ljust(8)] * k,
+        [b"-32768".ljust(8)] * k,
+        [b"32767".ljust(8)] * k,
+        [b"".ljust(80)] * k,
+        [b"1".ljust(8)] * k,
+        [b"".ljust(32)] * k,
+    ]
+    head += b"".join(b"".join(f) for f in fields)
+    digital = np.stack([np.round(c[2] * 65535 / 100 - 32768) for c in channels], axis=1).astype("<i2")
+    path.write_bytes(head + digital.tobytes())
+
+
+def review(path: Path, profile: dict | None = None, tmp: Path | None = None):
+    from src import centre_session
+
+    config = None
+    if profile is not None:
+        config = (tmp or path.parent) / "profil.json"
+        config.write_text(__import__("json").dumps(profile), encoding="utf-8")
+    return centre_session.check(path, config)
 
 
 def test_the_app_adds_the_oximeter_estimate_when_spo2_is_present(tmp_path):
@@ -20,19 +53,21 @@ def test_the_app_adds_the_oximeter_estimate_when_spo2_is_present(tmp_path):
     write_spo2_edf(tmp_path / "avec.edf", night(6, 20))
     write_spo2_edf(tmp_path / "sans.edf", night(6, 20), label="ECG")
     missing = tmp_path / "absente.json"
-    assert centre_session.oximetry(tmp_path / "sans.edf", missing) is None
-    default = centre_session.oximetry(tmp_path / "avec.edf", missing)
-    assert default["interpretable"] and default["centre_nights"] is None
+    absent = centre_session.oximetry(tmp_path / "sans.edf", review(tmp_path / "sans.edf"), missing)
+    assert absent["status"] == "absente" and absent["severity"] is None and "odi" not in absent
+    with_spo2 = review(tmp_path / "avec.edf")
+    default = centre_session.oximetry(tmp_path / "avec.edf", with_spo2, missing)
+    assert default["status"] == "ok" and default["interpretable"] and default["centre_nights"] is None
     odi_values = np.linspace(1, 40, 12)
     cal.write_scale(tmp_path / "echelle.json", cal.scale_record([0.0, 1.0], odi_values, odi_values))
-    local = centre_session.oximetry(tmp_path / "avec.edf", tmp_path / "echelle.json")
+    local = centre_session.oximetry(tmp_path / "avec.edf", with_spo2, tmp_path / "echelle.json")
     assert local["centre_nights"] == 12 and local["estimated_ahi"] == pytest.approx(local["odi"])
     texts = [t.get_text() for t in render(np.zeros(20, int), 0, False, oximetry=local).texts]
     assert any("Échelle recalée sur 12 nuits" in t for t in texts)
     assert any(f"ODI {local['odi']:.1f}" in t for t in texts)
     (tmp_path / "echelle.json").write_text("{}", encoding="utf-8")
     with pytest.raises(centre_session.UserError):
-        centre_session.oximetry(tmp_path / "avec.edf", tmp_path / "echelle.json")
+        centre_session.oximetry(tmp_path / "avec.edf", with_spo2, tmp_path / "echelle.json")
 
 
 def test_a_short_night_is_reported_not_interpretable_in_the_pdf(tmp_path):
@@ -40,7 +75,67 @@ def test_a_short_night_is_reported_not_interpretable_in_the_pdf(tmp_path):
     from src.centre_report import render
 
     write_spo2_edf(tmp_path / "courte.edf", night(2, 20))
-    result = centre_session.oximetry(tmp_path / "courte.edf", tmp_path / "absente.json")
-    assert not result["interpretable"] and result["odi"] is None
+    result = centre_session.oximetry(
+        tmp_path / "courte.edf", review(tmp_path / "courte.edf"), tmp_path / "absente.json"
+    )
+    assert result["status"] == "non_interpretable" and result["odi"] is None and result["severity"] is None
     texts = [t.get_text() for t in render(np.zeros(20, int), 0, False, oximetry=result).texts]
     assert any("non interprétable" in t for t in texts) and not any("IAH estimé" in t for t in texts)
+
+
+def refused(tmp_path, channels, profile=None):
+    from src import centre_session
+
+    path = tmp_path / "nuit.edf"
+    write_edf(path, channels)
+    return centre_session.oximetry(path, review(path, profile), tmp_path / "absente.json")
+
+
+@pytest.mark.parametrize(
+    ("channels", "status", "words"),
+    [
+        ([("SpO2", "%", np.full(5 * 3600, 96.0))], "refusee", "signal constant"),
+        ([("SpO2", "mV", night(6, 20))], "unite", "unité autre que %"),
+        ([("SaO2", "mV", night(6, 20))], "unite", "% attendue"),
+        ([("SpO2", "%", night(6, 20)), ("SaO2", "%", night(6, 20))], "ambigue", "plusieurs voies"),
+        ([("ECG", "%", night(6, 20))], "absente", "aucune voie"),
+    ],
+    ids=["constante", "unite-profil", "unite-nom-usuel", "ambigue", "absente"],
+)
+def test_an_unusable_spo2_gives_a_reason_and_never_a_number(tmp_path, channels, status, words):
+    from src.centre_report import render
+
+    result = refused(tmp_path, channels)
+    assert result["status"] == status and words in result["reason"]
+    assert result["severity"] is None and "estimated_ahi" not in result and "odi" not in result
+    texts = [t.get_text() for t in render(np.zeros(20, int), 0, False, oximetry=result).texts]
+    assert any("Pas d'estimation par l'oxymètre" in t for t in texts)
+    assert not any("IAH estimé" in t or "classe" in t for t in texts)
+
+
+def test_the_spo2_channel_of_the_centre_profile_is_used(tmp_path):
+    result = refused(tmp_path, [("Pulse Ox", "%", night(6, 20))], {"SpO2": "Pulse Ox"})
+    assert result["status"] == "ok" and result["interpretable"]
+    by_number = refused(tmp_path, [("SpO2", "%", night(6, 20)), ("SpO2", "%", night(6, 5))], {"SpO2": 2})
+    assert by_number["status"] == "ok" and by_number["odi"] < result["odi"]
+
+
+def test_a_hashed_night_is_not_interpretable_in_the_app(tmp_path):
+    gaps = cycles(4, [(1, 96.0), (1, 30.0), (1, 95.0), (1, 30.0)])  # 30 % : hors plage, seconde manquante
+    hashed = np.concatenate([night(4.1, 20), gaps])
+    result = refused(tmp_path, [("SpO2", "%", hashed)])
+    assert result["status"] == "non_interpretable" and result["severity"] is None
+    assert "trop hachée" in result["reason"]
+
+
+def test_the_longest_refusal_fits_in_the_page():
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    from src import centre_session
+    from src.centre_report import render
+
+    reason = "voie SpO2 refusée : " + ", ".join(centre_session.QC_REASONS.values())
+    figure = render(np.zeros(20, int), 0, False, oximetry=centre_session.refusal("refusee", reason))
+    FigureCanvasAgg(figure)
+    renderer = figure.canvas.get_renderer()
+    assert max(t.get_window_extent(renderer).x1 for t in figure.texts) < 0.95 * figure.bbox.width
