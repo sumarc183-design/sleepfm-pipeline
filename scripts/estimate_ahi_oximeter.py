@@ -11,9 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import sys
-from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,7 +21,7 @@ if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le
 from src.data.nsrr_signals import _field, read_edf, signal_names  # noqa: E402
 from src.errors import InputError  # noqa: E402
 from src.oximeter_calibration import load_scale  # noqa: E402
-from src.oximeter_estimate import COEFFICIENTS, estimate  # noqa: E402
+from src.oximeter_estimate import COEFFICIENTS  # noqa: E402
 
 DEFAULT_NAMES = ("SpO2", "SaO2", "SPO2", "SAO2", "Sat", "OSAT")
 
@@ -81,15 +79,11 @@ def main(argv: list[str] | None = None) -> dict:
         except ValueError as exc:
             parser.error(str(exc))
         coefficients, nights, odi_range = tuple(scale["coefficients"]), scale["nights"], scale["odi_range"]
-    try:
-        spo2, rate = read_spo2(args.edf, args.channel)
-    except InputError as exc:
-        raise SystemExit(str(exc)) from exc
-    try:
-        result = asdict(estimate(spo2, rate, coefficients, nights, odi_range))
-    except ValueError as exc:
-        raise SystemExit(f"Pas d'estimation : {exc}") from exc
-    result = {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}
+    from src.oximetry_check import MEASURED, measure
+
+    result = measure(args.edf, {"SpO2": args.channel} if args.channel else {}, None, coefficients, nights, odi_range)
+    if result["status"] not in MEASURED:  # même contrôle et même motif que l'application et le recalage
+        raise SystemExit(f"Pas d'estimation : {result['reason']}")
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))
     return result
 

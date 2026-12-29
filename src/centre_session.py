@@ -1,7 +1,6 @@
 """Travail local de l'interface, indépendant de Tk."""
 
 import csv
-import math
 import tempfile
 from dataclasses import dataclass
 from datetime import datetime
@@ -12,6 +11,7 @@ from scripts import predict_centre_osf as pc
 from scripts.check_centre_edf import read_mapping
 from scripts.predict_centre_osf import REQUIRED, ROOT, STAGES, example, export, file_sha256
 from src.data.centre_edf import InvalidEDF, inspect_edf, profile
+from src.oximetry_check import QC_REASONS, refusal  # noqa: F401  (réexportés pour l'interface et les tests)
 
 OXIMETRY_SCALE = ROOT / "prive" / "echelle_oxymetre.json"  # écrite par scripts/recalibrate_oximeter.py
 
@@ -72,35 +72,11 @@ def _check(source=None, config=None):
     return Review(source, mapping, digest, qc, problems, [w.replace("_", " ") for w in qc["warnings"]])
 
 
-QC_REASONS = {
-    "signal_constant": "signal constant",
-    "trop_de_valeurs_aux_bornes": "valeurs aux bornes",
-    "libelle_absent_ou_ambigu": "libellé ambigu",
-    "unite_incompatible": "unité autre que %",
-}
-
-
-def refusal(status, reason):
-    """Résultat d'oxymétrie sans chiffre ni classe : `status` stable pour le JSON, `reason` pour le rapport."""
-    return {"status": status, "reason": reason, "interpretable": False, "severity": None}
-
-
 def spo2_channel(path, review):
-    """Indice EDF (à partir de 0) de la voie SpO2 : celle du profil si elle y est, sinon les noms usuels."""
-    from scripts.estimate_ahi_oximeter import DEFAULT_NAMES, header_names
+    """Voie SpO2 du profil de la relecture ; voir `src.oximetry_check.spo2_channel`."""
+    from src.oximetry_check import spo2_channel as channel
 
-    names = [name.strip() for name in header_names(path)]
-    source = review.mapping.get("SpO2")
-    if isinstance(source, int):
-        found = [source - 1] if 1 <= source <= len(names) else []
-    else:
-        wanted = (source.strip(),) if isinstance(source, str) else DEFAULT_NAMES
-        found = [i for i, name in enumerate(names) if name in wanted]
-    if not found:
-        return None, refusal("absente", "aucune voie SpO2 reconnue (préciser la voie dans le profil si elle existe)")
-    if len(found) > 1:
-        return None, refusal("ambigue", "plusieurs voies SpO2 possibles : préciser le numéro de voie dans le profil")
-    return found[0], None
+    return channel(path, review.mapping)
 
 
 def oximetry(path, review, scale_path=None):
@@ -109,11 +85,9 @@ def oximetry(path, review, scale_path=None):
     Toujours un dictionnaire avec `status` : `ok`, `non_interpretable`, ou un refus (`absente`, `ambigue`, `refusee`,
     `unite`, `illisible`) sans aucun chiffre ni classe. La voie est celle du profil et son contrôle est celui de
     `review.qc` ; une voie refusée n'est jamais calculée. Les stades ne dépendent pas de ce résultat."""
-    from dataclasses import asdict
-
-    from scripts.estimate_ahi_oximeter import UnitError, read_spo2_at
     from src.oximeter_calibration import fingerprint, load_scale
-    from src.oximeter_estimate import COEFFICIENTS, estimate
+    from src.oximeter_estimate import COEFFICIENTS
+    from src.oximetry_check import MEASURED, measure
 
     coefficients, nights, odi_range, centre, digest = COEFFICIENTS, None, None, None, None
     scale_path = OXIMETRY_SCALE if scale_path is None else scale_path
@@ -125,33 +99,13 @@ def oximetry(path, review, scale_path=None):
             raise UserError(f"Échelle d’oxymétrie du centre refusée ({exc}) : refaire le recalage.") from exc
         coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
         odi_range, centre = scale["odi_range"], scale["centre"]
-    try:
-        index, refused = spo2_channel(path, review)
-    except (OSError, ValueError):
-        return refusal("illisible", "en-tête EDF illisible pour la SpO2")
-    if refused:
-        return refused
-    row = next((r for r in review.qc.get("channels", []) if r["index"] == index + 1), None)
-    flags = [QC_REASONS[f] for f in (row or {}).get("flags", []) if f in QC_REASONS]
-    if flags:
-        status = "unite" if flags == [QC_REASONS["unite_incompatible"]] else "refusee"
-        return refusal(status, "voie SpO2 refusée : " + ", ".join(flags))
-    try:
-        spo2, rate = read_spo2_at(path, index)
-    except UnitError as exc:
-        return refusal("unite", str(exc))
-    except (OSError, KeyError, ValueError):
-        return refusal("illisible", "voie SpO2 illisible")
-    try:
-        result = asdict(estimate(spo2, rate, coefficients, nights, odi_range))
-    except ValueError as exc:
-        return refusal("refusee", str(exc))
-    result["status"] = "ok" if result["interpretable"] else "non_interpretable"
-    result["centre_nights"] = nights
-    result["scale_centre"], result["scale_sha256"] = centre, digest
-    if not result["interpretable"]:
-        result["severity"] = None
-    return {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}
+    result = measure(path, review.mapping, review.qc, coefficients, nights, odi_range)
+    if result["status"] in MEASURED:
+        result["centre_nights"] = nights
+        result["scale_centre"], result["scale_sha256"] = centre, digest
+        if not result["interpretable"]:
+            result["severity"] = None  # aucune classe dans le rapport d'une nuit non interprétable
+    return result
 
 
 def analyze(review, accept_warnings=False, local=None, out=None):

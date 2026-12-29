@@ -24,10 +24,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le paquet suffit
     sys.path.insert(0, str(ROOT))
 
-from scripts.estimate_ahi_oximeter import read_spo2  # noqa: E402
 from src.errors import InputError  # noqa: E402
 from src.oximeter_calibration import centre_name, fingerprint, fit_scale, scale_record, write_scale  # noqa: E402
-from src.oximeter_estimate import COEFFICIENTS, estimate  # noqa: E402
+from src.oximeter_estimate import COEFFICIENTS  # noqa: E402
+from src.oximetry_check import MEASURED, measure  # noqa: E402
 
 
 def read_nights(table: Path) -> list[tuple[Path, float, str | None]]:
@@ -82,33 +82,36 @@ def main(argv: list[str] | None = None) -> dict:
         centre = centre_name(args.centre)
     except ValueError as exc:
         parser.error(str(exc))
-    odi_values, ahi, patients, excluded, unreadable = [], [], set(), 0, 0
+    odi_values, ahi, patients, excluded, unreadable, refused = [], [], set(), 0, 0, 0
     try:
         nights = read_nights(args.table)
     except InputError as exc:
         parser.error(str(exc))
     with_patient = nights[0][2] is not None
     for path, scored, patient in nights:
-        try:
-            result = estimate(*read_spo2(path, args.channel))
-        except (OSError, ValueError):
+        result = measure(path, {"SpO2": args.channel} if args.channel else {})  # même contrôle que l'application
+        if result["status"] == "illisible":
             unreadable += 1
             continue
-        if not result.interpretable:
+        if result["status"] not in MEASURED:
+            refused += 1
+            continue
+        if not result["interpretable"]:
             excluded += 1
             continue
-        odi_values.append(result.odi)
+        odi_values.append(result["odi"])
         ahi.append(scored)
         patients.add(patient)
     try:
         coefficients = fit_scale(odi_values, ahi)
         record = scale_record(coefficients, odi_values, ahi, centre, len(patients) if with_patient else None)
     except ValueError as exc:
-        parser.error(f"{exc} ; {excluded} non interprétables, {unreadable} illisibles")
+        parser.error(f"{exc} ; {refused} refusées au contrôle, {excluded} non interprétables, {unreadable} illisibles")
     write_scale(args.out, record)
     summary = {
         **record,
         "shhs1_coefficients": list(COEFFICIENTS),
+        "refused_quality": refused,
         "excluded_not_interpretable": excluded,
         "unreadable": unreadable,
     }

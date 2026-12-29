@@ -38,6 +38,7 @@ FILES = (
     "scripts/recalibrate_oximeter.py",
     "src/oximeter_estimate.py",
     "src/oximeter_calibration.py",
+    "src/oximetry_check.py",
     "src/data/oximetry.py",
     "src/data/ahi.py",
     "src/data/respiratory_events.py",

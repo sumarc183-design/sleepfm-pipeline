@@ -178,3 +178,22 @@ def test_a_bad_table_stops_the_command_with_its_message(tmp_path, capsys):
     with pytest.raises(SystemExit):
         cli.main([str(tmp_path / "nuits.csv"), "--centre", "A", "--out", str(tmp_path / "e.json")])
     assert "Colonnes attendues" in capsys.readouterr().err
+
+
+def test_nights_refused_by_the_application_are_refused_by_the_recalibration_and_the_command(tmp_path, capsys):
+    """Dix nuits avec 20 % des valeurs à la borne haute : l'application, la commande et le recalage les refusent."""
+    from src.oximetry_check import measure
+
+    rows = []
+    for i, rate in enumerate((2, 4, 6, 8, 10, 14, 18, 22, 26, 30)):
+        spo2 = night(5, rate)
+        spo2[: spo2.size // 5] = 100.0  # borne haute de l'EDF
+        write_spo2_edf(tmp_path / f"n{i}.edf", spo2)
+        rows.append(f"n{i}.edf,{2 * rate}")
+    assert measure(tmp_path / "n0.edf")["reason"] == "voie SpO2 refusée : valeurs aux bornes"
+    with pytest.raises(SystemExit):
+        cli.main([str(table(tmp_path, rows)), "--centre", "A", "--out", str(tmp_path / "e.json")])
+    assert "10 refusées au contrôle" in capsys.readouterr().err
+    assert not (tmp_path / "e.json").exists()
+    with pytest.raises(SystemExit, match="valeurs aux bornes"):
+        estimate_cli.main([str(tmp_path / "n0.edf")])

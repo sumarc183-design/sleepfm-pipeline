@@ -97,7 +97,7 @@ def test_the_command_reads_the_spo2_channel_of_an_edf(tmp_path, capsys):
     assert result["severity"] == ox.estimate(night(5, 12), 1.0).severity
     assert json.loads(capsys.readouterr().out)["odi"] == pytest.approx(result["odi"])
     write_spo2_edf(path, night(5, 12), label="Pleth")
-    with pytest.raises(SystemExit, match="introuvable"):
+    with pytest.raises(SystemExit, match="aucune voie SpO2 reconnue"):
         cli.main([str(path)])
     assert cli.main([str(path), "--channel", "Pleth"])["valid_hours"] == pytest.approx(5.0)
 
@@ -144,5 +144,5 @@ def test_durations_near_the_limit_are_shown_in_exact_minutes():
 
 def test_the_command_refuses_a_constant_spo2_with_a_message(tmp_path):
     write_spo2_edf(tmp_path / "plate.edf", np.full(5 * 3600, 96.0))
-    with pytest.raises(SystemExit, match="constante"):
+    with pytest.raises(SystemExit, match="voie SpO2 refusée : signal constant"):  # même motif que l'application
         cli.main([str(tmp_path / "plate.edf")])
