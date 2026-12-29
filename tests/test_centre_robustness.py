@@ -1,5 +1,10 @@
-"""Cas limites de l'application : EDF tronqué ou incompatible, modèles absents ou abîmés, interruption, reprise."""
+"""Cas limites de l'application : EDF tronqué, incompatible, plat ou à voie dupliquée, modèles absents ou abîmés,
+disque plein, dossier en lecture seule, interruption, analyses simultanées, reprise."""
 
+import errno
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
 import pytest
 
 from scripts import predict_centre_osf as pc
@@ -92,3 +97,77 @@ def test_analyses_in_a_row_get_their_own_folder_and_recover_after_an_error(tmp_p
     first, _ = app.analyze(review)
     second, _ = app.analyze(review)
     assert first != second and published(tmp_path) == sorted([first.name, second.name])
+
+
+def edited_example(tmp_path, change):
+    """Démo de l'application (600 enregistrements d'1 s, 8 voies de 128 échantillons) modifiée par `change(données)`."""
+    p = tmp_path / "source.edf"
+    app.example(p)
+    raw = bytearray(p.read_bytes())
+    data = np.frombuffer(bytes(raw[2304:]), dtype="<i2").reshape(600, 8, 128).copy()
+    change(data, raw)
+    raw[2304:] = data.tobytes()
+    p.write_bytes(raw)
+    return p
+
+
+@pytest.mark.parametrize(
+    "change, flag",
+    [
+        (lambda data, raw: data[:, 0].fill(120), "constant"),  # voie plate, électrode débranchée
+        (lambda data, raw: data[::2, 0].fill(32767), "bornes"),  # moitié des valeurs perdues aux bornes
+    ],
+)
+def test_a_flat_or_mostly_lost_required_channel_blocks(tmp_path, change, flag):
+    review = app.check(edited_example(tmp_path, change))
+    assert review.problems
+    assert any(flag in " ".join(row["flags"]) for row in review.qc["channels"] if row["index"] == 1)
+    with pytest.raises(app.UserError, match="Corrigez"):
+        app.analyze(review)
+
+
+def test_a_duplicated_required_channel_blocks(tmp_path):
+    def duplicate(data, raw):
+        raw[256 + 16 : 256 + 32] = raw[256:272]  # voie 2 nommée comme la voie 1
+
+    review = app.check(edited_example(tmp_path, duplicate))
+    assert review.problems
+    with pytest.raises(app.UserError, match="Corrigez"):
+        app.analyze(review)
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        OSError(errno.ENOSPC, "No space left on device"),
+        PermissionError(errno.EACCES, "Permission denied"),
+    ],
+    ids=["disque_plein", "lecture_seule"],
+)
+def test_a_full_disk_or_a_read_only_folder_publishes_nothing(tmp_path, monkeypatch, error):
+    from matplotlib.figure import Figure
+
+    review = stub_session(tmp_path, monkeypatch, lambda path: None)
+    original = Figure.savefig
+
+    def fail(self, *args, **kwargs):  # écriture du rapport PDF
+        raise error
+
+    monkeypatch.setattr(Figure, "savefig", fail)
+    with pytest.raises(app.UserError, match="aucun dossier publié"):
+        app.analyze(review)
+    assert published(tmp_path) == []
+    monkeypatch.setattr(Figure, "savefig", original)
+    out, _ = app.analyze(review)  # place libérée ou droits rendus : l'analyse suivante aboutit
+    assert published(tmp_path) == [out.name]
+
+
+def test_simultaneous_analyses_publish_separate_folders(tmp_path, monkeypatch):
+    review = stub_session(tmp_path, monkeypatch, lambda path: None)
+    with ThreadPoolExecutor(4) as pool:
+        outs = [f.result()[0] for f in [pool.submit(app.analyze, review) for _ in range(4)]]
+    assert len(set(outs)) == 4 and published(tmp_path) == sorted(o.name for o in outs)
+    assert all(
+        sorted(q.name for q in o.iterdir()) == ["controle.json", "provenance.json", "rapport.pdf", "stades.csv"]
+        for o in outs
+    )
