@@ -9,7 +9,8 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+if not __package__:  # lancé comme fichier (python scripts/…) ; installé, le paquet suffit
+    sys.path.insert(0, str(ROOT))
 
 from src.data.osf_physionet2018 import preparation_contract
 

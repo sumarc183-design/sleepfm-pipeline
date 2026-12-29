@@ -84,3 +84,18 @@ def test_every_link_of_a_shipped_guide_points_to_a_shipped_file():
             if target not in build.FILES and target not in REPOSITORY_ONLY:
                 missing.add(f"{guide} -> {target}")
     assert not missing
+
+
+def test_shipped_scripts_touch_sys_path_only_when_run_as_a_file():
+    """Installé comme paquet, aucun script de l'application ne modifie `sys.path`."""
+    for name in (f for f in build.FILES if f.startswith("scripts/") and f.endswith(".py")):
+        tree = ast.parse((build.ROOT / name).read_text(encoding="utf-8"))
+        guarded = {
+            id(node)
+            for test in ast.walk(tree)
+            if isinstance(test, ast.If) and "__package__" in ast.unparse(test.test)
+            for node in ast.walk(test)
+        }
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and ast.unparse(node.func) == "sys.path.insert":
+                assert id(node) in guarded, f"{name} : sys.path modifié sans condition (ligne {node.lineno})"
