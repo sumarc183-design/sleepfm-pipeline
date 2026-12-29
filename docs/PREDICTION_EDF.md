@@ -124,7 +124,9 @@ colonne `patient` facultative (identifiant interne). Garde-fous :
   fini est refusé, à l'écriture comme à la lecture ;
 - les nuits non interprétables ou illisibles sont écartées et comptées.
 
-Le fichier écrit (schéma 2) garde le nom du centre, les deux coefficients, le nombre de nuits et de patients et
+Le recalage écrit à côté de l'échelle un sceau (`<échelle>.sha256`, son empreinte). Une échelle sans sceau, copiée
+d'ailleurs ou modifiée à la main n'est jamais utilisée en silence : l'analyse s'arrête et demande de refaire le
+recalage. Le fichier écrit (schéma 2) garde le nom du centre, les deux coefficients, le nombre de nuits et de patients et
 l'étendue des valeurs, sans chemin ni valeur par nuit ; une échelle du schéma 1, sans nom de centre, est à refaire.
 L'application utilise `prive/echelle_oxymetre.json` s'il existe, sinon l'échelle de SHHS-1. Le rapport PDF donne le
 centre, le nombre de nuits et le début de l'empreinte SHA-256 de l'échelle, `provenance.json` son empreinte entière.

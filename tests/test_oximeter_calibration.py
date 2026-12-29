@@ -62,8 +62,23 @@ def test_scale_file_round_trip_and_refusals(tmp_path):
         {**record, "centre": "../autre"},
     ):
         path.write_text(json.dumps(bad), encoding="utf-8")
-        with pytest.raises(ValueError):
+        cal.seal_path(path).write_text(cal.fingerprint(path), encoding="ascii")  # sceau valide : seul le contenu fautif
+        with pytest.raises(ValueError, match="format|antérieure|Coefficients|Pente|centre"):
             cal.load_scale(path)
+
+
+def test_a_scale_changed_or_copied_outside_the_tool_is_refused(tmp_path):
+    odi_values = np.linspace(1, 40, 12)
+    path = tmp_path / "echelle.json"
+    cal.write_scale(path, cal.scale_record([0.0, 1.0], odi_values, odi_values, "Centre A"))
+    assert cal.load_scale(path)["centre"] == "Centre A"
+    path.write_text(path.read_text(encoding="utf-8").replace("Centre A", "Centre B"), encoding="utf-8")
+    with pytest.raises(ValueError, match="modifiée"):
+        cal.load_scale(path)
+    copy = tmp_path / "copie.json"
+    copy.write_bytes(path.read_bytes())
+    with pytest.raises(ValueError, match="Sceau"):
+        cal.load_scale(copy)
 
 
 def test_a_centre_recalibrates_then_estimates(tmp_path, capsys):

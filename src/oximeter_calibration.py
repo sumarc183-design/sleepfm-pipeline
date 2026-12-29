@@ -94,13 +94,28 @@ def scale_record(coefficients, odi_values, ahi, centre: str, patients: int | Non
     }
 
 
+def seal_path(path: Path) -> Path:
+    """Sceau écrit à côté de l'échelle par le recalage : son empreinte SHA-256."""
+    path = Path(path)
+    return path.with_name(path.name + ".sha256")
+
+
 def write_scale(path: Path, record: dict) -> None:
+    """Écrit l'échelle et son sceau ; une échelle copiée ou modifiée hors de l'outil n'a pas de sceau valide."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes((json.dumps(record, ensure_ascii=False, indent=2) + "\n").encode())
+    seal_path(path).write_text(fingerprint(path) + "\n", encoding="ascii")
 
 
 def load_scale(path: Path) -> dict:
-    """Échelle d'un centre, vérifiée ; refuse tout fichier qui n'a pas la forme écrite par `write_scale`."""
+    """Échelle d'un centre, vérifiée ; refuse tout fichier qui n'a pas la forme écrite par `write_scale`,
+    ou dont le sceau manque ou ne correspond plus (échelle remplacée ou modifiée hors de l'outil de recalage)."""
+    try:
+        seal = seal_path(path).read_text(encoding="ascii").strip()
+    except OSError as exc:
+        raise ValueError("Sceau de l'échelle absent : échelle non écrite par l'outil de recalage") from exc
+    if seal != fingerprint(path):
+        raise ValueError("Échelle modifiée depuis le recalage (sceau différent)")
     try:
         record = json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
