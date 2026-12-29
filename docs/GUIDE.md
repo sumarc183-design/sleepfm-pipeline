@@ -471,6 +471,19 @@ Les tests de bout en bout tournent sur des données synthétiques au format
 exact PhysioNet 2018 (`scripts/generate_synthetic_physionet2018.py` : bruit,
 pas de vraie physiologie). La CI lance lint puis tests à chaque push.
 
+**Couverture de l'application** (branches comprises) :
+
+```bash
+python -m coverage run --branch --source=src,scripts -m pytest -q tests/test_centre_*.py \
+    tests/test_oximeter_*.py tests/test_oximetry.py tests/test_osf_input.py tests/test_app_log.py tests/test_desktop.py
+python -m coverage report --include="src/centre_*.py,src/oximeter_*.py,src/app_log.py,src/data/centre_edf.py,src/data/osf_input.py,src/data/oximetry.py,scripts/*centre*.py,scripts/*oximeter*.py,scripts/sleepfm_desktop.py"
+```
+
+Mesurée le 29 décembre 2026 : 88 % pour la chaîne de l'application. 100 % pour le journal technique, le rapport PDF,
+l'estimation par l'oxymètre, la préparation des voies pour OSF et l'oxymétrie ; 92 % pour la session, 86 % pour la
+commande d'analyse, 71 % pour l'interface (choix de fichiers et boîtes de dialogue non testés). Les tests de
+l'interface ouvrent une vraie fenêtre Tk et sont sautés sans affichage.
+
 **Sur vraies données** :
 
 ```bash
