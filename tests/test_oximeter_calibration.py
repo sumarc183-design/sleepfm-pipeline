@@ -218,3 +218,29 @@ def test_the_scale_keeps_the_channel_profile_of_the_recalibration(tmp_path):
     assert by_channel["profile_sha256"] == summary["profile_sha256"]  # --channel vaut le profil {"SpO2": voie}
     with pytest.raises(SystemExit):
         cli.main([str(nights), "--centre", "A", "--profil", "p.json", "--channel", "X", "--out", str(tmp_path / "c")])
+
+
+def test_the_installed_commands_exit_with_zero_after_a_successful_run(tmp_path, capsys):
+    """Une commande installée sort avec le code que rend sa fonction : un dictionnaire y donnerait 1."""
+    import subprocess
+    import tomllib
+
+    scripts = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["scripts"]
+    assert scripts["sleepfm-oximeter"] == "scripts.estimate_ahi_oximeter:command"
+    assert scripts["sleepfm-recalibrate"] == "scripts.recalibrate_oximeter:command"
+    rows = []
+    for i, rate in enumerate((2, 4, 6, 8, 10, 14, 18, 22, 26, 30, 36, 42)):
+        write_spo2_edf(tmp_path / f"n{i}.edf", night(5, rate))
+        rows.append(f"n{i}.edf,{2 * rate}")
+    out = tmp_path / "echelle.json"
+    assert cli.command([str(table(tmp_path, rows)), "--centre", "A", "--out", str(out)]) == 0
+    assert estimate_cli.command([str(tmp_path / "n3.edf"), "--scale", str(out)]) == 0
+    capsys.readouterr()
+    for target, args in (
+        (scripts["sleepfm-oximeter"], [str(tmp_path / "n3.edf")]),
+        (scripts["sleepfm-recalibrate"], [str(tmp_path / "nuits.csv"), "--centre", "A", "--out", str(tmp_path / "b")]),
+    ):
+        module, function = target.split(":")
+        code = f"import sys; from {module} import {function}; sys.exit({function}(sys.argv[1:]))"
+        done = subprocess.run([sys.executable, "-c", code, *args], cwd=ROOT, capture_output=True)
+        assert done.returncode == 0, done.stderr.decode(errors="replace")[-400:]

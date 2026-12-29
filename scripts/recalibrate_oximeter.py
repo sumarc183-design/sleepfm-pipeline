@@ -134,5 +134,11 @@ def main(argv: list[str] | None = None) -> dict:
     return summary
 
 
+def command(argv: list[str] | None = None) -> int:
+    """Point d'entrée de la commande installée : 0 après un calcul réussi (`main` rend le résultat, pour les tests)."""
+    main(argv)
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(command())

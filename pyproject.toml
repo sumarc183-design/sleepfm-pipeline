@@ -23,8 +23,8 @@ dependencies = [
 [project.scripts]
 sleepfm-check = "scripts.check_centre_edf:main"
 sleepfm-predict = "scripts.predict_centre_osf:main"
-sleepfm-oximeter = "scripts.estimate_ahi_oximeter:main"
-sleepfm-recalibrate = "scripts.recalibrate_oximeter:main"
+sleepfm-oximeter = "scripts.estimate_ahi_oximeter:command"
+sleepfm-recalibrate = "scripts.recalibrate_oximeter:command"
 
 [project.gui-scripts]
 sleepfm-desktop = "scripts.sleepfm_desktop:main"
