@@ -48,6 +48,14 @@ jobs:
         run: pytest tests/ -v -m "not slow"
       - name: Test bout-en-bout (données synthétiques)
         run: pytest tests/ -v -m "slow"
+      - name: Commandes installées, lancées hors du dépôt
+        shell: bash
+        run: |
+          pip install -e . --no-deps
+          cd "$RUNNER_TEMP"
+          python -c "from pathlib import Path; from scripts.predict_centre_osf import example; example(Path('demo.edf'))"
+          sleepfm-check demo.edf --out controle.json --require ECG
+          for command in sleepfm-predict sleepfm-oximeter sleepfm-recalibrate; do "$command" --help > /dev/null; done
 
   # Audit A6 du 19-11 : le projet tourne sous Windows (empreintes, fins de ligne, chemins).
   test-windows:
