@@ -60,3 +60,57 @@ references:
     journal: "Nature Health"
     year: 2026
     doi: "10.1038/s44360-026-00096-z"
+  - type: dataset
+    title: "Haaglanden Medisch Centrum sleep staging database"
+    version: "1.1"
+    authors:
+      - family-names: Alvarez-Estevez
+        given-names: "D."
+      - family-names: Rijsman
+        given-names: "R."
+    publisher:
+      name: "PhysioNet"
+    year: 2022
+    doi: "10.13026/t79q-fr32"
+    license: CC-BY-4.0
+  - type: dataset
+    title: "DREAMT: Dataset for Real-time sleep stage EstimAtion using Multisensor wearable Technology"
+    version: "2.2.0"
+    authors:
+      - family-names: Wang
+        given-names: "K."
+      - family-names: Yang
+        given-names: "J."
+      - family-names: Shetty
+        given-names: "A."
+      - family-names: Dunn
+        given-names: "J."
+    publisher:
+      name: "PhysioNet"
+    year: 2026
+    doi: "10.13026/3f7y-2d80"
+  - type: article
+    title: "Racial/Ethnic Differences in Sleep Disturbances: The Multi-Ethnic Study of Atherosclerosis (MESA)"
+    authors:
+      - family-names: Chen
+        given-names: "X."
+      - name: "et al."
+    journal: "Sleep"
+    volume: 38
+    issue: 6
+    start: 877
+    end: 888
+    year: 2015
+    doi: "10.5665/sleep.4732"
+  - type: article
+    title: "The Sleep Heart Health Study: design, rationale, and methods"
+    authors:
+      - family-names: Quan
+        given-names: "S. F."
+      - name: "et al."
+    journal: "Sleep"
+    volume: 20
+    issue: 12
+    start: 1077
+    end: 1085
+    year: 1997
