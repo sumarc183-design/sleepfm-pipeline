@@ -58,3 +58,29 @@ def test_unexpected_content(tmp_path, file):
     target.touch()
     with pytest.raises(RuntimeError):
         build.write_lists(payload)
+
+
+# Références de recherche, volumineuses et reliées à tout le dépôt : consultées sur le dépôt, pas embarquées.
+REPOSITORY_ONLY = {"docs/RESULTATS.md", "docs/DROITS_DONNEES.md"}
+
+
+def test_every_link_of_a_shipped_guide_points_to_a_shipped_file():
+    import re
+    from pathlib import PurePosixPath
+    from urllib.parse import unquote
+
+    missing = set()
+    for guide in (f for f in build.FILES if f.endswith(".md")):
+        for link in re.findall(r"\]\(([^)#\s]+)", (ROOT / guide).read_text(encoding="utf-8")):
+            if link.startswith(("http://", "https://", "mailto:")):
+                continue
+            parts = []
+            for part in (PurePosixPath(guide).parent / unquote(link)).parts:
+                if part == "..":
+                    parts.pop()
+                elif part != ".":
+                    parts.append(part)
+            target = "/".join(parts)
+            if target not in build.FILES and target not in REPOSITORY_ONLY:
+                missing.add(f"{guide} -> {target}")
+    assert not missing

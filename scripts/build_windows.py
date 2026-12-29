@@ -56,6 +56,10 @@ FILES = (
     "prive/centre_osf_v1/ridge.npz",
     "prive/centre_osf_v1/ridge.sha256",
     "docs/INSTALLATION_WINDOWS.md",
+    "docs/ERREURS.md",
+    "docs/CONFIDENTIALITE.md",
+    "docs/images/interface_controle.png",
+    "docs/images/interface_relecture.png",
 )
 RIDGE = "280376d39deb61a10f510c20ed1e15b2b3e154c6def7427ce6f986e23b6d6777"
 OSF = "c51190b1942556969af3c3d63c2e59430ddb1ea0377c50ea87df83712fc31857"
