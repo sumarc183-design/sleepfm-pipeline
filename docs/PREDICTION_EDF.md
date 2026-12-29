@@ -46,9 +46,13 @@ par fenêtre. La sonde choisit la classe de score maximal sans estimation de con
 
 ## Fichiers à conserver localement
 
+La commande et l'application passent par la même chaîne (`src/centre_session.py`, contrôle puis analyse) et
+écrivent les mêmes fichiers, sauf `oxymetrie.json`, absent de la démo synthétique.
+
 - **rapport.pdf** contient l’hypnogramme, les durées, les proportions et la fin écartée.
 - **stades.csv** reprend les intervalles en secondes depuis le début et le stade estimé.
 - **provenance.json** précise l’empreinte de l’EDF analysé, celles des modèles, le découpage et les voies.
+- **controle.json** reprend le contrôle des voies (numéro, unité, fréquence, alertes), sans valeur de signal.
 - **oxymetrie.json** : l’estimation par l’oxymètre seul décrite plus bas, aussi résumée dans le rapport PDF avec
   l’échelle utilisée (SHHS-1 ou celle du centre). La voie SpO2 est celle du profil du centre (clé `SpO2`, libellé ou
   numéro de voie), sinon la voie nommée SpO2 ou SaO2. Le champ `status` vaut `ok`, `non_interpretable` ou un refus :

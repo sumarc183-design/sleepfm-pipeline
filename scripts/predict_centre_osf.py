@@ -5,7 +5,6 @@ import hashlib
 import json
 import shutil
 import sys
-import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +13,6 @@ from scipy.signal import resample_poly
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.check_centre_edf import read_mapping
 from scripts.fit_centre_osf import BACKBONE, PROBE, ROOT, SPLIT
 from src.centre_report import STAGES, render
 from src.data.cache_contract import file_sha256
@@ -240,7 +238,7 @@ def export(
         raise
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--edf", type=Path)
@@ -248,26 +246,19 @@ def main():
     parser.add_argument("--mapping", type=Path)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--accept-warnings", action="store_true", help="Continuer après revue des avertissements")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.out.exists() or not args.out.resolve().is_relative_to((ROOT / "prive").resolve()):
         parser.error("Choisir un nouveau dossier sous prive/.")
     if args.demo and args.mapping:
         parser.error("Profil incompatible avec la démo")
-    if not PROBE.is_file():
-        parser.error("Sonde absente, lancer scripts/fit_centre_osf.py")
-    torch.set_num_threads(3)
+    from src import centre_session as app
+
     try:
-        mapping = read_mapping(args.mapping)
-        if args.demo:
-            with tempfile.TemporaryDirectory() as d:
-                path = Path(d) / "demo.edf"
-                example(path)
-                stages, tail, warnings, source_hash, probe_hash = run(path, {}, False)
-        else:
-            stages, tail, warnings, source_hash, probe_hash = run(args.edf, mapping, args.accept_warnings)
-        verify = None if args.demo else unchanged(args.edf, source_hash)
-        export(args.out, stages, tail, args.demo, probe_hash, source_hash, warnings, mapping=mapping, verify=verify)
-    except ControlError as error:
+        review = app.check(None if args.demo else args.edf, args.mapping)
+        if review.problems:
+            parser.error(" ; ".join(review.problems))
+        _, stages = app.analyze(review, args.accept_warnings, out=args.out)
+    except app.UserError as error:
         parser.error(str(error))
     except (OSError, ValueError, KeyError, RuntimeError):
         parser.error("Analyse interrompue. Vérifier le profil, le contrôle EDF, les modèles et les droits locaux.")

@@ -166,3 +166,24 @@ def test_the_command_checks_the_file_after_its_last_reading(tmp_path):
     with pytest.raises(pc.ControlError):
         pc.export(out, [0, 1], 0, False, "sonde", digest, verify=pc.unchanged(p, digest))
     assert not out.exists() and not out.with_name("sortie.partiel").exists()
+
+
+def test_the_command_writes_the_same_outputs_as_the_interface(tmp_path, monkeypatch):
+    """Même chaîne : la commande écrit aussi `controle.json` et `oxymetrie.json`, comme l'interface."""
+    p = tmp_path / "source.edf"
+    app.example(p)
+    monkeypatch.setattr(pc, "run", lambda edf, mapping, accept, probe, digest, local: ([0, 1], 0, [], digest, "sonde"))
+    monkeypatch.setattr(app, "ROOT", tmp_path)
+    models, is_file = {pc.PROBE, pc.PROBE.with_suffix(".sha256"), pc.CHECKPOINT}, Path.is_file
+    monkeypatch.setattr(Path, "is_file", lambda self: self in models or is_file(self))
+    monkeypatch.setattr(app, "OXIMETRY_SCALE", tmp_path / "prive" / "echelle_oxymetre.json")
+    monkeypatch.setattr(pc.torch, "set_num_threads", lambda n: None)
+    monkeypatch.setattr(pc, "ROOT", tmp_path)
+    out = tmp_path / "prive" / "sortie"
+    pc.main(["--edf", str(p), "--out", str(out)])
+    interface, _ = app.analyze(app.check(p))
+    names = sorted(q.name for q in out.iterdir())
+    assert names == sorted(q.name for q in interface.iterdir())
+    assert {"controle.json", "oxymetrie.json", "provenance.json", "rapport.pdf", "stades.csv"} <= set(names)
+    with pytest.raises(SystemExit):
+        pc.main(["--edf", str(p), "--out", str(out)])  # dossier existant

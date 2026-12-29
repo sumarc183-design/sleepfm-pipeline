@@ -95,7 +95,7 @@ def spo2_channel(path, review):
     return found[0], None
 
 
-def oximetry(path, review, scale_path=OXIMETRY_SCALE):
+def oximetry(path, review, scale_path=None):
     """IAH estimé par l'oxymètre seul, avec l'échelle du centre si elle existe.
 
     Toujours un dictionnaire avec `status` : `ok`, `non_interpretable`, ou un refus (`absente`, `ambigue`, `refusee`,
@@ -108,6 +108,7 @@ def oximetry(path, review, scale_path=OXIMETRY_SCALE):
     from src.oximeter_estimate import COEFFICIENTS, estimate
 
     coefficients, nights, odi_range, centre, digest = COEFFICIENTS, None, None, None, None
+    scale_path = OXIMETRY_SCALE if scale_path is None else scale_path
     if scale_path.is_file():
         try:
             scale = load_scale(scale_path)
@@ -145,7 +146,10 @@ def oximetry(path, review, scale_path=OXIMETRY_SCALE):
     return {k: None if isinstance(v, float) and math.isnan(v) else v for k, v in result.items()}
 
 
-def analyze(review, accept_warnings=False, local=None):
+def analyze(review, accept_warnings=False, local=None, out=None):
+    """Seule chaîne d'analyse, pour l'interface et la commande : lecture OSF, oxymétrie, publication en une fois.
+
+    `out` : dossier de sortie, nouveau et sous `prive/` ; par défaut une nouvelle session datée."""
     if review.problems:
         raise UserError("Corrigez les alertes avant de lancer l’analyse.")
     if review.warnings and not accept_warnings:
@@ -174,9 +178,10 @@ def analyze(review, accept_warnings=False, local=None):
         except ValueError as exc:
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
         oxygen = None if demo else oximetry(path, review)
-    name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
-    out = ROOT / "prive" / "sessions" / name
-    if not out.resolve().is_relative_to((ROOT / "prive").resolve()):
+    if out is None:
+        name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
+        out = ROOT / "prive" / "sessions" / name
+    if out.exists() or not out.resolve().is_relative_to((ROOT / "prive").resolve()):
         raise UserError("Dossier de sortie incompatible.")
     verify = None if demo else pc.unchanged(review.source, review.digest)
     try:
