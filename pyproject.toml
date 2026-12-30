@@ -1,11 +1,25 @@
 [project]
 name = "sleepfm-pipeline"
 version = "1.2.0"
-description = "Reproduction et évaluation de SleepFM (modèle fondamental du sommeil) : embeddings figés et sondes, stadification 5 classes sur PhysioNet 2018, comparaison à OSF et estimation de l'IAH (apnée du sommeil) contrôlée sur des cohortes externes."
+description = "Évaluation indépendante de SleepFM et OSF (modèles fondamentaux du sommeil) face aux outils existants : stades du sommeil et apnée (IAH ≥ 15) sur six cohortes, application Windows de relecture."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Marc Su" }]
 license = { file = "LICENSE" }
+keywords = ["sleep staging", "sleep apnea", "polysomnography", "foundation model", "SleepFM", "OSF", "EDF"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "License :: Other/Proprietary License",
+    "Natural Language :: French",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Private :: Do Not Upload",
+]
 # Dépendances de l'application (les mêmes que le paquet Windows, scripts/build_windows.py) ; la recherche ajoute
 # requirements.txt, requirements-respiratory.txt et requirements-yasa.txt.
 dependencies = [
@@ -19,6 +33,12 @@ dependencies = [
     "mne>=1.6,<2",
     "tqdm>=4.60,<5",
 ]
+
+[project.urls]
+Homepage = "https://github.com/sumarc183-design/sleepfm-pipeline"
+Documentation = "https://github.com/sumarc183-design/sleepfm-pipeline/tree/main/docs"
+Issues = "https://github.com/sumarc183-design/sleepfm-pipeline/issues"
+Changelog = "https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/CHANGELOG.md"
 
 [project.scripts]
 sleepfm-check = "scripts.check_centre_edf:main"
