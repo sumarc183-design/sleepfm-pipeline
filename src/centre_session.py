@@ -139,8 +139,12 @@ def _analyze(review, accept_warnings=False, local=None, out=None):
         raise UserError("Corrigez les alertes avant de lancer l’analyse.")
     if review.warnings and not accept_warnings:
         raise UserError("Confirmez les avertissements avant de lancer l’analyse.")
-    if not all(p.is_file() for p in (pc.PROBE, pc.PROBE.with_suffix(".sha256"), pc.CHECKPOINT)):
-        raise UserError("Modèle absent. Consultez la section Installation du guide.")
+    missing = [p.name for p in (pc.CHECKPOINT, pc.PROBE, pc.PROBE.with_suffix(".sha256")) if not p.is_file()]
+    if missing:
+        raise UserError(
+            f"Modèle absent : {', '.join(missing)}. Depuis le dépôt, lancez « python scripts/setup_models.py » ; "
+            "sinon, réinstallez l’application."
+        )
     pc.torch.set_num_threads(3)
     weights_for = None
     if local is not None:

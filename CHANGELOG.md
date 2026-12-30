@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (30 décembre 2026)
+
+- « Modèle absent » nomme les fichiers manquants (poids OSF, sonde, empreinte) et la commande qui les fournit (`scripts/setup_models.py`) ; ligne d'ERREURS.md et test de robustesse mis à jour.
+
 ### Ajouté (30 décembre 2026)
 
 - `scripts/setup_models.py` : télécharge sous Windows, Linux ou macOS, sans bash, les poids OSF (Hugging Face) et la sonde des stades jointe à la version publiée, vérifie chaque SHA-256 avant de garder le fichier et écrit l'empreinte de la sonde ; la démo marche ainsi depuis un clone neuf. README, guide, interface et prédiction EDF donnent la procédure ; tests sans réseau.

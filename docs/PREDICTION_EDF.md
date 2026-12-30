@@ -78,7 +78,7 @@ poids d'OSF et la sonde ne sont pas dans la roue : la prédiction des stades les
 (`third_party/osf/`, `prive/centre_osf_v1/`), où `scripts/setup_models.py` les place. Pour s'en servir depuis le dépôt, installer en mode modifiable
 (`pip install -e .`) : le code reste celui du dépôt, avec ses modèles. Une roue installée ailleurs (`pip install .`)
 sert à l'oxymètre seul, au contrôle EDF et au recalage, qui n'ont pas besoin des modèles ; sans eux, la prédiction des
-stades s'arrête sur « Modèle absent ».
+stades s'arrête sur « Modèle absent », qui nomme les fichiers manquants.
 `tests/test_packaging.py` construit la roue et l'importe depuis un autre dossier.
 
 ## IAH estimé par l'oxymètre seul

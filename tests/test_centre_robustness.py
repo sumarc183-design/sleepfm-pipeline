@@ -45,7 +45,8 @@ def models(tmp_path, monkeypatch, probe=b"sonde", digest="0" * 64):
 def test_a_missing_model_is_named(tmp_path, monkeypatch):
     models(tmp_path, monkeypatch)
     (tmp_path / "osf.pth").unlink()
-    with pytest.raises(app.UserError, match="Modèle absent"):
+    (tmp_path / "ridge.sha256").unlink()
+    with pytest.raises(app.UserError, match="Modèle absent : osf.pth, ridge.sha256. .*scripts/setup_models.py"):
         app.analyze(app.check())
 
 

@@ -27,7 +27,7 @@ version et le type d'erreur, sans donnée de patient : le joindre à un signalem
 |---|---|---|
 | Corrigez les alertes avant de lancer l'analyse. | le contrôle a trouvé un problème bloquant | corriger selon le tableau ci-dessus, puis refaire le contrôle |
 | Confirmez les avertissements avant de lancer l'analyse. | avertissements non bloquants (unité absente, quelques valeurs aux bornes) | les lire, puis confirmer (`--accept-warnings` en ligne de commande) |
-| Modèle absent. | modèle OSF ou sonde manquant dans l'installation | réinstaller l'application ([INSTALLATION_WINDOWS.md](INSTALLATION_WINDOWS.md)) |
+| Modèle absent : fichiers nommés. | poids OSF (`osf_backbone.pth`), sonde (`ridge.npz`) ou son empreinte (`ridge.sha256`) manquant | depuis le dépôt, `python scripts/setup_models.py` ; sinon réinstaller l'application ([INSTALLATION_WINDOWS.md](INSTALLATION_WINDOWS.md)) |
 | Empreinte de sonde incompatible, Sonde invalide, Empreinte OSF incompatible | fichier de modèle abîmé ou remplacé | réinstaller l'application ; ne jamais copier un modèle d'une autre version |
 | Le fichier a changé depuis le contrôle / pendant la lecture / pendant l'analyse. | l'EDF a été modifié, déplacé ou resynchronisé pendant le travail | attendre la fin de la copie ou de la synchronisation, puis refaire le contrôle |
 | Le fichier a disparu pendant l'analyse. | EDF supprimé ou support débranché | rebrancher ou recopier, puis refaire le contrôle |
