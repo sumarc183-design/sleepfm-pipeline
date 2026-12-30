@@ -161,8 +161,15 @@ modèles placés par `scripts/setup_models.py`.
 Messages d'erreur et quoi faire : [ERREURS.md](docs/ERREURS.md) · données sur le poste :
 [CONFIDENTIALITE.md](docs/CONFIDENTIALITE.md) · statut réglementaire : [REGLEMENTAIRE.md](docs/REGLEMENTAIRE.md).
 
-Démonstration comparative d'une nuit : [demo_night_comparison.html](results/demo_night_comparison.html) (à
-télécharger et ouvrir localement).
+Démonstration comparative d'une nuit PhysioNet 2018 (hypnogramme de l'expert et des deux sondes, apnées
+SleepFM et OSF) ; la page interactive [demo_night_comparison.html](results/demo_night_comparison.html) s'ouvre
+après téléchargement :
+
+<details><summary>Aperçu de la démonstration</summary>
+
+![Une nuit, deux tâches : hypnogramme, score du stade et apnées](docs/images/demo_nuit.png)
+
+</details>
 
 ## Démarrage rapide
 
