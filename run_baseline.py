@@ -658,6 +658,9 @@ def print_results(
     label_to_stage = {v: k for k, v in STAGE_NAME_TO_LABEL.items()}
     width = 96
     print("=" * width)
+    if not_interpretable:
+        print(NOT_INTERPRETABLE)
+        print("-" * width)
     print(f"Données    : {data_desc}")
     print(f"Checkpoint : {checkpoint_desc}")
     if selection is not None:
@@ -736,7 +739,7 @@ def print_results(
         )
         print(f"  {label_to_stage[int(label)]:<18}{scores}{int(first_report[label]['support']):>8}")
     baseline = results.get("logistic") or next(iter(results.values()))
-    if "logistic" in results:
+    if "logistic" in results and not not_interpretable:  # comparer des scores factices à l'article induirait en erreur
         print_published_comparison(results["logistic"]["test"], label_to_stage)
     classes = [label_to_stage[c] for c in baseline["test"]["classes"]]
     name = PROBE_LABELS.get("logistic" if "logistic" in results else next(iter(results)), "")
@@ -747,10 +750,13 @@ def print_results(
         print(f"  {stage:<10}" + "".join(f"{v:>10d}" for v in row))
     print("=" * width)
     if not_interpretable:
-        print(
-            "Ces résultats ne sont PAS interprétables médicalement (données et/ou "
-            "checkpoint non réels) -- ils valident uniquement que le pipeline tourne."
-        )
+        print(NOT_INTERPRETABLE)
+
+
+NOT_INTERPRETABLE = (
+    "Ces résultats ne sont PAS interprétables médicalement (données et/ou checkpoint non réels) -- ils valident "
+    "uniquement que le pipeline tourne ; la comparaison à l'article n'est affichée qu'avec de vraies nuits."
+)
 
 
 # SleepFM 2024 (Thapa et al., ICML 2024, arXiv 2405.17766), section 4.6,

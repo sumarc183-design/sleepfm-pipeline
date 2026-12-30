@@ -82,3 +82,16 @@ def test_reading_depends_on_the_number_of_test_nights(nights, capsys, tmp_path):
         comparison = exported["logistic_unweighted"]["vs_baseline"]
         assert comparison["cohen_kappa"]["ci95"] is None
         assert comparison["macro_f1"] == paired["macro_f1"]
+
+
+@pytest.mark.parametrize("synthetic", [True, False])
+def test_synthetic_scores_are_announced_first_and_not_compared_to_the_paper(synthetic, capsys):
+    rng = np.random.default_rng(1)
+    y = np.tile(np.arange(5), 48)
+    X = rng.normal(size=(len(y), 6)) + y[:, None] * 0.3
+    groups = (np.repeat([f"s{i}" for i in range(6)], 40), np.tile(np.arange(40), 6))
+    results = compare_probes(["logistic"], X, y, X, y, train_groups=groups, test_groups=groups)
+    rb.print_results(results, "données", "poids", synthetic)
+    lines = capsys.readouterr().out.splitlines()
+    assert (lines[1] == rb.NOT_INTERPRETABLE) == synthetic
+    assert any("article SleepFM 2024" in line for line in lines) != synthetic
