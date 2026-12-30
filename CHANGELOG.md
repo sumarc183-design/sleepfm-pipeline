@@ -14,6 +14,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté (30 décembre 2026)
 
+- `docs/FICHE_TECHNIQUE.md` : fonctions et résultats mesurés, entrées, sorties, poste, temps de calcul et limites ; les seuils cités sont vérifiés contre le code (`tests/test_doc_parameters.py`).
 - Guides d'installation Windows et de l'interface en anglais (`docs/INSTALLATION_WINDOWS.en.md`, `docs/INTERFACE.en.md`), avec les noms des boutons tels qu'à l'écran ; liens depuis les versions françaises et l'encadré anglais du README ; joints au paquet Windows.
 - Capture de la démonstration d'une nuit (`docs/images/demo_nuit.png`) dans le README : GitHub n'affiche pas la page HTML, qu'il fallait télécharger pour la voir.
 - `tests/test_repository_size.py` : aucun nouveau fichier suivi de plus de 5 Mo ; les quatre gros fichiers déjà publiés (prédictions et MLP PhysioNet) restent, à taille constante. Un nouveau modèle ou de nouvelles prédictions vont en pièce jointe d'une version publiée.

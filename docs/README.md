@@ -26,6 +26,7 @@ Tous les documents du dossier, rangés par usage. Le [README du dépôt](../READ
 | Document | Contenu |
 |---|---|
 | [GUIDE.md](GUIDE.md) | Installation, modes d'exécution, sondes, tests, comparaison aux outils, reprise, pièges connus |
+| [FICHE_TECHNIQUE.md](FICHE_TECHNIQUE.md) | Fiche technique : fonctions, entrées, sorties, poste, limites |
 | [INSTALLATION_WINDOWS.md](INSTALLATION_WINDOWS.md) | Installer l'application Windows autonome |
 | [INTERFACE.md](INTERFACE.md) | Écrans de l'application et relecture d'une nuit |
 | [IMPORT_EDF.md](IMPORT_EDF.md) | Contrôler les exports EDF d'un centre, sur un fichier ou un lot |

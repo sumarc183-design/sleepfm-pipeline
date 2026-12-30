@@ -28,6 +28,14 @@ def percent(share: float) -> str:
 
 EXPECTED = [
     (
+        "FICHE_TECHNIQUE.md",
+        f"{fr(cs.MAX_FILE_BYTES / 1e9)} Go au plus, de {cs.MIN_DURATION_S} s à {cs.MAX_DURATION_S // 3600} h "
+        f"d'enregistrement, voies de {cs.MIN_RATE_HZ} à {fr(cs.MAX_RATE_HZ)} Hz.",
+    ),
+    ("FICHE_TECHNIQUE.md", f"au moins {fr(MIN_VALID_HOURS)} h où une désaturation"),
+    ("FICHE_TECHNIQUE.md", f"au moins {MIN_NIGHTS} nuits notées du centre, {RECOMMENDED_NIGHTS} recommandées"),
+    ("FICHE_TECHNIQUE.md", f"(plus de {percent(MAX_LIMIT_SHARE)} des"),
+    (
         "PREDICTION_EDF.md",
         f"Limites techniques choisies pour le prototype : {cs.MAX_DURATION_S // 3600} heures, "
         f"{fr(cs.MAX_FILE_BYTES / 1e9)} Go et fréquences entières de {cs.MIN_RATE_HZ} à {fr(cs.MAX_RATE_HZ)} Hz.",
