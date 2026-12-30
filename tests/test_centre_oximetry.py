@@ -114,6 +114,14 @@ def test_an_unusable_spo2_gives_a_reason_and_never_a_number(tmp_path, channels, 
     assert not any("IAH estimé" in t or "classe" in t for t in texts)
 
 
+def test_a_spo2_without_unit_is_read_as_percent_only_if_it_is_one(tmp_path):
+    """Unité vide, fréquente dans les EDF : lue en %, sauf des valeurs de 0 à 1 (fraction), refusées sans chiffre."""
+    fraction = refused(tmp_path, [("SpO2", "", night(6, 20) / 100)])
+    assert fraction["status"] == "refusee" and "fraction" in fraction["reason"] and fraction["severity"] is None
+    percent = refused(tmp_path, [("SpO2", "", night(6, 20))])
+    assert percent["status"] == "ok" and percent["interpretable"]
+
+
 def test_the_spo2_channel_of_the_centre_profile_is_used(tmp_path):
     result = refused(tmp_path, [("Pulse Ox", "%", night(6, 20))], {"SpO2": "Pulse Ox"})
     assert result["status"] == "ok" and result["interpretable"]

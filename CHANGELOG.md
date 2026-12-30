@@ -18,6 +18,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté (30 décembre 2026)
 
+- Test : une SpO2 sans unité est lue en % dans l'application, mais refusée sans chiffre si ses valeurs vont de 0 à 1.
 - `scripts/build_manifest.py` : écrit le manifeste d'une version (`results/MANIFEST_v<version>.json`) avec les mêmes rubriques que les manifestes écrits à la main jusqu'à la 1.2.0, refuse un arbre non commité ou un manifeste déjà publié, et `--check` revérifie un manifeste contre les fichiers présents ; test qui retrouve la sélection de la 1.2.0.
 - `docs/FICHE_TECHNIQUE.md` : fonctions et résultats mesurés, entrées, sorties, poste, temps de calcul et limites ; les seuils cités sont vérifiés contre le code (`tests/test_doc_parameters.py`).
 - Guides d'installation Windows et de l'interface en anglais (`docs/INSTALLATION_WINDOWS.en.md`, `docs/INTERFACE.en.md`), avec les noms des boutons tels qu'à l'écran ; liens depuis les versions françaises et l'encadré anglais du README ; joints au paquet Windows.
