@@ -7,6 +7,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Modifié (30 décembre 2026)
 
+- Recalage de l'oxymètre : quand la colonne `patient` est fournie, la validation croisée laisse de côté un patient entier (toutes ses nuits), pour qu'une nuit jumelle du même patient ne serve plus à estimer la sienne.
 - `run_baseline.py` sur données synthétiques ou poids aléatoires : l'avertissement « PAS interprétables » s'affiche en tête de la sortie (et toujours à la fin), et la comparaison au tableau 8 de l'article n'est plus imprimée, pour qu'un essai du démarrage rapide ne se lise pas comme « 0,07 contre 0,70 » ; test.
 - Métadonnées du paquet : description à jour, mots-clés, classificateurs (dont « Private :: Do Not Upload », qui empêche une publication accidentelle sur PyPI) et liens (dépôt, documentation, tickets, journal des versions) ; badges de version et de licence dans le README.
 - Documents lus d'abord par un tiers (index des docs, résumé anglais, fiches partenaires, cartes du modèle, résultats, prédiction EDF, installation Windows) : calendrier interne (J30, J60, J90) et mentions du tuteur retirés du texte, noms de fichiers inchangés ; « Version interne » remplacé par le statut réel (logiciel de recherche non signé, pas un dispositif médical) ; en-tête du résumé anglais ramené à une date de mise à jour.

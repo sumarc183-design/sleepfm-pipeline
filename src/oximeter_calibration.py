@@ -73,22 +73,28 @@ def quadratic_kappa(ahi, estimate) -> float | None:
     return float(1 - (weights * observed).sum() / denominator) if denominator else None
 
 
-def cross_validation(odi_values, ahi, shhs1_coefficients) -> dict:
-    """Sur les nuits du recalage, en laissant chaque nuit de côté : κ de l'échelle réapprise sans elle, contre celui de
-    l'échelle de SHHS-1 sur les mêmes nuits. Descriptif : mêmes nuits, aucun intervalle, pas une validation."""
+def cross_validation(odi_values, ahi, shhs1_coefficients, groups=None) -> dict:
+    """Sur les nuits du recalage, en laissant de côté chaque patient (`groups`, un identifiant par nuit), ou chaque nuit
+    si les patients ne sont pas indiqués : κ de l'échelle réapprise sans lui, contre celui de l'échelle de SHHS-1 sur
+    les mêmes nuits. Une autre nuit du même patient ne sert jamais à estimer la sienne. Descriptif : mêmes nuits,
+    aucun intervalle, pas une validation."""
     odi_values, ahi = np.asarray(odi_values, float), np.asarray(ahi, float)
     x = np.column_stack([np.ones(odi_values.size), np.log1p(odi_values)])
+    labels = np.arange(odi_values.size) if groups is None else np.asarray([str(g) for g in groups])
+    if labels.size != odi_values.size:
+        raise ValueError("Un identifiant de patient par nuit attendu")
     centre = np.empty(odi_values.size)
-    for i in range(odi_values.size):
-        keep = np.arange(odi_values.size) != i
-        intercept, slope = np.linalg.lstsq(x[keep], np.log1p(ahi[keep]), rcond=None)[0]
-        centre[i] = max(np.expm1(intercept + slope * np.log1p(odi_values[i])), 0.0)
+    for label in np.unique(labels):
+        out = labels == label
+        intercept, slope = np.linalg.lstsq(x[~out], np.log1p(ahi[~out]), rcond=None)[0]
+        centre[out] = np.maximum(np.expm1(intercept + slope * np.log1p(odi_values[out])), 0.0)
     intercept, slope = shhs1_coefficients
     shhs1 = np.maximum(np.expm1(intercept + slope * np.log1p(odi_values)), 0.0)
     kappa_centre, kappa_shhs1 = quadratic_kappa(ahi, centre), quadratic_kappa(ahi, shhs1)
     gap = None if kappa_centre is None or kappa_shhs1 is None else kappa_centre - kappa_shhs1
     return {
-        "method": "une nuit laissée de côté à la fois, κ quadratique des classes de sévérité",
+        "method": ("une nuit" if groups is None else "un patient (toutes ses nuits)")
+        + " laissé de côté à la fois, κ quadratique des classes de sévérité",
         "kappa_centre_scale": kappa_centre,
         "kappa_shhs1_scale": kappa_shhs1,
         "gap": gap,
@@ -108,12 +114,19 @@ def fingerprint(path: Path) -> str:
 
 
 def scale_record(
-    coefficients, odi_values, ahi, centre: str, patients: int | None = None, profile_sha256: str | None = None
+    coefficients,
+    odi_values,
+    ahi,
+    centre: str,
+    patients: int | None = None,
+    profile_sha256: str | None = None,
+    groups=None,
 ) -> dict:
     """`patients` : nombre de patients distincts s'il est connu ; il doit aussi atteindre `MIN_NIGHTS`.
 
     `profile_sha256` : empreinte du profil de voies des EDF du recalage (`mapping_sha256`), profil standard par défaut ;
-    l'application n'applique l'échelle qu'aux examens lus avec ce même profil."""
+    l'application n'applique l'échelle qu'aux examens lus avec ce même profil. `groups` : patient de chaque nuit, pour
+    que la validation croisée laisse de côté un patient entier."""
     from src.data.centre_edf import mapping_sha256
 
     check_coefficients(list(coefficients))
@@ -129,7 +142,7 @@ def scale_record(
         )
     from src.oximeter_estimate import COEFFICIENTS
 
-    check = cross_validation(odi_values, ahi, COEFFICIENTS)
+    check = cross_validation(odi_values, ahi, COEFFICIENTS, groups)
     if check["gap"] is None:
         warnings.append("Validation croisée impossible : une seule classe de sévérité parmi les nuits notées.")
     elif check["gap"] <= 0:

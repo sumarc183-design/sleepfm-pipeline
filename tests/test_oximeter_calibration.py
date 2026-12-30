@@ -158,6 +158,7 @@ def test_distinct_patients_are_counted_when_given(tmp_path):
         [str(table(tmp_path, rows, "edf,iah,patient")), "--centre", "A", "--out", str(tmp_path / "e.json")]
     )
     assert summary["patients"] == 12 and summary["nights"] == 12
+    assert summary["cross_validation"]["method"].startswith("un patient")
     with pytest.raises(InputError, match="Patient manquant"):
         cli.read_nights(table(tmp_path, ["n0.edf,4,"], "edf,iah,patient"))
 
@@ -275,3 +276,22 @@ def test_cross_validation_says_when_the_centre_scale_does_not_beat_shhs1():
     assert record["cross_validation"]["kappa_shhs1_scale"] == pytest.approx(1)
     assert any("ne fait pas mieux que celle de SHHS-1" in w for w in record["warnings"])
     assert cal.cross_validation(odi_values, same, COEFFICIENTS)["gap"] <= 0
+
+
+def test_cross_validation_leaves_a_whole_patient_out():
+    """Une autre nuit du même patient ne sert jamais à estimer la sienne : avec des nuits jumelles, laisser une nuit de
+    côté garde sa jumelle dans l'apprentissage, laisser le patient de côté non."""
+    from src.oximeter_estimate import COEFFICIENTS
+
+    odi_values = np.linspace(1, 40, 30)
+    ahi = 2.5 * odi_values
+    unique = cal.cross_validation(odi_values, ahi, COEFFICIENTS, [f"P{i}" for i in range(30)])
+    assert unique == {**cal.cross_validation(odi_values, ahi, COEFFICIENTS), "method": unique["method"]}
+    assert unique["method"].startswith("un patient")
+    twins_odi = np.repeat([2.0, 6.0, 12.0, 20.0, 35.0], 2)
+    twins_ahi = np.repeat([30.0, 2.0, 40.0, 4.0, 10.0], 2)  # aucune relation d'un patient à l'autre
+    by_night = cal.cross_validation(twins_odi, twins_ahi, COEFFICIENTS)
+    by_patient = cal.cross_validation(twins_odi, twins_ahi, COEFFICIENTS, np.repeat(list("ABCDE"), 2))
+    assert by_patient["kappa_centre_scale"] < by_night["kappa_centre_scale"]
+    with pytest.raises(ValueError, match="par nuit"):
+        cal.cross_validation(odi_values, ahi, COEFFICIENTS, ["P0"])

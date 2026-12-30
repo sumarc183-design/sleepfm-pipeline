@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> dict:
         profile(mapping)
     except (OSError, ValueError) as exc:
         parser.error(f"Profil JSON illisible ou ambigu ({exc})")
-    odi_values, ahi, patients, excluded, unreadable, refused = [], [], set(), 0, 0, 0
+    odi_values, ahi, patients, excluded, unreadable, refused = [], [], [], 0, 0, 0
     reasons = Counter()  # motifs fixes du contrôle, jamais un chemin ni un nom de patient
     try:
         nights = read_nights(args.table)
@@ -117,11 +117,17 @@ def main(argv: list[str] | None = None) -> dict:
             continue
         odi_values.append(result["odi"])
         ahi.append(scored)
-        patients.add(patient)
+        patients.append(patient)
     try:
         coefficients = fit_scale(odi_values, ahi)
         record = scale_record(
-            coefficients, odi_values, ahi, centre, len(patients) if with_patient else None, mapping_sha256(mapping)
+            coefficients,
+            odi_values,
+            ahi,
+            centre,
+            len(set(patients)) if with_patient else None,
+            mapping_sha256(mapping),
+            patients if with_patient else None,
         )
     except ValueError as exc:
         detail = "".join(f" ; {n} × {reason}" for reason, n in reasons.most_common())

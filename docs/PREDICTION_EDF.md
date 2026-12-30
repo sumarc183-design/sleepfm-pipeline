@@ -130,8 +130,8 @@ colonne `patient` facultative (identifiant interne). Garde-fous :
 - chaque nuit passe par le même contrôle de la SpO2 que l'application (`src/oximetry_check.py`) : une voie refusée par
   l'application (signal constant, valeurs aux bornes, unité) l'est aussi au recalage ; ces nuits, les nuits non
   interprétables et les illisibles sont écartées et comptées à part ;
-- sur les nuits du tableau, chaque nuit est estimée par l'échelle réapprise sans elle, puis comparée à l'échelle de
-  SHHS-1 (κ quadratique des classes de sévérité, `cross_validation` dans l'échelle) ; si l'échelle recalée ne fait pas
+- sur les nuits du tableau, chaque nuit est estimée par l'échelle réapprise sans elle (sans aucune nuit de son
+  patient si la colonne `patient` est fournie), puis comparée à l'échelle de SHHS-1 (κ quadratique des classes de sévérité, `cross_validation` dans l'échelle) ; si l'échelle recalée ne fait pas
   mieux, l'échelle le signale. C'est un contrôle descriptif sur les mêmes nuits, pas une validation.
 
 Le recalage écrit à côté de l'échelle un sceau (`<échelle>.sha256`, son empreinte). Une échelle sans sceau, copiée
