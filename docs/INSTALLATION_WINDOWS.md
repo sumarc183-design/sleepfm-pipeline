@@ -1,6 +1,7 @@
 # SleepFM Recherche pour Windows x64
 
-Version interne, sans signature numérique. Distribution externe et usage clinique exclus de cet essai.
+Logiciel de recherche, sans signature numérique : Windows peut afficher un avertissement SmartScreen au premier lancement.
+Ce n'est pas un dispositif médical : aucun usage clinique.
 Lancer SleepFM-Setup-x64.exe avec un compte standard. L’application et Python 3.12 sont installés
 sous %LOCALAPPDATA%\Programs\SleepFM-Recherche\app. Les calculs CPU et les deux modèles sont locaux.
 Utiliser le raccourci SleepFM Recherche du menu Démarrer. Pour le premier essai, choisir Essayer la démo.

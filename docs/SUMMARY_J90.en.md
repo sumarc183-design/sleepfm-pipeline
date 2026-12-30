@@ -1,9 +1,8 @@
-# SleepFM project — one-page summary (J90, 30 January 2027)
+# SleepFM project — summary
 
-English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). **J90
-results completed ahead of schedule**: the J90 deadline remains 30 January 2027, and the last planned
-J90 computation finished on 7 December 2026. Version of this summary: 9 December 2026, published in
-release 1.0.0 of 10 December 2026; last section updated on 11 December 2026; section on existing tools and worn sensors added on 24 December 2026. Detailed figures: [RESULTATS.md](RESULTATS.md).
+English summary of the French synthesis note [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md). Last updated on
+29 December 2026: the first sections date from release 1.0.0 (10 December 2026), the last two from 24 to
+28 December 2026. Detailed figures: [RESULTATS.md](RESULTATS.md).
 
 ## Question
 

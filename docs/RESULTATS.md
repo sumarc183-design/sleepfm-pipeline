@@ -266,7 +266,7 @@ une lecture fixée avant : rédhibitoire si AUC < 0,70 ou plus de la moitié des
 | Voies comme SHHS | 0,57 | 37 | oui |
 
 **La respiration enregistrée à basse fréquence rend SleepFM inutilisable pour l'apnée** ; la perte
-d'EEG pèse peu. Décision du tuteur (18 novembre) : sur NSRR et PSG-Audio, seul OSF est jugé ;
+d'EEG pèse peu. Décision du 18 novembre : sur NSRR et PSG-Audio, seul OSF est jugé ;
 SleepFM est publié « non jugé ».
 
 ### Seconde lecture de l'IAH (20 novembre 2026, hors plan)
@@ -401,7 +401,7 @@ Avec la référence `ahi_a0h4` (281 nuits positives), la sensibilité est de 30 
   du sexe et de l'IMC seuls. Elle reste très en dessous de l'oxymétrie, en partie par circularité (voir
   plus haut).
 
-Le verdict reste « échoué ». Un nouveau plan, validé par le tuteur le 1er décembre 2026, recale le seuil et
+Le verdict reste « échoué ». Un nouveau plan, validé le 1er décembre 2026, recale le seuil et
 ajoute l'ODI sur ces 1 349 nuits. Il juge ensuite sur 800 nuits SHHS-1 jamais vues, dont 679 analysées
 (`configs/nsrr_shhs1_eval800.json`), en comparant les embeddings avec l'ODI contre l'ODI seul.
 
@@ -439,7 +439,7 @@ Seconde lecture, hors plan : AUC 0,75 pour l'IAH estimé (C), 0,97 pour l'ODI (A
   cette performance est mécanique : la référence `ahi_a0h3` compte les hypopnées avec 3 % de
   désaturation, et l'ODI est coté par un technicien, plus fiable que celui d'une montre.
 
-Décisions du tuteur du 2 décembre 2026 : l'oxymétrie est présentée comme la piste pour l'apnée, avec
+Décisions du 2 décembre 2026 : l'oxymétrie est présentée comme la piste pour l'apnée, avec
 l'apport des embeddings non démontré, et la suite passe par l'étude de faisabilité objet connecté.
 
 ### Faisabilité objet connecté, phase A : ODI d'une SpO2 de bague ou de montre (9 décembre 2026)

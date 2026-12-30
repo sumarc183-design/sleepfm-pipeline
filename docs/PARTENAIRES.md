@@ -5,7 +5,7 @@
 Ce document s'adresse à un futur collaborateur : un service de sommeil, un laboratoire ou un fabricant
 d'objets connectés. Il dit ce que le projet apporte, ce qu'il ne prétend pas, et ce qu'un partenariat
 demanderait. Les chiffres viennent de [RESULTATS.md](RESULTATS.md) et de la
-[note de synthèse J90](NOTE_SYNTHESE_J90.md), qui les détaillent avec leurs intervalles de confiance.
+[note de synthèse](NOTE_SYNTHESE_J90.md), qui les détaillent avec leurs intervalles de confiance.
 
 État au 7 décembre 2026. Projet de recherche.
 
@@ -130,11 +130,11 @@ sous leurs propres conditions.
 sur un centre ont échoué sur le suivant (PhysioNet vers MESA, MESA vers SHHS-1). Recalé dans SHHS-1, le
 seuil passe le critère sur 679 nuits réservées au test de la règle (800 tirées), et l'oxymétrie seule atteint 94 % de sensibilité et
 90 % de spécificité, sans gain démontré des embeddings. L'apnée passe désormais par l'oxymétrie et
-l'étude de faisabilité objet connecté ; le bilan J90 (30 janvier 2027) porte sur la stadification.
+l'étude de faisabilité objet connecté ; les embeddings servent à la stadification.
 
 ## Pour aller plus loin
 
-- [Résultats détaillés](RESULTATS.md) · [Note de synthèse J90](NOTE_SYNTHESE_J90.md)
+- [Résultats détaillés](RESULTATS.md) · [Note de synthèse](NOTE_SYNTHESE_J90.md)
 - [Carte du modèle](MODEL_CARD.md) (en anglais : [MODEL_CARD.en.md](MODEL_CARD.en.md)) · [Feuille de route](ROADMAP.md)
 - [Droits et inventaire des données](DROITS_DONNEES.md)
 - [Adapter le pipeline à votre centre](ADAPTATION_CENTRE.md) : données à fournir, temps et calcul

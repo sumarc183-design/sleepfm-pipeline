@@ -88,7 +88,7 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
   SHHS-1 (1,350), PSG-Audio (284), UCDDB (25) or the 41 raw PhysioNet nights available locally; the 500
   and 494 PhysioNet nights extracted on Kaggle cannot be checked without the raw signals. The pre-checks
   refuse any exposed night. The fix changes the cache contract, so it is postponed to a new
-  preprocessing version, after J90 (30 January 2027).
+  preprocessing version.
 - **Against existing tools** (single passes of 23 December 2026, Athens and The Hague): OSF adapted with 100 local
   nights beats U-Sleep, SLEEPYLAND and YASA used as they are (κ +0.19 in Athens, +0.04 in The Hague), but SLEEPYLAND
   re-learned on the same nights does better than OSF (−0.04 and −0.05): the advantage comes from local adaptation,
@@ -129,7 +129,7 @@ Probes do not transfer across sites: trained on PhysioNet and applied to MESA, �
 | SHHS-1 (2 Dec.) | 679 held out for the rule | ODI alone (reference) | 94 % | 90 % | — |
 
 - **Conclusion**: no gain of the embeddings over oximetry is demonstrated (+0.004 [−0.007 ; +0.014]).
-  For apnea, the embeddings show no demonstrated gain over oximetry alone (SHHS-1); the J90 review focuses on sleep staging.
+  For apnea, the embeddings show no demonstrated gain over oximetry alone (SHHS-1); the embeddings are used for sleep staging.
 - **Known limitations**:
   - SleepFM becomes unusable when breathing is recorded at low sampling rates (8 to 32 Hz), as in NSRR,
     UCDDB and PSG-Audio: on these cohorts, only OSF is judged.

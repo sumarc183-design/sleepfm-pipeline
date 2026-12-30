@@ -4,7 +4,7 @@
 
 This page is for a potential collaborator: a sleep clinic, a research lab or a wearable maker. It states
 what the project offers, what it does not claim, and what a partnership would involve. All figures come
-from [RESULTATS.md](RESULTATS.md) and the [J90 summary note](NOTE_SYNTHESE_J90.md), which give them with
+from [RESULTATS.md](RESULTATS.md) and the [summary note](NOTE_SYNTHESE_J90.md), which give them with
 their confidence intervals.
 
 Status as of 7 December 2026. Research project.
@@ -128,12 +128,12 @@ data use agreement. PhysioNet, UCDDB and PSG-Audio are publicly available under 
 **What is the apnea conclusion?** Available since 2 December 2026. Rules learned at one site failed
 at the next (PhysioNet to MESA, MESA to SHHS-1). Recalibrated within SHHS-1, the threshold passes on 800
 unseen nights, and oximetry alone reaches 94 % sensitivity and 90 % specificity, with no demonstrated
-gain from the embeddings. Apnea work now goes through oximetry and the wearable feasibility study; the
-J90 review (30 January 2027) focuses on sleep staging.
+gain from the embeddings. Apnea work now goes through oximetry and the wearable feasibility study;
+the embeddings are used for sleep staging.
 
 ## Further reading (in French unless noted)
 
-- [Detailed results](RESULTATS.md) · [J90 summary note](NOTE_SYNTHESE_J90.md)
+- [Detailed results](RESULTATS.md) · [Summary note](NOTE_SYNTHESE_J90.md)
 - [Model card](MODEL_CARD.md) (English: [MODEL_CARD.en.md](MODEL_CARD.en.md)) · [Roadmap](ROADMAP.md)
 - [Adapting the pipeline to your site](ADAPTATION_CENTRE.md) · [Context: need, existing players, regulation](CONTEXTE.md)
 - [Glossary](GLOSSAIRE.md) · [Data rights and inventory](DROITS_DONNEES.md)

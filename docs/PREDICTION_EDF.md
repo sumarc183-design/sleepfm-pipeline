@@ -2,7 +2,7 @@
 
 Prototype de recherche de la version 1.2.0. L’exactitude de cette sonde n’a pas été mesurée sur des nuits
 indépendantes, et les performances sur les exports d’un centre sont inconnues.
-Aucun usage clinique. La sonde linéaire ridge diffère du BiGRU de la note J90.
+Aucun usage clinique. La sonde linéaire ridge diffère du BiGRU de la note de synthèse.
 Les scores publiés ne s’appliquent pas à cette chaîne.
 
 ## En local

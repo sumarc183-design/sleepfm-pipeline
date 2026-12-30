@@ -95,7 +95,7 @@ train − test. Résultats à jour : [README](../README.md#résultats-en-bref).
   500 et 494 nuits PhysioNet extraites sur Kaggle ne sont pas vérifiables sans
   les signaux bruts. Le précontrôle IAH refuse toute nuit exposée. La
   correction modifie le contrat des caches : elle est reportée à une nouvelle
-  version du prétraitement, après J90 (décision du tuteur, 2 décembre 2026).
+  version du prétraitement (décision du 2 décembre 2026).
 - **Face aux outils existants** (passages uniques du 23 décembre 2026, Athènes et La Haye) : OSF adapté avec
   100 nuits du centre bat U-Sleep, SLEEPYLAND et YASA tels quels (κ +0,19 à Athènes, +0,04 à La Haye), mais
   SLEEPYLAND réappris sur les mêmes nuits fait mieux qu'OSF (−0,04 et −0,05) : l'avantage vient de l'adaptation

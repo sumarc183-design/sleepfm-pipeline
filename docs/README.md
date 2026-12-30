@@ -6,7 +6,7 @@ Tous les documents du dossier, rangés par usage. Le [README du dépôt](../READ
 
 | Document | Contenu |
 |---|---|
-| [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md) | Bilan J90 : ce qui est recommandé, ce qui ne l'est pas, limites ([résumé anglais](SUMMARY_J90.en.md)) |
+| [NOTE_SYNTHESE_J90.md](NOTE_SYNTHESE_J90.md) | Note de synthèse : ce qui est recommandé, ce qui ne l'est pas, limites ([résumé anglais](SUMMARY_J90.en.md)) |
 | [NOTE_J60.md](NOTE_J60.md) | Comparaison SleepFM / OSF sur trois cohortes |
 | [NOTE_FAISABILITE_1.1.md](NOTE_FAISABILITE_1.1.md) | Objet connecté : oxymétrie simulée et accéléromètre de poignet |
 | [RESULTATS.md](RESULTATS.md) | Tous les résultats, avec intervalles et analyses exploratoires ; comptes rendus datés dans [resultats/](resultats/) |
@@ -49,7 +49,7 @@ Tous les documents du dossier, rangés par usage. Le [README du dépôt](../READ
 | Document | Contenu |
 |---|---|
 | [CONTEXTE.md](CONTEXTE.md) | Besoin, acteurs existants, cadre réglementaire et données |
-| [ROADMAP.md](ROADMAP.md) | Jalons J30 / J60 / J90 et suite |
+| [ROADMAP.md](ROADMAP.md) | Étapes du projet (reproduction, comparaison, différenciation) et suite |
 | [PARTENAIRES.md](PARTENAIRES.md) | Fiche pour de futurs collaborateurs ([version anglaise](PARTNERS.md)) |
 | [PLAN_PRODUIT_PARTENARIATS_2026-11-30.md](PLAN_PRODUIT_PARTENARIATS_2026-11-30.md) | Plan produit et partenariats du 30 novembre 2026 |
 | [NOTE_VALEUR_COMMERCIALE.md](NOTE_VALEUR_COMMERCIALE.md) | Ce qui est vendable face à l'existant (23 décembre 2026) : stadification, apnée sur objet porté, ce qui manque |
