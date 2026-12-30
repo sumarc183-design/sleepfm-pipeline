@@ -189,6 +189,7 @@ def compile_installer(payload):
             "print('Import OK')",
         ],
         cwd=payload,
+        env={**os.environ, "SLEEPFM_JOURNAL": str(build_dir / "controle_import.log")},  # hors du paquet
         check=True,
     )
     write_lists(payload)

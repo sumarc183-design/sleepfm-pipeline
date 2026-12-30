@@ -12,6 +12,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Documents lus d'abord par un tiers (index des docs, résumé anglais, fiches partenaires, cartes du modèle, résultats, prédiction EDF, installation Windows) : calendrier interne (J30, J60, J90) et mentions du tuteur retirés du texte, noms de fichiers inchangés ; « Version interne » remplacé par le statut réel (logiciel de recherche non signé, pas un dispositif médical) ; en-tête du résumé anglais ramené à une date de mise à jour.
 - « Modèle absent » nomme les fichiers manquants (poids OSF, sonde, empreinte) et la commande qui les fournit (`scripts/setup_models.py`) ; ligne d'ERREURS.md et test de robustesse mis à jour.
 
+### Corrigé (30 décembre 2026)
+
+- Construction Windows : le contrôle d'import écrivait le journal technique (`prive/journal/sleepfm.log`) dans le paquet, ce qui faisait échouer l'assemblage ; il l'écrit désormais hors du paquet.
+
 ### Ajouté (30 décembre 2026)
 
 - `scripts/build_manifest.py` : écrit le manifeste d'une version (`results/MANIFEST_v<version>.json`) avec les mêmes rubriques que les manifestes écrits à la main jusqu'à la 1.2.0, refuse un arbre non commité ou un manifeste déjà publié, et `--check` revérifie un manifeste contre les fichiers présents ; test qui retrouve la sélection de la 1.2.0.
