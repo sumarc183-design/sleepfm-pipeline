@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté (30 décembre 2026)
+
+- `scripts/setup_models.py` : télécharge sous Windows, Linux ou macOS, sans bash, les poids OSF (Hugging Face) et la sonde des stades jointe à la version publiée, vérifie chaque SHA-256 avant de garder le fichier et écrit l'empreinte de la sonde ; la démo marche ainsi depuis un clone neuf. README, guide, interface et prédiction EDF donnent la procédure ; tests sans réseau.
+
 ### Ajouté (29 décembre 2026)
 
 - MESA, stades sans EEG : script des représentations à voies réduites (polygraphie, ECG seul) pour les 300 nuits tirées le 28 décembre, script d'évaluation (précontrôle puis passage unique) et tests, avant le gel du plan. Liste des nuits privée (`configs/mesa_staging_reduced.json`, empreinte dans `configs/NSRR_LISTES.md`).

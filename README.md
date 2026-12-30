@@ -133,7 +133,14 @@ Historique complet : [CHANGELOG.md](CHANGELOG.md) · feuille de route : [ROADMAP
 
 ## Application Windows
 
-[Installation Windows](docs/INSTALLATION_WINDOWS.md), ou `SleepFM.cmd` depuis le dépôt, puis **Essayer la démo**.
+[Installation Windows](docs/INSTALLATION_WINDOWS.md), ou depuis le dépôt, sous Windows, Linux ou macOS :
+
+```bash
+python -m pip install -e .        # dans un environnement Python 3.11 ou plus
+python scripts/setup_models.py    # poids OSF et sonde des stades (≈ 340 Mo), vérifiés par SHA-256
+sleepfm-desktop                   # puis « Essayer la démo »
+```
+
 [Guide de l’interface et de la relecture](docs/INTERFACE.md) · [adaptation locale sur EDF annotés](docs/ADAPTATION_LOCALE.md).
 
 | Contrôle des voies | Relecture de l'hypnogramme |
@@ -147,8 +154,8 @@ aucune performance.*
 [prédiction OSF avec rapport PDF](docs/PREDICTION_EDF.md) (prototypes, exactitude non mesurée).
 
 **Depuis le dépôt, en paquet Python** : `python -m pip install -e .` installe les commandes `sleepfm-desktop`
-(interface), `sleepfm-check`, `sleepfm-predict`, `sleepfm-oximeter` et `sleepfm-recalibrate`, qui lisent les modèles
-du dépôt.
+(interface), `sleepfm-check`, `sleepfm-predict`, `sleepfm-oximeter` et `sleepfm-recalibrate` ; les stades lisent les
+modèles placés par `scripts/setup_models.py`.
 Messages d'erreur et quoi faire : [ERREURS.md](docs/ERREURS.md) · données sur le poste :
 [CONFIDENTIALITE.md](docs/CONFIDENTIALITE.md) · statut réglementaire : [REGLEMENTAIRE.md](docs/REGLEMENTAIRE.md).
 

@@ -55,5 +55,6 @@ décrit les CSV, la comparaison et la réutilisation de la sonde locale.
 L’[installateur Windows](INSTALLATION_WINDOWS.md) inclut son propre environnement et les modèles.
 Pour utiliser directement le dépôt, le lanceur SleepFM.cmd s’appuie sur l’environnement local `.venv` du dépôt Windows, Python avec Tkinter,
 les dépendances de requirements.txt et les [modèles de prédiction](PREDICTION_EDF.md).
-Aucun serveur à démarrer. Dans le dépôt de développement il faut d’abord préparer cet environnement,
-les poids OSF et la sonde ridge avec son fichier d’empreinte. Aucun poids n’est téléchargé par l’interface.
+Aucun serveur à démarrer. Depuis le dépôt : `python -m pip install -e .`, puis `python scripts/setup_models.py`
+pour les poids OSF et la sonde ridge avec son fichier d’empreinte, puis `sleepfm-desktop` ou SleepFM.cmd.
+L’interface elle-même ne télécharge rien.

@@ -40,7 +40,8 @@ d'exécution, sondes, tests et points d'attention techniques.
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt   # dépendances + pytest + ruff
 pre-commit install                    # optionnel : lint et format à chaque commit
-bash scripts/setup_sleepfm.sh         # clone le code officiel SleepFM dans third_party/ (best.pt)
+python scripts/setup_models.py        # poids OSF et sonde de l'application, vérifiés (tous systèmes)
+bash scripts/setup_sleepfm.sh         # recherche : code officiel SleepFM et OSF dans third_party/ (best.pt)
 ```
 
 Python 3.11 ou plus : les modèles figés sont enregistrés avec scikit-learn 1.9.1, qui n'existe pas
@@ -52,7 +53,7 @@ Sous Windows (Git Bash), activer avec `source .venv/Scripts/activate` ;
 `pre-commit` n'est pas dans `requirements-dev.txt` (`pip install pre-commit`).
 Sans GPU NVIDIA, torch s'installe en version CPU : les longs calculs restent
 sur Kaggle/Colab. Les poids OSF (`third_party/osf/osf_backbone.pth`) se
-téléchargent à part, voir [OSF_COMPARISON.md](OSF_COMPARISON.md).
+téléchargent avec `scripts/setup_models.py`, voir aussi [OSF_COMPARISON.md](OSF_COMPARISON.md).
 
 ## Lancer la baseline
 

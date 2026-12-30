@@ -8,11 +8,12 @@ Les scores publiés ne s’appliquent pas à cette chaîne.
 ## En local
 
 Depuis la racine du dépôt, activer l’environnement avec les dépendances de requirements.txt.
-Le fichier third_party/osf/osf_backbone.pth et la sonde privée sont nécessaires, y compris pour la démo.
-Si la sonde manque, la préparer une seule fois avec `python scripts/fit_centre_osf.py`.
-Il faut les embeddings des 400 sujets d’apprentissage PhysioNet 2018 dans embeddings/physionet2018_osf.
-Le script vérifie le découpage et le manifeste puis écrit les poids et leur empreinte dans
-prive/centre_osf_v1. Aucun téléchargement ni accès aux nuits de test.
+Le fichier third_party/osf/osf_backbone.pth et la sonde prive/centre_osf_v1/ridge.npz sont nécessaires, y compris
+pour la démo. `python scripts/setup_models.py` les télécharge (poids OSF depuis Hugging Face, sonde jointe à la
+version publiée) et vérifie leur SHA-256 avant de les garder.
+Pour refaire la sonde soi-même : `python scripts/fit_centre_osf.py`, avec les embeddings des 400 sujets
+d’apprentissage PhysioNet 2018 dans embeddings/physionet2018_osf. Le script vérifie le découpage et le manifeste puis
+écrit les poids et leur empreinte dans prive/centre_osf_v1, sans accès aux nuits de test.
 
 ```bash
 python scripts/predict_centre_osf.py --demo --out prive/essai_01
@@ -74,7 +75,7 @@ Le dépôt s'installe aussi comme paquet (`pip install .`, Python 3.11 ou plus) 
 et `scripts` et déclare les dépendances de l'application, les mêmes que le paquet Windows. Il installe les
 commandes `sleepfm-check`, `sleepfm-predict`, `sleepfm-oximeter`, `sleepfm-recalibrate` et `sleepfm-desktop`. Les
 poids d'OSF et la sonde ne sont pas dans la roue : la prédiction des stades les lit à côté du code
-(`third_party/osf/`, `prive/centre_osf_v1/`). Pour s'en servir depuis le dépôt, installer en mode modifiable
+(`third_party/osf/`, `prive/centre_osf_v1/`), où `scripts/setup_models.py` les place. Pour s'en servir depuis le dépôt, installer en mode modifiable
 (`pip install -e .`) : le code reste celui du dépôt, avec ses modèles. Une roue installée ailleurs (`pip install .`)
 sert à l'oxymètre seul, au contrôle EDF et au recalage, qui n'ont pas besoin des modèles ; sans eux, la prédiction des
 stades s'arrête sur « Modèle absent ».
