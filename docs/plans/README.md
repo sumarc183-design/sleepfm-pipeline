@@ -71,7 +71,7 @@ actuel ; la version exacte utilisée au second passage n'a pas été retrouvée.
 |---|---|
 | [stades sans EEG polygraphie Athènes 26-12](Plan%20stades%20sans%20EEG%20polygraphie%20Ath%C3%A8nes%2026-12.md) | Passé : plus juste que le temps d'enregistrement, gain sous la marge |
 | [stades ECG seul La Haye 26-12](Plan%20stades%20ECG%20seul%20La%20Haye%2026-12.md) | Passé : nettement plus juste que le temps d'enregistrement |
-| stades sans EEG polygraphie MESA 28-12 (pas encore dans le dépôt) | Rédigé, gel après le calcul des représentations |
+| [stades sans EEG polygraphie MESA 28-12](Plan%20stades%20sans%20EEG%20polygraphie%20MESA%2028-12.md) | Gelé le 30 décembre, passage unique à venir |
 
 ### Objet connecté
 
