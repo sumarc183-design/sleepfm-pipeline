@@ -3,8 +3,8 @@
 ## Signaler un problème
 
 SleepFM Pipeline est un projet de recherche. Pour signaler une faille, une fuite de données ou un secret exposé,
-n'ouvrez pas de ticket public : utilisez le signalement privé de GitHub (onglet « Security », « Report a
-vulnerability ») s'il est proposé, ou écrivez directement au mainteneur. Une réponse est donnée
+n'ouvrez pas de ticket public : utilisez le [signalement privé de GitHub](https://github.com/sumarc183-design/sleepfm-pipeline/security/advisories/new)
+(onglet « Security », « Report a vulnerability »), visible du seul mainteneur. Une réponse est donnée
 sous 7 jours ouvrés.
 
 ## Ce qui ne doit jamais entrer dans le dépôt
@@ -15,12 +15,13 @@ sous 7 jours ouvrés.
 - **Secrets** : jeton NSRR (`~/.nsrr_token`), jetons GitHub ou Kaggle. Ils ne sont ni commités, ni
   affichés, ni écrits dans un journal.
 - **Poids tiers** : ceux de SleepFM et d'OSF sont téléchargés depuis leur source officielle et vérifiés par
-  empreinte, pas redistribués ici.
+  empreinte (`scripts/setup_models.py`, `scripts/setup_sleepfm.sh`), pas redistribués ici.
 
 ## Ce que le dépôt contient
 
 Des données dérivées de bases ouvertes sous licence ODC-BY (PhysioNet 2018 et UCDDB) : prédictions par
-fenêtre ou par nuit (`results/*.npz`), sondes entraînées (`models/`, `results/*.joblib`) et pages HTML
+fenêtre ou par nuit (`results/*.npz`), sondes entraînées (`models/`, `results/*.joblib`, et la sonde des stades de l'application jointe à la
+version publiée) et pages HTML
 avec des extraits de signaux. Les identifiants sont ceux, anonymes, de ces bases publiques. Les anciennes
 étiquettes `v0.2.0` à `v0.4.0` contiennent aussi des listes d'identifiants NSRR, retirées depuis
 ([détail](configs/NSRR_LISTES.md)).

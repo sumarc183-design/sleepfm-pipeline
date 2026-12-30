@@ -258,5 +258,6 @@ Tous les documents, rangés par usage : [docs/README.md](docs/README.md).
 **Licence :** tous droits réservés, voir [LICENSE](LICENSE). Le dépôt peut être consulté, mais pas réutilisé
 sans accord écrit. Le code de modèle et d'extraction adapté de SleepFM et d'OSF reste sous licence MIT :
 voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Pour citer ce travail : [CITATION.cff](CITATION.cff).
+Questions, problèmes et propositions : [CONTRIBUTING.md](CONTRIBUTING.md) ; faille de sécurité : [SECURITY.md](SECURITY.md).
 
 ⚠️ Projet de recherche, pas un dispositif médical.

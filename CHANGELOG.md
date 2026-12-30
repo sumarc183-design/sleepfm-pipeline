@@ -12,6 +12,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté (30 décembre 2026)
 
+- `CONTRIBUTING.md`, modèles de ticket (problème, question ; sécurité et partenariat renvoyés ailleurs) et de demande de fusion ; SECURITY.md pointe sur le signalement privé de GitHub, désormais activé, et cite la sonde jointe à la version publiée.
 - `scripts/setup_models.py` : télécharge sous Windows, Linux ou macOS, sans bash, les poids OSF (Hugging Face) et la sonde des stades jointe à la version publiée, vérifie chaque SHA-256 avant de garder le fichier et écrit l'empreinte de la sonde ; la démo marche ainsi depuis un clone neuf. README, guide, interface et prédiction EDF donnent la procédure ; tests sans réseau.
 
 ### Ajouté (29 décembre 2026)

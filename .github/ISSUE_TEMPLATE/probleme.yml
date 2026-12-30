@@ -1,0 +1,48 @@
+name: Problème / Bug
+description: Une erreur, un plantage ou un résultat inattendu
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Aucune donnée de patient** (EDF, annotations, rapport, capture d'hypnogramme réel). Faille de sécurité : voir SECURITY.md, pas de ticket public.
+        *No patient data. Security issues: see SECURITY.md.*
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: src/version.py, ou le titre de la fenêtre de l'application
+      placeholder: "1.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: Utilisation
+      options:
+        - Application Windows (installateur)
+        - Depuis le dépôt (commandes ou interface)
+        - Notebook Colab ou Kaggle
+        - Autre
+    validations:
+      required: true
+  - type: input
+    id: systeme
+    attributes:
+      label: Système et version de Python
+      placeholder: "Windows 11, Python 3.12"
+  - type: textarea
+    id: etapes
+    attributes:
+      label: Ce que vous avez fait
+      description: Commande lancée ou boutons utilisés, dans l'ordre
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: Ce qui s'est passé
+      description: Message affiché tel quel (voir aussi docs/ERREURS.md) ; extrait de prive/journal/sleepfm.log si utile
+      render: text
+    validations:
+      required: true

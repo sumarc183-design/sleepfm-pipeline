@@ -1,0 +1,14 @@
+name: Question
+description: Une question sur les résultats, la méthode ou l'utilisation
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Les résultats chiffrés sont dans docs/RESULTATS.md, le résumé anglais dans docs/SUMMARY_J90.en.md. *Questions in English are welcome.*
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true

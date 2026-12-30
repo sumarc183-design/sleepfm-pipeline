@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Faille de sécurité ou fuite de données
+    url: https://github.com/sumarc183-design/sleepfm-pipeline/security/advisories/new
+    about: Signalement privé, jamais en ticket public.
+  - name: Partenariat (centre, laboratoire, fabricant)
+    url: https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/docs/PARTENAIRES.md
+    about: Ce que le projet propose et ce qu'un partenariat demanderait.
