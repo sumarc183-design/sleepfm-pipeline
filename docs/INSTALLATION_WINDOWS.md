@@ -1,5 +1,7 @@
 # SleepFM Recherche pour Windows x64
 
+*English: [INSTALLATION_WINDOWS.en.md](INSTALLATION_WINDOWS.en.md).*
+
 Logiciel de recherche, sans signature numérique : Windows peut afficher un avertissement SmartScreen au premier lancement.
 Ce n'est pas un dispositif médical : aucun usage clinique.
 Lancer SleepFM-Setup-x64.exe avec un compte standard. L’application et Python 3.12 sont installés

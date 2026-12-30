@@ -47,7 +47,9 @@ tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15
 > closer than recording time (−12.0 min with polygraphy in Athens, −25.5 min with ECG alone in The Hague).
 > For sleep apnea (AHI ≥ 15), rules learned at one site fail at another; recalibrated at the site they pass, and the
 > embeddings show no gain over oximetry alone. Not a clinical validation.
-> Documentation is in French: see the [English summary](docs/SUMMARY_J90.en.md) and the [partner sheet](docs/PARTNERS.md).
+> Documentation is in French; in English: the [summary](docs/SUMMARY_J90.en.md), the [partner sheet](docs/PARTNERS.md),
+> the [model card](docs/MODEL_CARD.en.md), the [Windows installation](docs/INSTALLATION_WINDOWS.en.md) and the
+> [interface guide](docs/INTERFACE.en.md).
 
 ```mermaid
 flowchart LR

@@ -1,5 +1,7 @@
 # SleepFM pour Windows
 
+*English: [INTERFACE.en.md](INTERFACE.en.md).*
+
 Prototype de la version 1.2.0, réservé à la recherche. Les résultats n’ont pas été validés pour les soins.
 Les essais de l’interface utilisent des EDF synthétiques.
 

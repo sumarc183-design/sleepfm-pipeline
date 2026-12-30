@@ -14,6 +14,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ### Ajouté (30 décembre 2026)
 
+- Guides d'installation Windows et de l'interface en anglais (`docs/INSTALLATION_WINDOWS.en.md`, `docs/INTERFACE.en.md`), avec les noms des boutons tels qu'à l'écran ; liens depuis les versions françaises et l'encadré anglais du README ; joints au paquet Windows.
 - Capture de la démonstration d'une nuit (`docs/images/demo_nuit.png`) dans le README : GitHub n'affiche pas la page HTML, qu'il fallait télécharger pour la voir.
 - `tests/test_repository_size.py` : aucun nouveau fichier suivi de plus de 5 Mo ; les quatre gros fichiers déjà publiés (prédictions et MLP PhysioNet) restent, à taille constante. Un nouveau modèle ou de nouvelles prédictions vont en pièce jointe d'une version publiée.
 - `CONTRIBUTING.md`, modèles de ticket (problème, question ; sécurité et partenariat renvoyés ailleurs) et de demande de fusion ; SECURITY.md pointe sur le signalement privé de GitHub, désormais activé, et cite la sonde jointe à la version publiée.
