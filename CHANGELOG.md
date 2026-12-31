@@ -8,6 +8,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 ### Modifié (31 décembre 2026)
 
 - Application installée : sessions, adaptations, échelle de l'oxymètre et journal sont écrits hors du programme, dans `%LOCALAPPDATA%\SleepFM-Recherche` (un dossier de l'utilisateur pour un paquet installé ailleurs, `SLEEPFM_DONNEES` pour en imposer un) ; depuis le dépôt, ils restent sous `prive/` (`src/user_data.py`).
+- CI : le paquet est aussi installé sans mode éditable ; la démo, le contrôle des voies et le dossier des données de l'utilisateur, hors du paquet, y sont vérifiés.
 
 ### Modifié (30 décembre 2026)
 

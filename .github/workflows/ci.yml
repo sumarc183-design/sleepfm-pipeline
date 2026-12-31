@@ -56,6 +56,15 @@ jobs:
           python -c "from pathlib import Path; from scripts.predict_centre_osf import example; example(Path('demo.edf'))"
           sleepfm-check demo.edf --out controle.json --require ECG
           for command in sleepfm-predict sleepfm-oximeter sleepfm-recalibrate; do "$command" --help > /dev/null; done
+      - name: Paquet installé sans mode éditable, données hors du paquet
+        shell: bash
+        run: |
+          pip uninstall -y sleepfm-pipeline
+          pip install . --no-deps
+          cd "$RUNNER_TEMP"
+          python -c "from pathlib import Path; from scripts.predict_centre_osf import example; example(Path('demo2.edf'))"
+          sleepfm-check demo2.edf --out controle2.json --require ECG
+          python -c "import scripts.predict_centre_osf as p; from src.user_data import data_dir; d = data_dir(p.ROOT); assert 'site-packages' in str(p.ROOT) and 'site-packages' not in str(d), d; print(d)"
 
   # Audit A6 du 19-11 : le projet tourne sous Windows (empreintes, fins de ligne, chemins).
   test-windows:
