@@ -144,6 +144,7 @@ analyses), ou `--channel` qui vaut le profil `{"SpO2": voie}`, ou le profil stan
 SHHS-1, et le rapport l'écrit (« Échelle de SHHS-1 (« Centre A » : autre profil de voies) »). Le rapport PDF donne le
 centre, le nombre de nuits et le début de l'empreinte SHA-256 de l'échelle, `provenance.json` son empreinte entière.
 Un ODI hors de l'étendue des nuits du recalage est signalé comme une extrapolation, en évidence dans le PDF et à
-l'écran. Domaine d'utilisation : nuits du
+l'écran. De même, une échelle dont la validation croisée ne faisait pas mieux que l'échelle de SHHS-1 reste appliquée,
+mais chaque rapport le redit (« Recalage sans gain sur l'échelle de SHHS-1 en validation croisée »). Domaine d'utilisation : nuits du
 même centre, même type d'oxymètre et même règle de cotation que les nuits du recalage ; ailleurs, l'échelle n'est pas
 validée.

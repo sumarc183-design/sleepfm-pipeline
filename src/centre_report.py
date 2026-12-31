@@ -14,8 +14,9 @@ def shorten(centre):
 
 
 def oximetry_lines(result):
-    """Lignes du rapport pour l'estimation par l'oxymètre seul : deux, plus une troisième si l'ODI sort de l'étendue
-    du recalage (extrapolation) ; aucun chiffre ni classe sans nuit exploitable."""
+    """Lignes du rapport pour l'estimation par l'oxymètre seul : deux, plus une si l'ODI sort de l'étendue du
+    recalage (extrapolation) et une si le recalage ne faisait pas mieux que l'échelle de SHHS-1 en validation croisée ;
+    aucun chiffre ni classe sans nuit exploitable."""
     from src.oximeter_estimate import duration_text
 
     if result is None:
@@ -42,8 +43,10 @@ def oximetry_lines(result):
         f"    •    {coverage}",
         scale + ". À confirmer par un examen noté.",
     )
-    outside = [w for w in result.get("warnings", ()) if "extrapolation" in w]  # ODI hors de l'étendue du recalage
-    return lines + tuple(outside[:1])
+    warnings = result.get("warnings", ())
+    outside = [w for w in warnings if "extrapolation" in w]  # ODI hors de l'étendue du recalage
+    weaker = [w for w in warnings if w.startswith("Recalage sans gain")]
+    return lines + tuple(outside[:1]) + tuple(weaker[:1])
 
 
 def render(stages, tail, demo, local=False, oximetry=None, versions=None):
@@ -105,12 +108,13 @@ def render(stages, tail, demo, local=False, oximetry=None, versions=None):
     shift = 0.0
     if lines:
         shift = 0.06
-        up = 0.019 * (len(lines) - 2)  # troisième ligne : le bloc remonte, le bas de page ne bouge pas
+        # Lignes d'alerte : le bloc remonte sans toucher au tableau, le bas de page ne bouge pas.
+        up = 0.019 if len(lines) > 2 else 0.0
         label(0.085, 0.203 + up, "Oxymétrie seule (SpO2)", 12, ink, True)
         label(0.085, 0.181 + up, lines[0], 9, ink)
         label(0.085, 0.162 + up, lines[1], 9, muted)
-        if len(lines) > 2:
-            label(0.085, 0.143 + up, lines[2], 9, "#ab480e", True)  # extrapolation : en évidence
+        for n, alert in enumerate(lines[2:]):  # extrapolation, recalage peu sûr : en évidence
+            label(0.085, 0.143 - 0.015 * n + up, alert, 9, "#ab480e", True)
     label(0.085, 0.185 - shift, "Limites de lecture", 12, ink, True)
     training = "au centre" if local else "sur PhysioNet 2018"
     label(

@@ -188,7 +188,9 @@ def test_an_odi_outside_the_recalibration_range_is_shown_in_the_pdf_and_the_summ
 
     write_spo2_edf(tmp_path / "nuit.edf", night(6, 40))
     odi_values = np.linspace(1, 10, 12)  # recalage sur des ODI de 1 à 10 seulement
-    cal.write_scale(tmp_path / "echelle.json", cal.scale_record([0.0, 1.0], odi_values, odi_values, "Centre A"))
+    record = cal.scale_record([0.0, 1.0], odi_values, odi_values, "Centre A")
+    record["cross_validation"]["gap"] = 0.05  # recalage meilleur que SHHS-1 : seule l'extrapolation est signalée
+    cal.write_scale(tmp_path / "echelle.json", record)
     result = centre_session.oximetry(tmp_path / "nuit.edf", review(tmp_path / "nuit.edf"), tmp_path / "echelle.json")
     assert result["status"] == "ok" and result["odi"] > 10
     lines = oximetry_lines(result)
@@ -203,6 +205,37 @@ def test_an_odi_outside_the_recalibration_range_is_shown_in_the_pdf_and_the_summ
         page = render(np.zeros(900, int), 0, False, oximetry=oxygen, versions=version_line("a" * 64, "b" * 64))
         FigureCanvasAgg(page)
         assert overlapping(page) == []
+
+
+def test_a_scale_no_better_than_shhs1_in_cross_validation_is_flagged_in_the_report(tmp_path):
+    """Le recalage a averti qu'il ne fait pas mieux que l'échelle de SHHS-1 : le rapport le redit à chaque examen."""
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+    from src import centre_session
+    from src.centre_report import oximetry_lines, render, version_line
+    from src.oximeter_estimate import COEFFICIENTS, learned_ahi
+
+    write_spo2_edf(tmp_path / "nuit.edf", night(6, 40))
+    odi_values = np.linspace(1, 10, 12)  # IAH notés = ceux de l'échelle de SHHS-1 : recalage sans gain
+    ahi = [learned_ahi(v, COEFFICIENTS) for v in odi_values]
+    record = cal.scale_record(cal.fit_scale(odi_values, ahi), odi_values, ahi, "Centre A")
+    assert record["cross_validation"]["gap"] <= 0 and any("ne fait pas mieux" in w for w in record["warnings"])
+    cal.write_scale(tmp_path / "echelle.json", record)
+    result = centre_session.oximetry(tmp_path / "nuit.edf", review(tmp_path / "nuit.edf"), tmp_path / "echelle.json")
+    lines = oximetry_lines(result)
+    assert len(lines) == 4 and "extrapolation" in lines[2] and lines[3].startswith("Recalage sans gain")
+    figure = render(np.zeros(900, int), 0, False, oximetry=result, versions=version_line("a" * 64, "b" * 64))
+    FigureCanvasAgg(figure)
+    assert any(t.get_text().startswith("Recalage sans gain") for t in figure.texts)
+    assert overlapping(figure) == []
+    better = dict(record, cross_validation=dict(record["cross_validation"], gap=0.05))
+    cal.write_scale(tmp_path / "autre.json", better)
+    clean = centre_session.oximetry(tmp_path / "nuit.edf", review(tmp_path / "nuit.edf"), tmp_path / "autre.json")
+    assert not any(w.startswith("Recalage sans gain") for w in clean["warnings"])
+    bare = dict(record, cross_validation={"gap": -0.01})  # écart sans ses deux κ : alerte sans chiffres
+    cal.write_scale(tmp_path / "nue.json", bare)
+    plain = centre_session.oximetry(tmp_path / "nuit.edf", review(tmp_path / "nuit.edf"), tmp_path / "nue.json")
+    assert "Recalage sans gain sur l'échelle de SHHS-1 en validation croisée : à vérifier." in plain["warnings"]
 
 
 def test_a_scale_learned_with_another_channel_profile_is_not_applied(tmp_path):

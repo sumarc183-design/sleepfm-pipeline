@@ -12,6 +12,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Fiche technique : les chiffres de la recherche sont séparés de ceux de l'application, dont l'exactitude telle que livrée n'est pas mesurée ; erreur de durée de sommeil sans EEG corrigée (11 contre 23 min, 53 contre 78 min) ; temps de l'oxymètre mesuré (0,1 s).
 - Désinstalleur : le message nomme le dossier où restent sessions, adaptations, échelle et journal (`%LOCALAPPDATA%\SleepFM-Recherche`), et non plus `app\prive` ; test ajouté.
 - Application installée : les guides d'installation nomment aussi l'échelle de l'oxymètre dans le dossier des données ; docstring et mise en forme de `centre_session.py` corrigées.
+- Rapport et écran : un recalage de l'oxymètre qui ne faisait pas mieux que l'échelle de SHHS-1 en validation croisée est signalé à chaque examen.
 
 ### Modifié (30 décembre 2026)
 

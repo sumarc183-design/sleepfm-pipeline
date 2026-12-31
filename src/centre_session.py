@@ -100,6 +100,7 @@ def oximetry(path, review, scale_path=None):
     from src.oximetry_check import MEASURED, measure
 
     coefficients, nights, odi_range, centre, digest, skipped = COEFFICIENTS, None, None, None, None, None
+    weaker = None  # recalage qui, en validation croisée, ne fait pas mieux que l'échelle de SHHS-1
     scale_path = OXIMETRY_SCALE if scale_path is None else scale_path
     if scale_path.is_file():
         try:
@@ -110,6 +111,15 @@ def oximetry(path, review, scale_path=None):
         if scale["profile_sha256"] == mapping_sha256(review.mapping):
             coefficients, nights = tuple(scale["coefficients"]), scale["nights"]
             odi_range, centre = scale["odi_range"], scale["centre"]
+            check = scale.get("cross_validation") or {}
+            if isinstance(check.get("gap"), float | int) and check["gap"] <= 0:
+                kappas = (check.get("kappa_centre_scale"), check.get("kappa_shhs1_scale"))
+                detail = (
+                    f" (κ {kappas[0]:.2f} contre {kappas[1]:.2f})"
+                    if all(isinstance(k, float | int) for k in kappas)
+                    else ""
+                )
+                weaker = f"Recalage sans gain sur l'échelle de SHHS-1 en validation croisée{detail} : à vérifier."
         else:  # apprise sur des EDF lus avec un autre profil de voies : pas pour cet examen
             skipped, digest = scale["centre"], None
     result = measure(path, review.mapping, review.qc, coefficients, nights, odi_range)
@@ -117,6 +127,8 @@ def oximetry(path, review, scale_path=None):
         result["centre_nights"] = nights
         result["scale_centre"], result["scale_sha256"] = centre, digest
         result["scale_skipped"] = skipped
+        if weaker:
+            result["warnings"] = [*result.get("warnings", []), weaker]
         if not result["interpretable"]:
             result["severity"] = None  # aucune classe dans le rapport d'une nuit non interprétable
     return result
