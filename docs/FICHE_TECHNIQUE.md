@@ -26,7 +26,7 @@ l'IAH par l'oxymètre seul. Tout se calcule sur le poste, sans connexion.
 
 ## Sorties
 
-Un dossier par analyse, sous `prive/sessions/` : contrôle des voies (`controle.json`), stades par fenêtre
+Un dossier par analyse, sous `%LOCALAPPDATA%\SleepFM-Recherche\sessions\`, hors du programme : contrôle des voies (`controle.json`), stades par fenêtre
 (`stades.csv`), rapport PDF, provenance (versions, empreintes des modèles et de l'EDF), et un CSV par relecture
 enregistrée. Aucun fichier n'est envoyé hors du poste ([confidentialité](CONFIDENTIALITE.md)).
 
@@ -50,5 +50,5 @@ enregistrée. Aucun fichier n'est envoyé hors du poste ([confidentialité](CONF
 ## Maintenance
 
 Chaque version publie ses modèles avec leur empreinte SHA-256 ; l'application refuse un modèle dont l'empreinte ne
-correspond pas. Journal technique sans donnée de patient (`prive/journal/sleepfm.log`) à joindre à tout
+correspond pas. Journal technique sans donnée de patient (`journal\sleepfm.log` du même dossier) à joindre à tout
 [signalement](../CONTRIBUTING.md).

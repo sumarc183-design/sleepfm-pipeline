@@ -140,7 +140,7 @@ recalage. Le fichier écrit (schéma 3) garde le nom du centre, l'empreinte du p
 nombre de nuits et de patients et l'étendue des valeurs, sans chemin ni valeur par nuit ; une échelle des schémas 1 ou
 2, sans nom de centre ou sans profil, est à refaire. Le profil est celui de `--profil` (le même fichier que pour les
 analyses), ou `--channel` qui vaut le profil `{"SpO2": voie}`, ou le profil standard. L'application utilise
-`prive/echelle_oxymetre.json` s'il existe et si l'examen est lu avec ce même profil ; sinon elle garde l'échelle de
+`echelle_oxymetre.json` du dossier des données (`prive/` depuis le dépôt, `%LOCALAPPDATA%\SleepFM-Recherche` une fois installée) s'il existe et si l'examen est lu avec ce même profil ; sinon elle garde l'échelle de
 SHHS-1, et le rapport l'écrit (« Échelle de SHHS-1 (« Centre A » : autre profil de voies) »). Le rapport PDF donne le
 centre, le nombre de nuits et le début de l'empreinte SHA-256 de l'échelle, `provenance.json` son empreinte entière.
 Un ODI hors de l'étendue des nuits du recalage est signalé comme une extrapolation, en évidence dans le PDF et à

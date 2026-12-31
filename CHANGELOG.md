@@ -5,6 +5,10 @@ selon [SemVer](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié (31 décembre 2026)
+
+- Application installée : sessions, adaptations, échelle de l'oxymètre et journal sont écrits hors du programme, dans `%LOCALAPPDATA%\SleepFM-Recherche` (un dossier de l'utilisateur pour un paquet installé ailleurs, `SLEEPFM_DONNEES` pour en imposer un) ; depuis le dépôt, ils restent sous `prive/` (`src/user_data.py`).
+
 ### Modifié (30 décembre 2026)
 
 - Recalage de l'oxymètre : quand la colonne `patient` est fournie, la validation croisée laisse de côté un patient entier (toutes ses nuits), pour qu'une nuit jumelle du même patient ne serve plus à estimer la sienne.

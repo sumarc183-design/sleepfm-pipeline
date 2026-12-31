@@ -36,9 +36,9 @@ check. Double-click a row to read the full alerts. Blocking reasons and warnings
 given after looking at the signals. Also check electrode references and sensors: the automatic check does not
 certify them.
 
-**Dossier** opens the session folder under `prive/sessions/`. It holds the check, the PDF report, the stages, the
+**Dossier** opens the session folder under `sessions/` in the data folder (`%LOCALAPPDATA%\SleepFM-Recherche`, or `prive/` from the repository). It holds the check, the PDF report, the stages, the
 provenance and the saved reviews. Keep these individual outputs on the authorised computer. **Sessions
-précédentes** (previous sessions) asks for the folder of a past session in `prive/sessions/` and reopens its review:
+précédentes** (previous sessions) asks for the folder of a past session in that same `sessions/` and reopens its review:
 the original predictions and the last saved review, which can be continued and saved again (a new CSV; earlier ones
 are kept). A folder that is incomplete, or whose review no longer matches the predictions, is refused.
 Above the hypnogram, the screen shows the software version, the probe used (PhysioNet 2018 reference or the site's

@@ -6,14 +6,14 @@ Version du 29 décembre 2026. S'applique au prototype Windows (`SleepFM-Recherch
 ## Ce qui reste sur le poste
 
 Tout le calcul est local, sur le processeur : aucun EDF, résultat ou identifiant ne quitte le poste, et
-l'application ne se connecte à aucun service. Les données d'un centre sont écrites sous `app\prive\` :
+l'application ne se connecte à aucun service. Les données d'un centre sont écrites hors du programme, dans `%LOCALAPPDATA%\SleepFM-Recherche\` (sous `prive/` quand on lance l'application depuis le dépôt ; `SLEEPFM_DONNEES` impose un autre dossier) :
 
 | Dossier ou fichier | Contenu | Créé par |
 |---|---|---|
-| `prive\sessions\<date>-<code>\` | rapport PDF, stades CSV, `provenance.json`, `controle.json`, `oxymetrie.json`, relectures CSV | chaque analyse |
-| `prive\adaptations\` | sondes réapprises sur les nuits du centre | adaptation locale |
-| `prive\journal\sleepfm.log` | journal technique : version, étapes, durées, type d'erreur et lignes de code en cause ; ni chemin, ni nom de voie, ni valeur de signal, ni message d'erreur ; 3 × 1 Mo au plus, les plus anciens remplacés | chaque contrôle et chaque analyse |
-| `prive\echelle_oxymetre.json` | échelle de l'oxymètre recalée (coefficients, nom du centre, nombre de nuits, étendue des valeurs) | `scripts/recalibrate_oximeter.py` |
+| `sessions\<date>-<code>\` | rapport PDF, stades CSV, `provenance.json`, `controle.json`, `oxymetrie.json`, relectures CSV | chaque analyse |
+| `adaptations\` | sondes réapprises sur les nuits du centre | adaptation locale |
+| `journal\sleepfm.log` | journal technique : version, étapes, durées, type d'erreur et lignes de code en cause ; ni chemin, ni nom de voie, ni valeur de signal, ni message d'erreur ; 3 × 1 Mo au plus, les plus anciens remplacés | chaque contrôle et chaque analyse |
+| `echelle_oxymetre.json` | échelle de l'oxymètre recalée (coefficients, nom du centre, nombre de nuits, étendue des valeurs) | `scripts/recalibrate_oximeter.py` |
 
 Aucun de ces fichiers ne contient le nom du fichier EDF ni son chemin. `provenance.json` garde l'empreinte SHA-256 de
 l'EDF, pour relier un rapport à un examen sans le nommer. `controle.json` décrit les voies (numéro, unité,
@@ -23,7 +23,7 @@ EDF eux-mêmes ne sont jamais copiés : ils restent là où le centre les range.
 ## Accès
 
 L'application s'installe pour l'utilisateur courant, sans droits d'administrateur, dans
-`%LOCALAPPDATA%\Programs\SleepFM-Recherche`. Ce dossier hérite des droits du profil Windows : l'utilisateur, le
+`%LOCALAPPDATA%\Programs\SleepFM-Recherche`, et ses données dans `%LOCALAPPDATA%\SleepFM-Recherche`. Ces dossiers héritent des droits du profil Windows : l'utilisateur, le
 système et les administrateurs du poste. Un autre compte standard du même poste n'y a pas accès. Le centre choisit
 un poste et un compte réservés à l'usage autorisé, avec chiffrement du disque (BitLocker par exemple).
 
@@ -31,9 +31,9 @@ un poste et un compte réservés à l'usage autorisé, avec chiffrement du disqu
 
 - Les sessions restent jusqu'à leur suppression par le centre : rien n'est effacé automatiquement.
 - Une analyse interrompue ne laisse aucun dossier : tout est écrit dans `<session>.partiel`, effacé en cas d'erreur.
-- **La désinstallation retire le programme, pas `app\prive\`** : les sessions, adaptations et échelles du centre sont
-  conservées, pour ne jamais perdre une relecture. Pour tout effacer, supprimer ensuite le dossier
-  `%LOCALAPPDATA%\Programs\SleepFM-Recherche` entier.
+- **La désinstallation retire le programme, pas `%LOCALAPPDATA%\SleepFM-Recherche`** : les sessions, adaptations et échelles du centre sont
+  conservées, pour ne jamais perdre une relecture. Pour tout effacer, supprimer ensuite ce dossier
+  entier.
 - Durée de conservation : celle que fixe le centre pour ses examens, dans le cadre de son autorisation.
 
 ## Responsabilités

@@ -12,8 +12,9 @@ from scripts.check_centre_edf import read_mapping
 from scripts.predict_centre_osf import REQUIRED, ROOT, STAGES, example, export, file_sha256
 from src.data.centre_edf import InvalidEDF, inspect_edf, mapping_sha256, profile
 from src.oximetry_check import QC_REASONS, refusal  # noqa: F401  (réexportés pour l'interface et les tests)
+from src.user_data import data_dir
 
-OXIMETRY_SCALE = ROOT / "prive" / "echelle_oxymetre.json"  # écrite par scripts/recalibrate_oximeter.py
+OXIMETRY_SCALE = data_dir(ROOT) / "echelle_oxymetre.json"  # écrite par scripts/recalibrate_oximeter.py
 # Limites techniques du prototype, reprises dans PREDICTION_EDF.md et ERREURS.md (test : tests/test_doc_parameters.py).
 MAX_FILE_BYTES = 1_500_000_000
 MIN_DURATION_S, MAX_DURATION_S = 30, 24 * 3600
@@ -167,10 +168,12 @@ def _analyze(review, accept_warnings=False, local=None, out=None):
         except ValueError as exc:
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
         oxygen = None if demo else oximetry(path, review)
-    if out is None:  # construit ici, donc toujours sous prive/ ; un nom unique même pour des analyses simultanées
+    if (
+        out is None
+    ):  # construit ici, donc toujours dans le dossier des données ; un nom unique même pour des analyses simultanées
         name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
-        out = ROOT / "prive" / "sessions" / name
-    elif not out.resolve().is_relative_to((ROOT / "prive").resolve()):
+        out = data_dir(ROOT) / "sessions" / name
+    elif not out.resolve().is_relative_to(data_dir(ROOT).resolve()):
         raise UserError("Dossier de sortie incompatible.")
     if out.exists():
         raise UserError("Dossier de sortie incompatible.")
@@ -218,7 +221,7 @@ def session_summary(folder):
 
 def sessions_folder():
     """Dossier des sessions précédentes, créé au besoin pour pouvoir l'ouvrir."""
-    folder = ROOT / "prive" / "sessions"
+    folder = data_dir(ROOT) / "sessions"
     folder.mkdir(parents=True, exist_ok=True)
     return folder
 

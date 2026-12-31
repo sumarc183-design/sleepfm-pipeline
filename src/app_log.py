@@ -3,7 +3,8 @@
 Il sert à comprendre une panne a posteriori : étape, durée, version, type d'erreur et lignes de code en cause.
 Il n'écrit jamais de chemin, de nom de fichier, de nom de voie, de valeur de signal ni de message d'erreur
 (un message peut citer un fichier ou une voie).
-Fichier tournant : `prive/journal/sleepfm.log` (ou `SLEEPFM_JOURNAL`), 3 × 1 Mo au plus.
+Fichier tournant : `journal/sleepfm.log` du dossier des données (`prive/` dans le dépôt, voir `src/user_data.py`)
+ou `SLEEPFM_JOURNAL`, 3 × 1 Mo au plus.
 """
 
 import logging
@@ -14,8 +15,10 @@ from contextlib import contextmanager
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
+from src.user_data import data_dir
+
 ROOT = Path(__file__).resolve().parents[1]
-LOG_FILE = Path(os.environ.get("SLEEPFM_JOURNAL", ROOT / "prive" / "journal" / "sleepfm.log"))
+LOG_FILE = Path(os.environ.get("SLEEPFM_JOURNAL", data_dir(ROOT) / "journal" / "sleepfm.log"))
 NAME = "sleepfm.app"
 
 

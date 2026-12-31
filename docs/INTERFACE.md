@@ -36,10 +36,10 @@ les alertes complètes. Les motifs bloquants et les avertissements sont décrits
 à donner après avoir regardé les signaux. Vérifier aussi les références des électrodes
 et les capteurs. Le contrôle automatique ne les certifie pas.
 
-**Dossier** ouvre le répertoire de la session sous `prive/sessions/`. Il contient le contrôle,
+**Dossier** ouvre le répertoire de la session sous `sessions/` du dossier des données (`%LOCALAPPDATA%\SleepFM-Recherche`, ou `prive/` depuis le dépôt). Il contient le contrôle,
 le rapport PDF, les stades, la provenance et les relectures enregistrées. Conserver ces sorties
 individuelles sur le poste autorisé. **Sessions précédentes** demande le dossier d'une session
-passée, dans `prive/sessions/`, et rouvre sa relecture : les prédictions d'origine et la dernière relecture
+passée, dans ce même `sessions/`, et rouvre sa relecture : les prédictions d'origine et la dernière relecture
 enregistrée, que l'on peut poursuivre puis enregistrer à nouveau (un nouveau CSV, les précédents restent). Un dossier
 incomplet, ou dont la relecture ne reprend plus les prédictions, est refusé. Au-dessus de l'hypnogramme, l'écran rappelle la version du logiciel, la sonde
 utilisée (référence PhysioNet 2018 ou sonde du centre, avec le début de son empreinte) et le résultat de l'oxymètre

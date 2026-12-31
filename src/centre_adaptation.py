@@ -17,9 +17,10 @@ from src.centre_report import STAGES
 from src.centre_session import UserError, check
 from src.data.cache_contract import file_sha256
 from src.models.osf_vit1d import load_osf_backbone
+from src.user_data import data_dir
 
 PLAN = ROOT / "docs/plans/Plan adaptation locale EDF 16-12.md"
-STORE = ROOT / "prive" / "adaptations"
+STORE = data_dir(ROOT) / "adaptations"
 
 
 @dataclass(frozen=True)
@@ -141,7 +142,7 @@ def adapt(batch, accept_warnings=False):
         x, y = features(night, mapping, model, seen)
         for cm, w in zip(matrices, (baseline, weights), strict=True):
             np.add.at(cm, (y, predict(x, w)), 1)
-    if not STORE.resolve().is_relative_to((ROOT / "prive").resolve()):
+    if not STORE.resolve().is_relative_to(data_dir(ROOT).resolve()):
         raise UserError("Dossier privé incompatible.")
     out = STORE / uuid4().hex
     out.mkdir(parents=True)

@@ -8,14 +8,14 @@ Lancer SleepFM-Setup-x64.exe avec un compte standard. L’application et Python 
 sous %LOCALAPPDATA%\Programs\SleepFM-Recherche\app. Les calculs CPU et les deux modèles sont locaux.
 Utiliser le raccourci SleepFM Recherche du menu Démarrer. Pour le premier essai, choisir Essayer la démo.
 
-Les sessions et les modèles adaptés restent confidentiels dans app\prive\sessions et app\prive\adaptations. La désinstallation
+Les sessions, les modèles adaptés et le journal restent sur le poste, hors du programme, dans %LOCALAPPDATA%\SleepFM-Recherche (sessions, adaptations, journal). La désinstallation
 les conserve ; voir [CONFIDENTIALITE.md](CONFIDENTIALITE.md) pour les effacer.
-Ne pas déplacer ni supprimer le répertoire sans examiner ces données. Fermer l’application avant la désinstallation ou la mise à jour.
+Ne pas supprimer ce dossier sans examiner ces données. Fermer l’application avant la désinstallation ou la mise à jour.
 Si l’EDF a une voie SpO2, le rapport ajoute l’IAH estimé par l’oxymètre seul. Pour le recaler sur les nuits
 notées du centre, depuis le dossier app : `runtime\python.exe -I scripts\recalibrate_oximeter.py nuits.csv --centre
-"Centre A" --profil profil.json --out prive\echelle_oxymetre.json` (voir PREDICTION_EDF.md) ; l’application l’utilise ensuite et le rapport l’indique.
+"Centre A" --profil profil.json --out "%LOCALAPPDATA%\SleepFM-Recherche\echelle_oxymetre.json"` (voir PREDICTION_EDF.md) ; l’application l’utilise ensuite et le rapport l’indique.
 En cas de refus ou d’arrêt, le message et la marche à suivre sont dans [ERREURS.md](ERREURS.md) ; le journal
-technique app\prive\journal\sleepfm.log (sans donnée de patient) est à joindre à tout signalement.
+technique %LOCALAPPDATA%\SleepFM-Recherche\journal\sleepfm.log (sans donnée de patient) est à joindre à tout signalement.
 Désinstaller la version précédente avant de réinstaller. Le mode silencieux est destiné au test isolé
 et ne crée ni raccourci ni inscription dans les paramètres Windows.
 

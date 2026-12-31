@@ -2,7 +2,7 @@
 
 Ce que l'application ou ses commandes affichent quand elles refusent un fichier ou s'arrêtent, et quoi faire.
 Une analyse arrêtée ne publie jamais de rapport partiel : le dossier `<session>.partiel` est effacé (voir
-[CONFIDENTIALITE.md](CONFIDENTIALITE.md)). Le journal technique `prive/journal/sleepfm.log` donne l'étape, la
+[CONFIDENTIALITE.md](CONFIDENTIALITE.md)). Le journal technique `journal/sleepfm.log` du dossier des données (`%LOCALAPPDATA%\SleepFM-Recherche`, ou `prive/` depuis le dépôt) donne l'étape, la
 version et le type d'erreur, sans donnée de patient : le joindre à un signalement.
 
 ## Contrôle du fichier EDF

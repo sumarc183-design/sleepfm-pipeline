@@ -51,7 +51,7 @@ Vérifier manuellement la correspondance des paires EDF et CSV et l’origine te
 3. Cliquer sur **Entraîner et comparer**. OSF reste figé. Seule la régression ridge est ajustée sur
    les nuits train. Les deux sondes sont comparées sur les mêmes fenêtres test. Le calcul peut être long.
 4. Consulter **Ouvrir le dossier du modèle**. Garder ensemble `centre.npz` et `comparaison.json` dans
-   `prive/adaptations/`. Chaque exécution crée un dossier distinct. Le modèle contient des empreintes
+   `adaptations/` du dossier des données (`%LOCALAPPDATA%\SleepFM-Recherche`, ou `prive/` depuis le dépôt). Chaque exécution crée un dossier distinct. Le modèle contient des empreintes
    par nuit. Conserver ces fichiers confidentiels et ne charger que des modèles de confiance.
 5. Pour une nouvelle nuit, ouvrir l’EDF avec le même profil. Choisir **Avec une sonde locale…** puis
    `centre.npz`. **Analyser avec PhysioNet** utilise toujours la référence. Le PDF indique l’origine

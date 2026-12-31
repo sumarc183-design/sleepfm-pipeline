@@ -20,6 +20,7 @@ from src.data.centre_edf import inspect_edf, mapping_sha256, physical_blocks, re
 from src.data.osf_input import OSF_CHANNELS
 from src.data.osf_physionet2018 import PHYSIONET_TO_OSF
 from src.models.osf_vit1d import load_osf_backbone
+from src.user_data import data_dir
 from src.version import PRODUCT, VERSION
 
 REQUIRED = list(PHYSIONET_TO_OSF)
@@ -244,8 +245,8 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--accept-warnings", action="store_true", help="Continuer après revue des avertissements")
     args = parser.parse_args(argv)
-    if args.out.exists() or not args.out.resolve().is_relative_to((ROOT / "prive").resolve()):
-        parser.error("Choisir un nouveau dossier sous prive/.")
+    if args.out.exists() or not args.out.resolve().is_relative_to(data_dir(ROOT).resolve()):
+        parser.error(f"Choisir un nouveau dossier sous {data_dir(ROOT)}.")
     if args.demo and args.mapping:
         parser.error("Profil incompatible avec la démo")
     from src import centre_session as app

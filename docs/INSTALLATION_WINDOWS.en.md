@@ -9,16 +9,16 @@ Run SleepFM-Setup-x64.exe from a standard account. The application and Python 3.
 %LOCALAPPDATA%\Programs\SleepFM-Recherche\app. Computation runs on the CPU and both models are local.
 Use the **SleepFM Recherche** shortcut in the Start menu. For a first try, choose **Essayer la démo** (try the demo).
 
-Sessions and adapted models stay on the computer, in app\prive\sessions and app\prive\adaptations. Uninstalling
+Sessions, adapted models and the log stay on the computer, outside the program, in %LOCALAPPDATA%\SleepFM-Recherche (sessions, adaptations, journal). Uninstalling
 keeps them; see [CONFIDENTIALITE.md](CONFIDENTIALITE.md) (French) to erase them.
-Do not move or delete the folder without checking these data first. Close the application before uninstalling or
+Do not delete that folder without checking these data first. Close the application before uninstalling or
 updating.
 If the EDF has an SpO2 channel, the report adds the AHI estimated from the oximeter alone. To recalibrate it on the
 site's scored nights, from the app folder: `runtime\python.exe -I scripts\recalibrate_oximeter.py nuits.csv --centre
-"Centre A" --profil profil.json --out prive\echelle_oxymetre.json` (see PREDICTION_EDF.md); the application then
+"Centre A" --profil profil.json --out "%LOCALAPPDATA%\SleepFM-Recherche\echelle_oxymetre.json"` (see PREDICTION_EDF.md); the application then
 uses it and the report says so.
 When an analysis is refused or stops, the message and what to do are listed in [ERREURS.md](ERREURS.md) (French);
-attach the technical log app\prive\journal\sleepfm.log (no patient data) to any report.
+attach the technical log %LOCALAPPDATA%\SleepFM-Recherche\journal\sleepfm.log (no patient data) to any report.
 Uninstall the previous version before reinstalling. Silent mode is meant for isolated testing and creates neither a
 shortcut nor an entry in Windows settings.
 
