@@ -16,6 +16,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Oxymètre : deux voies SpO2 au même libellé sont signalées comme ambiguës, numéros des voies donnés, et non plus absentes ; `--channel` accepte un numéro de voie, et un numéro inexistant est nommé.
 - Documents publics sans calendrier interne ni mention du tuteur (feuille de route en étapes, titres des notes) ; plan produit interne et coût indicatif d'un pilote retirés du dépôt.
 - README : trois lignes en tête (ce que c'est, pour qui, comment l'essayer) avant les résultats ; source du prototype au poignet citée (arXiv 2507.08399).
+- Paquet Windows : les guides livrés renvoient aux résultats par un lien GitHub complet ; `DROITS_DONNEES.md` et `ACKNOWLEDGEMENTS.md` livrés ; le test des liens ne tolère plus d'exception.
 
 ### Modifié (30 décembre 2026)
 

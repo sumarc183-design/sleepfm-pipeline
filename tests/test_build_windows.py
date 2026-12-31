@@ -74,9 +74,6 @@ def test_unexpected_content(tmp_path, file):
 
 
 # Références de recherche, volumineuses et reliées à tout le dépôt : consultées sur le dépôt, pas embarquées.
-REPOSITORY_ONLY = {"docs/RESULTATS.md", "docs/DROITS_DONNEES.md"}
-
-
 def test_every_link_of_a_shipped_guide_points_to_a_shipped_file():
     import re
     from pathlib import PurePosixPath
@@ -94,7 +91,7 @@ def test_every_link_of_a_shipped_guide_points_to_a_shipped_file():
                 elif part != ".":
                     parts.append(part)
             target = "/".join(parts)
-            if target not in build.FILES and target not in REPOSITORY_ONLY:
+            if target not in build.FILES:  # les pages du dépôt passent par un lien GitHub complet
                 missing.add(f"{guide} -> {target}")
     assert not missing
 

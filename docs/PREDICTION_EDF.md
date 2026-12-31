@@ -103,14 +103,14 @@ non validée sur un critère clinique ; les passages figés ne l'appliquent pas.
 refusée (capteur à vérifier). Les durées sont données en heures et minutes, arrondies par défaut. Un EDF à plusieurs voies est
 lu une fois, pour la seule voie SpO2. Sur MESA, cette échelle classe la sévérité mieux que l'ODI brut (κ +0,056 [0,034 ; 0,077]) ; à
 Athènes, aucun gain n'est démontré sans recalage local
-([résultats](RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)).
+([résultats](https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/docs/RESULTATS.md#odi-appris-sur-shhs-1-contre-odi-brut-des-oxymètres-24-décembre-2026--gain-net-sur-mesa)).
 À recaler sur les nuits notées du centre avant tout usage.
 
 ### Recaler l'échelle sur les nuits notées du centre
 
 À Athènes, réapprendre l'échelle sur 50 nuits déjà notées du centre porte le κ de la classe de sévérité de 0,386 à
 0,599 (écart +0,214 [0,079 ; 0,323]) ; le gain est déjà là à 10 nuits (+0,135 [0,025 ; 0,225])
-([résultats](RESULTATS.md#odi-recalé-par-centre-à-athènes-et-oxymètre-grand-public-sur-mesa-24-décembre-2026--50-nuits-locales-suffisent-loxymètre-grand-public-non-concluant)).
+([résultats](https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/docs/RESULTATS.md#odi-recalé-par-centre-à-athènes-et-oxymètre-grand-public-sur-mesa-24-décembre-2026--50-nuits-locales-suffisent-loxymètre-grand-public-non-concluant)).
 L'outil reprend exactement la méthode de ce passage :
 
 ```bash

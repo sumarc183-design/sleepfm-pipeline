@@ -61,6 +61,8 @@ FILES = (
     "docs/INSTALLATION_WINDOWS.en.md",
     "docs/ERREURS.md",
     "docs/CONFIDENTIALITE.md",
+    "docs/DROITS_DONNEES.md",
+    "docs/ACKNOWLEDGEMENTS.md",
     "docs/images/interface_controle.png",
     "docs/images/interface_relecture.png",
 )

@@ -4,7 +4,7 @@ Fonction expérimentale de [SleepFM pour Windows](INTERFACE.md). Essais sur EDF 
 Dans l’application, aucun bénéfice démontré sur les données d’un centre. Hors de l’application, la même idée
 (sonde d’OSF réapprise sur 100 nuits notées du centre) a été mesurée à Athènes et à La Haye : au-dessus des outils
 existants tels quels, sous SLEEPYLAND réappris sur les mêmes nuits
-([résultats](RESULTATS.md#athènes-psg-audio-23-décembre-2026--au-dessus-des-outils-tels-quels-pas-des-outils-réappris)).
+([résultats](https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/docs/RESULTATS.md#athènes-psg-audio-23-décembre-2026--au-dessus-des-outils-tels-quels-pas-des-outils-réappris)).
 Les résultats restent hors du parcours de soin.
 
 ## Préparer le lot
