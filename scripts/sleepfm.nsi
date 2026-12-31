@@ -13,7 +13,7 @@ BrandingText "SleepFM  |  Prototype de recherche"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
-!define MUI_UNCONFIRMPAGE_TEXT_TOP "Fermez SleepFM avant de continuer. Les sessions et les modèles adaptés seront conservés dans le dossier app\prive."
+!define MUI_UNCONFIRMPAGE_TEXT_TOP "Fermez SleepFM avant de continuer. Les sessions, les modèles adaptés, l’échelle de l’oxymètre et le journal restent dans $LOCALAPPDATA\SleepFM-Recherche."
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "French"

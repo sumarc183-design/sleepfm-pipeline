@@ -52,6 +52,17 @@ def test_uninstall_list(tmp_path):
     assert "sessions" not in commands and "adaptations" not in commands
 
 
+def test_the_uninstaller_names_the_folder_where_user_data_stays(monkeypatch):
+    """Les données de l'utilisateur ne sont plus sous `app/prive` : le désinstalleur nomme leur vrai dossier."""
+    from src.user_data import data_dir
+
+    monkeypatch.delenv("SLEEPFM_DONNEES", raising=False)
+    monkeypatch.setenv("LOCALAPPDATA", "C:/Users/x/AppData/Local")
+    folder = data_dir(Path("site-packages"), system="nt").name
+    text = (build.ROOT / "scripts/sleepfm.nsi").read_text(encoding="utf-8")
+    assert f"$LOCALAPPDATA\\{folder}" in text and "app\\prive" not in text
+
+
 @pytest.mark.parametrize("file", ["prive/sessions/test.csv", "data/night.edf", "runtime/data.edf", "runtime/$x"])
 def test_unexpected_content(tmp_path, file):
     payload = tmp_path / "app"
