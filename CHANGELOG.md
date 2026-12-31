@@ -10,7 +10,8 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Application installée : sessions, adaptations, échelle de l'oxymètre et journal sont écrits hors du programme, dans `%LOCALAPPDATA%\SleepFM-Recherche` (un dossier de l'utilisateur pour un paquet installé ailleurs, `SLEEPFM_DONNEES` pour en imposer un) ; depuis le dépôt, ils restent sous `prive/` (`src/user_data.py`).
 - CI : le paquet est aussi installé sans mode éditable ; la démo, le contrôle des voies et le dossier des données de l'utilisateur, hors du paquet, y sont vérifiés.
 - Fiche technique : les chiffres de la recherche sont séparés de ceux de l'application, dont l'exactitude telle que livrée n'est pas mesurée ; erreur de durée de sommeil sans EEG corrigée (11 contre 23 min, 53 contre 78 min) ; temps de l'oxymètre mesuré (0,1 s).
-- Désinstalleur : le message nomme le dossier où restent sessions, adaptations, échelle et journal (%LOCALAPPDATA%\SleepFM-Recherche), et non plus app\prive ; test ajouté.
+- Désinstalleur : le message nomme le dossier où restent sessions, adaptations, échelle et journal (`%LOCALAPPDATA%\SleepFM-Recherche`), et non plus `app\prive` ; test ajouté.
+- Application installée : les guides d'installation nomment aussi l'échelle de l'oxymètre dans le dossier des données ; docstring et mise en forme de `centre_session.py` corrigées.
 
 ### Modifié (30 décembre 2026)
 

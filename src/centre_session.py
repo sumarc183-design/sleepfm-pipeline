@@ -135,7 +135,8 @@ def analyze(review, accept_warnings=False, local=None, out=None):
 def _analyze(review, accept_warnings=False, local=None, out=None):
     """Seule chaîne d'analyse, pour l'interface et la commande : lecture OSF, oxymétrie, publication en une fois.
 
-    `out` : dossier de sortie, nouveau et sous `prive/` ; par défaut une nouvelle session datée."""
+    `out` : dossier de sortie, nouveau et dans le dossier des données (`src/user_data.py`) ; par défaut une nouvelle
+    session datée."""
     if review.problems:
         raise UserError("Corrigez les alertes avant de lancer l’analyse.")
     if review.warnings and not accept_warnings:
@@ -168,9 +169,8 @@ def _analyze(review, accept_warnings=False, local=None, out=None):
         except ValueError as exc:
             raise UserError("Préparation impossible. Vérifiez notamment les fenêtres constantes de 30 s.") from exc
         oxygen = None if demo else oximetry(path, review)
-    if (
-        out is None
-    ):  # construit ici, donc toujours dans le dossier des données ; un nom unique même pour des analyses simultanées
+    # Construit ici, donc toujours dans le dossier des données ; un nom unique même pour des analyses simultanées.
+    if out is None:
         name = datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + uuid4().hex[:8]
         out = data_dir(ROOT) / "sessions" / name
     elif not out.resolve().is_relative_to(data_dir(ROOT).resolve()):

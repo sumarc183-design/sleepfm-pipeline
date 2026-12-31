@@ -9,7 +9,7 @@ Run SleepFM-Setup-x64.exe from a standard account. The application and Python 3.
 %LOCALAPPDATA%\Programs\SleepFM-Recherche\app. Computation runs on the CPU and both models are local.
 Use the **SleepFM Recherche** shortcut in the Start menu. For a first try, choose **Essayer la démo** (try the demo).
 
-Sessions, adapted models and the log stay on the computer, outside the program, in %LOCALAPPDATA%\SleepFM-Recherche (sessions, adaptations, journal). Uninstalling
+Sessions, adapted models, the oximeter scale and the log stay on the computer, outside the program, in %LOCALAPPDATA%\SleepFM-Recherche. Uninstalling
 keeps them; see [CONFIDENTIALITE.md](CONFIDENTIALITE.md) (French) to erase them.
 Do not delete that folder without checking these data first. Close the application before uninstalling or
 updating.
