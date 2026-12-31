@@ -1,6 +1,6 @@
 # SleepFM — ce qui est vendable, face à l'existant
 
-23 décembre 2026, mis à jour le 24 et le 29 · Document de travail interne · Chiffres tirés de nos passages uniques et des documents publiés
+23 décembre 2026, mis à jour le 24, le 29 et le 31 · Chiffres tirés de nos passages uniques et des documents publiés
 des fabricants. Aucun chiffre n'a été arrangé ; les résultats défavorables sont gardés.
 
 ## En bref
@@ -50,8 +50,7 @@ obligatoire par un clinicien). En accès libre, YASA et SLEEPYLAND (U-Sleep) fon
 adapté au centre fait au moins aussi bien. Conséquence fixée d'avance par le plan : la valeur est dans l'adaptation
 locale, et le produit peut être plus simple et moins coûteux, en s'appuyant sur l'outil qui marche le mieux. La valeur vendable est la **méthode** : mesurer, sur les données d'un centre et avant tout
 déploiement, quel outil marche, combien de nuits annotées il faut pour l'adapter, et à quel coût de calcul. Elle reste
-vraie quel que soit l'outil retenu. C'est l'offre du [plan produit](PLAN_PRODUIT_PARTENARIATS_2026-11-30.md), avec un
-coût complet indicatif de 5 280 € par pilote (hypothèses internes, sans devis).
+vraie quel que soit l'outil retenu. C'est l'offre de la [section 5](#5-loffre-retenue).
 
 ## 2. Apnée sur objet porté : un avantage pour l'oxymètre seul, pas encore pour le poignet
 
@@ -142,8 +141,8 @@ MESA (300 nuits) est en calcul.
 | Exclu | Diagnostic, décision de soin, montre ou bracelet sans oxymétrie (aucun avantage démontré), stades fins sans EEG. |
 | Arguments démontrés | Adaptation locale au-dessus des outils tels quels ; ODI appris au-dessus de l'ODI brut entre cohortes ; recalage local de l'oxymètre (un centre) ; durée de sommeil sans EEG plus juste que le temps d'enregistrement ; calcul sur un PC sans carte graphique (71 s par nuit). |
 | Mesuré dans la recherche ou dans l'application | Ces arguments viennent des passages uniques de recherche (scripts du dépôt, plans gelés), pas de l'application telle que livrée. L'application 1.2.0 reprend le même encodeur et la même échelle de l'oxymètre, mais l'exactitude de ses stades n'a pas été mesurée telle quelle sur des nuits indépendantes ; ses tests sont techniques (EDF synthétiques, démonstration, cas limites). Elle demande les huit voies d'une PSG : les stades sans EEG ne sont pas encore dedans. Le premier pilote mesure l'application elle-même. |
-| Arguments à ne pas avancer | Supériorité d'OSF sur les outils réappris (fausse) ; validation clinique ; performance au poignet ; oxymètre grand public (non concluant). |
-| Pilote | Coût complet indicatif de 5 280 € (hypothèses internes, sans devis, [plan produit](PLAN_PRODUIT_PARTENARIATS_2026-11-30.md)) ; prix à fixer après un entretien de cadrage, aucun prix de marché n'étant connu. |
+| Ce que nous ne revendiquons pas | Supériorité d'OSF sur les outils réappris (fausse) ; validation clinique ; performance au poignet ; oxymètre grand public (non concluant). |
+| Pilote | Coût et prix fixés après un entretien de cadrage avec le centre (exports, nombre de nuits, temps de son équipe) ; aucun prix de marché n'est connu. |
 | Indicateurs de réussite d'un pilote | Part des EDF acceptés et causes de refus ; κ et classes de sévérité face à la cotation du centre ; nuits annotées nécessaires ; temps de calcul et de relecture par nuit ; aucun dossier incohérent ni donnée sortie du poste. |
 | Support et mises à jour | Version et empreintes des modèles dans chaque rapport ; sessions et échelles du centre conservées sur le poste à la désinstallation (mise à jour sur place encore à vérifier) ; correctifs livrés avec leur journal (`CHANGELOG.md`). |
 

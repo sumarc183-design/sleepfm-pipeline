@@ -1,6 +1,6 @@
 # Roadmap SleepFM
 
-## J30 — Reproduction
+## Étape 1 — Reproduction (novembre 2026)
 - [x] Pipeline officiel SleepFM opérationnel sur PhysioNet Challenge 2018
 - [x] Premier κ de stadification au protocole officiel (régression pondérée) : 0,607 [IC 95 % 0,545 ; 0,669] sur 100 sujets PhysioNet 2018, 20 sujets de test (2026-11-04) ; BiGRU sur la nuit 0,685 (0,666 à 0,684 sur 3 graines). Premiers essais (non pondérés) : 0,584 puis 0,622
 - [x] 200 sujets (160 / 40, découpage figé étendu, 2026-11-05) : baseline κ 0,587 [0,533 ; 0,643], BiGRU 0,656 ; sur les 20 anciennes nuits de test, 0,620 et 0,706 (mieux qu'à 100 sujets)
@@ -9,13 +9,13 @@
   - [x] Premier ordre de grandeur : ROC-AUC 0,925 et F1 0,683 avec la baseline officielle
   - [x] AUPRC (0,770 contre 0,759) et comparaison stade par stade : le profil du F1 de la logistique non pondérée colle à celui de l'article (hypothèse à vérifier)
   - [x] Même effectif de test (100 nuits), listes de sujets enregistrées (2026-11-05). Baseline ROC-AUC 0,921, AUPRC 0,750, F1 0,686 contre 0,924 / 0,759 / 0,700 ; BiGRU 0,940 / 0,800 / 0,731. Restent différents ou inconnus : sujets, découpage, sonde et poids exacts de l'article
-  - [x] Confirmation sur les 494 sujets jamais ouverts (2026-11-09) : protocole validé par le tuteur, passage unique, gain du BiGRU confirmé (écart de κ +0,094 [+0,086 ; +0,103]) ; [résultat](PROTOCOLE_CONFIRMATION.md#résultat-2026-11-09-passage-unique). Les 994 sujets annotés de PhysioNet 2018 sont désormais tous utilisés
+  - [x] Confirmation sur les 494 sujets jamais ouverts (2026-11-09) : protocole validé le 6 novembre, passage unique, gain du BiGRU confirmé (écart de κ +0,094 [+0,086 ; +0,103]) ; [résultat](PROTOCOLE_CONFIRMATION.md#résultat-2026-11-09-passage-unique). Les 994 sujets annotés de PhysioNet 2018 sont désormais tous utilisés
 - [x] Demande d'accès NSRR (MESA, SHHS) déposée le 2026-11-04, accès ouvert le 2026-11-20 (voir DATA_ACCESS.md) : évaluation supplémentaire, pas un préalable à la comparaison à l'article
 
-## J60 — Comparaison
+## Étape 2 — Comparaison SleepFM / OSF (novembre et décembre 2026)
 - [x] Embeddings + sonde linéaire sur MESA (cohorte supplémentaire ; accès NSRR ouvert le 20 novembre) : 2 056 nuits extraites ; stadification en passage unique le 26 novembre (BiGRU κ 0,772 pour SleepFM, 0,766 pour OSF, aucune différence démontrée) ; [résultat](RESULTATS.md#confirmation-sur-mesa-26-novembre-2026--aucune-différence-démontrée)
-- [x] Comparaison SleepFM vs OSF, même protocole et mêmes données, sur PhysioNet 2018, MESA et SHHS-1 (7 décembre 2026) ; conformité au prétraitement de SleepBench non vérifiable (non publié) ; [note J60](NOTE_J60.md)
-  - [x] J60 validé le 17 décembre 2026, avec deux réserves : conformité à SleepBench non vérifiable, et OSF préentraîné sur une partie de SHHS-1 (588 des 679 nuits de test)
+- [x] Comparaison SleepFM vs OSF, même protocole et mêmes données, sur PhysioNet 2018, MESA et SHHS-1 (7 décembre 2026) ; conformité au prétraitement de SleepBench non vérifiable (non publié) ; [note de comparaison](NOTE_J60.md)
+  - [x] Comparaison validée le 17 décembre 2026, avec deux réserves : conformité à SleepBench non vérifiable, et OSF préentraîné sur une partie de SHHS-1 (588 des 679 nuits de test)
   - [x] Comparaison exploratoire sur PhysioNet 2018 (option A, critère fixé avant) : OSF au-dessus, BiGRU κ 0,717 contre 0,664, écart +0,052 [+0,032 ; +0,073], avec 4 canaux OSF absents (`results/osf_vs_sleepfm_physionet2018.json`). À confirmer sur MESA ou SHHS
   - [x] Confirmation sur MESA (26 novembre) : aucune différence démontrée ; sur SHHS-1 (passage unique fini le 7 décembre) : OSF au-dessus, BiGRU κ 0,798 contre 0,768, écart +0,030 [+0,024 ; +0,036] ; SHHS-1 vue au préentraînement d'OSF (externe exposé), même écart sur les 91 nuits non vues ; [résultat](RESULTATS.md#confirmation-sur-shhs-1-3-décembre-2026--osf-au-dessus)
   - [x] Compatibilité du backbone avec le code officiel : noms de poids, deux modes de découpage, vérification indépendante sur tenseurs synthétiques. Checkpoint préentraîné et comparaison sur patients non exécutés (`results/osf_backbone_compatibility.json`)
@@ -25,7 +25,7 @@
   - [x] Consolidation des résultats PhysioNet 2018 déjà enregistrés (100, 200, 500 sujets et confirmation) en CSV et Markdown, avec sources et empreintes ; aucune nouvelle évaluation (`scripts/consolidate_results.py`)
 - [x] Prédiction sur une polysomnographie brute non annotée au format PhysioNet 2018 : fenêtres fixes de 30 s indépendantes des annotations, contrat du signal vérifié, traitement après enregistrement (`scripts/predict_raw_night.py`). Première évaluation uniforme le 10 novembre (`scripts/evaluate_raw_grid.py`), complétée le 12 novembre par majorité stricte (`scripts/evaluate_grid_transitions.py`) : cas à un seul échantillon minoritaire séparés, indéfini exclu, anciens scores retrouvés. Résultats et limites dans [RESULTATS.md](RESULTATS.md#prédiction-sur-psg-brute-grille-fixe).
 
-## J90 — Différenciation
+## Étape 3 — Différenciation : apnée, puis stadification
 - [x] Incertitude du choix des seuils sur validation : bootstrap avec sélection
   et évaluation des nuits absentes, puis validation croisée par nuit ; compte
   rendu dans `Journal`. Confirmation externe et stabilité du transfert ouvertes.
@@ -47,10 +47,10 @@
 - [x] Comparaison respiratoire exploratoire, mêmes fenêtres et partition 360/40/100 :
   réalisée le 12 novembre ; démo comparative et [compte rendu](resultats/respiratoire_baseline_osf_2026-11-12.md).
 - [x] Des fenêtres aux événements et à l'IAH (IAH ≥ 15 par nuit, [résultat](resultats/respiratoire_iah_2026-11-12.md)) : [plan du 12 novembre](plans/Plan%20%C3%A9v%C3%A9nements%20et%20IAH%20SleepFM%20OSF%2012-11.md),
-  validé par le tuteur le 12 novembre ; confirmation sur NSRR, pas sur les 494 sujets
-- [x] Choix de la tâche différenciante : apnée, les 3 cibles de l'étude de faisabilité (tuteur, 12 novembre)
+  validé le 12 novembre ; confirmation sur NSRR, pas sur les 494 sujets
+- [x] Choix de la tâche différenciante : apnée, les 3 cibles de l'étude de faisabilité (décidé le 12 novembre)
 - [x] Chaîne NSRR prête avant l'accès (lecture MESA/SHHS, annotations XML, IAH), pour appliquer
-  la règle IAH figée dès l'ouverture des données (décision du tuteur, 12 novembre) ;
+  la règle IAH figée dès l'ouverture des données (décidé le 12 novembre) ;
   [plan validé le 13 novembre](plans/Plan%20confirmation%20IAH%20NSRR%20SleepFM%20OSF%2013-11.md),
   testée sur EDF synthétiques seulement
 - [x] Listes MESA (2 056 nuits) et SHHS-1 (5 793) figées depuis l'index public NSRR (13 novembre)
@@ -62,19 +62,19 @@
   - [x] Commande unique après l'extraction (`scripts/after_extraction.py`) : couverture, statut, précontrôle, puis évaluation et rapport agrégé sur demande (23 novembre)
   - [x] MESA complète : parties 4 et 5 et rattrapage de la partie 4, 2 056 nuits sur 2 056, aucune rejetée ; précontrôle réussi (23 novembre)
   - [x] Évaluation MESA en un seul passage (24 novembre) : OSF échoue au critère (sensibilité 56 %, spécificité 75 %), verdict définitif
-  - [x] Plan du 24 novembre validé par le tuteur : règle réapprise sur MESA (candidat B, figée le 24 novembre), confirmation sur un échantillon SHHS-1 de 1 600 nuits
+  - [x] Plan du 24 novembre validé : règle réapprise sur MESA (candidat B, figée le 24 novembre), confirmation sur un échantillon SHHS-1 de 1 600 nuits
   - [x] Lecture des EDF SHHS-1 corrigée (deux voies de débit, SaO2 sans unité ; 24 novembre)
   - [x] SHHS-1 : 4 parties de 400 nuits fusionnées (1 600/1 600 ; 1 350 extraites, 250 refusées pour qualité du signal), précontrôle réussi (30 novembre)
   - [x] Passage unique SHHS-1 (1er décembre) : la règle réapprise **échoue** au critère (sensibilité 22 %, spécificité 96 % sur 1 349 nuits ; AUC 0,75, au niveau de la démographie), verdict définitif
-  - [x] Seuil recalé et ODI (2 décembre, 679 nuits SHHS-1 jamais vues sur 800) : seuil recalé réussi (72 %, 68 %) ; embeddings et ODI réussi (93 %, 92 %), sans gain démontré sur l'ODI seul (+0,004 [−0,007 ; +0,014]) ; décision du tuteur : l'oxymétrie est la piste, J90 centré sur la stadification
+  - [x] Seuil recalé et ODI (2 décembre, 679 nuits SHHS-1 jamais vues sur 800) : seuil recalé réussi (72 %, 68 %) ; embeddings et ODI réussi (93 %, 92 %), sans gain démontré sur l'ODI seul (+0,004 [−0,007 ; +0,014]) ; décidé ensuite : l'oxymétrie est la piste pour l'apnée, la suite porte sur la stadification
 - [x] Contrôle externe PSG-Audio (26 novembre) : 284 nuits évaluées en un seul passage, 3 exclues pour défaut du fichier source ; OSF **non concluant** (10 nuits négatives pour 80 requises)
 - [x] Stadification SleepFM contre OSF sur MESA (26 novembre) : aucune différence démontrée avec les sondes apprises sur la cohorte ; courbe d'apprentissage (27 novembre) : repère descriptif de 800 nuits annotées
 - [x] Baseline mesurée sur cette tâche : ODI seul sur 679 nuits SHHS-1 jamais vues (2 décembre 2026) ; [résultat](RESULTATS.md#seuil-recalé-et-odi-sur-800-nuits-shhs-1-jamais-vues-2-décembre-2026)
 - [x] Faisabilité objet connecté : phase A (SpO2 simulée, 9 décembre 2026) et scénario C (accéléromètre du poignet sur DREAMT, 10 décembre 2026) ; [note 1.1](NOTE_FAISABILITE_1.1.md)
 - [ ] Phase B, vrai capteur de SpO2 : [protocole figé le 17 décembre 2026](plans/Plan%20phase%20B%20capteur%20r%C3%A9el%20apn%C3%A9e%2011-12.md#gel-du-17-décembre-2026), avant toute donnée. Sans nouvelles données au 30 janvier 2027, la phase se termine avec la note 1.1 et reste prête à reprendre
-- [x] Note de synthèse pour décision sur la phase 2 : [note J90](NOTE_SYNTHESE_J90.md), version 1.0.0 du 10 décembre 2026
+- [x] Note de synthèse pour décision sur la phase 2 : [note de synthèse](NOTE_SYNTHESE_J90.md), version 1.0.0 du 10 décembre 2026
 
-## Après J90 — Valeur ajoutée face aux outils existants
+## Étape 4 — Valeur ajoutée face aux outils existants
 
 Objectif fixé le 17 décembre 2026 : mesurer, sur des données indépendantes, ce qu'OSF adapté au centre apporte face
 à U-Sleep, SLEEPYLAND et YASA, sans forcer une supériorité.
@@ -100,11 +100,11 @@ Objectif fixé le 17 décembre 2026 : mesurer, sur des données indépendantes, 
 - [x] La Haye, ECG seul (28 décembre 2026) : nettement plus juste que le temps d'enregistrement
 - [ ] MESA, polygraphie et ECG seul (300 nuits) : représentations en calcul, puis gel, précontrôle et passage unique
 
-## Avant J90 — finition et mise en production
+## Étape 5 — Finition et mise en production (avant le 30 janvier 2027)
 
-Décidé le 24 décembre 2026 : tout finir avant J90 (30 janvier 2027), mise en production comprise.
+Décidé le 24 décembre 2026 : tout finir avant le 30 janvier 2027, mise en production comprise.
 
-- [x] Note J90 avec les résultats du 23 au 28 décembre (sections 8 et 9) ; la version finale suivra MESA
+- [x] Note de synthèse avec les résultats du 23 au 28 décembre (sections 8 et 9) ; la version finale suivra MESA
 - [x] Estimation de l'apnée par l'ODI appris dans l'application : section du rapport PDF et `oxymetrie.json` si l'EDF a une voie SpO2 ; recalage sur les nuits notées du centre (`scripts/recalibrate_oximeter.py`, méthode du passage du 24 décembre), l'échelle utilisée est écrite dans le rapport ([guide](PREDICTION_EDF.md#recaler-léchelle-sur-les-nuits-notées-du-centre))
 - [ ] Application : installateur Windows vérifié de bout en bout
 - [x] Paquet Python installable : espaces de noms, dépendances et commandes déclarées, roue testée hors du dépôt (29 décembre 2026)

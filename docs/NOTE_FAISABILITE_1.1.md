@@ -86,7 +86,7 @@ d'égalité.
   se termine avec cette note et reste prête à reprendre.
 - **Accéléromètre avec un capteur récent** : deux cohortes de Stanford (bracelets Amazfit, environ
   67 nuits avec apnée annotée) sont accessibles sur demande.
-- Aucune de ces suites ne change la conclusion J90 : la stadification recommande OSF, l'apnée passe
+- Aucune de ces suites ne change la conclusion de la note de synthèse : la stadification recommande OSF, l'apnée passe
   par l'oxymétrie.
 
 Données : SHHS-1 et MESA (NSRR), DREAMT 2.2.0 (PhysioNet) ; seuls des agrégats sont publiés.

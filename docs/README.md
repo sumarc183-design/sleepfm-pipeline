@@ -52,6 +52,5 @@ Tous les documents du dossier, rangés par usage. Le [README du dépôt](../READ
 | [CONTEXTE.md](CONTEXTE.md) | Besoin, acteurs existants, cadre réglementaire et données |
 | [ROADMAP.md](ROADMAP.md) | Étapes du projet (reproduction, comparaison, différenciation) et suite |
 | [PARTENAIRES.md](PARTENAIRES.md) | Fiche pour de futurs collaborateurs ([version anglaise](PARTNERS.md)) |
-| [PLAN_PRODUIT_PARTENARIATS_2026-11-30.md](PLAN_PRODUIT_PARTENARIATS_2026-11-30.md) | Plan produit et partenariats du 30 novembre 2026 |
 | [NOTE_VALEUR_COMMERCIALE.md](NOTE_VALEUR_COMMERCIALE.md) | Ce qui est vendable face à l'existant (23 décembre 2026) : stadification, apnée sur objet porté, ce qui manque |
 | [CHANGELOG](../CHANGELOG.md) | Historique des versions |

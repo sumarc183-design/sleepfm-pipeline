@@ -14,6 +14,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Application installée : les guides d'installation nomment aussi l'échelle de l'oxymètre dans le dossier des données ; docstring et mise en forme de `centre_session.py` corrigées.
 - Rapport et écran : un recalage de l'oxymètre qui ne faisait pas mieux que l'échelle de SHHS-1 en validation croisée est signalé à chaque examen.
 - Oxymètre : deux voies SpO2 au même libellé sont signalées comme ambiguës, numéros des voies donnés, et non plus absentes ; `--channel` accepte un numéro de voie, et un numéro inexistant est nommé.
+- Documents publics sans calendrier interne ni mention du tuteur (feuille de route en étapes, titres des notes) ; plan produit interne et coût indicatif d'un pilote retirés du dépôt.
 
 ### Modifié (30 décembre 2026)
 

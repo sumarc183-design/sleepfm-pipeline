@@ -1,8 +1,7 @@
-# Note J60 — Comparaison SleepFM / OSF (31 décembre 2026)
+# Comparaison SleepFM / OSF
 
-**Livrée en avance, le 10 décembre 2026.** L'échéance J60 reste le 31 décembre 2026. Cette note ne
-contient aucun nouveau calcul : elle reprend les résultats déjà publiés dans
-[RESULTATS.md](RESULTATS.md) et détaillés dans la [note J90](NOTE_SYNTHESE_J90.md), section 4.2.
+**Note du 10 décembre 2026.** Elle ne contient aucun nouveau calcul : elle reprend les résultats déjà publiés dans
+[RESULTATS.md](RESULTATS.md) et détaillés dans la [note de synthèse](NOTE_SYNTHESE_J90.md), section 4.2.
 
 ## Question
 
@@ -28,10 +27,10 @@ SleepFM fait-il mieux qu'OSF, un modèle de fondation concurrent ?
 - **Limite** : le protocole est le même pour les deux modèles, mais sa conformité au prétraitement de
   SleepBench n'est pas vérifiable, ce prétraitement n'étant pas publié.
 
-## Conclusion J60
+## Conclusion
 
 Pour la stadification, on recommande OSF, avec des encodeurs gelés et une sonde apprise sur chaque
-cohorte. Cette conclusion est celle reprise dans la version 1.0.0 (note J90).
+cohorte. Cette conclusion est celle reprise dans la version 1.0.0 (note de synthèse).
 
 **Validé le 17 décembre 2026, avec deux réserves** : la conformité au prétraitement de SleepBench n'est pas vérifiable,
 et OSF avait déjà vu 588 des 679 nuits SHHS-1 de test lors de son préentraînement.

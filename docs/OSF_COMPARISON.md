@@ -129,7 +129,7 @@ ultérieure. L'accès aux données et leur harmonisation restent donc à établi
 2. Choisir le schéma de labels commun (4 classes, en fusionnant N1+N2 côté SleepFM)
 3. Évaluer les deux sur exactement les mêmes epochs de test
 
-## Proposition de protocole (10 novembre 2026, à valider avec le tuteur)
+## Proposition de protocole (10 novembre 2026)
 
 Question : sur les mêmes nuits et les mêmes fenêtres, les embeddings figés d'OSF
 stadifient-ils mieux ou moins bien que ceux de SleepFM ?

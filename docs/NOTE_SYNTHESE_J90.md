@@ -1,7 +1,6 @@
-# Note de synthèse SleepFM — J90 (30 janvier 2027)
+# Note de synthèse SleepFM
 
-**Résultats J90 achevés en avance.** L'échéance J90 reste le 30 janvier 2027 ; le dernier calcul
-prévu pour J90 (stadification SHHS-1) s'est terminé le 7 décembre 2026. **Version de la note :
+Le dernier calcul prévu par la première version (stadification SHHS-1) s'est terminé le 7 décembre 2026. **Version de la note :
 9 décembre 2026**, publiée dans la version 1.0.0 du 10 décembre 2026 (squelette du 25 novembre). Les chiffres sont ceux publiés
 dans [RESULTATS.md](RESULTATS.md). Un échec y figure comme les succès. L'étude de faisabilité objet
 connecté n'entre pas dans cette note : elle ira dans une version 1.1 (section 7). **Ajout du 24 décembre 2026** :
@@ -16,10 +15,10 @@ et sur lequel on apprend seulement des sondes légères pour chaque cohorte, per
 polysomnographies d'autres centres, de stadifier le sommeil et de repérer l'apnée du sommeil
 (IAH ≥ 15) ? Et SleepFM est-il le meilleur choix face à OSF, un modèle concurrent ?
 
-- **J30, reproduction** : SleepFM sur PhysioNet 2018, comparé à l'article.
-- **J60, comparaison** : SleepFM contre OSF, sur PhysioNet 2018 puis sur MESA.
-- **J90, différenciation** : l'apnée, la tâche retenue avec le tuteur le 12 novembre. Depuis le verdict
-  du 2 décembre (aucun gain démontré des embeddings sur l'oxymétrie), J90 porte sur la stadification, comparée sur trois
+- **Reproduction** : SleepFM sur PhysioNet 2018, comparé à l'article.
+- **Comparaison** : SleepFM contre OSF, sur PhysioNet 2018 puis sur MESA.
+- **Différenciation** : l'apnée, la tâche retenue le 12 novembre. Depuis le verdict
+  du 2 décembre (aucun gain démontré des embeddings sur l'oxymétrie), l'étude porte sur la stadification, comparée sur trois
   cohortes : PhysioNet 2018, MESA et SHHS-1.
 
 ## 2. Données
@@ -51,7 +50,7 @@ l'accord NSRR (relu le 9 décembre 2026) ; remerciements et références exigés
 
 ## 4. Résultats
 
-### 4.1 Reproduction (J30, atteint le 9 novembre)
+### 4.1 Reproduction (atteinte le 9 novembre)
 
 - PhysioNet 2018, 100 nuits de test : κ 0,599 [0,570 ; 0,627] avec la logistique pondérée
   (baseline officielle), et 0,664 [0,634 ; 0,694] avec le BiGRU.
@@ -61,7 +60,7 @@ l'accord NSRR (relu le 9 décembre 2026) ; remerciements et références exigés
 - **Confirmation sur 494 sujets jamais ouverts** (passage unique) : κ 0,672 contre 0,578, gain du
   BiGRU +0,094 [+0,086 ; +0,103].
 
-### 4.2 Comparaison SleepFM / OSF (J60)
+### 4.2 Comparaison SleepFM / OSF
 
 - **PhysioNet 2018** (critère fixé avant) : OSF au-dessus, κ 0,717 contre 0,664 avec le BiGRU, écart
   +0,052 [+0,032 ; +0,073], alors que 4 des 12 canaux d'OSF y manquent.
@@ -84,7 +83,7 @@ l'accord NSRR (relu le 9 décembre 2026) ; remerciements et références exigés
     avant (lecture descriptive). La sonde se réapprend sur chaque centre, quel que soit le modèle ;
     celles d'OSF se dégradent beaucoup moins.
 
-### 4.3 Apnée du sommeil (J90)
+### 4.3 Apnée du sommeil
 
 **Sur PhysioNet 2018 (exploratoire)**
 
@@ -95,7 +94,7 @@ l'accord NSRR (relu le 9 décembre 2026) ; remerciements et références exigés
   69 % et 83 %. AUC 0,81 contre 0,84, sans différence établie.
 
 **Robustesse** : la respiration enregistrée à basse fréquence (8 à 32 Hz) éteint SleepFM pour
-l'apnée, alors que la perte d'EEG pèse peu. Décision du tuteur (18 novembre) : sur NSRR et
+l'apnée, alors que la perte d'EEG pèse peu. Décidé le 18 novembre : sur NSRR et
 PSG-Audio, seul OSF est jugé.
 
 **Cohortes externes**
@@ -174,12 +173,12 @@ descriptive.
     27 novembre). Un autre centre (autres capteurs, autre population) peut demander plus ou moins ;
   - ne pas utiliser l'IAH estimé par OSF comme diagnostic : aucune règle n'a été confirmée hors de sa
     cohorte d'apprentissage.
-- **Apnée : l'oxymétrie est la piste** (décision du tuteur, 2 décembre). Sur 679 nuits SHHS-1 jamais
+- **Apnée : l'oxymétrie est la piste** (décidé le 2 décembre). Sur 679 nuits SHHS-1 jamais
   vues, l'apport des embeddings au-delà de l'ODI n'est pas démontré. La suite passe par l'étude de
   faisabilité objet connecté (SpO2 d'une montre), avant tout nouveau modèle. Le résultat de l'ODI est
   optimiste pour un produit : il est coté par un technicien et entre en partie dans la définition de
   l'IAH de référence.
-- **J90 se concentre sur la stadification** (décision du tuteur, 2 décembre) : aucune nouvelle règle
+- **La suite se concentre sur la stadification** (décidé le 2 décembre) : aucune nouvelle règle
   d'apnée n'est cherchée sur les embeddings.
 
 ## 7. Suite : étude de faisabilité objet connecté (version 1.1)
@@ -187,8 +186,8 @@ descriptive.
 Question : l'ODI garde-t-il ses performances quand la SpO2 vient d'une bague ou d'une montre ?
 [Plan](plans/Plan%20%C3%A9tude%20de%20faisabilit%C3%A9%20objet%20connect%C3%A9%20apn%C3%A9e%2007-12.md)
 validé le 7 décembre, paramètres figés et commités le 8, avant toute lecture de nuit. Calendrier en
-vigueur : calcul autorisé dès décembre (décision du 7 décembre, rappelée en tête du plan), la note J90
-restant prioritaire ; la règle initiale « aucun calcul avant J90 » est levée.
+vigueur : calcul autorisé dès décembre (décision du 7 décembre, rappelée en tête du plan), la note de synthèse
+restant prioritaire ; la règle initiale « aucun calcul avant la note » est levée.
 
 - **Phase A** : la SpO2 de la polysomnographie est dégradée selon les erreurs publiées des capteurs
   (bague : erreur 2 %, 4 % de la nuit perdue ; montre, critère principal : erreur 3,5 %, 32 % de la nuit
@@ -223,7 +222,7 @@ chiffres et intervalles dans [RESULTATS.md](RESULTATS.md).
   oxymètres sur 499 nuits MESA (κ 0,842 contre 0,787, +0,056 [0,034 ; 0,077]). Appliquée telle quelle à Athènes
   (212 nuits), aucun gain démontré (+0,024 [−0,011 ; 0,059]) ; Dublin (25 nuits) va dans le même sens, sans conclure.
 
-**Conclusion pour J90.** Le seul avantage net mesuré face à l'existant est le recalage local : pour la stadification
+**Conclusion.** Le seul avantage net mesuré face à l'existant est le recalage local : pour la stadification
 (sonde réapprise par centre) comme pour l'apnée (échelle de l'ODI apprise sur des nuits notées). Le modèle de
 fondation seul n'en apporte pas. Pour l'apnée sur objet porté, l'oxymètre seul avec une échelle apprise est la voie
 retenue ; la validation sur un vrai capteur grand public (phase B) attend toujours des enregistrements.
