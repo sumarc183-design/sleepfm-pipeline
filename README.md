@@ -8,9 +8,18 @@
 [![Ouvrir dans Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sumarc183-design/sleepfm-pipeline/blob/main/notebooks/sleepfm_embeddings_physionet2018.ipynb)
 [![Ouvrir dans Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/sumarc183-design/sleepfm-pipeline/blob/main/notebooks/sleepfm_embeddings_physionet2018.ipynb)
 
-Évaluation indépendante de [SleepFM](https://github.com/rthapa84/sleepfm-codebase) et
+- **Ce que c'est** : une application Windows, et les mêmes fonctions en commandes Python, qui lit l'EDF d'une nuit
+  enregistrée dans un centre, contrôle ses voies, propose un hypnogramme à relire et estime la sévérité de l'apnée
+  par l'oxymètre seul, avec un rapport PDF. Les stades s'adaptent aux nuits notées du centre dans l'application,
+  l'échelle de l'oxymètre en commande.
+- **Pour qui** : les équipes de recherche et les professionnels du sommeil, sur leurs propres données autorisées.
+  Outil de recherche, hors parcours de soin ([statut réglementaire](docs/REGLEMENTAIRE.md)).
+- **L'essayer** : [installer sous Windows](docs/INSTALLATION_WINDOWS.md), puis « Essayer la démo », un signal
+  synthétique de 10 minutes, sans aucune donnée de patient ([captures](#application-windows)).
+
+Le dépôt rassemble aussi l'évaluation indépendante de [SleepFM](https://github.com/rthapa84/sleepfm-codebase) et
 d'[OSF](https://github.com/yang-ai-lab/OSF-Open-Sleep-FM), deux modèles fondamentaux du sommeil, sur deux
-tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15).
+tâches : classer les **stades du sommeil** et repérer l'**apnée** (IAH ≥ 15). Ce qu'elle a mesuré :
 
 - **Stades du sommeil : entre SleepFM et OSF, on recommande OSF**, avec une sonde réapprise dans chaque centre. Il
   est au-dessus sur PhysioNet (κ 0,717 contre 0,664) et sur SHHS-1, qu'il avait en partie vu à son préentraînement ;
@@ -119,7 +128,8 @@ PSG-Audio est non concluant (10 nuits négatives). UCDDB et l'accéléromètre d
 - **SleepFM ne détecte presque plus l'apnée quand la respiration est enregistrée à basse fréquence**, comme dans les
   cohortes externes : seul OSF y est jugé sur l'apnée.
 - **Montre** : le résultat dépend en partie du hasard du bruit simulé (critère atteint dans 88 % des tirages sur
-  SHHS-1, 61 % sur MESA), et un vrai prototype au poignet publié fait moins bien (AUC 0,76 contre 0,85).
+  SHHS-1, 61 % sur MESA), et un vrai prototype au poignet publié fait moins bien (AUC 0,76 contre 0,85, autres patients,
+  [arXiv 2507.08399](https://arxiv.org/abs/2507.08399)).
 
 Intervalles, autres mesures et analyses exploratoires : **[résultats détaillés](docs/RESULTATS.md)** ·
 [objet connecté](docs/NOTE_FAISABILITE_1.1.md) · [plans](docs/plans/README.md).

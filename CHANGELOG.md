@@ -15,6 +15,7 @@ selon [SemVer](https://semver.org/lang/fr/).
 - Rapport et écran : un recalage de l'oxymètre qui ne faisait pas mieux que l'échelle de SHHS-1 en validation croisée est signalé à chaque examen.
 - Oxymètre : deux voies SpO2 au même libellé sont signalées comme ambiguës, numéros des voies donnés, et non plus absentes ; `--channel` accepte un numéro de voie, et un numéro inexistant est nommé.
 - Documents publics sans calendrier interne ni mention du tuteur (feuille de route en étapes, titres des notes) ; plan produit interne et coût indicatif d'un pilote retirés du dépôt.
+- README : trois lignes en tête (ce que c'est, pour qui, comment l'essayer) avant les résultats ; source du prototype au poignet citée (arXiv 2507.08399).
 
 ### Modifié (30 décembre 2026)
 
