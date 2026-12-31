@@ -44,7 +44,7 @@ l'oxymètre ; les stades restent calculés », suivi du motif.
 | Motif | Que faire |
 |---|---|
 | aucune voie SpO2 reconnue | indiquer la voie SpO2 dans le profil (clé `SpO2`, libellé ou numéro) |
-| plusieurs voies SpO2 possibles | préciser le numéro de la voie dans le profil |
+| plusieurs voies SpO2 possibles (voies 2, 3 par exemple) | préciser le numéro de la voie, dans le profil ou par `--channel 3` |
 | voie SpO2 refusée : signal constant, valeurs aux bornes, libellé ambigu | vérifier le capteur et l'export |
 | SpO2 en % attendue (unité …) ou pas en fraction | exporter la SpO2 en pourcentage |
 | SpO2 constante sur toute la nuit : capteur à vérifier | capteur mal posé ou débranché |

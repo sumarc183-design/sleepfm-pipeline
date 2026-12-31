@@ -68,7 +68,7 @@ def read_spo2(path: Path, channel: str | None):
 def main(argv: list[str] | None = None) -> dict:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("edf", type=Path)
-    parser.add_argument("--channel", help="nom exact de la voie SpO2 dans l'EDF")
+    parser.add_argument("--channel", help="nom exact de la voie SpO2 dans l'EDF, ou son numéro (à partir de 1)")
     parser.add_argument("--scale", type=Path, help="échelle du centre écrite par scripts/recalibrate_oximeter.py")
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")  # console Windows en cp1252 : « ≥ 30 » sinon refusé
@@ -79,9 +79,10 @@ def main(argv: list[str] | None = None) -> dict:
         except ValueError as exc:
             parser.error(str(exc))
         coefficients, nights, odi_range = tuple(scale["coefficients"]), scale["nights"], scale["odi_range"]
-    from src.oximetry_check import MEASURED, measure
+    from src.oximetry_check import MEASURED, channel_source, measure
 
-    result = measure(args.edf, {"SpO2": args.channel} if args.channel else {}, None, coefficients, nights, odi_range)
+    mapping = {"SpO2": channel_source(args.channel)} if args.channel else {}
+    result = measure(args.edf, mapping, None, coefficients, nights, odi_range)
     if result["status"] not in MEASURED:  # même contrôle et même motif que l'application et le recalage
         raise SystemExit(f"Pas d'estimation : {result['reason']}")
     print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False))

@@ -16,6 +16,11 @@ QC_REASONS = {
 MEASURED = ("ok", "non_interpretable")  # les autres statuts sont des refus, sans aucun chiffre
 
 
+def channel_source(value: str) -> str | int:
+    """Option `--channel` des commandes : un numéro de voie (à partir de 1) ou un nom exact."""
+    return int(value) if value.strip().isdigit() else value
+
+
 def refusal(status, reason):
     """Résultat d'oxymétrie sans chiffre ni classe : `status` stable pour le JSON, `reason` pour le rapport."""
     return {"status": status, "reason": reason, "interpretable": False, "severity": None}
@@ -28,14 +33,22 @@ def spo2_channel(path, mapping):
     names = [name.strip() for name in header_names(path)]
     source = (mapping or {}).get("SpO2")
     if isinstance(source, int):
-        found = [source - 1] if 1 <= source <= len(names) else []
+        if not 1 <= source <= len(names):
+            return None, refusal("absente", f"voie {source} inexistante : l'EDF a {len(names)} voies")
+        found = [source - 1]
     else:
         wanted = (source.strip(),) if isinstance(source, str) else DEFAULT_NAMES
         found = [i for i, name in enumerate(names) if name in wanted]
+        if not found:  # libellé en double : lu « libellé|capteur » (signal_names), donc plus reconnu tel quel
+            found = [i for i, name in enumerate(names) if "|" in name and name.split("|", 1)[0] in wanted]
     if not found:
         return None, refusal("absente", "aucune voie SpO2 reconnue (préciser la voie dans le profil si elle existe)")
     if len(found) > 1:
-        return None, refusal("ambigue", "plusieurs voies SpO2 possibles : préciser le numéro de voie dans le profil")
+        numbers = ", ".join(str(i + 1) for i in found)
+        return None, refusal(
+            "ambigue",
+            f"plusieurs voies SpO2 possibles (voies {numbers}) : préciser le numéro de voie (profil ou --channel)",
+        )
     return found[0], None
 
 

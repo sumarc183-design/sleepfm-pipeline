@@ -265,3 +265,31 @@ def test_a_scale_learned_with_another_channel_profile_is_not_applied(tmp_path):
         tmp_path / "nuit.edf", review(tmp_path / "nuit.edf", {"SpO2": "Pulse Ox"}), tmp_path / "echelle.json"
     )
     assert applied["centre_nights"] == 12 and applied["scale_centre"] == "Centre B" and applied["scale_skipped"] is None
+
+
+def test_two_spo2_channels_with_the_same_label_are_ambiguous_not_absent(tmp_path):
+    """Deux voies « SpO2 » : refus « ambiguë » avec leurs numéros, pas « aucune voie reconnue » ; le numéro tranche."""
+    channels = [("ECG", "uV", night(5, 20)), ("SpO2", "%", night(5, 20)), ("SpO2", "%", night(5, 20))]
+    double = refused(tmp_path, channels)
+    assert double["status"] == "ambigue" and "voies 2, 3" in double["reason"] and double["severity"] is None
+    chosen = refused(tmp_path, channels, {"SpO2": 3})
+    assert chosen["status"] == "ok" and chosen["interpretable"]
+
+
+def test_the_commands_take_a_channel_number_when_two_spo2_channels_share_a_label(tmp_path, capsys):
+    """`--channel 3` désigne la voie par son numéro ; le nom seul reste ambigu et la commande s'arrête sans chiffre."""
+    import scripts.estimate_ahi_oximeter as cli
+
+    path = tmp_path / "nuit.edf"
+    write_edf(path, [("ECG", "uV", night(5, 20)), ("SpO2", "%", night(5, 20)), ("SpO2", "%", night(5, 20))])
+    with pytest.raises(SystemExit, match="voies 2, 3"):
+        cli.main([str(path)])
+    assert cli.main([str(path), "--channel", "3"])["status"] == "ok"
+
+
+def test_a_channel_number_beyond_the_edf_is_named_in_the_refusal(tmp_path):
+    from src.oximetry_check import measure
+
+    write_spo2_edf(tmp_path / "nuit.edf", night(6, 40))
+    result = measure(tmp_path / "nuit.edf", {"SpO2": 9})
+    assert result["status"] == "absente" and "voie 9 inexistante" in result["reason"]

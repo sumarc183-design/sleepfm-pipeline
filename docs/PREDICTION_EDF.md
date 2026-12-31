@@ -89,6 +89,7 @@ d'au moins 10 s par heure de signal valide (ODI), puis applique l'échelle appri
 ```bash
 python scripts/estimate_ahi_oximeter.py nuit.edf                    # voie nommée SpO2 ou SaO2
 python scripts/estimate_ahi_oximeter.py nuit.edf --channel "Pulse Ox"
+python scripts/estimate_ahi_oximeter.py nuit.edf --channel 3         # numéro de voie, si deux voies ont le même nom
 ```
 
 La sortie est un JSON (heures de SpO2 valide, heures évaluables, ODI, IAH estimé, classe de sévérité,

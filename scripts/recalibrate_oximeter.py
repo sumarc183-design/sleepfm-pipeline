@@ -34,7 +34,7 @@ from src.data.centre_edf import mapping_sha256, profile  # noqa: E402
 from src.errors import InputError  # noqa: E402
 from src.oximeter_calibration import centre_name, fingerprint, fit_scale, scale_record, write_scale  # noqa: E402
 from src.oximeter_estimate import COEFFICIENTS  # noqa: E402
-from src.oximetry_check import MEASURED, measure  # noqa: E402
+from src.oximetry_check import MEASURED, channel_source, measure  # noqa: E402
 
 
 def read_nights(table: Path) -> list[tuple[Path, float, str | None]]:
@@ -82,7 +82,9 @@ def main(argv: list[str] | None = None) -> dict:
     parser.add_argument("--centre", required=True, help="nom court du centre, écrit dans l'échelle et le rapport")
     voies = parser.add_mutually_exclusive_group()
     voies.add_argument("--profil", type=Path, help="profil JSON du centre, le même que celui des analyses")
-    voies.add_argument("--channel", help="nom exact de la voie SpO2, le même dans tous les EDF")
+    voies.add_argument(
+        "--channel", help="nom exact ou numéro (à partir de 1) de la voie SpO2, le même dans tous les EDF"
+    )
     args = parser.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")  # console Windows en cp1252 : « ≥ 30 » sinon refusé
     if args.out.exists():
@@ -92,7 +94,11 @@ def main(argv: list[str] | None = None) -> dict:
     except ValueError as exc:
         parser.error(str(exc))
     try:
-        mapping = read_mapping(args.profil) if args.profil else ({"SpO2": args.channel} if args.channel else {})
+        mapping = (
+            read_mapping(args.profil)
+            if args.profil
+            else ({"SpO2": channel_source(args.channel)} if args.channel else {})
+        )
         profile(mapping)
     except (OSError, ValueError) as exc:
         parser.error(f"Profil JSON illisible ou ambigu ({exc})")
